@@ -117,14 +117,15 @@
       ]
      },
      "everyday": {
-      "cents": 235350,
+      "cents": 224475,
       "spent": 128060,
       "planned": 33000,
       "categories": [
        {
         "category": "Dining",
-        "budgetCents": 89000,
+        "budgetCents": 86000,
         "spentCents": 64385,
+        "oneOffCents": 86,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000001",
@@ -135,15 +136,10 @@
         ]
        },
        {
-        "category": "Shopping",
-        "budgetCents": 51000,
-        "spentCents": 43125,
-        "planned": []
-       },
-       {
         "category": "Groceries",
         "budgetCents": 48500,
         "spentCents": 10525,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "r-00000000-0000-4000-a000-000000000009-2026-12-25",
@@ -154,15 +150,31 @@
         ]
        },
        {
+        "category": "Shopping",
+        "budgetCents": 41000,
+        "spentCents": 43125,
+        "oneOffCents": 0,
+        "planned": []
+       },
+       {
         "category": "Transport",
-        "budgetCents": 11000,
+        "budgetCents": 11500,
         "spentCents": 2375,
+        "oneOffCents": 0,
+        "planned": []
+       },
+       {
+        "category": "Car",
+        "budgetCents": 9500,
+        "spentCents": 0,
+        "oneOffCents": 0,
         "planned": []
        },
        {
         "category": "Entertainment",
-        "budgetCents": 9500,
+        "budgetCents": 8000,
         "spentCents": 3850,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000004",
@@ -173,15 +185,10 @@
         ]
        },
        {
-        "category": "Car",
-        "budgetCents": 9500,
-        "spentCents": 0,
-        "planned": []
-       },
-       {
         "category": "Celebrations",
         "budgetCents": 8000,
         "spentCents": 0,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000003",
@@ -193,21 +200,23 @@
        },
        {
         "category": "Coffee",
-        "budgetCents": 5000,
+        "budgetCents": 4500,
         "spentCents": 3800,
+        "oneOffCents": 0,
         "planned": []
        },
        {
         "category": "Personal care",
         "budgetCents": 1500,
         "spentCents": 0,
+        "oneOffCents": 0,
         "planned": []
        }
       ]
      },
-     "plannedCents": 519849,
+     "plannedCents": 508974,
      "goneCents": 382559,
-     "freeCents": 44151
+     "freeCents": 55026
     }
    ],
    "rhythms": {
@@ -311,14 +320,8 @@
    "days": {
     "days": {
      "2026-12-23": {
-      "cents": 8037,
+      "cents": 5620,
       "parts": [
-       {
-        "category": "Dining",
-        "cents": 3936,
-        "kind": "weekdays",
-        "why": "usual for Wednesdays"
-       },
        {
         "category": "Groceries",
         "cents": 2772,
@@ -326,8 +329,8 @@
         "why": "usual for Wednesdays"
        },
        {
-        "category": "Shopping",
-        "cents": 630,
+        "category": "Dining",
+        "cents": 2205,
         "kind": "weekdays",
         "why": "usual for Wednesdays"
        },
@@ -339,24 +342,18 @@
        },
        {
         "category": "Coffee",
-        "cents": 93,
+        "cents": 37,
         "kind": "weekdays",
         "why": "usual for Wednesdays"
        }
       ]
      },
      "2026-12-24": {
-      "cents": 3914,
+      "cents": 2486,
       "parts": [
        {
         "category": "Groceries",
         "cents": 1590,
-        "kind": "weekdays",
-        "why": "usual for Thursdays"
-       },
-       {
-        "category": "Shopping",
-        "cents": 1168,
         "kind": "weekdays",
         "why": "usual for Thursdays"
        },
@@ -368,20 +365,20 @@
        },
        {
         "category": "Dining",
-        "cents": 457,
+        "cents": 256,
         "kind": "weekdays",
         "why": "usual for Thursdays"
        },
        {
         "category": "Coffee",
-        "cents": 97,
+        "cents": 38,
         "kind": "weekdays",
         "why": "usual for Thursdays"
        }
       ]
      },
      "2026-12-25": {
-      "cents": 4365,
+      "cents": 3861,
       "parts": [
        {
         "category": "Groceries",
@@ -397,30 +394,24 @@
        },
        {
         "category": "Dining",
-        "cents": 701,
-        "kind": "weekdays",
-        "why": "usual for Fridays"
-       },
-       {
-        "category": "Shopping",
-        "cents": 164,
+        "cents": 393,
         "kind": "weekdays",
         "why": "usual for Fridays"
        },
        {
         "category": "Coffee",
-        "cents": 52,
+        "cents": 20,
         "kind": "weekdays",
         "why": "usual for Fridays"
        }
       ]
      },
      "2026-12-26": {
-      "cents": 6274,
+      "cents": 4156,
       "parts": [
        {
         "category": "Dining",
-        "cents": 3707,
+        "cents": 2076,
         "kind": "weekdays",
         "why": "usual for Saturdays"
        },
@@ -431,37 +422,25 @@
         "why": "usual for Saturdays"
        },
        {
-        "category": "Shopping",
-        "cents": 405,
-        "kind": "weekdays",
-        "why": "usual for Saturdays"
-       },
-       {
         "category": "Coffee",
-        "cents": 134,
+        "cents": 52,
         "kind": "weekdays",
         "why": "usual for Saturdays"
        }
       ]
      },
      "2026-12-27": {
-      "cents": 3514,
+      "cents": 1531,
       "parts": [
        {
-        "category": "Shopping",
-        "cents": 1545,
+        "category": "Transport",
+        "cents": 747,
         "kind": "weekdays",
         "why": "usual for Sundays"
        },
        {
         "category": "Dining",
-        "cents": 757,
-        "kind": "weekdays",
-        "why": "usual for Sundays"
-       },
-       {
-        "category": "Transport",
-        "cents": 747,
+        "cents": 424,
         "kind": "weekdays",
         "why": "usual for Sundays"
        },
@@ -473,24 +452,24 @@
        },
        {
         "category": "Coffee",
-        "cents": 172,
+        "cents": 67,
         "kind": "weekdays",
         "why": "usual for Sundays"
        }
       ]
      },
      "2026-12-28": {
-      "cents": 4211,
+      "cents": 3274,
       "parts": [
        {
-        "category": "Dining",
-        "cents": 1683,
+        "category": "Groceries",
+        "cents": 1391,
         "kind": "weekdays",
         "why": "usual for Mondays"
        },
        {
-        "category": "Groceries",
-        "cents": 1391,
+        "category": "Dining",
+        "cents": 943,
         "kind": "weekdays",
         "why": "usual for Mondays"
        },
@@ -502,14 +481,14 @@
        },
        {
         "category": "Coffee",
-        "cents": 324,
+        "cents": 127,
         "kind": "weekdays",
         "why": "usual for Mondays"
        }
       ]
      },
      "2026-12-29": {
-      "cents": 4634,
+      "cents": 2953,
       "parts": [
        {
         "category": "Groceries",
@@ -518,34 +497,22 @@
         "why": "usual for Tuesdays"
        },
        {
-        "category": "Shopping",
-        "cents": 1472,
-        "kind": "weekdays",
-        "why": "usual for Tuesdays"
-       },
-       {
         "category": "Dining",
-        "cents": 430,
+        "cents": 241,
         "kind": "weekdays",
         "why": "usual for Tuesdays"
        },
        {
         "category": "Coffee",
-        "cents": 33,
+        "cents": 13,
         "kind": "weekdays",
         "why": "usual for Tuesdays"
        }
       ]
      },
      "2026-12-30": {
-      "cents": 8037,
+      "cents": 5618,
       "parts": [
-       {
-        "category": "Dining",
-        "cents": 3936,
-        "kind": "weekdays",
-        "why": "usual for Wednesdays"
-       },
        {
         "category": "Groceries",
         "cents": 2772,
@@ -553,8 +520,8 @@
         "why": "usual for Wednesdays"
        },
        {
-        "category": "Shopping",
-        "cents": 630,
+        "category": "Dining",
+        "cents": 2204,
         "kind": "weekdays",
         "why": "usual for Wednesdays"
        },
@@ -566,24 +533,18 @@
        },
        {
         "category": "Coffee",
-        "cents": 93,
+        "cents": 36,
         "kind": "weekdays",
         "why": "usual for Wednesdays"
        }
       ]
      },
      "2026-12-31": {
-      "cents": 3913,
+      "cents": 2486,
       "parts": [
        {
         "category": "Groceries",
         "cents": 1590,
-        "kind": "weekdays",
-        "why": "usual for Thursdays"
-       },
-       {
-        "category": "Shopping",
-        "cents": 1168,
         "kind": "weekdays",
         "why": "usual for Thursdays"
        },
@@ -595,13 +556,13 @@
        },
        {
         "category": "Dining",
-        "cents": 457,
+        "cents": 256,
         "kind": "weekdays",
         "why": "usual for Thursdays"
        },
        {
         "category": "Coffee",
-        "cents": 96,
+        "cents": 38,
         "kind": "weekdays",
         "why": "usual for Thursdays"
        }
@@ -678,25 +639,31 @@
      {
       "month": "2026-12-01",
       "category": "Transport",
-      "cents": 3702,
+      "cents": 4202,
       "kind": "weekdays"
      }
     ],
     "over": [
      {
       "month": "2026-12-01",
+      "category": "Shopping",
+      "cents": 2125
+     },
+     {
+      "month": "2026-12-01",
       "category": "Entertainment",
-      "cents": 2350
+      "cents": 3850
      }
     ],
     "monthOver": [],
-    "todayStartCents": 8037
+    "todayStartCents": 5620
    },
    "pill": {
     "tone": "yellow",
-    "label": "Entertainment over",
+    "label": "Entertainment +1 over",
     "details": [
-     "Entertainment $24 over",
+     "Entertainment $39 over",
+     "Shopping $21 over",
      "It comes out of your other extras",
      "Your plans are still covered"
     ]
@@ -842,14 +809,15 @@
       ]
      },
      "everyday": {
-      "cents": 235350,
+      "cents": 224475,
       "spent": 128060,
       "planned": 33000,
       "categories": [
        {
         "category": "Dining",
-        "budgetCents": 89000,
+        "budgetCents": 86000,
         "spentCents": 314385,
+        "oneOffCents": 86,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000001",
@@ -860,15 +828,10 @@
         ]
        },
        {
-        "category": "Shopping",
-        "budgetCents": 51000,
-        "spentCents": 43125,
-        "planned": []
-       },
-       {
         "category": "Groceries",
         "budgetCents": 48500,
         "spentCents": 10525,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "r-00000000-0000-4000-a000-000000000009-2026-12-25",
@@ -879,15 +842,31 @@
         ]
        },
        {
+        "category": "Shopping",
+        "budgetCents": 41000,
+        "spentCents": 43125,
+        "oneOffCents": 0,
+        "planned": []
+       },
+       {
         "category": "Transport",
-        "budgetCents": 11000,
+        "budgetCents": 11500,
         "spentCents": 2375,
+        "oneOffCents": 0,
+        "planned": []
+       },
+       {
+        "category": "Car",
+        "budgetCents": 9500,
+        "spentCents": 0,
+        "oneOffCents": 0,
         "planned": []
        },
        {
         "category": "Entertainment",
-        "budgetCents": 9500,
+        "budgetCents": 8000,
         "spentCents": 3850,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000004",
@@ -898,15 +877,10 @@
         ]
        },
        {
-        "category": "Car",
-        "budgetCents": 9500,
-        "spentCents": 0,
-        "planned": []
-       },
-       {
         "category": "Celebrations",
         "budgetCents": 8000,
         "spentCents": 0,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000003",
@@ -918,21 +892,23 @@
        },
        {
         "category": "Coffee",
-        "budgetCents": 5000,
+        "budgetCents": 4500,
         "spentCents": 3800,
+        "oneOffCents": 0,
         "planned": []
        },
        {
         "category": "Personal care",
         "budgetCents": 1500,
         "spentCents": 0,
+        "oneOffCents": 0,
         "planned": []
        }
       ]
      },
-     "plannedCents": 519849,
+     "plannedCents": 508974,
      "goneCents": 382559,
-     "freeCents": 44151
+     "freeCents": 55026
     }
    ],
    "rhythms": {
@@ -1247,7 +1223,7 @@
      {
       "month": "2026-12-01",
       "category": "Transport",
-      "cents": 3702,
+      "cents": 4202,
       "kind": "weekdays"
      }
     ],
@@ -1255,18 +1231,23 @@
      {
       "month": "2026-12-01",
       "category": "Dining",
-      "cents": 232385
+      "cents": 235299
+     },
+     {
+      "month": "2026-12-01",
+      "category": "Shopping",
+      "cents": 2125
      },
      {
       "month": "2026-12-01",
       "category": "Entertainment",
-      "cents": 2350
+      "cents": 3850
      }
     ],
     "monthOver": [
      {
       "month": "2026-12-01",
-      "cents": 178060
+      "cents": 192474
      }
     ],
     "todayStartCents": 3378
@@ -1275,9 +1256,10 @@
     "tone": "red",
     "label": "December over · pull back",
     "details": [
-     "$1,781 past December's budgets, counting plans ahead",
-     "Dining $2,324 over",
-     "Entertainment $24 over",
+     "$1,925 past December's budgets, counting plans ahead",
+     "Dining $2,353 over",
+     "Entertainment $39 over",
+     "Shopping $21 over",
      "Needs like groceries and transport still have their days",
      "Extras wait for next month, or come from cash"
     ]
@@ -1423,14 +1405,15 @@
       ]
      },
      "everyday": {
-      "cents": 235350,
+      "cents": 224475,
       "spent": 128060,
       "planned": 33000,
       "categories": [
        {
         "category": "Dining",
-        "budgetCents": 89000,
+        "budgetCents": 86000,
         "spentCents": 314385,
+        "oneOffCents": 86,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000001",
@@ -1441,15 +1424,10 @@
         ]
        },
        {
-        "category": "Shopping",
-        "budgetCents": 51000,
-        "spentCents": 43125,
-        "planned": []
-       },
-       {
         "category": "Groceries",
         "budgetCents": 48500,
         "spentCents": 100525,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "r-00000000-0000-4000-a000-000000000009-2026-12-25",
@@ -1460,15 +1438,31 @@
         ]
        },
        {
+        "category": "Shopping",
+        "budgetCents": 41000,
+        "spentCents": 43125,
+        "oneOffCents": 0,
+        "planned": []
+       },
+       {
         "category": "Transport",
-        "budgetCents": 11000,
+        "budgetCents": 11500,
         "spentCents": 2375,
+        "oneOffCents": 0,
+        "planned": []
+       },
+       {
+        "category": "Car",
+        "budgetCents": 9500,
+        "spentCents": 0,
+        "oneOffCents": 0,
         "planned": []
        },
        {
         "category": "Entertainment",
-        "budgetCents": 9500,
+        "budgetCents": 8000,
         "spentCents": 3850,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000004",
@@ -1479,15 +1473,10 @@
         ]
        },
        {
-        "category": "Car",
-        "budgetCents": 9500,
-        "spentCents": 0,
-        "planned": []
-       },
-       {
         "category": "Celebrations",
         "budgetCents": 8000,
         "spentCents": 0,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000003",
@@ -1499,21 +1488,23 @@
        },
        {
         "category": "Coffee",
-        "budgetCents": 5000,
+        "budgetCents": 4500,
         "spentCents": 3800,
+        "oneOffCents": 0,
         "planned": []
        },
        {
         "category": "Personal care",
         "budgetCents": 1500,
         "spentCents": 0,
+        "oneOffCents": 0,
         "planned": []
        }
       ]
      },
-     "plannedCents": 519849,
+     "plannedCents": 508974,
      "goneCents": 382559,
-     "freeCents": 44151
+     "freeCents": 55026
     }
    ],
    "rhythms": {
@@ -1827,7 +1818,7 @@
      {
       "month": "2026-12-01",
       "category": "Transport",
-      "cents": 4308,
+      "cents": 4808,
       "kind": "weekdays"
      }
     ],
@@ -1835,7 +1826,7 @@
      {
       "month": "2026-12-01",
       "category": "Dining",
-      "cents": 232385
+      "cents": 235299
      },
      {
       "month": "2026-12-01",
@@ -1844,14 +1835,19 @@
      },
      {
       "month": "2026-12-01",
+      "category": "Shopping",
+      "cents": 2125
+     },
+     {
+      "month": "2026-12-01",
       "category": "Entertainment",
-      "cents": 2350
+      "cents": 3850
      }
     ],
     "monthOver": [
      {
       "month": "2026-12-01",
-      "cents": 268060
+      "cents": 282474
      }
     ],
     "todayStartCents": 606
@@ -1860,10 +1856,10 @@
     "tone": "red",
     "label": "December over · pull back",
     "details": [
-     "$2,681 past December's budgets, counting plans ahead",
-     "Dining $2,324 over",
+     "$2,825 past December's budgets, counting plans ahead",
+     "Dining $2,353 over",
      "Groceries $620 over",
-     "Entertainment $24 over",
+     "Entertainment $39 over",
      "Needs like groceries and transport still have their days",
      "Extras wait for next month, or come from cash"
     ]
@@ -2009,14 +2005,15 @@
       ]
      },
      "everyday": {
-      "cents": 235350,
+      "cents": 224475,
       "spent": 128060,
       "planned": 33000,
       "categories": [
        {
         "category": "Dining",
-        "budgetCents": 89000,
-        "spentCents": 93000,
+        "budgetCents": 86000,
+        "spentCents": 90000,
+        "oneOffCents": 86,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000001",
@@ -2027,15 +2024,10 @@
         ]
        },
        {
-        "category": "Shopping",
-        "budgetCents": 51000,
-        "spentCents": 43125,
-        "planned": []
-       },
-       {
         "category": "Groceries",
         "budgetCents": 48500,
         "spentCents": 10525,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "r-00000000-0000-4000-a000-000000000009-2026-12-25",
@@ -2046,15 +2038,31 @@
         ]
        },
        {
+        "category": "Shopping",
+        "budgetCents": 41000,
+        "spentCents": 43125,
+        "oneOffCents": 0,
+        "planned": []
+       },
+       {
         "category": "Transport",
-        "budgetCents": 11000,
+        "budgetCents": 11500,
         "spentCents": 2375,
+        "oneOffCents": 0,
+        "planned": []
+       },
+       {
+        "category": "Car",
+        "budgetCents": 9500,
+        "spentCents": 0,
+        "oneOffCents": 0,
         "planned": []
        },
        {
         "category": "Entertainment",
-        "budgetCents": 9500,
+        "budgetCents": 8000,
         "spentCents": 3850,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000004",
@@ -2065,15 +2073,10 @@
         ]
        },
        {
-        "category": "Car",
-        "budgetCents": 9500,
-        "spentCents": 0,
-        "planned": []
-       },
-       {
         "category": "Celebrations",
         "budgetCents": 8000,
         "spentCents": 0,
+        "oneOffCents": 0,
         "planned": [
          {
           "key": "p-00000000-0000-4000-e000-000000000003",
@@ -2085,21 +2088,23 @@
        },
        {
         "category": "Coffee",
-        "budgetCents": 5000,
+        "budgetCents": 4500,
         "spentCents": 3800,
+        "oneOffCents": 0,
         "planned": []
        },
        {
         "category": "Personal care",
         "budgetCents": 1500,
         "spentCents": 0,
+        "oneOffCents": 0,
         "planned": []
        }
       ]
      },
-     "plannedCents": 519849,
+     "plannedCents": 508974,
      "goneCents": 382559,
-     "freeCents": 44151
+     "freeCents": 55026
     }
    ],
    "rhythms": {
@@ -2414,7 +2419,7 @@
      {
       "month": "2026-12-01",
       "category": "Transport",
-      "cents": 3702,
+      "cents": 4202,
       "kind": "weekdays"
      }
     ],
@@ -2422,12 +2427,17 @@
      {
       "month": "2026-12-01",
       "category": "Dining",
-      "cents": 11000
+      "cents": 10914
+     },
+     {
+      "month": "2026-12-01",
+      "category": "Shopping",
+      "cents": 2125
      },
      {
       "month": "2026-12-01",
       "category": "Entertainment",
-      "cents": 2350
+      "cents": 3850
      }
     ],
     "monthOver": [],
@@ -2435,10 +2445,11 @@
    },
    "pill": {
     "tone": "yellow",
-    "label": "Dining +1 over",
+    "label": "Dining +2 over",
     "details": [
-     "Dining $110 over",
-     "Entertainment $24 over",
+     "Dining $109 over",
+     "Entertainment $39 over",
+     "Shopping $21 over",
      "It comes out of your other extras",
      "Your plans are still covered"
     ]

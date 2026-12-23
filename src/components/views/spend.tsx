@@ -180,7 +180,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const cats = budgetPlan.categories.filter((c) => !c.bill && c.group !== "savings");
           const known = new Set(cats.map((c) => c.category));
           const plannedIn = (cat: string) => ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ id: i.key.startsWith("p-") ? i.key.slice(2) : undefined, ruleId: i.key.startsWith("r-") ? i.key.slice(2, -11) : undefined, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
-          const rows: EverydayRow[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, planned: plannedIn(c.category), group: c.group, ownGroup: c.ownGroup, note: budgetSmart?.smart?.notes[c.category] }));
+          const rows: EverydayRow[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents, oneOffCents: c.oneOffCents, planned: plannedIn(c.category), group: c.group, ownGroup: c.ownGroup, note: budgetSmart?.smart?.notes[c.category] }));
           if (!known.has("Other") && plannedIn("Other").length) {
             const pl = plannedIn("Other");
             rows.push({ category: "Other", budgetCents: pl.reduce((t, x) => t + x.cents, 0), spentCents: 0, planned: pl });

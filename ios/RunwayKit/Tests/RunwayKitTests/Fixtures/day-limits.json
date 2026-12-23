@@ -4941,14 +4941,14 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 17009,
+    "baseCents": 17056,
     "eventCents": 0,
-    "capCents": 17009,
+    "capCents": 17056,
     "spentCents": 1250,
-    "remainingCents": 17009,
+    "remainingCents": 17056,
     "eventIds": [],
     "reasons": [
-     "Dining $82 · usual for Saturdays",
+     "Dining $84 · usual for Saturdays",
      "Groceries $18 · a need, past its budget",
      "Shopping $14 · usual for Saturdays",
      "Transport $4 · usual for Saturdays",
@@ -4957,14 +4957,14 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 7091,
+    "baseCents": 7074,
     "eventCents": 0,
-    "capCents": 7091,
+    "capCents": 7074,
     "spentCents": 0,
-    "remainingCents": 7091,
+    "remainingCents": 7074,
     "eventIds": [],
     "reasons": [
-     "Shopping $28 · usual for Sundays",
+     "Shopping $29 · usual for Sundays",
      "Groceries $11 · a need, past its budget",
      "Dining $5 · usual for Sundays",
      "Transport $4 · usual for Sundays",
@@ -4973,11 +4973,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 4982,
+    "baseCents": 4957,
     "eventCents": 0,
-    "capCents": 4982,
+    "capCents": 4957,
     "spentCents": 0,
-    "remainingCents": 4982,
+    "remainingCents": 4957,
     "eventIds": [],
     "reasons": [
      "Groceries $17 · a need, past its budget",
@@ -4989,14 +4989,14 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 7018,
+    "baseCents": 7013,
     "eventCents": 0,
-    "capCents": 7018,
+    "capCents": 7013,
     "spentCents": 0,
-    "remainingCents": 7018,
+    "remainingCents": 7013,
     "eventIds": [],
     "reasons": [
-     "Dining $24 · usual for Tuesdays",
+     "Dining $25 · usual for Tuesdays",
      "Groceries $14 · a need, past its budget",
      "Shopping $10 · usual for Tuesdays",
      "Coffee $1 · usual for Tuesdays"
@@ -5005,14 +5005,14 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 17009,
+   "baseCents": 17056,
    "eventCents": 0,
-   "capCents": 17009,
+   "capCents": 17056,
    "spentCents": 1250,
-   "remainingCents": 17009,
+   "remainingCents": 17056,
    "eventIds": [],
    "reasons": [
-    "Dining $82 · usual for Saturdays",
+    "Dining $84 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Shopping $14 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
@@ -5020,34 +5020,34 @@
    ]
   },
   "baselineByDay": {
-   "2026-12-09": 8768,
-   "2026-12-10": 6069,
-   "2026-12-11": 9260,
-   "2026-12-12": 19369,
-   "2026-12-13": 7322,
-   "2026-12-14": 5145,
-   "2026-12-15": 7247,
-   "2026-12-16": 8768,
-   "2026-12-17": 6069,
-   "2026-12-18": 9260,
-   "2026-12-19": 19367,
-   "2026-12-20": 7322,
-   "2026-12-21": 5145,
-   "2026-12-22": 7247,
-   "2026-12-23": 9703,
-   "2026-12-24": 6716,
-   "2026-12-25": 10248,
-   "2026-12-26": 21432,
-   "2026-12-27": 8103,
-   "2026-12-28": 5694,
-   "2026-12-29": 8018,
-   "2026-12-30": 9701,
-   "2026-12-31": 6716,
-   "2027-01-01": 6690,
-   "2027-01-02": 18540,
-   "2027-01-03": 5824,
-   "2027-01-04": 3110,
-   "2027-01-05": 5863,
+   "2026-12-09": 8771,
+   "2026-12-10": 6063,
+   "2026-12-11": 9250,
+   "2026-12-12": 19416,
+   "2026-12-13": 7311,
+   "2026-12-14": 5121,
+   "2026-12-15": 7248,
+   "2026-12-16": 8771,
+   "2026-12-17": 6063,
+   "2026-12-18": 9250,
+   "2026-12-19": 19414,
+   "2026-12-20": 7311,
+   "2026-12-21": 5121,
+   "2026-12-22": 7248,
+   "2026-12-23": 9734,
+   "2026-12-24": 6729,
+   "2026-12-25": 10266,
+   "2026-12-26": 21546,
+   "2026-12-27": 8113,
+   "2026-12-28": 5683,
+   "2026-12-29": 8043,
+   "2026-12-30": 9733,
+   "2026-12-31": 6729,
+   "2027-01-01": 6649,
+   "2027-01-02": 18427,
+   "2027-01-03": 5789,
+   "2027-01-04": 3091,
+   "2027-01-05": 5827,
    "2027-01-06": 9959,
    "2027-01-07": 6403,
    "2027-01-08": 7826,
@@ -5106,22 +5106,22 @@
    "2027-03-02": 10307,
    "2027-03-03": 10558,
    "2027-03-04": 7493,
-   "2026-12-05": 17009,
-   "2026-12-06": 7091,
-   "2026-12-07": 4982,
-   "2026-12-08": 7018
+   "2026-12-05": 17056,
+   "2026-12-06": 7074,
+   "2026-12-07": 4957,
+   "2026-12-08": 7013
   },
   "leanDates": [],
   "leanReasons": {
    "2026-12-05": [
-    "Dining $82 · usual for Saturdays",
+    "Dining $84 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Shopping $14 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-06": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -5135,7 +5135,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-08": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -5159,14 +5159,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-12": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-13": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -5180,7 +5180,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-15": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -5204,14 +5204,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-19": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-20": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -5225,7 +5225,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-22": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -5249,14 +5249,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-26": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-27": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -5270,7 +5270,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-29": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -5769,11 +5769,11 @@
   "budgetDays": {
    "days": {
     "2026-12-05": {
-     "cents": 11917,
+     "cents": 12068,
      "parts": [
       {
        "category": "Dining",
-       "cents": 8238,
+       "cents": 8372,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -5786,7 +5786,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1360,
+       "cents": 1377,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -5805,11 +5805,11 @@
      ]
     },
     "2026-12-06": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -5822,7 +5822,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -5841,7 +5841,7 @@
      ]
     },
     "2026-12-07": {
-     "cents": 3491,
+     "cents": 3507,
      "parts": [
       {
        "category": "Groceries",
@@ -5852,7 +5852,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 707,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -5864,7 +5864,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -5877,11 +5877,11 @@
      ]
     },
     "2026-12-08": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -5894,7 +5894,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -5907,17 +5907,17 @@
      ]
     },
     "2026-12-09": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -5943,11 +5943,11 @@
      ]
     },
     "2026-12-10": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -5973,11 +5973,11 @@
      ]
     },
     "2026-12-11": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -5990,7 +5990,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -6003,11 +6003,11 @@
      ]
     },
     "2026-12-12": {
-     "cents": 13141,
+     "cents": 13292,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -6020,7 +6020,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -6039,11 +6039,11 @@
      ]
     },
     "2026-12-13": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -6056,7 +6056,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -6075,7 +6075,7 @@
      ]
     },
     "2026-12-14": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -6086,7 +6086,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -6098,7 +6098,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -6111,11 +6111,11 @@
      ]
     },
     "2026-12-15": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -6128,7 +6128,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -6141,17 +6141,17 @@
      ]
     },
     "2026-12-16": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -6177,11 +6177,11 @@
      ]
     },
     "2026-12-17": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -6207,11 +6207,11 @@
      ]
     },
     "2026-12-18": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -6224,7 +6224,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -6237,11 +6237,11 @@
      ]
     },
     "2026-12-19": {
-     "cents": 13140,
+     "cents": 13291,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -6254,7 +6254,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -6273,11 +6273,11 @@
      ]
     },
     "2026-12-20": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -6290,7 +6290,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -6309,7 +6309,7 @@
      ]
     },
     "2026-12-21": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -6320,7 +6320,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -6332,7 +6332,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -6345,11 +6345,11 @@
      ]
     },
     "2026-12-22": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -6362,7 +6362,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -6375,17 +6375,17 @@
      ]
     },
     "2026-12-23": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -6411,11 +6411,11 @@
      ]
     },
     "2026-12-24": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -6441,11 +6441,11 @@
      ]
     },
     "2026-12-25": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -6458,7 +6458,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -6471,11 +6471,11 @@
      ]
     },
     "2026-12-26": {
-     "cents": 13140,
+     "cents": 13291,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -6488,7 +6488,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -6507,11 +6507,11 @@
      ]
     },
     "2026-12-27": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -6524,7 +6524,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -6543,7 +6543,7 @@
      ]
     },
     "2026-12-28": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -6554,7 +6554,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -6566,7 +6566,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -6579,11 +6579,11 @@
      ]
     },
     "2026-12-29": {
-     "cents": 4916,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2430,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -6596,7 +6596,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -6609,17 +6609,17 @@
      ]
     },
     "2026-12-30": {
-     "cents": 5948,
+     "cents": 6004,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -6645,11 +6645,11 @@
      ]
     },
     "2026-12-31": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -8866,7 +8866,7 @@
     }
    ],
    "monthOver": [],
-   "todayStartCents": 11319
+   "todayStartCents": 11470
   },
   "pill": {
    "tone": "yellow",
@@ -8879,44 +8879,44 @@
   },
   "monthName": "December",
   "spend": {
-   "cents": 11917,
-   "cashCents": 17009,
-   "budgetCents": 11917,
+   "cents": 12068,
+   "cashCents": 17056,
+   "budgetCents": 12068,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 198000,
-   "leftCents": 142855,
-   "aheadCents": -16790,
-   "perDayCents": 4968,
+   "budgetTotalCents": 199500,
+   "leftCents": 144355,
+   "aheadCents": -17032,
+   "perDayCents": 5005,
    "daysLeft": 27,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-06": 4968,
-    "2026-12-07": 3491,
-    "2026-12-08": 4917,
-    "2026-12-09": 5949,
-    "2026-12-10": 4118,
-    "2026-12-11": 6283,
-    "2026-12-12": 13141,
-    "2026-12-13": 4968,
-    "2026-12-14": 3491,
-    "2026-12-15": 4917,
-    "2026-12-16": 5949,
-    "2026-12-17": 4118,
-    "2026-12-18": 6283,
-    "2026-12-19": 13140,
-    "2026-12-20": 4968,
-    "2026-12-21": 3491,
-    "2026-12-22": 4917,
-    "2026-12-23": 5949,
-    "2026-12-24": 4118,
-    "2026-12-25": 6283,
-    "2026-12-26": 13140,
-    "2026-12-27": 4968,
-    "2026-12-28": 3491,
-    "2026-12-29": 4916,
-    "2026-12-30": 5948,
-    "2026-12-31": 4118,
+    "2026-12-06": 5005,
+    "2026-12-07": 3507,
+    "2026-12-08": 4962,
+    "2026-12-09": 6005,
+    "2026-12-10": 4151,
+    "2026-12-11": 6333,
+    "2026-12-12": 13292,
+    "2026-12-13": 5005,
+    "2026-12-14": 3506,
+    "2026-12-15": 4962,
+    "2026-12-16": 6005,
+    "2026-12-17": 4151,
+    "2026-12-18": 6333,
+    "2026-12-19": 13291,
+    "2026-12-20": 5005,
+    "2026-12-21": 3506,
+    "2026-12-22": 4962,
+    "2026-12-23": 6005,
+    "2026-12-24": 4151,
+    "2026-12-25": 6333,
+    "2026-12-26": 13291,
+    "2026-12-27": 5005,
+    "2026-12-28": 3506,
+    "2026-12-29": 4962,
+    "2026-12-30": 6004,
+    "2026-12-31": 4151,
     "2027-01-01": 4102,
     "2027-01-02": 11367,
     "2027-01-03": 3571,
@@ -13937,98 +13937,95 @@
   "days": [
    {
     "date": "2026-12-20",
-    "baseCents": 13400,
+    "baseCents": 13222,
     "eventCents": 0,
-    "capCents": 13400,
+    "capCents": 13222,
     "spentCents": 1250,
-    "remainingCents": 13400,
+    "remainingCents": 13222,
     "eventIds": [],
     "reasons": [
-     "Dining $34 · usual for Sundays",
-     "Groceries $17 · usual for Sundays",
-     "Shopping $7 · usual for Sundays",
+     "Dining $23 · usual for Sundays",
+     "Groceries $16 · usual for Sundays",
      "Transport $5 · usual for Sundays",
-     "Coffee $1 · usual for Sundays"
+     "Small things $3 · shopping, coffee"
     ]
    },
    {
     "date": "2026-12-21",
-    "baseCents": 7226,
+    "baseCents": 6441,
     "eventCents": 0,
-    "capCents": 7226,
+    "capCents": 6441,
     "spentCents": 0,
-    "remainingCents": 7226,
+    "remainingCents": 6441,
     "eventIds": [],
     "reasons": [
-     "Shopping $15 · usual for Mondays",
      "Groceries $12 · usual for Mondays",
-     "Dining $7 · usual for Mondays",
      "Transport $6 · usual for Mondays",
+     "Shopping $5 · usual for Mondays",
+     "Dining $5 · usual for Mondays",
      "Coffee $1 · usual for Mondays"
     ]
    },
    {
     "date": "2026-12-22",
-    "baseCents": 6380,
+    "baseCents": 7410,
     "eventCents": 0,
-    "capCents": 6380,
+    "capCents": 7410,
     "spentCents": 0,
-    "remainingCents": 6380,
+    "remainingCents": 7410,
     "eventIds": [],
     "reasons": [
      "Groceries $19 · usual for Tuesdays",
      "Transport $9 · usual for Tuesdays",
-     "Dining $5 · usual for Tuesdays",
-     "Small things $3 · shopping, coffee"
+     "Dining $4 · usual for Tuesdays",
+     "Small things $1 · shopping, coffee"
     ]
    },
    {
     "date": "2026-12-23",
-    "baseCents": 6894,
+    "baseCents": 6827,
     "eventCents": 0,
-    "capCents": 6894,
+    "capCents": 6827,
     "spentCents": 0,
-    "remainingCents": 6894,
+    "remainingCents": 6827,
     "eventIds": [],
     "reasons": [
-     "Dining $17 · usual for Wednesdays",
      "Groceries $15 · usual for Wednesdays",
-     "Shopping $5 · usual for Wednesdays",
-     "Coffee $2 · usual for Wednesdays"
+     "Dining $12 · usual for Wednesdays",
+     "Small things $3 · shopping, coffee"
     ]
    }
   ],
   "todayCap": {
    "date": "2026-12-20",
-   "baseCents": 13400,
+   "baseCents": 13222,
    "eventCents": 0,
-   "capCents": 13400,
+   "capCents": 13222,
    "spentCents": 1250,
-   "remainingCents": 13400,
+   "remainingCents": 13222,
    "eventIds": [],
    "reasons": [
-    "Dining $34 · usual for Sundays",
-    "Groceries $17 · usual for Sundays",
-    "Shopping $7 · usual for Sundays",
+    "Dining $23 · usual for Sundays",
+    "Groceries $16 · usual for Sundays",
     "Transport $5 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $3 · shopping, coffee"
    ]
   },
   "baselineByDay": {
-   "2026-12-24": 7303,
-   "2026-12-25": 7000,
-   "2026-12-26": 13106,
-   "2026-12-27": 13252,
-   "2026-12-28": 7221,
-   "2026-12-29": 6375,
-   "2026-12-30": 6889,
-   "2026-12-31": 7303,
-   "2027-01-01": 5953,
-   "2027-01-02": 14312,
-   "2027-01-03": 13055,
-   "2027-01-04": 7210,
-   "2027-01-05": 3597,
-   "2027-01-06": 6215,
+   "2026-12-24": 5215,
+   "2026-12-25": 7139,
+   "2026-12-26": 10738,
+   "2026-12-27": 12134,
+   "2026-12-28": 5994,
+   "2026-12-29": 6893,
+   "2026-12-30": 6351,
+   "2026-12-31": 5215,
+   "2027-01-01": 6990,
+   "2027-01-02": 16805,
+   "2027-01-03": 15329,
+   "2027-01-04": 8466,
+   "2027-01-05": 4224,
+   "2027-01-06": 7297,
    "2027-01-07": 9315,
    "2027-01-08": 5923,
    "2027-01-09": 14239,
@@ -14101,88 +14098,84 @@
    "2027-03-17": 6527,
    "2027-03-18": 9943,
    "2027-03-19": 7026,
-   "2026-12-20": 13400,
-   "2026-12-21": 7226,
-   "2026-12-22": 6380,
-   "2026-12-23": 6894
+   "2026-12-20": 13222,
+   "2026-12-21": 6441,
+   "2026-12-22": 7410,
+   "2026-12-23": 6827
   },
   "leanDates": [],
   "leanReasons": {
    "2026-12-20": [
-    "Dining $34 · usual for Sundays",
-    "Groceries $17 · usual for Sundays",
-    "Shopping $7 · usual for Sundays",
+    "Dining $23 · usual for Sundays",
+    "Groceries $16 · usual for Sundays",
     "Transport $5 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-21": [
-    "Shopping $15 · usual for Mondays",
     "Groceries $12 · usual for Mondays",
-    "Dining $7 · usual for Mondays",
     "Transport $6 · usual for Mondays",
+    "Shopping $5 · usual for Mondays",
+    "Dining $5 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-22": [
     "Groceries $19 · usual for Tuesdays",
     "Transport $9 · usual for Tuesdays",
-    "Dining $5 · usual for Tuesdays",
-    "Small things $3 · shopping, coffee"
+    "Dining $4 · usual for Tuesdays",
+    "Small things $1 · shopping, coffee"
    ],
    "2026-12-23": [
-    "Dining $17 · usual for Wednesdays",
     "Groceries $15 · usual for Wednesdays",
-    "Shopping $5 · usual for Wednesdays",
-    "Coffee $2 · usual for Wednesdays"
+    "Dining $12 · usual for Wednesdays",
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-24": [
-    "Shopping $20 · usual for Thursdays",
-    "Dining $10 · usual for Thursdays",
     "Transport $7 · usual for Thursdays",
-    "Small things $4 · coffee, groceries"
+    "Dining $7 · usual for Thursdays",
+    "Shopping $7 · usual for Thursdays",
+    "Small things $4 · groceries, coffee"
    ],
    "2026-12-25": [
-    "Dining $17 · usual for Fridays",
-    "Groceries $10 · usual for Fridays",
+    "Dining $12 · usual for Fridays",
+    "Groceries $11 · usual for Fridays",
     "Transport $8 · usual for Fridays",
     "Coffee $4 · usual for Fridays"
    ],
    "2026-12-26": [
-    "Dining $35 · usual for Saturdays",
+    "Dining $25 · usual for Saturdays",
     "Groceries $20 · usual for Saturdays",
-    "Shopping $19 · usual for Saturdays",
+    "Shopping $6 · usual for Saturdays",
     "Coffee $0 · usual for Saturdays"
    ],
    "2026-12-27": [
-    "Dining $39 · usual for Sundays",
+    "Dining $28 · usual for Sundays",
     "Groceries $21 · usual for Sundays",
-    "Shopping $8 · usual for Sundays",
     "Transport $6 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $4 · shopping, coffee"
    ],
    "2026-12-28": [
-    "Shopping $15 · usual for Mondays",
     "Groceries $12 · usual for Mondays",
-    "Dining $7 · usual for Mondays",
     "Transport $6 · usual for Mondays",
+    "Shopping $5 · usual for Mondays",
+    "Dining $5 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-29": [
     "Groceries $19 · usual for Tuesdays",
     "Transport $9 · usual for Tuesdays",
-    "Dining $5 · usual for Tuesdays",
-    "Small things $3 · shopping, coffee"
+    "Dining $4 · usual for Tuesdays",
+    "Small things $1 · shopping, coffee"
    ],
    "2026-12-30": [
-    "Dining $17 · usual for Wednesdays",
     "Groceries $15 · usual for Wednesdays",
-    "Shopping $5 · usual for Wednesdays",
-    "Coffee $2 · usual for Wednesdays"
+    "Dining $12 · usual for Wednesdays",
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-31": [
-    "Shopping $20 · usual for Thursdays",
-    "Dining $10 · usual for Thursdays",
     "Transport $7 · usual for Thursdays",
-    "Small things $4 · coffee, groceries"
+    "Dining $7 · usual for Thursdays",
+    "Shopping $7 · usual for Thursdays",
+    "Small things $4 · groceries, coffee"
    ],
    "2027-01-01": [
     "Dining $23 · usual for Fridays",
@@ -14764,58 +14757,46 @@
   "budgetDays": {
    "days": {
     "2026-12-20": {
-     "cents": 6377,
+     "cents": 4719,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3393,
+       "cents": 2332,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Groceries",
-       "cents": 1701,
-       "kind": "weekdays",
-       "why": "usual for Sundays"
-      },
-      {
-       "category": "Shopping",
-       "cents": 676,
+       "cents": 1608,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Transport",
-       "cents": 507,
+       "cents": 479,
+       "kind": "weekdays",
+       "why": "usual for Sundays"
+      },
+      {
+       "category": "Shopping",
+       "cents": 214,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Coffee",
-       "cents": 100,
+       "cents": 86,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2026-12-21": {
-     "cents": 4113,
+     "cents": 2908,
      "parts": [
       {
-       "category": "Shopping",
-       "cents": 1519,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
        "category": "Groceries",
-       "cents": 1193,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
-       "category": "Dining",
-       "cents": 673,
+       "cents": 1201,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -14826,19 +14807,31 @@
        "why": "usual for Mondays"
       },
       {
+       "category": "Shopping",
+       "cents": 511,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
+       "category": "Dining",
+       "cents": 481,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
        "category": "Coffee",
-       "cents": 126,
+       "cents": 113,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2026-12-22": {
-     "cents": 3631,
+     "cents": 3345,
      "parts": [
       {
        "category": "Groceries",
-       "cents": 1877,
+       "cents": 1889,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -14850,68 +14843,56 @@
       },
       {
        "category": "Dining",
-       "cents": 526,
+       "cents": 376,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Shopping",
-       "cents": 213,
+       "cents": 72,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 68,
+       "cents": 61,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2026-12-23": {
-     "cents": 3924,
+     "cents": 3082,
      "parts": [
       {
-       "category": "Dining",
-       "cents": 1701,
+       "category": "Groceries",
+       "cents": 1532,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
-       "category": "Groceries",
-       "cents": 1522,
+       "category": "Dining",
+       "cents": 1216,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Shopping",
-       "cents": 527,
+       "cents": 177,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 174,
+       "cents": 157,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2026-12-24": {
-     "cents": 4160,
+     "cents": 2530,
      "parts": [
-      {
-       "category": "Shopping",
-       "cents": 2011,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
-      {
-       "category": "Dining",
-       "cents": 958,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
       {
        "category": "Transport",
        "cents": 747,
@@ -14919,31 +14900,43 @@
        "why": "usual for Thursdays"
       },
       {
-       "category": "Coffee",
-       "cents": 224,
+       "category": "Dining",
+       "cents": 685,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Shopping",
+       "cents": 676,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Groceries",
-       "cents": 220,
+       "cents": 221,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Coffee",
+       "cents": 201,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
      ]
     },
     "2026-12-25": {
-     "cents": 3987,
+     "cents": 3463,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1707,
+       "cents": 1220,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Groceries",
-       "cents": 1044,
+       "cents": 1050,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -14955,59 +14948,53 @@
       },
       {
        "category": "Coffee",
-       "cents": 423,
+       "cents": 380,
        "kind": "weekdays",
        "why": "usual for Fridays"
       }
      ]
     },
     "2026-12-26": {
-     "cents": 7465,
+     "cents": 5209,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3482,
+       "cents": 2488,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Groceries",
-       "cents": 2025,
+       "cents": 2038,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 1915,
+       "cents": 644,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Coffee",
-       "cents": 43,
+       "cents": 39,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2026-12-27": {
-     "cents": 7548,
+     "cents": 5886,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3921,
+       "cents": 2802,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Groceries",
-       "cents": 2081,
-       "kind": "weekdays",
-       "why": "usual for Sundays"
-      },
-      {
-       "category": "Shopping",
-       "cents": 819,
+       "cents": 2094,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -15018,31 +15005,25 @@
        "why": "usual for Sundays"
       },
       {
+       "category": "Shopping",
+       "cents": 275,
+       "kind": "weekdays",
+       "why": "usual for Sundays"
+      },
+      {
        "category": "Coffee",
-       "cents": 121,
+       "cents": 109,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2026-12-28": {
-     "cents": 4113,
+     "cents": 2908,
      "parts": [
       {
-       "category": "Shopping",
-       "cents": 1519,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
        "category": "Groceries",
-       "cents": 1193,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
-       "category": "Dining",
-       "cents": 673,
+       "cents": 1201,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -15053,19 +15034,31 @@
        "why": "usual for Mondays"
       },
       {
+       "category": "Shopping",
+       "cents": 511,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
+       "category": "Dining",
+       "cents": 481,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
        "category": "Coffee",
-       "cents": 126,
+       "cents": 113,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2026-12-29": {
-     "cents": 3631,
+     "cents": 3344,
      "parts": [
       {
        "category": "Groceries",
-       "cents": 1877,
+       "cents": 1888,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -15077,68 +15070,56 @@
       },
       {
        "category": "Dining",
-       "cents": 526,
+       "cents": 376,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Shopping",
-       "cents": 213,
+       "cents": 72,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 68,
+       "cents": 61,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2026-12-30": {
-     "cents": 3924,
+     "cents": 3081,
      "parts": [
       {
-       "category": "Dining",
-       "cents": 1701,
+       "category": "Groceries",
+       "cents": 1532,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
-       "category": "Groceries",
-       "cents": 1522,
+       "category": "Dining",
+       "cents": 1215,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Shopping",
-       "cents": 527,
+       "cents": 177,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 174,
+       "cents": 157,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2026-12-31": {
-     "cents": 4160,
+     "cents": 2530,
      "parts": [
-      {
-       "category": "Shopping",
-       "cents": 2011,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
-      {
-       "category": "Dining",
-       "cents": 958,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
       {
        "category": "Transport",
        "cents": 747,
@@ -15146,14 +15127,26 @@
        "why": "usual for Thursdays"
       },
       {
-       "category": "Coffee",
-       "cents": 224,
+       "category": "Dining",
+       "cents": 685,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Shopping",
+       "cents": 676,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Groceries",
-       "cents": 220,
+       "cents": 221,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Coffee",
+       "cents": 201,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
@@ -17721,7 +17714,7 @@
     {
      "month": "2026-12-01",
      "category": "Transport",
-     "cents": 1607,
+     "cents": 2135,
      "kind": "weekdays"
     },
     {
@@ -17795,7 +17788,7 @@
     {
      "month": "2026-12-01",
      "category": "Entertainment",
-     "cents": 2350
+     "cents": 3850
     },
     {
      "month": "2027-03-01",
@@ -17804,42 +17797,42 @@
     }
    ],
    "monthOver": [],
-   "todayStartCents": 7627
+   "todayStartCents": 5969
   },
   "pill": {
    "tone": "yellow",
    "label": "Entertainment over",
    "details": [
-    "Entertainment $24 over",
+    "Entertainment $39 over",
     "It comes out of your other extras",
     "Your plans are still covered"
    ]
   },
   "monthName": "December",
   "spend": {
-   "cents": 6377,
-   "cashCents": 13400,
-   "budgetCents": 6377,
+   "cents": 4719,
+   "cashCents": 13222,
+   "budgetCents": 4719,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 202500,
-   "leftCents": 69640,
-   "aheadCents": -17785,
-   "perDayCents": 4113,
+   "budgetTotalCents": 189000,
+   "leftCents": 56140,
+   "aheadCents": -9075,
+   "perDayCents": 3082,
    "daysLeft": 12,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-21": 4113,
-    "2026-12-22": 3631,
-    "2026-12-23": 3924,
-    "2026-12-24": 4160,
-    "2026-12-25": 3987,
-    "2026-12-26": 7465,
-    "2026-12-27": 7548,
-    "2026-12-28": 4113,
-    "2026-12-29": 3631,
-    "2026-12-30": 3924,
-    "2026-12-31": 4160,
+    "2026-12-21": 2908,
+    "2026-12-22": 3345,
+    "2026-12-23": 3082,
+    "2026-12-24": 2530,
+    "2026-12-25": 3463,
+    "2026-12-26": 5209,
+    "2026-12-27": 5886,
+    "2026-12-28": 2908,
+    "2026-12-29": 3344,
+    "2026-12-30": 3081,
+    "2026-12-31": 2530,
     "2027-01-01": 3391,
     "2027-01-02": 8152,
     "2027-01-03": 7436,
@@ -26629,22 +26622,22 @@
     {
      "month": "2027-02-01",
      "category": "Shopping",
-     "cents": 3025
+     "cents": 13025
     },
     {
      "month": "2027-02-01",
      "category": "Coffee",
-     "cents": 1125
+     "cents": 2125
     },
     {
      "month": "2027-02-01",
      "category": "Personal care",
-     "cents": 3000
+     "cents": 4500
     },
     {
      "month": "2027-02-01",
      "category": "Entertainment",
-     "cents": 2850
+     "cents": 3850
     }
    ],
    "monthOver": [],
@@ -26654,10 +26647,10 @@
    "tone": "yellow",
    "label": "Shopping +3 over",
    "details": [
-    "Shopping $30 over",
-    "Personal care $30 over",
-    "Entertainment $29 over",
-    "Coffee $11 over",
+    "Shopping $130 over",
+    "Personal care $45 over",
+    "Entertainment $39 over",
+    "Coffee $21 over",
     "It comes out of your other extras",
     "Your plans are still covered"
    ]
@@ -26669,9 +26662,9 @@
    "budgetCents": 2326,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 196500,
-   "leftCents": 40915,
-   "aheadCents": -36879,
+   "budgetTotalCents": 181500,
+   "leftCents": 25915,
+   "aheadCents": -22951,
    "perDayCents": 3448,
    "daysLeft": 3,
    "plannedTodayCents": 0,
@@ -31723,11 +31716,11 @@
   "days": [
    {
     "date": "2027-07-02",
-    "baseCents": 15835,
+    "baseCents": 15862,
     "eventCents": 0,
-    "capCents": 15835,
+    "capCents": 15862,
     "spentCents": 1250,
-    "remainingCents": 15835,
+    "remainingCents": 15862,
     "eventIds": [],
     "reasons": [
      "Dining $47 · usual for Fridays",
@@ -31738,26 +31731,26 @@
    },
    {
     "date": "2027-07-03",
-    "baseCents": 16460,
+    "baseCents": 16439,
     "eventCents": 0,
-    "capCents": 16460,
+    "capCents": 16439,
     "spentCents": 0,
-    "remainingCents": 16460,
+    "remainingCents": 16439,
     "eventIds": [],
     "reasons": [
-     "Dining $47 · usual for Saturdays",
-     "Shopping $26 · usual for Saturdays",
+     "Dining $48 · usual for Saturdays",
+     "Shopping $25 · usual for Saturdays",
      "Transport $4 · usual for Saturdays",
      "Small things $2 · coffee, groceries"
     ]
    },
    {
     "date": "2027-07-04",
-    "baseCents": 3689,
+    "baseCents": 3680,
     "eventCents": 0,
-    "capCents": 3689,
+    "capCents": 3680,
     "spentCents": 0,
-    "remainingCents": 3689,
+    "remainingCents": 3680,
     "eventIds": [],
     "reasons": [
      "Transport $7 · usual for Sundays",
@@ -31768,11 +31761,11 @@
    },
    {
     "date": "2027-07-05",
-    "baseCents": 7316,
+    "baseCents": 7319,
     "eventCents": 0,
-    "capCents": 7316,
+    "capCents": 7319,
     "spentCents": 0,
-    "remainingCents": 7316,
+    "remainingCents": 7319,
     "eventIds": [],
     "reasons": [
      "Dining $24 · usual for Mondays",
@@ -31783,11 +31776,11 @@
   ],
   "todayCap": {
    "date": "2027-07-02",
-   "baseCents": 15835,
+   "baseCents": 15862,
    "eventCents": 0,
-   "capCents": 15835,
+   "capCents": 15862,
    "spentCents": 1250,
-   "remainingCents": 15835,
+   "remainingCents": 15862,
    "eventIds": [],
    "reasons": [
     "Dining $47 · usual for Fridays",
@@ -31797,34 +31790,34 @@
    ]
   },
   "baselineByDay": {
-   "2027-07-06": 12263,
-   "2027-07-07": 7600,
-   "2027-07-08": 9540,
-   "2027-07-09": 16951,
-   "2027-07-10": 17650,
-   "2027-07-11": 3956,
-   "2027-07-12": 7845,
-   "2027-07-13": 12263,
-   "2027-07-14": 7600,
-   "2027-07-15": 9540,
-   "2027-07-16": 16951,
-   "2027-07-17": 17650,
-   "2027-07-18": 3956,
-   "2027-07-19": 7845,
-   "2027-07-20": 11850,
-   "2027-07-21": 7344,
-   "2027-07-22": 9217,
-   "2027-07-23": 16380,
-   "2027-07-24": 17054,
-   "2027-07-25": 3823,
-   "2027-07-26": 7581,
-   "2027-07-27": 11850,
-   "2027-07-28": 7344,
-   "2027-07-29": 9217,
-   "2027-07-30": 16380,
-   "2027-07-31": 17052,
-   "2027-08-01": 6909,
-   "2027-08-02": 9609,
+   "2027-07-06": 12188,
+   "2027-07-07": 7644,
+   "2027-07-08": 9467,
+   "2027-07-09": 17020,
+   "2027-07-10": 17668,
+   "2027-07-11": 3955,
+   "2027-07-12": 7866,
+   "2027-07-13": 12188,
+   "2027-07-14": 7644,
+   "2027-07-15": 9467,
+   "2027-07-16": 17020,
+   "2027-07-17": 17668,
+   "2027-07-18": 3953,
+   "2027-07-19": 7866,
+   "2027-07-20": 11783,
+   "2027-07-21": 7390,
+   "2027-07-22": 9150,
+   "2027-07-23": 16454,
+   "2027-07-24": 17079,
+   "2027-07-25": 3819,
+   "2027-07-26": 7604,
+   "2027-07-27": 11783,
+   "2027-07-28": 7390,
+   "2027-07-29": 9150,
+   "2027-07-30": 16454,
+   "2027-07-31": 17079,
+   "2027-08-01": 6891,
+   "2027-08-02": 9584,
    "2027-08-03": 9655,
    "2027-08-04": 7778,
    "2027-08-05": 10562,
@@ -31883,10 +31876,10 @@
    "2027-09-27": 7957,
    "2027-09-28": 13327,
    "2027-09-29": 8330,
-   "2027-07-02": 15835,
-   "2027-07-03": 16460,
-   "2027-07-04": 3689,
-   "2027-07-05": 7316
+   "2027-07-02": 15862,
+   "2027-07-03": 16439,
+   "2027-07-04": 3680,
+   "2027-07-05": 7319
   },
   "leanDates": [],
   "leanReasons": {
@@ -31897,8 +31890,8 @@
     "Small things $2 · coffee, groceries"
    ],
    "2027-07-03": [
-    "Dining $47 · usual for Saturdays",
-    "Shopping $26 · usual for Saturdays",
+    "Dining $48 · usual for Saturdays",
+    "Shopping $25 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Small things $2 · coffee, groceries"
    ],
@@ -31937,8 +31930,8 @@
     "Small things $2 · coffee, groceries"
    ],
    "2027-07-10": [
-    "Dining $47 · usual for Saturdays",
-    "Shopping $26 · usual for Saturdays",
+    "Dining $48 · usual for Saturdays",
+    "Shopping $25 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Small things $2 · coffee, groceries"
    ],
@@ -31977,8 +31970,8 @@
     "Small things $2 · coffee, groceries"
    ],
    "2027-07-17": [
-    "Dining $47 · usual for Saturdays",
-    "Shopping $26 · usual for Saturdays",
+    "Dining $48 · usual for Saturdays",
+    "Shopping $25 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Small things $2 · coffee, groceries"
    ],
@@ -32017,8 +32010,8 @@
     "Small things $2 · coffee, groceries"
    ],
    "2027-07-24": [
-    "Dining $47 · usual for Saturdays",
-    "Shopping $26 · usual for Saturdays",
+    "Dining $48 · usual for Saturdays",
+    "Shopping $25 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Small things $2 · coffee, groceries"
    ],
@@ -32057,8 +32050,8 @@
     "Small things $2 · coffee, groceries"
    ],
    "2027-07-31": [
-    "Dining $47 · usual for Saturdays",
-    "Shopping $26 · usual for Saturdays",
+    "Dining $48 · usual for Saturdays",
+    "Shopping $25 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Small things $2 · coffee, groceries"
    ],
@@ -32526,23 +32519,23 @@
   "budgetDays": {
    "days": {
     "2027-07-02": {
-     "cents": 6321,
+     "cents": 6375,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4657,
+       "cents": 4720,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Shopping",
-       "cents": 1149,
+       "cents": 1139,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Transport",
-       "cents": 346,
+       "cents": 347,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -32561,17 +32554,17 @@
      ]
     },
     "2027-07-03": {
-     "cents": 7870,
+     "cents": 7902,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4717,
+       "cents": 4775,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2565,
+       "cents": 2539,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -32596,7 +32589,7 @@
      ]
     },
     "2027-07-04": {
-     "cents": 1764,
+     "cents": 1769,
      "parts": [
       {
        "category": "Transport",
@@ -32606,13 +32599,13 @@
       },
       {
        "category": "Dining",
-       "cents": 611,
+       "cents": 619,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 360,
+       "cents": 357,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -32631,17 +32624,17 @@
      ]
     },
     "2027-07-05": {
-     "cents": 3498,
+     "cents": 3518,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2374,
+       "cents": 2403,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 890,
+       "cents": 881,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -32660,17 +32653,17 @@
      ]
     },
     "2027-07-06": {
-     "cents": 5468,
+     "cents": 5451,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3393,
+       "cents": 3360,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Dining",
-       "cents": 1326,
+       "cents": 1342,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -32695,11 +32688,11 @@
      ]
     },
     "2027-07-07": {
-     "cents": 3389,
+     "cents": 3419,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2361,
+       "cents": 2391,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -32724,17 +32717,17 @@
      ]
     },
     "2027-07-08": {
-     "cents": 4254,
+     "cents": 4234,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3231,
+       "cents": 3200,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Dining",
-       "cents": 901,
+       "cents": 912,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -32753,17 +32746,17 @@
      ]
     },
     "2027-07-09": {
-     "cents": 7558,
+     "cents": 7612,
      "parts": [
       {
        "category": "Dining",
-       "cents": 5554,
+       "cents": 5622,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Shopping",
-       "cents": 1383,
+       "cents": 1369,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -32788,17 +32781,17 @@
      ]
     },
     "2027-07-10": {
-     "cents": 7870,
+     "cents": 7902,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4717,
+       "cents": 4775,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2565,
+       "cents": 2539,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -32823,7 +32816,7 @@
      ]
     },
     "2027-07-11": {
-     "cents": 1764,
+     "cents": 1769,
      "parts": [
       {
        "category": "Transport",
@@ -32833,13 +32826,13 @@
       },
       {
        "category": "Dining",
-       "cents": 611,
+       "cents": 619,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 360,
+       "cents": 357,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -32858,17 +32851,17 @@
      ]
     },
     "2027-07-12": {
-     "cents": 3498,
+     "cents": 3518,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2374,
+       "cents": 2403,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 890,
+       "cents": 881,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -32887,17 +32880,17 @@
      ]
     },
     "2027-07-13": {
-     "cents": 5468,
+     "cents": 5451,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3393,
+       "cents": 3360,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Dining",
-       "cents": 1326,
+       "cents": 1342,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -32922,11 +32915,11 @@
      ]
     },
     "2027-07-14": {
-     "cents": 3389,
+     "cents": 3419,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2361,
+       "cents": 2391,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -32951,17 +32944,17 @@
      ]
     },
     "2027-07-15": {
-     "cents": 4254,
+     "cents": 4234,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3231,
+       "cents": 3200,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Dining",
-       "cents": 901,
+       "cents": 912,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -32980,17 +32973,17 @@
      ]
     },
     "2027-07-16": {
-     "cents": 7558,
+     "cents": 7612,
      "parts": [
       {
        "category": "Dining",
-       "cents": 5554,
+       "cents": 5622,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Shopping",
-       "cents": 1383,
+       "cents": 1369,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -33015,17 +33008,17 @@
      ]
     },
     "2027-07-17": {
-     "cents": 7870,
+     "cents": 7902,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4717,
+       "cents": 4775,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2565,
+       "cents": 2539,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -33050,7 +33043,7 @@
      ]
     },
     "2027-07-18": {
-     "cents": 1764,
+     "cents": 1768,
      "parts": [
       {
        "category": "Transport",
@@ -33060,13 +33053,13 @@
       },
       {
        "category": "Dining",
-       "cents": 611,
+       "cents": 619,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 360,
+       "cents": 356,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -33085,17 +33078,17 @@
      ]
     },
     "2027-07-19": {
-     "cents": 3498,
+     "cents": 3518,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2374,
+       "cents": 2403,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 890,
+       "cents": 881,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -33114,17 +33107,17 @@
      ]
     },
     "2027-07-20": {
-     "cents": 5468,
+     "cents": 5451,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3393,
+       "cents": 3360,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Dining",
-       "cents": 1326,
+       "cents": 1342,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -33149,11 +33142,11 @@
      ]
     },
     "2027-07-21": {
-     "cents": 3389,
+     "cents": 3419,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2361,
+       "cents": 2391,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -33178,17 +33171,17 @@
      ]
     },
     "2027-07-22": {
-     "cents": 4253,
+     "cents": 4233,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3231,
+       "cents": 3200,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Dining",
-       "cents": 901,
+       "cents": 912,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -33207,17 +33200,17 @@
      ]
     },
     "2027-07-23": {
-     "cents": 7558,
+     "cents": 7612,
      "parts": [
       {
        "category": "Dining",
-       "cents": 5554,
+       "cents": 5622,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Shopping",
-       "cents": 1383,
+       "cents": 1369,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -33242,23 +33235,23 @@
      ]
     },
     "2027-07-24": {
-     "cents": 7869,
+     "cents": 7901,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4717,
+       "cents": 4775,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2564,
+       "cents": 2539,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Transport",
-       "cents": 415,
+       "cents": 414,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -33277,7 +33270,7 @@
      ]
     },
     "2027-07-25": {
-     "cents": 1764,
+     "cents": 1767,
      "parts": [
       {
        "category": "Transport",
@@ -33287,13 +33280,13 @@
       },
       {
        "category": "Dining",
-       "cents": 611,
+       "cents": 618,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Shopping",
-       "cents": 360,
+       "cents": 356,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -33312,17 +33305,17 @@
      ]
     },
     "2027-07-26": {
-     "cents": 3498,
+     "cents": 3518,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2374,
+       "cents": 2403,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 890,
+       "cents": 881,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -33341,17 +33334,17 @@
      ]
     },
     "2027-07-27": {
-     "cents": 5468,
+     "cents": 5451,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3393,
+       "cents": 3360,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Dining",
-       "cents": 1326,
+       "cents": 1342,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -33376,11 +33369,11 @@
      ]
     },
     "2027-07-28": {
-     "cents": 3389,
+     "cents": 3419,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2361,
+       "cents": 2391,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -33405,17 +33398,17 @@
      ]
     },
     "2027-07-29": {
-     "cents": 4253,
+     "cents": 4233,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3231,
+       "cents": 3200,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Dining",
-       "cents": 901,
+       "cents": 912,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -33434,17 +33427,17 @@
      ]
     },
     "2027-07-30": {
-     "cents": 7558,
+     "cents": 7612,
      "parts": [
       {
        "category": "Dining",
-       "cents": 5554,
+       "cents": 5622,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Shopping",
-       "cents": 1383,
+       "cents": 1369,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -33469,17 +33462,17 @@
      ]
     },
     "2027-07-31": {
-     "cents": 7868,
+     "cents": 7901,
      "parts": [
       {
        "category": "Dining",
-       "cents": 4717,
+       "cents": 4775,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2564,
+       "cents": 2539,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -35543,52 +35536,52 @@
     }
    ],
    "monthOver": [],
-   "todayStartCents": 7571
+   "todayStartCents": 7625
   },
   "pill": null,
   "monthName": "July",
   "spend": {
-   "cents": 6321,
-   "cashCents": 15835,
-   "budgetCents": 6321,
+   "cents": 6375,
+   "cashCents": 15862,
+   "budgetCents": 6375,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 205000,
-   "leftCents": 161890,
-   "aheadCents": -10116,
-   "perDayCents": 4254,
+   "budgetTotalCents": 205500,
+   "leftCents": 162390,
+   "aheadCents": -10148,
+   "perDayCents": 4234,
    "daysLeft": 30,
    "plannedTodayCents": 0,
    "days": {
-    "2027-07-03": 7870,
-    "2027-07-04": 1764,
-    "2027-07-05": 3498,
-    "2027-07-06": 5468,
-    "2027-07-07": 3389,
-    "2027-07-08": 4254,
-    "2027-07-09": 7558,
-    "2027-07-10": 7870,
-    "2027-07-11": 1764,
-    "2027-07-12": 3498,
-    "2027-07-13": 5468,
-    "2027-07-14": 3389,
-    "2027-07-15": 4254,
-    "2027-07-16": 7558,
-    "2027-07-17": 7870,
-    "2027-07-18": 1764,
-    "2027-07-19": 3498,
-    "2027-07-20": 5468,
-    "2027-07-21": 3389,
-    "2027-07-22": 4253,
-    "2027-07-23": 7558,
-    "2027-07-24": 7869,
-    "2027-07-25": 1764,
-    "2027-07-26": 3498,
-    "2027-07-27": 5468,
-    "2027-07-28": 3389,
-    "2027-07-29": 4253,
-    "2027-07-30": 7558,
-    "2027-07-31": 7868,
+    "2027-07-03": 7902,
+    "2027-07-04": 1769,
+    "2027-07-05": 3518,
+    "2027-07-06": 5451,
+    "2027-07-07": 3419,
+    "2027-07-08": 4234,
+    "2027-07-09": 7612,
+    "2027-07-10": 7902,
+    "2027-07-11": 1769,
+    "2027-07-12": 3518,
+    "2027-07-13": 5451,
+    "2027-07-14": 3419,
+    "2027-07-15": 4234,
+    "2027-07-16": 7612,
+    "2027-07-17": 7902,
+    "2027-07-18": 1768,
+    "2027-07-19": 3518,
+    "2027-07-20": 5451,
+    "2027-07-21": 3419,
+    "2027-07-22": 4233,
+    "2027-07-23": 7612,
+    "2027-07-24": 7901,
+    "2027-07-25": 1767,
+    "2027-07-26": 3518,
+    "2027-07-27": 5451,
+    "2027-07-28": 3419,
+    "2027-07-29": 4233,
+    "2027-07-30": 7612,
+    "2027-07-31": 7901,
     "2027-08-01": 3188,
     "2027-08-02": 4434,
     "2027-08-03": 4912,
@@ -40594,14 +40587,14 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 12486,
+    "baseCents": 12521,
     "eventCents": 0,
-    "capCents": 12486,
+    "capCents": 12521,
     "spentCents": 1250,
-    "remainingCents": 12486,
+    "remainingCents": 12521,
     "eventIds": [],
     "reasons": [
-     "Dining $82 · usual for Saturdays",
+     "Dining $84 · usual for Saturdays",
      "Groceries $18 · a need, past its budget",
      "Shopping $14 · usual for Saturdays",
      "Transport $4 · usual for Saturdays",
@@ -40610,14 +40603,14 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 5205,
+    "baseCents": 5193,
     "eventCents": 0,
-    "capCents": 5205,
+    "capCents": 5193,
     "spentCents": 0,
-    "remainingCents": 5205,
+    "remainingCents": 5193,
     "eventIds": [],
     "reasons": [
-     "Shopping $28 · usual for Sundays",
+     "Shopping $29 · usual for Sundays",
      "Groceries $11 · a need, past its budget",
      "Dining $5 · usual for Sundays",
      "Transport $4 · usual for Sundays",
@@ -40626,11 +40619,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 3657,
+    "baseCents": 3638,
     "eventCents": 0,
-    "capCents": 3657,
+    "capCents": 3638,
     "spentCents": 0,
-    "remainingCents": 3657,
+    "remainingCents": 3638,
     "eventIds": [],
     "reasons": [
      "Groceries $17 · a need, past its budget",
@@ -40642,14 +40635,14 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 5152,
+    "baseCents": 5148,
     "eventCents": 0,
-    "capCents": 5152,
+    "capCents": 5148,
     "spentCents": 0,
-    "remainingCents": 5152,
+    "remainingCents": 5148,
     "eventIds": [],
     "reasons": [
-     "Dining $24 · usual for Tuesdays",
+     "Dining $25 · usual for Tuesdays",
      "Groceries $14 · a need, past its budget",
      "Shopping $10 · usual for Tuesdays",
      "Coffee $1 · usual for Tuesdays"
@@ -40658,14 +40651,14 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 12486,
+   "baseCents": 12521,
    "eventCents": 0,
-   "capCents": 12486,
+   "capCents": 12521,
    "spentCents": 1250,
-   "remainingCents": 12486,
+   "remainingCents": 12521,
    "eventIds": [],
    "reasons": [
-    "Dining $82 · usual for Saturdays",
+    "Dining $84 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Shopping $14 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
@@ -40673,34 +40666,34 @@
    ]
   },
   "baselineByDay": {
-   "2026-12-09": 6438,
-   "2026-12-10": 4456,
-   "2026-12-11": 6799,
-   "2026-12-12": 14221,
-   "2026-12-13": 5376,
-   "2026-12-14": 3778,
-   "2026-12-15": 5321,
-   "2026-12-16": 6438,
-   "2026-12-17": 4456,
-   "2026-12-18": 6799,
-   "2026-12-19": 14220,
-   "2026-12-20": 5376,
-   "2026-12-21": 3778,
-   "2026-12-22": 5321,
-   "2026-12-23": 7124,
-   "2026-12-24": 4931,
-   "2026-12-25": 7524,
-   "2026-12-26": 15736,
-   "2026-12-27": 5949,
-   "2026-12-28": 4180,
-   "2026-12-29": 5887,
-   "2026-12-30": 7123,
-   "2026-12-31": 4931,
-   "2027-01-01": 4912,
-   "2027-01-02": 13613,
-   "2027-01-03": 4276,
-   "2027-01-04": 2283,
-   "2027-01-05": 4305,
+   "2026-12-09": 6440,
+   "2026-12-10": 4452,
+   "2026-12-11": 6792,
+   "2026-12-12": 14256,
+   "2026-12-13": 5368,
+   "2026-12-14": 3760,
+   "2026-12-15": 5322,
+   "2026-12-16": 6440,
+   "2026-12-17": 4452,
+   "2026-12-18": 6792,
+   "2026-12-19": 14255,
+   "2026-12-20": 5368,
+   "2026-12-21": 3760,
+   "2026-12-22": 5322,
+   "2026-12-23": 7147,
+   "2026-12-24": 4940,
+   "2026-12-25": 7538,
+   "2026-12-26": 15820,
+   "2026-12-27": 5957,
+   "2026-12-28": 4173,
+   "2026-12-29": 5906,
+   "2026-12-30": 7146,
+   "2026-12-31": 4940,
+   "2027-01-01": 4882,
+   "2027-01-02": 13530,
+   "2027-01-03": 4250,
+   "2027-01-04": 2269,
+   "2027-01-05": 4279,
    "2027-01-06": 7312,
    "2027-01-07": 4701,
    "2027-01-08": 5746,
@@ -40759,22 +40752,22 @@
    "2027-03-02": 7568,
    "2027-03-03": 7752,
    "2027-03-04": 5501,
-   "2026-12-05": 12486,
-   "2026-12-06": 5205,
-   "2026-12-07": 3657,
-   "2026-12-08": 5152
+   "2026-12-05": 12521,
+   "2026-12-06": 5193,
+   "2026-12-07": 3638,
+   "2026-12-08": 5148
   },
   "leanDates": [],
   "leanReasons": {
    "2026-12-05": [
-    "Dining $82 · usual for Saturdays",
+    "Dining $84 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Shopping $14 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-06": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -40788,7 +40781,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-08": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -40812,14 +40805,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-12": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-13": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -40833,7 +40826,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-15": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -40857,14 +40850,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-19": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-20": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -40878,7 +40871,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-22": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -40902,14 +40895,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-26": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-27": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -40923,7 +40916,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-29": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -41421,11 +41414,11 @@
   "budgetDays": {
    "days": {
     "2026-12-05": {
-     "cents": 11917,
+     "cents": 12068,
      "parts": [
       {
        "category": "Dining",
-       "cents": 8238,
+       "cents": 8372,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -41438,7 +41431,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1360,
+       "cents": 1377,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -41457,11 +41450,11 @@
      ]
     },
     "2026-12-06": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -41474,7 +41467,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -41493,7 +41486,7 @@
      ]
     },
     "2026-12-07": {
-     "cents": 3491,
+     "cents": 3507,
      "parts": [
       {
        "category": "Groceries",
@@ -41504,7 +41497,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 707,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -41516,7 +41509,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -41529,11 +41522,11 @@
      ]
     },
     "2026-12-08": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -41546,7 +41539,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -41559,17 +41552,17 @@
      ]
     },
     "2026-12-09": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -41595,11 +41588,11 @@
      ]
     },
     "2026-12-10": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -41625,11 +41618,11 @@
      ]
     },
     "2026-12-11": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -41642,7 +41635,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -41655,11 +41648,11 @@
      ]
     },
     "2026-12-12": {
-     "cents": 13141,
+     "cents": 13292,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -41672,7 +41665,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -41691,11 +41684,11 @@
      ]
     },
     "2026-12-13": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -41708,7 +41701,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -41727,7 +41720,7 @@
      ]
     },
     "2026-12-14": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -41738,7 +41731,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -41750,7 +41743,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -41763,11 +41756,11 @@
      ]
     },
     "2026-12-15": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -41780,7 +41773,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -41793,17 +41786,17 @@
      ]
     },
     "2026-12-16": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -41829,11 +41822,11 @@
      ]
     },
     "2026-12-17": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -41859,11 +41852,11 @@
      ]
     },
     "2026-12-18": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -41876,7 +41869,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -41889,11 +41882,11 @@
      ]
     },
     "2026-12-19": {
-     "cents": 13140,
+     "cents": 13291,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -41906,7 +41899,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -41925,11 +41918,11 @@
      ]
     },
     "2026-12-20": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -41942,7 +41935,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -41961,7 +41954,7 @@
      ]
     },
     "2026-12-21": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -41972,7 +41965,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -41984,7 +41977,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -41997,11 +41990,11 @@
      ]
     },
     "2026-12-22": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -42014,7 +42007,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -42027,17 +42020,17 @@
      ]
     },
     "2026-12-23": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -42063,11 +42056,11 @@
      ]
     },
     "2026-12-24": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -42093,11 +42086,11 @@
      ]
     },
     "2026-12-25": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -42110,7 +42103,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -42123,11 +42116,11 @@
      ]
     },
     "2026-12-26": {
-     "cents": 13140,
+     "cents": 13291,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -42140,7 +42133,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -42159,11 +42152,11 @@
      ]
     },
     "2026-12-27": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -42176,7 +42169,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -42195,7 +42188,7 @@
      ]
     },
     "2026-12-28": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -42206,7 +42199,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -42218,7 +42211,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -42231,11 +42224,11 @@
      ]
     },
     "2026-12-29": {
-     "cents": 4916,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2430,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -42248,7 +42241,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -42261,17 +42254,17 @@
      ]
     },
     "2026-12-30": {
-     "cents": 5948,
+     "cents": 6004,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -42297,11 +42290,11 @@
      ]
     },
     "2026-12-31": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -44518,7 +44511,7 @@
     }
    ],
    "monthOver": [],
-   "todayStartCents": 11319
+   "todayStartCents": 11470
   },
   "pill": {
    "tone": "yellow",
@@ -44531,44 +44524,44 @@
   },
   "monthName": "December",
   "spend": {
-   "cents": 11917,
-   "cashCents": 12486,
-   "budgetCents": 11917,
+   "cents": 12068,
+   "cashCents": 12521,
+   "budgetCents": 12068,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 198000,
-   "leftCents": 142855,
-   "aheadCents": -16790,
-   "perDayCents": 4968,
+   "budgetTotalCents": 199500,
+   "leftCents": 144355,
+   "aheadCents": -17032,
+   "perDayCents": 5005,
    "daysLeft": 27,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-06": 4968,
-    "2026-12-07": 3491,
-    "2026-12-08": 4917,
-    "2026-12-09": 5949,
-    "2026-12-10": 4118,
-    "2026-12-11": 6283,
-    "2026-12-12": 13141,
-    "2026-12-13": 4968,
-    "2026-12-14": 3491,
-    "2026-12-15": 4917,
-    "2026-12-16": 5949,
-    "2026-12-17": 4118,
-    "2026-12-18": 6283,
-    "2026-12-19": 13140,
-    "2026-12-20": 4968,
-    "2026-12-21": 3491,
-    "2026-12-22": 4917,
-    "2026-12-23": 5949,
-    "2026-12-24": 4118,
-    "2026-12-25": 6283,
-    "2026-12-26": 13140,
-    "2026-12-27": 4968,
-    "2026-12-28": 3491,
-    "2026-12-29": 4916,
-    "2026-12-30": 5948,
-    "2026-12-31": 4118,
+    "2026-12-06": 5005,
+    "2026-12-07": 3507,
+    "2026-12-08": 4962,
+    "2026-12-09": 6005,
+    "2026-12-10": 4151,
+    "2026-12-11": 6333,
+    "2026-12-12": 13292,
+    "2026-12-13": 5005,
+    "2026-12-14": 3506,
+    "2026-12-15": 4962,
+    "2026-12-16": 6005,
+    "2026-12-17": 4151,
+    "2026-12-18": 6333,
+    "2026-12-19": 13291,
+    "2026-12-20": 5005,
+    "2026-12-21": 3506,
+    "2026-12-22": 4962,
+    "2026-12-23": 6005,
+    "2026-12-24": 4151,
+    "2026-12-25": 6333,
+    "2026-12-26": 13291,
+    "2026-12-27": 5005,
+    "2026-12-28": 3506,
+    "2026-12-29": 4962,
+    "2026-12-30": 6004,
+    "2026-12-31": 4151,
     "2027-01-01": 4102,
     "2027-01-02": 11367,
     "2027-01-03": 3571,
@@ -53343,22 +53336,22 @@
     {
      "month": "2027-02-01",
      "category": "Shopping",
-     "cents": 3025
+     "cents": 13025
     },
     {
      "month": "2027-02-01",
      "category": "Coffee",
-     "cents": 1125
+     "cents": 2125
     },
     {
      "month": "2027-02-01",
      "category": "Personal care",
-     "cents": 3000
+     "cents": 4500
     },
     {
      "month": "2027-02-01",
      "category": "Entertainment",
-     "cents": 2850
+     "cents": 3850
     }
    ],
    "monthOver": [],
@@ -53368,10 +53361,10 @@
    "tone": "yellow",
    "label": "Shopping +3 over",
    "details": [
-    "Shopping $30 over",
-    "Personal care $30 over",
-    "Entertainment $29 over",
-    "Coffee $11 over",
+    "Shopping $130 over",
+    "Personal care $45 over",
+    "Entertainment $39 over",
+    "Coffee $21 over",
     "It comes out of your other extras",
     "Your plans are still covered"
    ]
@@ -53383,9 +53376,9 @@
    "budgetCents": 2326,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 196500,
-   "leftCents": 40915,
-   "aheadCents": -36879,
+   "budgetTotalCents": 181500,
+   "leftCents": 25915,
+   "aheadCents": -22951,
    "perDayCents": 3448,
    "daysLeft": 3,
    "plannedTodayCents": 0,
@@ -58424,14 +58417,14 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 12486,
+    "baseCents": 12521,
     "eventCents": 0,
-    "capCents": 12486,
+    "capCents": 12521,
     "spentCents": 1250,
-    "remainingCents": 12486,
+    "remainingCents": 12521,
     "eventIds": [],
     "reasons": [
-     "Dining $82 · usual for Saturdays",
+     "Dining $84 · usual for Saturdays",
      "Groceries $18 · a need, past its budget",
      "Shopping $14 · usual for Saturdays",
      "Transport $4 · usual for Saturdays",
@@ -58440,14 +58433,14 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 5205,
+    "baseCents": 5193,
     "eventCents": 0,
-    "capCents": 5205,
+    "capCents": 5193,
     "spentCents": 0,
-    "remainingCents": 5205,
+    "remainingCents": 5193,
     "eventIds": [],
     "reasons": [
-     "Shopping $28 · usual for Sundays",
+     "Shopping $29 · usual for Sundays",
      "Groceries $11 · a need, past its budget",
      "Dining $5 · usual for Sundays",
      "Transport $4 · usual for Sundays",
@@ -58456,11 +58449,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 3657,
+    "baseCents": 3638,
     "eventCents": 0,
-    "capCents": 3657,
+    "capCents": 3638,
     "spentCents": 0,
-    "remainingCents": 3657,
+    "remainingCents": 3638,
     "eventIds": [],
     "reasons": [
      "Groceries $17 · a need, past its budget",
@@ -58472,14 +58465,14 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 5152,
+    "baseCents": 5148,
     "eventCents": 0,
-    "capCents": 5152,
+    "capCents": 5148,
     "spentCents": 0,
-    "remainingCents": 5152,
+    "remainingCents": 5148,
     "eventIds": [],
     "reasons": [
-     "Dining $24 · usual for Tuesdays",
+     "Dining $25 · usual for Tuesdays",
      "Groceries $14 · a need, past its budget",
      "Shopping $10 · usual for Tuesdays",
      "Coffee $1 · usual for Tuesdays"
@@ -58488,14 +58481,14 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 12486,
+   "baseCents": 12521,
    "eventCents": 0,
-   "capCents": 12486,
+   "capCents": 12521,
    "spentCents": 1250,
-   "remainingCents": 12486,
+   "remainingCents": 12521,
    "eventIds": [],
    "reasons": [
-    "Dining $82 · usual for Saturdays",
+    "Dining $84 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Shopping $14 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
@@ -58503,34 +58496,34 @@
    ]
   },
   "baselineByDay": {
-   "2026-12-09": 6438,
-   "2026-12-10": 4456,
-   "2026-12-11": 6799,
-   "2026-12-12": 14221,
-   "2026-12-13": 5376,
-   "2026-12-14": 3778,
-   "2026-12-15": 5321,
-   "2026-12-16": 6438,
-   "2026-12-17": 4456,
-   "2026-12-18": 6799,
-   "2026-12-19": 14220,
-   "2026-12-20": 5376,
-   "2026-12-21": 3778,
-   "2026-12-22": 5321,
-   "2026-12-23": 7124,
-   "2026-12-24": 4931,
-   "2026-12-25": 7524,
-   "2026-12-26": 15736,
-   "2026-12-27": 5949,
-   "2026-12-28": 4180,
-   "2026-12-29": 5887,
-   "2026-12-30": 7123,
-   "2026-12-31": 4931,
-   "2027-01-01": 4912,
-   "2027-01-02": 13613,
-   "2027-01-03": 4276,
-   "2027-01-04": 2283,
-   "2027-01-05": 4305,
+   "2026-12-09": 6440,
+   "2026-12-10": 4452,
+   "2026-12-11": 6792,
+   "2026-12-12": 14256,
+   "2026-12-13": 5368,
+   "2026-12-14": 3760,
+   "2026-12-15": 5322,
+   "2026-12-16": 6440,
+   "2026-12-17": 4452,
+   "2026-12-18": 6792,
+   "2026-12-19": 14255,
+   "2026-12-20": 5368,
+   "2026-12-21": 3760,
+   "2026-12-22": 5322,
+   "2026-12-23": 7147,
+   "2026-12-24": 4940,
+   "2026-12-25": 7538,
+   "2026-12-26": 15820,
+   "2026-12-27": 5957,
+   "2026-12-28": 4173,
+   "2026-12-29": 5906,
+   "2026-12-30": 7146,
+   "2026-12-31": 4940,
+   "2027-01-01": 4882,
+   "2027-01-02": 13530,
+   "2027-01-03": 4250,
+   "2027-01-04": 2269,
+   "2027-01-05": 4279,
    "2027-01-06": 7312,
    "2027-01-07": 4701,
    "2027-01-08": 5746,
@@ -58589,22 +58582,22 @@
    "2027-03-02": 7568,
    "2027-03-03": 7752,
    "2027-03-04": 5501,
-   "2026-12-05": 12486,
-   "2026-12-06": 5205,
-   "2026-12-07": 3657,
-   "2026-12-08": 5152
+   "2026-12-05": 12521,
+   "2026-12-06": 5193,
+   "2026-12-07": 3638,
+   "2026-12-08": 5148
   },
   "leanDates": [],
   "leanReasons": {
    "2026-12-05": [
-    "Dining $82 · usual for Saturdays",
+    "Dining $84 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Shopping $14 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-06": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -58618,7 +58611,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-08": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -58642,14 +58635,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-12": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-13": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -58663,7 +58656,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-15": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -58687,14 +58680,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-19": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-20": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -58708,7 +58701,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-22": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -58732,14 +58725,14 @@
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-26": [
-    "Dining $92 · usual for Saturdays",
+    "Dining $94 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
-    "Shopping $15 · usual for Saturdays",
+    "Shopping $16 · usual for Saturdays",
     "Transport $4 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-27": [
-    "Shopping $28 · usual for Sundays",
+    "Shopping $29 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $5 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -58753,7 +58746,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-29": [
-    "Dining $24 · usual for Tuesdays",
+    "Dining $25 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $10 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -59251,11 +59244,11 @@
   "budgetDays": {
    "days": {
     "2026-12-05": {
-     "cents": 11917,
+     "cents": 12068,
      "parts": [
       {
        "category": "Dining",
-       "cents": 8238,
+       "cents": 8372,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -59268,7 +59261,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1360,
+       "cents": 1377,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -59287,11 +59280,11 @@
      ]
     },
     "2026-12-06": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -59304,7 +59297,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -59323,7 +59316,7 @@
      ]
     },
     "2026-12-07": {
-     "cents": 3491,
+     "cents": 3507,
      "parts": [
       {
        "category": "Groceries",
@@ -59334,7 +59327,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 707,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -59346,7 +59339,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -59359,11 +59352,11 @@
      ]
     },
     "2026-12-08": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -59376,7 +59369,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -59389,17 +59382,17 @@
      ]
     },
     "2026-12-09": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -59425,11 +59418,11 @@
      ]
     },
     "2026-12-10": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -59455,11 +59448,11 @@
      ]
     },
     "2026-12-11": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -59472,7 +59465,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -59485,11 +59478,11 @@
      ]
     },
     "2026-12-12": {
-     "cents": 13141,
+     "cents": 13292,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -59502,7 +59495,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -59521,11 +59514,11 @@
      ]
     },
     "2026-12-13": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -59538,7 +59531,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -59557,7 +59550,7 @@
      ]
     },
     "2026-12-14": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -59568,7 +59561,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -59580,7 +59573,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -59593,11 +59586,11 @@
      ]
     },
     "2026-12-15": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -59610,7 +59603,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -59623,17 +59616,17 @@
      ]
     },
     "2026-12-16": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -59659,11 +59652,11 @@
      ]
     },
     "2026-12-17": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -59689,11 +59682,11 @@
      ]
     },
     "2026-12-18": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -59706,7 +59699,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -59719,11 +59712,11 @@
      ]
     },
     "2026-12-19": {
-     "cents": 13140,
+     "cents": 13291,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -59736,7 +59729,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -59755,11 +59748,11 @@
      ]
     },
     "2026-12-20": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -59772,7 +59765,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -59791,7 +59784,7 @@
      ]
     },
     "2026-12-21": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -59802,7 +59795,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -59814,7 +59807,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -59827,11 +59820,11 @@
      ]
     },
     "2026-12-22": {
-     "cents": 4917,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2431,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -59844,7 +59837,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -59857,17 +59850,17 @@
      ]
     },
     "2026-12-23": {
-     "cents": 5949,
+     "cents": 6005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -59893,11 +59886,11 @@
      ]
     },
     "2026-12-24": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -59923,11 +59916,11 @@
      ]
     },
     "2026-12-25": {
-     "cents": 6283,
+     "cents": 6333,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3586,
+       "cents": 3623,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -59940,7 +59933,7 @@
       },
       {
        "category": "Dining",
-       "cents": 862,
+       "cents": 875,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -59953,11 +59946,11 @@
      ]
     },
     "2026-12-26": {
-     "cents": 13140,
+     "cents": 13291,
      "parts": [
       {
        "category": "Dining",
-       "cents": 9225,
+       "cents": 9361,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -59970,7 +59963,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 1535,
+       "cents": 1550,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -59989,11 +59982,11 @@
      ]
     },
     "2026-12-27": {
-     "cents": 4968,
+     "cents": 5005,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2846,
+       "cents": 2875,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -60006,7 +59999,7 @@
       },
       {
        "category": "Dining",
-       "cents": 530,
+       "cents": 538,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -60025,7 +60018,7 @@
      ]
     },
     "2026-12-28": {
-     "cents": 3491,
+     "cents": 3506,
      "parts": [
       {
        "category": "Groceries",
@@ -60036,7 +60029,7 @@
       },
       {
        "category": "Dining",
-       "cents": 696,
+       "cents": 706,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -60048,7 +60041,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 399,
+       "cents": 404,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -60061,11 +60054,11 @@
      ]
     },
     "2026-12-29": {
-     "cents": 4916,
+     "cents": 4962,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2430,
+       "cents": 2466,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -60078,7 +60071,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 988,
+       "cents": 998,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -60091,17 +60084,17 @@
      ]
     },
     "2026-12-30": {
-     "cents": 5948,
+     "cents": 6004,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3766,
+       "cents": 3804,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 1269,
+       "cents": 1287,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -60127,11 +60120,11 @@
      ]
     },
     "2026-12-31": {
-     "cents": 4118,
+     "cents": 4151,
      "parts": [
       {
        "category": "Dining",
-       "cents": 2260,
+       "cents": 2293,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -62348,7 +62341,7 @@
     }
    ],
    "monthOver": [],
-   "todayStartCents": 11319
+   "todayStartCents": 11470
   },
   "pill": {
    "tone": "yellow",
@@ -62361,44 +62354,44 @@
   },
   "monthName": "December",
   "spend": {
-   "cents": 11917,
-   "cashCents": 12486,
-   "budgetCents": 11917,
+   "cents": 12068,
+   "cashCents": 12521,
+   "budgetCents": 12068,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 198000,
-   "leftCents": 142855,
-   "aheadCents": -16790,
-   "perDayCents": 4968,
+   "budgetTotalCents": 199500,
+   "leftCents": 144355,
+   "aheadCents": -17032,
+   "perDayCents": 5005,
    "daysLeft": 27,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-06": 4968,
-    "2026-12-07": 3491,
-    "2026-12-08": 4917,
-    "2026-12-09": 5949,
-    "2026-12-10": 4118,
-    "2026-12-11": 6283,
-    "2026-12-12": 13141,
-    "2026-12-13": 4968,
-    "2026-12-14": 3491,
-    "2026-12-15": 4917,
-    "2026-12-16": 5949,
-    "2026-12-17": 4118,
-    "2026-12-18": 6283,
-    "2026-12-19": 13140,
-    "2026-12-20": 4968,
-    "2026-12-21": 3491,
-    "2026-12-22": 4917,
-    "2026-12-23": 5949,
-    "2026-12-24": 4118,
-    "2026-12-25": 6283,
-    "2026-12-26": 13140,
-    "2026-12-27": 4968,
-    "2026-12-28": 3491,
-    "2026-12-29": 4916,
-    "2026-12-30": 5948,
-    "2026-12-31": 4118,
+    "2026-12-06": 5005,
+    "2026-12-07": 3507,
+    "2026-12-08": 4962,
+    "2026-12-09": 6005,
+    "2026-12-10": 4151,
+    "2026-12-11": 6333,
+    "2026-12-12": 13292,
+    "2026-12-13": 5005,
+    "2026-12-14": 3506,
+    "2026-12-15": 4962,
+    "2026-12-16": 6005,
+    "2026-12-17": 4151,
+    "2026-12-18": 6333,
+    "2026-12-19": 13291,
+    "2026-12-20": 5005,
+    "2026-12-21": 3506,
+    "2026-12-22": 4962,
+    "2026-12-23": 6005,
+    "2026-12-24": 4151,
+    "2026-12-25": 6333,
+    "2026-12-26": 13291,
+    "2026-12-27": 5005,
+    "2026-12-28": 3506,
+    "2026-12-29": 4962,
+    "2026-12-30": 6004,
+    "2026-12-31": 4151,
     "2027-01-01": 4102,
     "2027-01-02": 11367,
     "2027-01-03": 3571,
@@ -67419,98 +67412,95 @@
   "days": [
    {
     "date": "2026-12-20",
-    "baseCents": 13400,
+    "baseCents": 13222,
     "eventCents": 0,
-    "capCents": 13400,
+    "capCents": 13222,
     "spentCents": 1250,
-    "remainingCents": 13400,
+    "remainingCents": 13222,
     "eventIds": [],
     "reasons": [
-     "Dining $34 · usual for Sundays",
-     "Groceries $17 · usual for Sundays",
-     "Shopping $7 · usual for Sundays",
+     "Dining $23 · usual for Sundays",
+     "Groceries $16 · usual for Sundays",
      "Transport $5 · usual for Sundays",
-     "Coffee $1 · usual for Sundays"
+     "Small things $3 · shopping, coffee"
     ]
    },
    {
     "date": "2026-12-21",
-    "baseCents": 7226,
+    "baseCents": 6441,
     "eventCents": 0,
-    "capCents": 7226,
+    "capCents": 6441,
     "spentCents": 0,
-    "remainingCents": 7226,
+    "remainingCents": 6441,
     "eventIds": [],
     "reasons": [
-     "Shopping $15 · usual for Mondays",
      "Groceries $12 · usual for Mondays",
-     "Dining $7 · usual for Mondays",
      "Transport $6 · usual for Mondays",
+     "Shopping $5 · usual for Mondays",
+     "Dining $5 · usual for Mondays",
      "Coffee $1 · usual for Mondays"
     ]
    },
    {
     "date": "2026-12-22",
-    "baseCents": 6380,
+    "baseCents": 7410,
     "eventCents": 0,
-    "capCents": 6380,
+    "capCents": 7410,
     "spentCents": 0,
-    "remainingCents": 6380,
+    "remainingCents": 7410,
     "eventIds": [],
     "reasons": [
      "Groceries $19 · usual for Tuesdays",
      "Transport $9 · usual for Tuesdays",
-     "Dining $5 · usual for Tuesdays",
-     "Small things $3 · shopping, coffee"
+     "Dining $4 · usual for Tuesdays",
+     "Small things $1 · shopping, coffee"
     ]
    },
    {
     "date": "2026-12-23",
-    "baseCents": 6894,
+    "baseCents": 6827,
     "eventCents": 0,
-    "capCents": 6894,
+    "capCents": 6827,
     "spentCents": 0,
-    "remainingCents": 6894,
+    "remainingCents": 6827,
     "eventIds": [],
     "reasons": [
-     "Dining $17 · usual for Wednesdays",
      "Groceries $15 · usual for Wednesdays",
-     "Shopping $5 · usual for Wednesdays",
-     "Coffee $2 · usual for Wednesdays"
+     "Dining $12 · usual for Wednesdays",
+     "Small things $3 · shopping, coffee"
     ]
    }
   ],
   "todayCap": {
    "date": "2026-12-20",
-   "baseCents": 13400,
+   "baseCents": 13222,
    "eventCents": 0,
-   "capCents": 13400,
+   "capCents": 13222,
    "spentCents": 1250,
-   "remainingCents": 13400,
+   "remainingCents": 13222,
    "eventIds": [],
    "reasons": [
-    "Dining $34 · usual for Sundays",
-    "Groceries $17 · usual for Sundays",
-    "Shopping $7 · usual for Sundays",
+    "Dining $23 · usual for Sundays",
+    "Groceries $16 · usual for Sundays",
     "Transport $5 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $3 · shopping, coffee"
    ]
   },
   "baselineByDay": {
-   "2026-12-24": 7303,
-   "2026-12-25": 7000,
-   "2026-12-26": 13106,
-   "2026-12-27": 13252,
-   "2026-12-28": 7221,
-   "2026-12-29": 6375,
-   "2026-12-30": 6889,
-   "2026-12-31": 7303,
-   "2027-01-01": 5953,
-   "2027-01-02": 14312,
-   "2027-01-03": 13055,
-   "2027-01-04": 7210,
-   "2027-01-05": 3597,
-   "2027-01-06": 6215,
+   "2026-12-24": 5215,
+   "2026-12-25": 7139,
+   "2026-12-26": 10738,
+   "2026-12-27": 12134,
+   "2026-12-28": 5994,
+   "2026-12-29": 6893,
+   "2026-12-30": 6351,
+   "2026-12-31": 5215,
+   "2027-01-01": 6990,
+   "2027-01-02": 16805,
+   "2027-01-03": 15329,
+   "2027-01-04": 8466,
+   "2027-01-05": 4224,
+   "2027-01-06": 7297,
    "2027-01-07": 9315,
    "2027-01-08": 5923,
    "2027-01-09": 14239,
@@ -67583,88 +67573,84 @@
    "2027-03-17": 6527,
    "2027-03-18": 9943,
    "2027-03-19": 7026,
-   "2026-12-20": 13400,
-   "2026-12-21": 7226,
-   "2026-12-22": 6380,
-   "2026-12-23": 6894
+   "2026-12-20": 13222,
+   "2026-12-21": 6441,
+   "2026-12-22": 7410,
+   "2026-12-23": 6827
   },
   "leanDates": [],
   "leanReasons": {
    "2026-12-20": [
-    "Dining $34 · usual for Sundays",
-    "Groceries $17 · usual for Sundays",
-    "Shopping $7 · usual for Sundays",
+    "Dining $23 · usual for Sundays",
+    "Groceries $16 · usual for Sundays",
     "Transport $5 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-21": [
-    "Shopping $15 · usual for Mondays",
     "Groceries $12 · usual for Mondays",
-    "Dining $7 · usual for Mondays",
     "Transport $6 · usual for Mondays",
+    "Shopping $5 · usual for Mondays",
+    "Dining $5 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-22": [
     "Groceries $19 · usual for Tuesdays",
     "Transport $9 · usual for Tuesdays",
-    "Dining $5 · usual for Tuesdays",
-    "Small things $3 · shopping, coffee"
+    "Dining $4 · usual for Tuesdays",
+    "Small things $1 · shopping, coffee"
    ],
    "2026-12-23": [
-    "Dining $17 · usual for Wednesdays",
     "Groceries $15 · usual for Wednesdays",
-    "Shopping $5 · usual for Wednesdays",
-    "Coffee $2 · usual for Wednesdays"
+    "Dining $12 · usual for Wednesdays",
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-24": [
-    "Shopping $20 · usual for Thursdays",
-    "Dining $10 · usual for Thursdays",
     "Transport $7 · usual for Thursdays",
-    "Small things $4 · coffee, groceries"
+    "Dining $7 · usual for Thursdays",
+    "Shopping $7 · usual for Thursdays",
+    "Small things $4 · groceries, coffee"
    ],
    "2026-12-25": [
-    "Dining $17 · usual for Fridays",
-    "Groceries $10 · usual for Fridays",
+    "Dining $12 · usual for Fridays",
+    "Groceries $11 · usual for Fridays",
     "Transport $8 · usual for Fridays",
     "Coffee $4 · usual for Fridays"
    ],
    "2026-12-26": [
-    "Dining $35 · usual for Saturdays",
+    "Dining $25 · usual for Saturdays",
     "Groceries $20 · usual for Saturdays",
-    "Shopping $19 · usual for Saturdays",
+    "Shopping $6 · usual for Saturdays",
     "Coffee $0 · usual for Saturdays"
    ],
    "2026-12-27": [
-    "Dining $39 · usual for Sundays",
+    "Dining $28 · usual for Sundays",
     "Groceries $21 · usual for Sundays",
-    "Shopping $8 · usual for Sundays",
     "Transport $6 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $4 · shopping, coffee"
    ],
    "2026-12-28": [
-    "Shopping $15 · usual for Mondays",
     "Groceries $12 · usual for Mondays",
-    "Dining $7 · usual for Mondays",
     "Transport $6 · usual for Mondays",
+    "Shopping $5 · usual for Mondays",
+    "Dining $5 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-29": [
     "Groceries $19 · usual for Tuesdays",
     "Transport $9 · usual for Tuesdays",
-    "Dining $5 · usual for Tuesdays",
-    "Small things $3 · shopping, coffee"
+    "Dining $4 · usual for Tuesdays",
+    "Small things $1 · shopping, coffee"
    ],
    "2026-12-30": [
-    "Dining $17 · usual for Wednesdays",
     "Groceries $15 · usual for Wednesdays",
-    "Shopping $5 · usual for Wednesdays",
-    "Coffee $2 · usual for Wednesdays"
+    "Dining $12 · usual for Wednesdays",
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-31": [
-    "Shopping $20 · usual for Thursdays",
-    "Dining $10 · usual for Thursdays",
     "Transport $7 · usual for Thursdays",
-    "Small things $4 · coffee, groceries"
+    "Dining $7 · usual for Thursdays",
+    "Shopping $7 · usual for Thursdays",
+    "Small things $4 · groceries, coffee"
    ],
    "2027-01-01": [
     "Dining $23 · usual for Fridays",
@@ -68246,58 +68232,46 @@
   "budgetDays": {
    "days": {
     "2026-12-20": {
-     "cents": 6377,
+     "cents": 4719,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3393,
+       "cents": 2332,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Groceries",
-       "cents": 1701,
-       "kind": "weekdays",
-       "why": "usual for Sundays"
-      },
-      {
-       "category": "Shopping",
-       "cents": 676,
+       "cents": 1608,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Transport",
-       "cents": 507,
+       "cents": 479,
+       "kind": "weekdays",
+       "why": "usual for Sundays"
+      },
+      {
+       "category": "Shopping",
+       "cents": 214,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Coffee",
-       "cents": 100,
+       "cents": 86,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2026-12-21": {
-     "cents": 4113,
+     "cents": 2908,
      "parts": [
       {
-       "category": "Shopping",
-       "cents": 1519,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
        "category": "Groceries",
-       "cents": 1193,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
-       "category": "Dining",
-       "cents": 673,
+       "cents": 1201,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -68308,19 +68282,31 @@
        "why": "usual for Mondays"
       },
       {
+       "category": "Shopping",
+       "cents": 511,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
+       "category": "Dining",
+       "cents": 481,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
        "category": "Coffee",
-       "cents": 126,
+       "cents": 113,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2026-12-22": {
-     "cents": 3631,
+     "cents": 3345,
      "parts": [
       {
        "category": "Groceries",
-       "cents": 1877,
+       "cents": 1889,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -68332,68 +68318,56 @@
       },
       {
        "category": "Dining",
-       "cents": 526,
+       "cents": 376,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Shopping",
-       "cents": 213,
+       "cents": 72,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 68,
+       "cents": 61,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2026-12-23": {
-     "cents": 3924,
+     "cents": 3082,
      "parts": [
       {
-       "category": "Dining",
-       "cents": 1701,
+       "category": "Groceries",
+       "cents": 1532,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
-       "category": "Groceries",
-       "cents": 1522,
+       "category": "Dining",
+       "cents": 1216,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Shopping",
-       "cents": 527,
+       "cents": 177,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 174,
+       "cents": 157,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2026-12-24": {
-     "cents": 4160,
+     "cents": 2530,
      "parts": [
-      {
-       "category": "Shopping",
-       "cents": 2011,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
-      {
-       "category": "Dining",
-       "cents": 958,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
       {
        "category": "Transport",
        "cents": 747,
@@ -68401,31 +68375,43 @@
        "why": "usual for Thursdays"
       },
       {
-       "category": "Coffee",
-       "cents": 224,
+       "category": "Dining",
+       "cents": 685,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Shopping",
+       "cents": 676,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Groceries",
-       "cents": 220,
+       "cents": 221,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Coffee",
+       "cents": 201,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
      ]
     },
     "2026-12-25": {
-     "cents": 3987,
+     "cents": 3463,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1707,
+       "cents": 1220,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Groceries",
-       "cents": 1044,
+       "cents": 1050,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -68437,59 +68423,53 @@
       },
       {
        "category": "Coffee",
-       "cents": 423,
+       "cents": 380,
        "kind": "weekdays",
        "why": "usual for Fridays"
       }
      ]
     },
     "2026-12-26": {
-     "cents": 7465,
+     "cents": 5209,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3482,
+       "cents": 2488,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Groceries",
-       "cents": 2025,
+       "cents": 2038,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 1915,
+       "cents": 644,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Coffee",
-       "cents": 43,
+       "cents": 39,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2026-12-27": {
-     "cents": 7548,
+     "cents": 5886,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3921,
+       "cents": 2802,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Groceries",
-       "cents": 2081,
-       "kind": "weekdays",
-       "why": "usual for Sundays"
-      },
-      {
-       "category": "Shopping",
-       "cents": 819,
+       "cents": 2094,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -68500,31 +68480,25 @@
        "why": "usual for Sundays"
       },
       {
+       "category": "Shopping",
+       "cents": 275,
+       "kind": "weekdays",
+       "why": "usual for Sundays"
+      },
+      {
        "category": "Coffee",
-       "cents": 121,
+       "cents": 109,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2026-12-28": {
-     "cents": 4113,
+     "cents": 2908,
      "parts": [
       {
-       "category": "Shopping",
-       "cents": 1519,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
        "category": "Groceries",
-       "cents": 1193,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
-       "category": "Dining",
-       "cents": 673,
+       "cents": 1201,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -68535,19 +68509,31 @@
        "why": "usual for Mondays"
       },
       {
+       "category": "Shopping",
+       "cents": 511,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
+       "category": "Dining",
+       "cents": 481,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
        "category": "Coffee",
-       "cents": 126,
+       "cents": 113,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2026-12-29": {
-     "cents": 3631,
+     "cents": 3344,
      "parts": [
       {
        "category": "Groceries",
-       "cents": 1877,
+       "cents": 1888,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -68559,68 +68545,56 @@
       },
       {
        "category": "Dining",
-       "cents": 526,
+       "cents": 376,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Shopping",
-       "cents": 213,
+       "cents": 72,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 68,
+       "cents": 61,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2026-12-30": {
-     "cents": 3924,
+     "cents": 3081,
      "parts": [
       {
-       "category": "Dining",
-       "cents": 1701,
+       "category": "Groceries",
+       "cents": 1532,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
-       "category": "Groceries",
-       "cents": 1522,
+       "category": "Dining",
+       "cents": 1215,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Shopping",
-       "cents": 527,
+       "cents": 177,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 174,
+       "cents": 157,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2026-12-31": {
-     "cents": 4160,
+     "cents": 2530,
      "parts": [
-      {
-       "category": "Shopping",
-       "cents": 2011,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
-      {
-       "category": "Dining",
-       "cents": 958,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
       {
        "category": "Transport",
        "cents": 747,
@@ -68628,14 +68602,26 @@
        "why": "usual for Thursdays"
       },
       {
-       "category": "Coffee",
-       "cents": 224,
+       "category": "Dining",
+       "cents": 685,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Shopping",
+       "cents": 676,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Groceries",
-       "cents": 220,
+       "cents": 221,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Coffee",
+       "cents": 201,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
@@ -71203,7 +71189,7 @@
     {
      "month": "2026-12-01",
      "category": "Transport",
-     "cents": 1607,
+     "cents": 2135,
      "kind": "weekdays"
     },
     {
@@ -71277,7 +71263,7 @@
     {
      "month": "2026-12-01",
      "category": "Entertainment",
-     "cents": 2350
+     "cents": 3850
     },
     {
      "month": "2027-03-01",
@@ -71286,42 +71272,42 @@
     }
    ],
    "monthOver": [],
-   "todayStartCents": 7627
+   "todayStartCents": 5969
   },
   "pill": {
    "tone": "yellow",
    "label": "Entertainment over",
    "details": [
-    "Entertainment $24 over",
+    "Entertainment $39 over",
     "It comes out of your other extras",
     "Your plans are still covered"
    ]
   },
   "monthName": "December",
   "spend": {
-   "cents": 6377,
-   "cashCents": 13400,
-   "budgetCents": 6377,
+   "cents": 4719,
+   "cashCents": 13222,
+   "budgetCents": 4719,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 202500,
-   "leftCents": 69640,
-   "aheadCents": -17785,
-   "perDayCents": 4113,
+   "budgetTotalCents": 189000,
+   "leftCents": 56140,
+   "aheadCents": -9075,
+   "perDayCents": 3082,
    "daysLeft": 12,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-21": 4113,
-    "2026-12-22": 3631,
-    "2026-12-23": 3924,
-    "2026-12-24": 4160,
-    "2026-12-25": 3987,
-    "2026-12-26": 7465,
-    "2026-12-27": 7548,
-    "2026-12-28": 4113,
-    "2026-12-29": 3631,
-    "2026-12-30": 3924,
-    "2026-12-31": 4160,
+    "2026-12-21": 2908,
+    "2026-12-22": 3345,
+    "2026-12-23": 3082,
+    "2026-12-24": 2530,
+    "2026-12-25": 3463,
+    "2026-12-26": 5209,
+    "2026-12-27": 5886,
+    "2026-12-28": 2908,
+    "2026-12-29": 3344,
+    "2026-12-30": 3081,
+    "2026-12-31": 2530,
     "2027-01-01": 3391,
     "2027-01-02": 8152,
     "2027-01-03": 7436,
@@ -76361,14 +76347,14 @@
   "days": [
    {
     "date": "2026-12-05",
-    "baseCents": 19907,
+    "baseCents": 19958,
     "eventCents": 0,
-    "capCents": 19907,
+    "capCents": 19958,
     "spentCents": 1250,
-    "remainingCents": 19907,
+    "remainingCents": 19958,
     "eventIds": [],
     "reasons": [
-     "Dining $102 · usual for Saturdays",
+     "Dining $104 · usual for Saturdays",
      "Shopping $21 · usual for Saturdays",
      "Groceries $18 · a need, past its budget",
      "Transport $6 · usual for Saturdays",
@@ -76377,14 +76363,14 @@
    },
    {
     "date": "2026-12-06",
-    "baseCents": 6168,
+    "baseCents": 6151,
     "eventCents": 0,
-    "capCents": 6168,
+    "capCents": 6151,
     "spentCents": 0,
-    "remainingCents": 6168,
+    "remainingCents": 6151,
     "eventIds": [],
     "reasons": [
-     "Shopping $26 · usual for Sundays",
+     "Shopping $27 · usual for Sundays",
      "Groceries $11 · a need, past its budget",
      "Dining $4 · usual for Sundays",
      "Transport $4 · usual for Sundays",
@@ -76393,11 +76379,11 @@
    },
    {
     "date": "2026-12-07",
-    "baseCents": 4334,
+    "baseCents": 4307,
     "eventCents": 0,
-    "capCents": 4334,
+    "capCents": 4307,
     "spentCents": 0,
-    "remainingCents": 4334,
+    "remainingCents": 4307,
     "eventIds": [],
     "reasons": [
      "Groceries $17 · a need, past its budget",
@@ -76409,14 +76395,14 @@
    },
    {
     "date": "2026-12-08",
-    "baseCents": 5691,
+    "baseCents": 5684,
     "eventCents": 0,
-    "capCents": 5691,
+    "capCents": 5684,
     "spentCents": 0,
-    "remainingCents": 5691,
+    "remainingCents": 5684,
     "eventIds": [],
     "reasons": [
-     "Dining $18 · usual for Tuesdays",
+     "Dining $19 · usual for Tuesdays",
      "Groceries $14 · a need, past its budget",
      "Shopping $9 · usual for Tuesdays",
      "Coffee $1 · usual for Tuesdays"
@@ -76425,14 +76411,14 @@
   ],
   "todayCap": {
    "date": "2026-12-05",
-   "baseCents": 19907,
+   "baseCents": 19958,
    "eventCents": 0,
-   "capCents": 19907,
+   "capCents": 19958,
    "spentCents": 1250,
-   "remainingCents": 19907,
+   "remainingCents": 19958,
    "eventIds": [],
    "reasons": [
-    "Dining $102 · usual for Saturdays",
+    "Dining $104 · usual for Saturdays",
     "Shopping $21 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Transport $6 · usual for Saturdays",
@@ -76440,34 +76426,34 @@
    ]
   },
   "baselineByDay": {
-   "2026-12-09": 7860,
-   "2026-12-10": 5161,
-   "2026-12-11": 8603,
-   "2026-12-12": 23720,
-   "2026-12-13": 6794,
-   "2026-12-14": 4774,
-   "2026-12-15": 6269,
-   "2026-12-16": 7860,
-   "2026-12-17": 5161,
-   "2026-12-18": 8603,
-   "2026-12-19": 23720,
-   "2026-12-20": 6793,
-   "2026-12-21": 4774,
-   "2026-12-22": 6268,
-   "2026-12-23": 8733,
-   "2026-12-24": 5735,
-   "2026-12-25": 9558,
-   "2026-12-26": 26357,
-   "2026-12-27": 7548,
-   "2026-12-28": 5304,
-   "2026-12-29": 6965,
-   "2026-12-30": 8732,
-   "2026-12-31": 5735,
-   "2027-01-01": 5979,
-   "2027-01-02": 23097,
-   "2027-01-03": 5253,
-   "2027-01-04": 2645,
-   "2027-01-05": 4718,
+   "2026-12-09": 7861,
+   "2026-12-10": 5151,
+   "2026-12-11": 8591,
+   "2026-12-12": 23781,
+   "2026-12-13": 6782,
+   "2026-12-14": 4748,
+   "2026-12-15": 6266,
+   "2026-12-16": 7861,
+   "2026-12-17": 5151,
+   "2026-12-18": 8591,
+   "2026-12-19": 23781,
+   "2026-12-20": 6782,
+   "2026-12-21": 4748,
+   "2026-12-22": 6265,
+   "2026-12-23": 8760,
+   "2026-12-24": 5741,
+   "2026-12-25": 9575,
+   "2026-12-26": 26504,
+   "2026-12-27": 7558,
+   "2026-12-28": 5292,
+   "2026-12-29": 6982,
+   "2026-12-30": 8760,
+   "2026-12-31": 5741,
+   "2027-01-01": 5944,
+   "2027-01-02": 22960,
+   "2027-01-03": 5222,
+   "2027-01-04": 2630,
+   "2027-01-05": 4690,
    "2027-01-06": 8890,
    "2027-01-07": 5164,
    "2027-01-08": 7045,
@@ -76526,22 +76512,22 @@
    "2027-03-02": 10198,
    "2027-03-03": 10558,
    "2027-03-04": 7493,
-   "2026-12-05": 19907,
-   "2026-12-06": 6168,
-   "2026-12-07": 4334,
-   "2026-12-08": 5691
+   "2026-12-05": 19958,
+   "2026-12-06": 6151,
+   "2026-12-07": 4307,
+   "2026-12-08": 5684
   },
   "leanDates": [],
   "leanReasons": {
    "2026-12-05": [
-    "Dining $102 · usual for Saturdays",
+    "Dining $104 · usual for Saturdays",
     "Shopping $21 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Transport $6 · usual for Saturdays",
     "Coffee $1 · usual for Saturdays"
    ],
    "2026-12-06": [
-    "Shopping $26 · usual for Sundays",
+    "Shopping $27 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $4 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -76555,7 +76541,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-08": [
-    "Dining $18 · usual for Tuesdays",
+    "Dining $19 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $9 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -76573,20 +76559,20 @@
     "Coffee $3 · usual for Thursdays"
    ],
    "2026-12-11": [
-    "Shopping $33 · usual for Fridays",
+    "Shopping $34 · usual for Fridays",
     "Groceries $18 · a need, past its budget",
     "Dining $7 · usual for Fridays",
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-12": [
-    "Dining $111 · usual for Saturdays",
+    "Dining $113 · usual for Saturdays",
     "Shopping $23 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Transport $6 · usual for Saturdays",
     "Coffee $2 · usual for Saturdays"
    ],
    "2026-12-13": [
-    "Shopping $26 · usual for Sundays",
+    "Shopping $27 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $4 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -76600,7 +76586,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-15": [
-    "Dining $18 · usual for Tuesdays",
+    "Dining $19 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $9 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -76618,20 +76604,20 @@
     "Coffee $3 · usual for Thursdays"
    ],
    "2026-12-18": [
-    "Shopping $33 · usual for Fridays",
+    "Shopping $34 · usual for Fridays",
     "Groceries $18 · a need, past its budget",
     "Dining $7 · usual for Fridays",
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-19": [
-    "Dining $111 · usual for Saturdays",
+    "Dining $113 · usual for Saturdays",
     "Shopping $23 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Transport $6 · usual for Saturdays",
     "Coffee $2 · usual for Saturdays"
    ],
    "2026-12-20": [
-    "Shopping $26 · usual for Sundays",
+    "Shopping $27 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $4 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -76645,7 +76631,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-22": [
-    "Dining $18 · usual for Tuesdays",
+    "Dining $19 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $9 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -76663,20 +76649,20 @@
     "Coffee $3 · usual for Thursdays"
    ],
    "2026-12-25": [
-    "Shopping $33 · usual for Fridays",
+    "Shopping $34 · usual for Fridays",
     "Groceries $18 · a need, past its budget",
     "Dining $7 · usual for Fridays",
     "Coffee $0 · usual for Fridays"
    ],
    "2026-12-26": [
-    "Dining $111 · usual for Saturdays",
+    "Dining $113 · usual for Saturdays",
     "Shopping $23 · usual for Saturdays",
     "Groceries $18 · a need, past its budget",
     "Transport $6 · usual for Saturdays",
     "Coffee $2 · usual for Saturdays"
    ],
    "2026-12-27": [
-    "Shopping $26 · usual for Sundays",
+    "Shopping $27 · usual for Sundays",
     "Groceries $11 · a need, past its budget",
     "Dining $4 · usual for Sundays",
     "Transport $4 · usual for Sundays",
@@ -76690,7 +76676,7 @@
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-29": [
-    "Dining $18 · usual for Tuesdays",
+    "Dining $19 · usual for Tuesdays",
     "Groceries $14 · a need, past its budget",
     "Shopping $9 · usual for Tuesdays",
     "Coffee $1 · usual for Tuesdays"
@@ -77189,17 +77175,17 @@
   "budgetDays": {
    "days": {
     "2026-12-05": {
-     "cents": 14837,
+     "cents": 15024,
      "parts": [
       {
        "category": "Dining",
-       "cents": 10205,
+       "cents": 10366,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2075,
+       "cents": 2100,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -77212,7 +77198,7 @@
       },
       {
        "category": "Transport",
-       "cents": 569,
+       "cents": 570,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -77225,11 +77211,11 @@
      ]
     },
     "2026-12-06": {
-     "cents": 4597,
+     "cents": 4630,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2649,
+       "cents": 2676,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -77242,7 +77228,7 @@
       },
       {
        "category": "Dining",
-       "cents": 400,
+       "cents": 406,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -77261,7 +77247,7 @@
      ]
     },
     "2026-12-07": {
-     "cents": 3230,
+     "cents": 3242,
      "parts": [
       {
        "category": "Groceries",
@@ -77278,13 +77264,13 @@
       },
       {
        "category": "Dining",
-       "cents": 525,
+       "cents": 533,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 372,
+       "cents": 376,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -77297,11 +77283,11 @@
      ]
     },
     "2026-12-08": {
-     "cents": 4242,
+     "cents": 4279,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1833,
+       "cents": 1861,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -77314,7 +77300,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 919,
+       "cents": 928,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -77327,17 +77313,17 @@
      ]
     },
     "2026-12-09": {
-     "cents": 5318,
+     "cents": 5367,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3505,
+       "cents": 3540,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 957,
+       "cents": 971,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -77363,11 +77349,11 @@
      ]
     },
     "2026-12-10": {
-     "cents": 3492,
+     "cents": 3517,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1705,
+       "cents": 1730,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -77393,11 +77379,11 @@
      ]
     },
     "2026-12-11": {
-     "cents": 5821,
+     "cents": 5865,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3337,
+       "cents": 3372,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -77410,7 +77396,7 @@
       },
       {
        "category": "Dining",
-       "cents": 651,
+       "cents": 660,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -77423,17 +77409,17 @@
      ]
     },
     "2026-12-12": {
-     "cents": 16049,
+     "cents": 16235,
      "parts": [
       {
        "category": "Dining",
-       "cents": 11135,
+       "cents": 11298,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2285,
+       "cents": 2308,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -77459,11 +77445,11 @@
      ]
     },
     "2026-12-13": {
-     "cents": 4597,
+     "cents": 4630,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2649,
+       "cents": 2676,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -77476,7 +77462,7 @@
       },
       {
        "category": "Dining",
-       "cents": 400,
+       "cents": 406,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -77495,7 +77481,7 @@
      ]
     },
     "2026-12-14": {
-     "cents": 3230,
+     "cents": 3242,
      "parts": [
       {
        "category": "Groceries",
@@ -77512,13 +77498,13 @@
       },
       {
        "category": "Dining",
-       "cents": 525,
+       "cents": 533,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 372,
+       "cents": 376,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -77531,11 +77517,11 @@
      ]
     },
     "2026-12-15": {
-     "cents": 4242,
+     "cents": 4278,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1833,
+       "cents": 1860,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -77548,7 +77534,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 919,
+       "cents": 928,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -77561,17 +77547,17 @@
      ]
     },
     "2026-12-16": {
-     "cents": 5318,
+     "cents": 5367,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3505,
+       "cents": 3540,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 957,
+       "cents": 971,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -77597,11 +77583,11 @@
      ]
     },
     "2026-12-17": {
-     "cents": 3492,
+     "cents": 3517,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1705,
+       "cents": 1730,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -77627,11 +77613,11 @@
      ]
     },
     "2026-12-18": {
-     "cents": 5821,
+     "cents": 5865,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3337,
+       "cents": 3372,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -77644,7 +77630,7 @@
       },
       {
        "category": "Dining",
-       "cents": 651,
+       "cents": 660,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -77657,17 +77643,17 @@
      ]
     },
     "2026-12-19": {
-     "cents": 16049,
+     "cents": 16235,
      "parts": [
       {
        "category": "Dining",
-       "cents": 11135,
+       "cents": 11298,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2285,
+       "cents": 2308,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -77693,11 +77679,11 @@
      ]
     },
     "2026-12-20": {
-     "cents": 4596,
+     "cents": 4630,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2648,
+       "cents": 2676,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -77710,7 +77696,7 @@
       },
       {
        "category": "Dining",
-       "cents": 400,
+       "cents": 406,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -77729,7 +77715,7 @@
      ]
     },
     "2026-12-21": {
-     "cents": 3230,
+     "cents": 3242,
      "parts": [
       {
        "category": "Groceries",
@@ -77746,13 +77732,13 @@
       },
       {
        "category": "Dining",
-       "cents": 525,
+       "cents": 533,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 372,
+       "cents": 376,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -77765,11 +77751,11 @@
      ]
     },
     "2026-12-22": {
-     "cents": 4241,
+     "cents": 4277,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1833,
+       "cents": 1860,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -77782,7 +77768,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 919,
+       "cents": 928,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -77795,23 +77781,23 @@
      ]
     },
     "2026-12-23": {
-     "cents": 5318,
+     "cents": 5366,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3505,
+       "cents": 3540,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 957,
+       "cents": 971,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Transport",
-       "cents": 484,
+       "cents": 483,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -77831,11 +77817,11 @@
      ]
     },
     "2026-12-24": {
-     "cents": 3492,
+     "cents": 3517,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1705,
+       "cents": 1730,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -77861,11 +77847,11 @@
      ]
     },
     "2026-12-25": {
-     "cents": 5820,
+     "cents": 5865,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3337,
+       "cents": 3372,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -77878,7 +77864,7 @@
       },
       {
        "category": "Dining",
-       "cents": 650,
+       "cents": 660,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -77891,17 +77877,17 @@
      ]
     },
     "2026-12-26": {
-     "cents": 16049,
+     "cents": 16235,
      "parts": [
       {
        "category": "Dining",
-       "cents": 11135,
+       "cents": 11298,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Shopping",
-       "cents": 2285,
+       "cents": 2308,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
@@ -77927,11 +77913,11 @@
      ]
     },
     "2026-12-27": {
-     "cents": 4596,
+     "cents": 4630,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 2648,
+       "cents": 2676,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -77944,7 +77930,7 @@
       },
       {
        "category": "Dining",
-       "cents": 400,
+       "cents": 406,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -77963,7 +77949,7 @@
      ]
     },
     "2026-12-28": {
-     "cents": 3230,
+     "cents": 3242,
      "parts": [
       {
        "category": "Groceries",
@@ -77980,13 +77966,13 @@
       },
       {
        "category": "Dining",
-       "cents": 525,
+       "cents": 533,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
       {
        "category": "Shopping",
-       "cents": 372,
+       "cents": 376,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -77999,11 +77985,11 @@
      ]
     },
     "2026-12-29": {
-     "cents": 4241,
+     "cents": 4277,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1833,
+       "cents": 1860,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -78016,7 +78002,7 @@
       },
       {
        "category": "Shopping",
-       "cents": 919,
+       "cents": 928,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -78029,17 +78015,17 @@
      ]
     },
     "2026-12-30": {
-     "cents": 5317,
+     "cents": 5366,
      "parts": [
       {
        "category": "Shopping",
-       "cents": 3505,
+       "cents": 3540,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Dining",
-       "cents": 957,
+       "cents": 971,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
@@ -78065,11 +78051,11 @@
      ]
     },
     "2026-12-31": {
-     "cents": 3492,
+     "cents": 3517,
      "parts": [
       {
        "category": "Dining",
-       "cents": 1705,
+       "cents": 1730,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
@@ -80286,7 +80272,7 @@
     }
    ],
    "monthOver": [],
-   "todayStartCents": 14239
+   "todayStartCents": 14426
   },
   "pill": {
    "tone": "yellow",
@@ -80299,44 +80285,44 @@
   },
   "monthName": "December",
   "spend": {
-   "cents": 14837,
-   "cashCents": 19907,
-   "budgetCents": 14837,
+   "cents": 15024,
+   "cashCents": 19958,
+   "budgetCents": 15024,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 198000,
-   "leftCents": 142855,
-   "aheadCents": -16790,
-   "perDayCents": 4596,
+   "budgetTotalCents": 199500,
+   "leftCents": 144355,
+   "aheadCents": -17032,
+   "perDayCents": 4630,
    "daysLeft": 27,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-06": 4597,
-    "2026-12-07": 3230,
-    "2026-12-08": 4242,
-    "2026-12-09": 5318,
-    "2026-12-10": 3492,
-    "2026-12-11": 5821,
-    "2026-12-12": 16049,
-    "2026-12-13": 4597,
-    "2026-12-14": 3230,
-    "2026-12-15": 4242,
-    "2026-12-16": 5318,
-    "2026-12-17": 3492,
-    "2026-12-18": 5821,
-    "2026-12-19": 16049,
-    "2026-12-20": 4596,
-    "2026-12-21": 3230,
-    "2026-12-22": 4241,
-    "2026-12-23": 5318,
-    "2026-12-24": 3492,
-    "2026-12-25": 5820,
-    "2026-12-26": 16049,
-    "2026-12-27": 4596,
-    "2026-12-28": 3230,
-    "2026-12-29": 4241,
-    "2026-12-30": 5317,
-    "2026-12-31": 3492,
+    "2026-12-06": 4630,
+    "2026-12-07": 3242,
+    "2026-12-08": 4279,
+    "2026-12-09": 5367,
+    "2026-12-10": 3517,
+    "2026-12-11": 5865,
+    "2026-12-12": 16235,
+    "2026-12-13": 4630,
+    "2026-12-14": 3242,
+    "2026-12-15": 4278,
+    "2026-12-16": 5367,
+    "2026-12-17": 3517,
+    "2026-12-18": 5865,
+    "2026-12-19": 16235,
+    "2026-12-20": 4630,
+    "2026-12-21": 3242,
+    "2026-12-22": 4277,
+    "2026-12-23": 5366,
+    "2026-12-24": 3517,
+    "2026-12-25": 5865,
+    "2026-12-26": 16235,
+    "2026-12-27": 4630,
+    "2026-12-28": 3242,
+    "2026-12-29": 4277,
+    "2026-12-30": 5366,
+    "2026-12-31": 3517,
     "2027-01-01": 3641,
     "2027-01-02": 14064,
     "2027-01-03": 3199,
@@ -85372,98 +85358,95 @@
   "days": [
    {
     "date": "2026-12-20",
-    "baseCents": 13302,
+    "baseCents": 13151,
     "eventCents": 0,
-    "capCents": 13302,
+    "capCents": 13151,
     "spentCents": 1250,
-    "remainingCents": 13302,
+    "remainingCents": 13151,
     "eventIds": [],
     "reasons": [
-     "Dining $31 · usual for Sundays",
-     "Groceries $16 · usual for Sundays",
-     "Shopping $7 · usual for Sundays",
+     "Dining $21 · usual for Sundays",
+     "Groceries $15 · usual for Sundays",
      "Transport $5 · usual for Sundays",
-     "Coffee $1 · usual for Sundays"
+     "Small things $3 · shopping, coffee"
     ]
    },
    {
     "date": "2026-12-21",
-    "baseCents": 7360,
+    "baseCents": 6524,
     "eventCents": 0,
-    "capCents": 7360,
+    "capCents": 6524,
     "spentCents": 0,
-    "remainingCents": 7360,
+    "remainingCents": 6524,
     "eventIds": [],
     "reasons": [
-     "Shopping $15 · usual for Mondays",
      "Groceries $11 · usual for Mondays",
-     "Dining $6 · usual for Mondays",
      "Transport $6 · usual for Mondays",
+     "Shopping $5 · usual for Mondays",
+     "Dining $4 · usual for Mondays",
      "Coffee $1 · usual for Mondays"
     ]
    },
    {
     "date": "2026-12-22",
-    "baseCents": 6427,
+    "baseCents": 7493,
     "eventCents": 0,
-    "capCents": 6427,
+    "capCents": 7493,
     "spentCents": 0,
-    "remainingCents": 6427,
+    "remainingCents": 7493,
     "eventIds": [],
     "reasons": [
      "Groceries $18 · usual for Tuesdays",
      "Transport $9 · usual for Tuesdays",
-     "Dining $5 · usual for Tuesdays",
-     "Small things $3 · shopping, coffee"
+     "Dining $3 · usual for Tuesdays",
+     "Small things $1 · shopping, coffee"
     ]
    },
    {
     "date": "2026-12-23",
-    "baseCents": 6811,
+    "baseCents": 6732,
     "eventCents": 0,
-    "capCents": 6811,
+    "capCents": 6732,
     "spentCents": 0,
-    "remainingCents": 6811,
+    "remainingCents": 6732,
     "eventIds": [],
     "reasons": [
-     "Dining $16 · usual for Wednesdays",
      "Groceries $14 · usual for Wednesdays",
-     "Shopping $5 · usual for Wednesdays",
-     "Coffee $1 · usual for Wednesdays"
+     "Dining $11 · usual for Wednesdays",
+     "Small things $3 · shopping, coffee"
     ]
    }
   ],
   "todayCap": {
    "date": "2026-12-20",
-   "baseCents": 13302,
+   "baseCents": 13151,
    "eventCents": 0,
-   "capCents": 13302,
+   "capCents": 13151,
    "spentCents": 1250,
-   "remainingCents": 13302,
+   "remainingCents": 13151,
    "eventIds": [],
    "reasons": [
-    "Dining $31 · usual for Sundays",
-    "Groceries $16 · usual for Sundays",
-    "Shopping $7 · usual for Sundays",
+    "Dining $21 · usual for Sundays",
+    "Groceries $15 · usual for Sundays",
     "Transport $5 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $3 · shopping, coffee"
    ]
   },
   "baselineByDay": {
-   "2026-12-24": 6889,
-   "2026-12-25": 12696,
-   "2026-12-26": 12083,
-   "2026-12-27": 12137,
-   "2026-12-28": 6781,
-   "2026-12-29": 5922,
-   "2026-12-30": 6276,
-   "2026-12-31": 6889,
-   "2027-01-01": 9808,
-   "2027-01-02": 12872,
-   "2027-01-03": 11347,
-   "2027-01-04": 6594,
-   "2027-01-05": 3051,
-   "2027-01-06": 5446,
+   "2026-12-24": 4860,
+   "2026-12-25": 12964,
+   "2026-12-26": 9792,
+   "2026-12-27": 11071,
+   "2026-12-28": 5564,
+   "2026-12-29": 6391,
+   "2026-12-30": 5742,
+   "2026-12-31": 4860,
+   "2027-01-01": 11491,
+   "2027-01-02": 15081,
+   "2027-01-03": 13294,
+   "2027-01-04": 7725,
+   "2027-01-05": 3575,
+   "2027-01-06": 6381,
    "2027-01-07": 8813,
    "2027-01-08": 10099,
    "2027-01-09": 13257,
@@ -85536,87 +85519,83 @@
    "2027-03-17": 6099,
    "2027-03-18": 7498,
    "2027-03-19": 9471,
-   "2026-12-20": 13302,
-   "2026-12-21": 7360,
-   "2026-12-22": 6427,
-   "2026-12-23": 6811
+   "2026-12-20": 13151,
+   "2026-12-21": 6524,
+   "2026-12-22": 7493,
+   "2026-12-23": 6732
   },
   "leanDates": [],
   "leanReasons": {
    "2026-12-20": [
-    "Dining $31 · usual for Sundays",
-    "Groceries $16 · usual for Sundays",
-    "Shopping $7 · usual for Sundays",
+    "Dining $21 · usual for Sundays",
+    "Groceries $15 · usual for Sundays",
     "Transport $5 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-21": [
-    "Shopping $15 · usual for Mondays",
     "Groceries $11 · usual for Mondays",
-    "Dining $6 · usual for Mondays",
     "Transport $6 · usual for Mondays",
+    "Shopping $5 · usual for Mondays",
+    "Dining $4 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-22": [
     "Groceries $18 · usual for Tuesdays",
     "Transport $9 · usual for Tuesdays",
-    "Dining $5 · usual for Tuesdays",
-    "Small things $3 · shopping, coffee"
+    "Dining $3 · usual for Tuesdays",
+    "Small things $1 · shopping, coffee"
    ],
    "2026-12-23": [
-    "Dining $16 · usual for Wednesdays",
     "Groceries $14 · usual for Wednesdays",
-    "Shopping $5 · usual for Wednesdays",
-    "Coffee $1 · usual for Wednesdays"
+    "Dining $11 · usual for Wednesdays",
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-24": [
-    "Shopping $20 · usual for Thursdays",
-    "Dining $9 · usual for Thursdays",
     "Transport $7 · usual for Thursdays",
+    "Shopping $7 · usual for Thursdays",
+    "Dining $6 · usual for Thursdays",
     "Small things $4 · groceries, coffee"
    ],
    "2026-12-25": [
-    "Dining $32 · usual for Fridays",
+    "Dining $23 · usual for Fridays",
     "Groceries $20 · usual for Fridays",
     "Transport $16 · usual for Fridays",
-    "Coffee $7 · usual for Fridays"
+    "Coffee $6 · usual for Fridays"
    ],
    "2026-12-26": [
-    "Dining $32 · usual for Saturdays",
-    "Shopping $19 · usual for Saturdays",
+    "Dining $23 · usual for Saturdays",
     "Groceries $19 · usual for Saturdays",
+    "Shopping $6 · usual for Saturdays",
     "Coffee $0 · usual for Saturdays"
    ],
    "2026-12-27": [
-    "Dining $36 · usual for Sundays",
+    "Dining $26 · usual for Sundays",
     "Groceries $20 · usual for Sundays",
-    "Shopping $8 · usual for Sundays",
     "Transport $6 · usual for Sundays",
-    "Coffee $1 · usual for Sundays"
+    "Small things $4 · shopping, coffee"
    ],
    "2026-12-28": [
-    "Shopping $15 · usual for Mondays",
     "Groceries $11 · usual for Mondays",
-    "Dining $6 · usual for Mondays",
     "Transport $6 · usual for Mondays",
+    "Shopping $5 · usual for Mondays",
+    "Dining $4 · usual for Mondays",
     "Coffee $1 · usual for Mondays"
    ],
    "2026-12-29": [
     "Groceries $18 · usual for Tuesdays",
     "Transport $9 · usual for Tuesdays",
-    "Dining $5 · usual for Tuesdays",
-    "Small things $3 · shopping, coffee"
+    "Dining $3 · usual for Tuesdays",
+    "Small things $1 · shopping, coffee"
    ],
    "2026-12-30": [
-    "Dining $16 · usual for Wednesdays",
     "Groceries $14 · usual for Wednesdays",
-    "Shopping $5 · usual for Wednesdays",
-    "Coffee $1 · usual for Wednesdays"
+    "Dining $11 · usual for Wednesdays",
+    "Small things $3 · shopping, coffee"
    ],
    "2026-12-31": [
-    "Shopping $20 · usual for Thursdays",
-    "Dining $9 · usual for Thursdays",
     "Transport $7 · usual for Thursdays",
+    "Shopping $7 · usual for Thursdays",
+    "Dining $6 · usual for Thursdays",
     "Small things $4 · groceries, coffee"
    ],
    "2027-01-01": [
@@ -86185,58 +86164,46 @@
   "budgetDays": {
    "days": {
     "2026-12-20": {
-     "cents": 5927,
+     "cents": 4356,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3096,
+       "cents": 2118,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Groceries",
-       "cents": 1582,
-       "kind": "weekdays",
-       "why": "usual for Sundays"
-      },
-      {
-       "category": "Shopping",
-       "cents": 668,
+       "cents": 1488,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Transport",
-       "cents": 500,
+       "cents": 471,
+       "kind": "weekdays",
+       "why": "usual for Sundays"
+      },
+      {
+       "category": "Shopping",
+       "cents": 211,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Coffee",
-       "cents": 81,
+       "cents": 68,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2026-12-21": {
-     "cents": 3971,
+     "cents": 2781,
      "parts": [
       {
-       "category": "Shopping",
-       "cents": 1520,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
        "category": "Groceries",
-       "cents": 1124,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
-       "category": "Dining",
-       "cents": 622,
+       "cents": 1131,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -86247,19 +86214,31 @@
        "why": "usual for Mondays"
       },
       {
+       "category": "Shopping",
+       "cents": 511,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
+       "category": "Dining",
+       "cents": 445,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
        "category": "Coffee",
-       "cents": 103,
+       "cents": 92,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2026-12-22": {
-     "cents": 3468,
+     "cents": 3194,
      "parts": [
       {
        "category": "Groceries",
-       "cents": 1767,
+       "cents": 1778,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -86271,68 +86250,56 @@
       },
       {
        "category": "Dining",
-       "cents": 486,
+       "cents": 347,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Shopping",
-       "cents": 213,
+       "cents": 72,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 55,
+       "cents": 50,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2026-12-23": {
-     "cents": 3675,
+     "cents": 2870,
      "parts": [
       {
-       "category": "Dining",
-       "cents": 1572,
+       "category": "Groceries",
+       "cents": 1442,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
-       "category": "Groceries",
-       "cents": 1433,
+       "category": "Dining",
+       "cents": 1123,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Shopping",
-       "cents": 528,
+       "cents": 177,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 142,
+       "cents": 128,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2026-12-24": {
-     "cents": 4034,
+     "cents": 2429,
      "parts": [
-      {
-       "category": "Shopping",
-       "cents": 2012,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
-      {
-       "category": "Dining",
-       "cents": 885,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
       {
        "category": "Transport",
        "cents": 747,
@@ -86340,31 +86307,43 @@
        "why": "usual for Thursdays"
       },
       {
+       "category": "Shopping",
+       "cents": 677,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Dining",
+       "cents": 633,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
        "category": "Groceries",
-       "cents": 207,
+       "cents": 208,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Coffee",
-       "cents": 183,
+       "cents": 164,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
      ]
     },
     "2026-12-25": {
-     "cents": 7434,
+     "cents": 6479,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3153,
+       "cents": 2254,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
       {
        "category": "Groceries",
-       "cents": 1965,
+       "cents": 1978,
        "kind": "weekdays",
        "why": "usual for Fridays"
       },
@@ -86376,59 +86355,53 @@
       },
       {
        "category": "Coffee",
-       "cents": 690,
+       "cents": 621,
        "kind": "weekdays",
        "why": "usual for Fridays"
       }
      ]
     },
     "2026-12-26": {
-     "cents": 7075,
+     "cents": 4894,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3217,
-       "kind": "weekdays",
-       "why": "usual for Saturdays"
-      },
-      {
-       "category": "Shopping",
-       "cents": 1916,
+       "cents": 2299,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Groceries",
-       "cents": 1907,
+       "cents": 1919,
+       "kind": "weekdays",
+       "why": "usual for Saturdays"
+      },
+      {
+       "category": "Shopping",
+       "cents": 644,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       },
       {
        "category": "Coffee",
-       "cents": 35,
+       "cents": 32,
        "kind": "weekdays",
        "why": "usual for Saturdays"
       }
      ]
     },
     "2026-12-27": {
-     "cents": 7107,
+     "cents": 5533,
      "parts": [
       {
        "category": "Dining",
-       "cents": 3623,
+       "cents": 2590,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
       {
        "category": "Groceries",
-       "cents": 1959,
-       "kind": "weekdays",
-       "why": "usual for Sundays"
-      },
-      {
-       "category": "Shopping",
-       "cents": 820,
+       "cents": 1972,
        "kind": "weekdays",
        "why": "usual for Sundays"
       },
@@ -86439,31 +86412,25 @@
        "why": "usual for Sundays"
       },
       {
+       "category": "Shopping",
+       "cents": 276,
+       "kind": "weekdays",
+       "why": "usual for Sundays"
+      },
+      {
        "category": "Coffee",
-       "cents": 99,
+       "cents": 89,
        "kind": "weekdays",
        "why": "usual for Sundays"
       }
      ]
     },
     "2026-12-28": {
-     "cents": 3971,
+     "cents": 2781,
      "parts": [
       {
-       "category": "Shopping",
-       "cents": 1520,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
        "category": "Groceries",
-       "cents": 1124,
-       "kind": "weekdays",
-       "why": "usual for Mondays"
-      },
-      {
-       "category": "Dining",
-       "cents": 622,
+       "cents": 1131,
        "kind": "weekdays",
        "why": "usual for Mondays"
       },
@@ -86474,19 +86441,31 @@
        "why": "usual for Mondays"
       },
       {
+       "category": "Shopping",
+       "cents": 511,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
+       "category": "Dining",
+       "cents": 445,
+       "kind": "weekdays",
+       "why": "usual for Mondays"
+      },
+      {
        "category": "Coffee",
-       "cents": 103,
+       "cents": 92,
        "kind": "weekdays",
        "why": "usual for Mondays"
       }
      ]
     },
     "2026-12-29": {
-     "cents": 3468,
+     "cents": 3194,
      "parts": [
       {
        "category": "Groceries",
-       "cents": 1767,
+       "cents": 1778,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
@@ -86498,68 +86477,56 @@
       },
       {
        "category": "Dining",
-       "cents": 486,
+       "cents": 347,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Shopping",
-       "cents": 213,
+       "cents": 72,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       },
       {
        "category": "Coffee",
-       "cents": 55,
+       "cents": 50,
        "kind": "weekdays",
        "why": "usual for Tuesdays"
       }
      ]
     },
     "2026-12-30": {
-     "cents": 3675,
+     "cents": 2870,
      "parts": [
       {
-       "category": "Dining",
-       "cents": 1572,
+       "category": "Groceries",
+       "cents": 1442,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
-       "category": "Groceries",
-       "cents": 1433,
+       "category": "Dining",
+       "cents": 1123,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Shopping",
-       "cents": 528,
+       "cents": 177,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       },
       {
        "category": "Coffee",
-       "cents": 142,
+       "cents": 128,
        "kind": "weekdays",
        "why": "usual for Wednesdays"
       }
      ]
     },
     "2026-12-31": {
-     "cents": 4034,
+     "cents": 2429,
      "parts": [
-      {
-       "category": "Shopping",
-       "cents": 2012,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
-      {
-       "category": "Dining",
-       "cents": 885,
-       "kind": "weekdays",
-       "why": "usual for Thursdays"
-      },
       {
        "category": "Transport",
        "cents": 747,
@@ -86567,14 +86534,26 @@
        "why": "usual for Thursdays"
       },
       {
+       "category": "Shopping",
+       "cents": 677,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
+       "category": "Dining",
+       "cents": 633,
+       "kind": "weekdays",
+       "why": "usual for Thursdays"
+      },
+      {
        "category": "Groceries",
-       "cents": 207,
+       "cents": 208,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       },
       {
        "category": "Coffee",
-       "cents": 183,
+       "cents": 164,
        "kind": "weekdays",
        "why": "usual for Thursdays"
       }
@@ -89142,7 +89121,7 @@
     {
      "month": "2026-12-01",
      "category": "Transport",
-     "cents": 801,
+     "cents": 1330,
      "kind": "weekdays"
     },
     {
@@ -89216,7 +89195,7 @@
     {
      "month": "2026-12-01",
      "category": "Entertainment",
-     "cents": 2350
+     "cents": 3850
     },
     {
      "month": "2027-03-01",
@@ -89225,42 +89204,42 @@
     }
    ],
    "monthOver": [],
-   "todayStartCents": 7177
+   "todayStartCents": 5606
   },
   "pill": {
    "tone": "yellow",
    "label": "Entertainment over",
    "details": [
-    "Entertainment $24 over",
+    "Entertainment $39 over",
     "It comes out of your other extras",
     "Your plans are still covered"
    ]
   },
   "monthName": "December",
   "spend": {
-   "cents": 5927,
-   "cashCents": 13302,
-   "budgetCents": 5927,
+   "cents": 4356,
+   "cashCents": 13151,
+   "budgetCents": 4356,
    "by": "budget",
    "status": "on_track",
-   "budgetTotalCents": 202500,
-   "leftCents": 69640,
-   "aheadCents": -17785,
-   "perDayCents": 3971,
+   "budgetTotalCents": 189000,
+   "leftCents": 56140,
+   "aheadCents": -9075,
+   "perDayCents": 2870,
    "daysLeft": 12,
    "plannedTodayCents": 0,
    "days": {
-    "2026-12-21": 3971,
-    "2026-12-22": 3468,
-    "2026-12-23": 3675,
-    "2026-12-24": 4034,
-    "2026-12-25": 7434,
-    "2026-12-26": 7075,
-    "2026-12-27": 7107,
-    "2026-12-28": 3971,
-    "2026-12-29": 3468,
-    "2026-12-30": 3675,
-    "2026-12-31": 4034,
+    "2026-12-21": 2781,
+    "2026-12-22": 3194,
+    "2026-12-23": 2870,
+    "2026-12-24": 2429,
+    "2026-12-25": 6479,
+    "2026-12-26": 4894,
+    "2026-12-27": 5533,
+    "2026-12-28": 2781,
+    "2026-12-29": 3194,
+    "2026-12-30": 2870,
+    "2026-12-31": 2429,
     "2027-01-01": 5743,
     "2027-01-02": 7537,
     "2027-01-03": 6644,

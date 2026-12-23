@@ -834,6 +834,8 @@ private struct CategorySheet: View {
                         TriBar(spent: category.spentCents, planned: category.plannedCents, budget: category.budgetCents, tint: tone, pace: month.mode == .now ? month.pace : nil, height: 8)
                         HStack(spacing: 0) {
                             stat("Spent", category.spentCents, .primary)
+                            // A one-off inside that: cash covers it, it takes nothing from your days.
+                            if (category.oneOffCents ?? 0) >= 100 { stat("One-off", category.oneOffCents ?? 0, .secondary) }
                             if category.plannedCents > 0 { stat("Planned", category.plannedCents, .primary) }
                             stat(category.freeCents < -50 ? "Over" : "Free", abs(category.freeCents), tone)
                         }

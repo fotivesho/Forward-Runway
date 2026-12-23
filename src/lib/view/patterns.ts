@@ -54,6 +54,10 @@ export interface SpendModel {
   lumpy: LumpyCost[];
   /** Categories left to the forecast (bills, repeating items) or to lumpy costs. */
   excluded: string[];
+  /** The most one purchase counts for in a category (the top of its own range); absent: no cap. */
+  caps: Record<string, Cents>;
+  /** Rare, big categories: kept out of the daily rate. */
+  rare: string[];
 }
 
 /** Spending that the forecast doesn't already know about: not bills, not plans, not transfers. */
@@ -212,6 +216,8 @@ function learnSpendModel(s: Snapshot, today: ISODate, windowDays: number): Spend
     paydays,
     lumpy: lumpy.sort((a, b) => (a.nextAround < b.nextAround ? -1 : 1)),
     excluded: [...new Set([...scheduledCategories(s), ...rare])],
+    caps: Object.fromEntries([...capOf].filter(([, v]) => Number.isFinite(v)).sort(([a], [b]) => (a < b ? -1 : 1))),
+    rare: [...rare].sort(),
   };
 }
 

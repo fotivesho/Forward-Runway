@@ -4123,26 +4123,29 @@
     ]
    },
    "everyday": {
-    "cents": 198700,
+    "cents": 200200,
     "spent": 15145,
     "planned": 40000,
     "categories": [
      {
       "category": "Dining",
-      "budgetCents": 78000,
+      "budgetCents": 79000,
       "spentCents": 10370,
+      "oneOffCents": 0,
       "planned": []
      },
      {
       "category": "Shopping",
-      "budgetCents": 49000,
+      "budgetCents": 49500,
       "spentCents": 0,
+      "oneOffCents": 0,
       "planned": []
      },
      {
       "category": "Groceries",
       "budgetCents": 43500,
       "spentCents": 4200,
+      "oneOffCents": 0,
       "planned": [
        {
         "key": "r-00000000-0000-4000-a000-000000000009-2026-12-28",
@@ -4174,37 +4177,42 @@
       "category": "Transport",
       "budgetCents": 10500,
       "spentCents": 0,
+      "oneOffCents": 0,
       "planned": []
      },
      {
       "category": "Car",
       "budgetCents": 9500,
       "spentCents": 0,
+      "oneOffCents": 0,
       "planned": []
      },
      {
       "category": "Coffee",
       "budgetCents": 4500,
       "spentCents": 575,
+      "oneOffCents": 0,
       "planned": []
      },
      {
       "category": "Personal care",
       "budgetCents": 1500,
       "spentCents": 0,
+      "oneOffCents": 0,
       "planned": []
      },
      {
       "category": "Entertainment",
       "budgetCents": 1500,
       "spentCents": 0,
+      "oneOffCents": 0,
       "planned": []
      }
     ]
    },
-   "plannedCents": 483198,
+   "plannedCents": 484698,
    "goneCents": 184145,
-   "freeCents": 16802
+   "freeCents": 15302
   }
  }
 }

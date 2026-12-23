@@ -3970,6 +3970,15 @@
     "Fitness",
     "Groceries",
     "Car"
+   ],
+   "caps": {
+    "Coffee": 1088,
+    "Dining": 9166,
+    "Shopping": 8688,
+    "Transport": 4494
+   },
+   "rare": [
+    "Car"
    ]
   },
   "windows": [
@@ -8278,6 +8287,15 @@
     "Fitness",
     "Groceries",
     "Car"
+   ],
+   "caps": {
+    "Coffee": 1088,
+    "Dining": 9175,
+    "Shopping": 8688,
+    "Transport": 4494
+   },
+   "rare": [
+    "Car"
    ]
   },
   "windows": [
@@ -12573,6 +12591,15 @@
     "Subscriptions",
     "Fitness",
     "Groceries",
+    "Car"
+   ],
+   "caps": {
+    "Coffee": 1088,
+    "Dining": 9213,
+    "Shopping": 8688,
+    "Transport": 4494
+   },
+   "rare": [
     "Car"
    ]
   },
@@ -16891,6 +16918,15 @@
     "Subscriptions",
     "Fitness",
     "Groceries",
+    "Car"
+   ],
+   "caps": {
+    "Coffee": 1088,
+    "Dining": 9175,
+    "Shopping": 8688,
+    "Transport": 4494
+   },
+   "rare": [
     "Car"
    ]
   },
@@ -21336,6 +21372,17 @@
     "Car",
     "Car repair",
     "Vet"
+   ],
+   "caps": {
+    "Coffee": 1088,
+    "Dining": 9166,
+    "Shopping": 8688,
+    "Transport": 4494
+   },
+   "rare": [
+    "Car",
+    "Car repair",
+    "Vet"
    ]
   },
   "windows": [
@@ -25668,6 +25715,15 @@
     "Subscriptions",
     "Fitness",
     "Groceries",
+    "Car"
+   ],
+   "caps": {
+    "Coffee": 1088,
+    "Dining": 9166,
+    "Shopping": 8688,
+    "Transport": 4494
+   },
+   "rare": [
     "Car"
    ]
   },

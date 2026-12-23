@@ -53,7 +53,8 @@ export function spendToday(m: BudgetMonth, today: ISODate, cashCents: number, ca
   const cash = Math.max(0, cashCents);
   const cats = m.everyday.categories;
   const budget = cats.reduce((t, c) => t + c.budgetCents, 0);
-  const spent = cats.reduce((t, c) => t + c.spentCents, 0);
+  // Spent against the budgets, measured the way they were built: one-offs aside (cash covers those).
+  const spent = cats.reduce((t, c) => t + c.spentCents - (c.oneOffCents ?? 0), 0);
   const planned = cats.reduce((t, c) => t + c.planned.reduce((u, p) => u + p.cents, 0), 0);
   const plannedToday = cats.reduce((t, c) => t + c.planned.filter((p) => p.date === today).reduce((u, p) => u + p.cents, 0), 0);
   const daysLeft = Math.max(1, diffDays(today, m.end) + 1);

@@ -41,7 +41,8 @@ public struct SpendToday: Codable, Sendable, Hashable {
         let cash = max(0, cashCents)
         let cats = m.everyday.categories
         let budget = cats.reduce(0) { $0 + $1.budgetCents }
-        let spent = cats.reduce(0) { $0 + $1.spentCents }
+        // Spent against the budgets, measured the way they were built: one-offs aside (cash covers those).
+        let spent = cats.reduce(0) { $0 + $1.spentCents - ($1.oneOffCents ?? 0) }
         let planned = cats.reduce(0) { $0 + $1.plannedCents }
         let plannedToday = cats.reduce(0) { t, c in t + c.planned.filter { $0.date == today }.reduce(0) { $0 + $1.cents } }
         let daysLeft = max(1, today.days(until: m.end) + 1)

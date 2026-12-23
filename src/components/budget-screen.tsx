@@ -37,6 +37,8 @@ export type EverydayRow = {
   category: string;
   budgetCents: number;
   spentCents: number;
+  /** The part of spentCents that's a one-off: cash covers it, it takes nothing from your days. */
+  oneOffCents?: number;
   /** id: a plan on your calendar; ruleId: a repeating everyday buy. */
   planned: Array<{ id?: string; ruleId?: string; label: string; cents: number; date: ISODate }>;
   group?: string;
@@ -559,6 +561,8 @@ export function EverydayRows({
                   {r.note && <span className="mt-1.5 block text-[13px] leading-snug text-muted">{r.note}</span>}
                   <span className="mt-1.5 block truncate text-[13px] text-faint">
                     {mode !== "plan" && <><Money cents={r.spentCents} whole /> spent</>}
+                    {/* A one-off inside that: cash covers it, it takes nothing from your days. */}
+                    {mode !== "plan" && (r.oneOffCents ?? 0) >= 100 && <> (<Money cents={r.oneOffCents!} whole /> one-off)</>}
                     {mode !== "plan" && planned > 0 && " · "}
                     {planned > 0 && <><Money cents={planned} whole /> planned</>}
                     {hot && <span className="text-warn"> · ahead of pace</span>}

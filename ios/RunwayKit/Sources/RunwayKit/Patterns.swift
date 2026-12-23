@@ -38,6 +38,10 @@ public struct SpendModel: Codable, Sendable, Hashable {
     public var lumpy: [LumpyCost]
     /// Categories left to the forecast (bills, repeating items) or to lumpy costs.
     public var excluded: [String]
+    /// The most one purchase counts for in a category (the top of its own range); absent: no cap.
+    public var caps: [String: Cents]
+    /// Rare, big categories: kept out of the daily rate.
+    public var rare: [String]
 }
 
 public struct Prediction: Sendable, Hashable {
@@ -220,7 +224,9 @@ public enum Patterns {
             payday: payday,
             paydays: paydays,
             lumpy: lumpy.stableSorted { $0.nextAround < $1.nextAround },
-            excluded: excluded
+            excluded: excluded,
+            caps: capOf.filter { $0.value.isFinite }.mapValues { Cents($0) },
+            rare: rare.sorted()
         )
     }
 

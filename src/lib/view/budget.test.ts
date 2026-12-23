@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { demoSnapshot } from "../data/demo";
 import type { Snapshot } from "../data/snapshot";
 import { buildBudget, groupOf, spendingReport } from "./budget";
+import { buildDashboard } from "./dashboard";
+import { spendModel } from "./patterns";
 
 const today = "2026-11-25";
 const demo = demoSnapshot(today, `${today}T15:00:00Z`);
@@ -94,5 +96,58 @@ describe("usual month", () => {
     const s = { ...base, rules: [...base.rules, rule], transactions: [...base.transactions, rent("2026-10-02", 199_000)] };
     const c = buildBudget(s, today).categories.find((x) => x.category === "Home rent")!;
     expect(c.usualCents).toBe(204_300);
+  });
+});
+
+describe("a month's suggested budgets are set on its 1st", () => {
+  const suggested = (snap: Snapshot, today: string) => new Map(buildBudget(snap, today).categories.filter((c) => !c.yours).map((c) => [c.category, c.budgetCents - c.planCents]));
+  it("this month's own spending can't move its target", () => {
+    const today = "2026-12-23";
+    const base = demoSnapshot(today, `${today}T15:00:00.000Z`);
+    const dining = base.transactions.find((t) => t.direction === "out" && t.category === "Dining" && t.date >= "2026-12-01")!;
+    const splurge: Snapshot = { ...base, transactions: [...base.transactions, ...[5, 12, 19].map((d, k) => ({ ...dining, id: `lock-${k}`, date: `2026-12-${String(d).padStart(2, "0")}`, amountCents: 42_000 }))] };
+    expect(suggested(splurge, today)).toEqual(suggested(base, today));
+    // What was spent does move.
+    const spent = (snap: Snapshot) => buildBudget(snap, today).categories.find((c) => c.category === "Dining")!.spentCents;
+    expect(spent(splurge)).toBe(spent(base) + 3 * 42_000);
+  });
+  it("is the same on the 2nd and on the 23rd", () => {
+    const snap = demoSnapshot("2026-12-23", "2026-12-23T15:00:00.000Z");
+    const early: Snapshot = { ...snap, transactions: snap.transactions.filter((t) => t.date <= "2026-12-02") };
+    const late = suggested(snap, "2026-12-23");
+    // (A category first seen later in the month appears with nothing suggested.)
+    for (const [c, v] of suggested(early, "2026-12-02")) expect([c, late.get(c)]).toEqual([c, v]);
+    for (const [c, v] of late) if (!suggested(early, "2026-12-02").has(c)) expect([c, v]).toEqual([c, 0]);
+  });
+});
+
+describe("spending is measured the way the budget was built", () => {
+  const today = "2026-12-23";
+  const base = demoSnapshot(today, `${today}T15:00:00.000Z`);
+  const dining = base.transactions.find((t) => t.direction === "out" && t.category === "Dining" && t.date >= "2026-12-01" && !t.calendarEventId)!;
+  const big: Snapshot = { ...base, transactions: [...base.transactions, { ...dining, id: "one-big", date: "2026-12-20", amountCents: 90_000 }] };
+  const row = (snap: Snapshot) => buildBudget(snap, today).categories.find((c) => c.category === "Dining")!;
+
+  it("one purchase far above the category's range counts at its cap; the rest is a one-off", () => {
+    const cap = spendModel(big, "2026-12-01")!.caps.Dining!;
+    expect(cap).toBeGreaterThan(0);
+    expect(cap).toBeLessThan(90_000);
+    // Everything spent is still there in full; the one-off is the part past the cap.
+    expect(row(big).spentCents).toBe(row(base).spentCents + 90_000);
+    expect(row(big).oneOffCents - row(base).oneOffCents).toBe(90_000 - cap);
+  });
+  it("the days ahead lose only the capped amount, not the whole purchase", () => {
+    const left = (snap: Snapshot) => {
+      const m = buildDashboard(snap, today, 30, new Date(`${today}T15:00:00.000Z`));
+      return Object.entries(m.budgetDays!.days).filter(([d]) => d <= "2026-12-31").reduce((t, [, v]) => t + v.cents, 0) + m.budgetDays!.reserves.filter((r) => r.month === "2026-12-01").reduce((t, r) => t + r.cents, 0);
+    };
+    const cap = spendModel(big, "2026-12-01")!.caps.Dining!;
+    expect(left(base) - left(big)).toBeLessThanOrEqual(cap);
+    expect(left(base) - left(big)).toBeGreaterThan(0);
+  });
+  it("a budget you set yourself is measured in full", () => {
+    const own: Snapshot = { ...big, categorySettings: [...(big.categorySettings ?? []).filter((c) => c.name !== "Dining"), { ...(big.categorySettings ?? []).find((c) => c.name === "Dining"), name: "Dining", monthlyBudgetCents: 40_000 } as NonNullable<Snapshot["categorySettings"]>[number]] };
+    expect(row(own).yours).toBe(true);
+    expect(row(own).oneOffCents).toBe(0);
   });
 });
