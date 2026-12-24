@@ -393,13 +393,13 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             {moved && <p className="mt-1.5 text-center text-[13px] text-muted">{moved}</p>}
             {/* In goal time: about how many days of saving toward each goal this is. */}
             {cents && goalCost.length > 0 && (
-              <p className="mt-2 text-center text-[13px] text-muted">
+              <p className="mt-2 text-[13px] text-muted">
                 In goal time: {goalCost.slice(0, 2).map((g, i) => <span key={g.id}>{i > 0 ? " · " : ""}{goalTime(g.days)} of your <b className="font-semibold text-ink">{g.name}</b></span>)}
               </p>
             )}
             {/* A plan you already have: it's in your plans, so no "add" and no best day to hunt for. */}
             {reserved > 0 ? (
-              <p className="mt-2 text-center text-[13px] text-muted">Already in your plans for {formatShort(date)}. Change it on Today or in Plan.</p>
+              <p className="mt-2 text-[13px] text-muted">Already in your plans for {formatShort(date)}. Change it on Today or in Plan.</p>
             ) : (
             <div className="mt-2">
                       <button
