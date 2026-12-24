@@ -89,7 +89,7 @@ export function PatternExplorer({ data, compact = false }: { data: ExploreData; 
 
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="explore-title">
-      <h2 id="explore-title" className="text-base font-bold text-ink">
+      <h2 id="explore-title" className="text-[20px] font-bold tracking-tight text-ink">
         Explore
         <Info label="Explore your spending">
           Look at your spending from four angles. <strong className="font-semibold">What</strong>: each category, like dining or shopping. <strong className="font-semibold">Day</strong>: which days of the week cost the most. <strong className="font-semibold">Month</strong>: how each month compares to a normal one. <strong className="font-semibold">Payday</strong>: how spending changes in the days after you get paid. Tap anything to zoom in. Each view ends with what it means for the weeks ahead.

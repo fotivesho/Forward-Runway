@@ -105,7 +105,7 @@ export function ReportsView({
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {chart && <section className="panel p-4 sm:p-5" aria-labelledby="rep-title">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="rep-title" className="text-base font-bold text-ink">{title}</h2>
+          <h2 id="rep-title" className="text-[20px] font-bold tracking-tight text-ink">{title}</h2>
           {(pick || focus !== "all") && (
             <button type="button" className="text-xs font-medium text-brand" onClick={() => { setPick(null); setFocus("all"); }}>Clear filters</button>
           )}
@@ -165,7 +165,7 @@ export function ReportsView({
 
       {rows.length > 0 && <section className="panel p-4 sm:p-5" aria-labelledby="cats-title">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 id="cats-title" className="flex items-center text-base font-bold text-ink">Categories{usual && <Info label="Usually">&ldquo;Usually&rdquo; is your middle month of the last three, so one big month doesn&apos;t skew it. It&apos;s what you tend to spend, not your budget (your budget is what you plan to spend). Mid-month, each row compares with what you&apos;d usually have spent by this day: usual × days so far ÷ days in the month. One-off buys you marked aren&apos;t counted in &ldquo;usually&rdquo;. Noticed compares against the months before a change started, so its number can differ.</Info>}</h2>
+          <h2 id="cats-title" className="flex items-center text-[20px] font-bold tracking-tight text-ink">Categories{usual && <Info label="Usually">&ldquo;Usually&rdquo; is your middle month of the last three, so one big month doesn&apos;t skew it. It&apos;s what you tend to spend, not your budget (your budget is what you plan to spend). Mid-month, each row compares with what you&apos;d usually have spent by this day: usual × days so far ÷ days in the month. One-off buys you marked aren&apos;t counted in &ldquo;usually&rdquo;. Noticed compares against the months before a change started, so its number can differ.</Info>}</h2>
           <span className="text-xs text-muted">{picked ? `${periodName(picked)} vs avg` : frac < 0.2 ? "Early in the month: your averages" : frac < 1 ? (usual ? `So far vs usual by the ${ordinal(dayOfMonth)}` : "So far vs your usual pace") : "vs avg"}</span>
         </div>
         <ul className="mt-2 divide-y divide-line">

@@ -621,3 +621,19 @@ details[open] > .disclose::after { transform: rotate(225deg); margin-top: 0.15re
 
 /* The landing headline keeps the classic serif; everything else is the bold sans. */
 .font-display.font-classic { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.012em; }
+
+/* Touch feedback: things you can press give a little, and spring back. */
+.btn, .press, .dock a, .dock button {
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 120ms, color 120ms;
+}
+.btn:active { transform: scale(0.96); }
+.press:active, .dock a:active, .dock button:active { transform: scale(0.97); }
+/* Cards arrive softly, one after another. */
+@keyframes card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+main .panel, main .hero-dark, main .hero-soft, main .list-group { animation: card-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+main > * > *:nth-child(2) .panel, main > * > *:nth-child(2).panel { animation-delay: 60ms; }
+main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-delay: 120ms; }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .press, .dock a, .dock button { transition: none; }
+  main .panel, main .hero-dark, main .hero-soft, main .list-group { animation: none; }
+}

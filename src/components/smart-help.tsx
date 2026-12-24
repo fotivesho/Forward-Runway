@@ -122,7 +122,7 @@ export function SmartMonth({ initial = null }: { initial?: MonthStory | null }) 
         </div>
         {story ? (
           <>
-            <h2 id="month-story" className="mt-3 font-serif text-xl font-bold leading-snug text-ink">{story.headline}</h2>
+            <h2 id="month-story" className="mt-3 text-xl font-bold leading-snug text-ink">{story.headline}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{story.story}</p>
             {story.next && (
               <p className="mt-3 flex items-start gap-2 rounded-xl bg-surface/70 px-3 py-2 text-sm text-ink">
@@ -179,7 +179,7 @@ export function AskMoney({ starters = STARTERS }: { starters?: string[] } = {}) 
   return (
     <section id="ask" aria-labelledby="ask-title" className="panel scroll-mt-20 p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="ask-title" className="text-[15px] font-semibold text-ink">Ask about your money</h2>
+        <h2 id="ask-title" className="text-[20px] font-bold tracking-tight text-ink">Ask about your money</h2>
         <SmartTag />
       </div>
       {asked && (
@@ -385,7 +385,7 @@ export function OneOffReview({ smart, initial, confirmed, demo = false }: {
               <li key={g.key} className="flex flex-wrap items-center gap-3 py-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-brand/12 text-brand">{g.kind === "trip" ? <Plane size={17} aria-hidden /> : <Package size={17} aria-hidden />}</span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-ink">{g.label} <span className="font-serif tabular-nums text-muted">· {dollars(g.cents)}</span></p>
+                  <p className="font-semibold text-ink">{g.label} <span className="font-bold tabular-nums text-muted">· {dollars(g.cents)}</span></p>
                   <p className="text-xs text-muted">{span(g.from, g.to)}{g.count > 1 ? ` · ${g.count} charges` : ""}{g.why ? ` · ${g.why}` : ""}</p>
                 </div>
                 <div className="flex gap-2">

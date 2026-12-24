@@ -28,7 +28,7 @@ export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[];
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="week-shape">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="week-shape" className="flex items-center text-[15px] font-semibold text-ink">
+        <h2 id="week-shape" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
           Your week
           <Info label="Your week">A typical day for each weekday: the middle of your last 12 of that day (so one big day doesn&apos;t set it), counting everyday spending, not bills or plans. Green is needs (groceries, gas, transit…), gold is everything else. Card purchases count on the day you made them.</Info>
         </h2>

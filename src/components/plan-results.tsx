@@ -16,7 +16,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="results-title">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 id="results-title" className="text-base font-bold text-ink">
+        <h2 id="results-title" className="text-[20px] font-bold tracking-tight text-ink">
           How your plans went
         </h2>
         <span className={`text-sm font-semibold ${net > 0 ? "text-warn" : "text-brand"}`}>

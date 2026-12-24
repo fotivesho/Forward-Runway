@@ -12,11 +12,11 @@ export function Card({ title, action, children, className = "", id, as: Tag = "s
 }) {
   const headingId = id ? `${id}-title` : undefined;
   return (
-    <Tag className={`panel p-4 sm:p-5 ${className}`} id={id} aria-labelledby={title ? headingId : undefined}>
+    <Tag className={`panel p-5 ${className}`} id={id} aria-labelledby={title ? headingId : undefined}>
       {(title || action) && (
         <div className="mb-3 flex items-center justify-between gap-3">
           {title && (
-            <h2 id={headingId} className="text-[15px] font-semibold tracking-[-0.005em] text-ink">
+            <h2 id={headingId} className="text-[20px] font-bold tracking-tight text-ink">
               {title}
             </h2>
           )}

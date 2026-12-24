@@ -43,7 +43,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="flow-title">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="flow-title" className="text-base font-bold text-ink">In vs out</h2>
+        <h2 id="flow-title" className="text-[20px] font-bold tracking-tight text-ink">In vs out</h2>
         {d.periods && (
           // One quiet text switch, so the card keeps a single segmented control ("So far" / "With plans & budgets").
           <button type="button" className="press tap inline-flex min-h-9 items-center gap-1 rounded-full px-2 text-[13px] font-semibold text-muted hover:text-ink"

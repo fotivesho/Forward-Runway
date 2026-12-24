@@ -188,7 +188,7 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby={`bill-${card.accountId}`}>
       <div className="flex items-baseline justify-between gap-2">
-        <h2 id={`bill-${card.accountId}`} className="text-base font-bold text-ink">
+        <h2 id={`bill-${card.accountId}`} className="text-[20px] font-bold tracking-tight text-ink">
           {name} next bill
           <Info label="How this is projected">Your card collects purchases for about a month, then &ldquo;closes&rdquo; and sends a bill. This estimates that bill: what&apos;s on the card so far, plus your usual card spending (about {"$"}{Math.round(data.perDay / 100)} a day) and anything scheduled, until it closes {formatShort(next.closingDate)}. You pay it from checking on {formatShort(next.dueDate)}. That&apos;s when the money actually leaves your account. The dotted line is your last bill, so you can see if this one is running higher or lower.</Info>
         </h2>
@@ -370,7 +370,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
     <section className="panel p-4 lg:p-5" aria-labelledby="days-title">
       <div>
       <div className="flex items-center justify-between gap-2">
-      <h2 id="days-title" className="flex items-center text-base font-bold text-ink">
+      <h2 id="days-title" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
         Day by day
         <Info label="Day by day">
           Each day&apos;s limit, the same as on Today. Tap a day for how that weekday usually goes.

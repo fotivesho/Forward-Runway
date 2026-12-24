@@ -237,7 +237,7 @@ export function AccountsView({
         {/* The whole picture: what you have vs what you owe */}
         <section className="hero-soft overflow-hidden" aria-label="Net worth">
           <div className="p-4 sm:p-5">
-          <h2 className="text-base font-bold text-ink">Net worth</h2>
+          <h2 className="text-[20px] font-bold tracking-tight text-ink">Net worth</h2>
           <p className={`mt-2.5 font-display text-[44px] leading-none tabular ${assets - owed < 0 ? "text-danger" : "text-ink"}`}><CountUpMoney cents={assets - owed} whole sign={assets - owed < 0} /></p>
           <p className="mt-1 text-sm text-muted">
             Have <Money cents={assets} whole className="font-semibold text-ink" /> · Owe <Money cents={owed} whole className="font-semibold text-ink" />
@@ -288,7 +288,7 @@ export function AccountsView({
 
         <section aria-labelledby="goals-h">
           <div className="flex items-center justify-between gap-3">
-            <h2 id="goals-h" className="text-base font-bold text-ink">Goals</h2>
+            <h2 id="goals-h" className="text-[20px] font-bold tracking-tight text-ink">Goals</h2>
             <AddInModal quiet label="+ Goal" title="Add a goal" icon="🎯"><GoalForm accounts={accounts} /></AddInModal>
           </div>
           <p className="mb-2 text-xs text-muted"><Glyph name="🔒" size="xs" /> Protected goals are never suggested for spending</p>

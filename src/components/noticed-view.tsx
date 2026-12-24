@@ -45,7 +45,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
   if (!items.length) {
     return (
       <section aria-labelledby="noticed-title" className="space-y-3">
-        <h2 id="noticed-title" className="flex items-center gap-1.5 text-base font-bold text-ink"><Lightbulb size={16} className="text-brand" aria-hidden /> Noticed</h2>
+        <h2 id="noticed-title" className="flex items-center gap-1.5 text-[20px] font-bold tracking-tight text-ink"><Lightbulb size={16} className="text-brand" aria-hidden /> Noticed</h2>
         <div className="rounded-2xl border border-dashed border-line px-5 py-7 text-center">
           <Lightbulb size={26} className="mx-auto mb-3 text-brand" aria-hidden />
           <p className="text-base font-semibold text-ink">Insights show up here</p>
@@ -63,7 +63,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
   const rest = list ? items : others;
   return (
     <section aria-labelledby="noticed-title" className="space-y-3">
-      <h2 id="noticed-title" className="flex items-center gap-1.5 text-base font-bold text-ink">
+      <h2 id="noticed-title" className="flex items-center gap-1.5 text-[20px] font-bold tracking-tight text-ink">
         <Lightbulb size={16} className="text-brand" aria-hidden /> Noticed
         <Info label="Noticed">What stands out in your money right now, ranked by the dollars at stake. Tap one for the months and charges behind it and what you can do. Tell us if it was useful: the kinds you find useful come first next time.</Info>
       </h2>
@@ -73,7 +73,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
           <div className="flex items-start gap-3">
             <Glyph name={lead!.icon} size="md" />
             <div className="min-w-0 flex-1">
-              <p className="font-serif text-xl font-bold leading-snug text-ink">{lead!.title}</p>
+              <p className="text-xl font-bold tracking-tight leading-snug text-ink">{lead!.title}</p>
               <p className={`mt-1 whitespace-nowrap font-display text-4xl leading-none tabular ${STAT[lead!.tone]}`}>{lead!.stat.replace(/^~/, "")}</p>
             </div>
           </div>
@@ -149,7 +149,7 @@ export function DigestView({ items, base, story, smart = false, checkIn }: { ite
   return (
     <section aria-labelledby="digest-title" aria-roledescription="carousel">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 id="digest-title" className="flex items-baseline gap-2 text-base font-bold text-ink">
+        <h2 id="digest-title" className="flex items-baseline gap-2 text-[20px] font-bold tracking-tight text-ink">
           This week
         </h2>
         <span className="hidden items-center gap-1 sm:flex">

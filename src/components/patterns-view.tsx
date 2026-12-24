@@ -76,7 +76,7 @@ export function PatternsView({
         <section className="panel overflow-hidden" aria-labelledby="pace-title">
           <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 id="pace-title" className="text-base font-bold text-ink">
+              <h2 id="pace-title" className="text-[20px] font-bold tracking-tight text-ink">
                 Usual spend to {formatShort(periodEnd)}
                 <Info label="How this is predicted">
                   This is our best guess at the everyday spending you'll do before your next payday: groceries, coffee, takeout, rides. We learn it from your last {learnedDays} days: how much you usually spend a day, which weekdays cost more, and whether you spend more right after payday. Bills and calendar plans aren&apos;t included here, because the app already counts them separately.
@@ -103,7 +103,7 @@ export function PatternsView({
       {/* What you've been doing */}
       {insights.length > 0 && (
         <section aria-labelledby="ins-title">
-          <h2 id="ins-title" className="mb-2 text-base font-bold text-ink">Noticed</h2>
+          <h2 id="ins-title" className="mb-2 text-[20px] font-bold tracking-tight text-ink">Noticed</h2>
           <InsightTiles items={insights.slice(0, onlyNoticed ? 3 : 6)} />
         </section>
       )}
@@ -113,7 +113,7 @@ export function PatternsView({
       {/* The next 30 days */}
       {!hideAhead && !onlyNoticed && <section className="panel p-4" aria-labelledby="ahead-title">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 id="ahead-title" className="text-base font-bold text-ink">
+          <h2 id="ahead-title" className="text-[20px] font-bold tracking-tight text-ink">
             Next 30 days <Info label="Next 30 days">Everything you&apos;re likely to spend in the next month, in two kinds. <strong className="font-semibold">Scheduled:</strong> bills and plans on your calendar, things we know about. <strong className="font-semibold">Predicted:</strong> everyday spending nobody puts on a calendar (groceries, gas, coffee), estimated from your habits, plus big costs that tend to come around now. Your budget is built from both.</Info>
           </h2>
           <Money cents={ahead.totalCents} whole className="text-lg font-extrabold text-ink" />

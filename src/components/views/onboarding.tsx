@@ -11,7 +11,7 @@ function Step({ n, title, done, optional, children, why, again = "Add another" }
   return (
     <section aria-labelledby={`step-${n}`} className={`panel p-4 sm:p-5 ${done ? "border-brand/40" : ""}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id={`step-${n}`} className="text-lg font-bold text-ink">
+        <h2 id={`step-${n}`} className="text-[20px] font-bold tracking-tight text-ink">
           <span className="mr-2 text-faint">{n}.</span>{title}
           <Info label={title}>{why}</Info>
         </h2>

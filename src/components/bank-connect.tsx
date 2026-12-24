@@ -179,7 +179,7 @@ export function BankConnections({
     <section className="panel p-4 sm:p-5" aria-labelledby="bank-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 id="bank-title" className="text-base font-bold text-ink">
+          <h2 id="bank-title" className="text-[20px] font-bold tracking-tight text-ink">
             Banks <Info label="Bank connections">Connect once and your balances, card statements and purchases update on their own. You sign in through Plaid, a service banks use for this. Your bank password never reaches this app, and the connection is read-only: nothing here can move your money.</Info>
           </h2>
           <p className="mt-0.5 text-xs text-muted">🔒 Read-only through Plaid. Your bank password never reaches us, and we can&apos;t move money.</p>

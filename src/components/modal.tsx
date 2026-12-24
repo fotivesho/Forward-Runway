@@ -158,7 +158,7 @@ export function Modal({
               {iconNode ?? null}
               {!iconNode && icon && typeof icon === "string" ? <Glyph name={icon} size="lg" /> : !iconNode && icon && <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-xl shadow-sm">{icon}</span>}
               <div className="min-w-0 flex-1">
-                <h2 id={titleId} className="text-lg font-bold leading-tight text-ink">{title}</h2>
+                <h2 id={titleId} className="text-[20px] font-bold tracking-tight leading-tight text-ink">{title}</h2>
                 {subtitle && <div className="mt-0.5 text-sm text-muted">{subtitle}</div>}
               </div>
               {action}

@@ -104,7 +104,7 @@ export function BudgetView({
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {compact ? (
         <div className="flex items-center justify-between gap-2">
-          <h2 className="flex items-center text-base font-bold text-ink">
+          <h2 className="flex items-center text-[20px] font-bold tracking-tight text-ink">
             Everyday
             <Info label="Everyday">
               Everything that isn&apos;t a bill or a savings or debt payment: groceries, dining, shopping, fun. Each category&apos;s budget is built for this month from your habits (plans on your calendar included); a budget you set yourself always wins. The tick on each bar is where you&apos;d be spending evenly. Tap a category to see its history, set its budget, or put it in a group of your own.
@@ -128,7 +128,7 @@ export function BudgetView({
       {/* Where the month's income goes. */}
       {!compact && <section className="panel p-4 sm:p-5" aria-labelledby="split-title">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 id="split-title" className="text-base font-bold text-ink">
+          <h2 id="split-title" className="text-[20px] font-bold tracking-tight text-ink">
             {monthName}'s plan
             <Info label="How smart budgets work">
               Your budget is built for this specific month, not copied from last month. Bills and calendar plans are counted as they&apos;re scheduled. Everyday spending is predicted from your habits, including how many weekends and paydays this month has. Costs that come every few months get a small monthly set-aside. If it all doesn&apos;t fit your income, needs (rent, groceries) keep their amount and wants (eating out, shopping) shrink. A budget you set yourself always wins. The small tick on each bar shows where you&apos;d be if you spent evenly through the month.

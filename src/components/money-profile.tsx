@@ -184,7 +184,7 @@ export function Every100({ parts }: { parts: NonNullable<MoneyProfile["every100"
   const shown = parts.filter((p) => p.share > 0);
   return (
     <section aria-labelledby="e100-title" className="panel p-4 sm:p-5">
-      <h2 id="e100-title" className="text-[15px] font-semibold text-ink">Every $100 you&rsquo;re paid</h2>
+      <h2 id="e100-title" className="text-[20px] font-bold tracking-tight text-ink">Every $100 you&rsquo;re paid</h2>
       <p className="text-[13px] text-muted">This month, where each dollar is headed</p>
       <div className="mt-3 grid grid-cols-[minmax(0,180px)_minmax(0,1fr)] items-center gap-4 sm:gap-6">
         <div role="img" aria-label={shown.map((p) => `${E100[p.key].label} $${p.share}`).join(", ")} className="grid aspect-square grid-cols-10 gap-[3px]">
@@ -213,7 +213,7 @@ export function RunwayCard({ runway }: { runway: NonNullable<MoneyProfile["runwa
     <section aria-labelledby="runway-title" className="panel p-4 sm:p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 id="runway-title" className="text-[15px] font-semibold text-ink">Emergency runway</h2>
+          <h2 id="runway-title" className="text-[20px] font-bold tracking-tight text-ink">Emergency runway</h2>
           <p className="mt-0.5 font-display text-[28px] leading-none text-ink">{runway.months} <span className="text-[22px]">months</span></p>
         </div>
         <ShieldCheck size={22} className="mt-1 text-brand" aria-hidden />

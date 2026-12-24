@@ -294,7 +294,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
       <section className="panel overflow-hidden" aria-labelledby="wi-q">
         <div className="p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 id="wi-q" className="text-base font-bold text-ink">What if I spend</h2>
+            <h2 id="wi-q" className="text-[20px] font-bold tracking-tight text-ink">What if I spend</h2>
           </div>
           <label className="mt-1 flex items-baseline gap-1">
             <span className="text-3xl font-bold text-muted">$</span>

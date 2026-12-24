@@ -50,7 +50,7 @@ export function QuestionCard({ question, accounts, today }: { question: Question
   return (
     <section aria-labelledby="question-title" className="rounded-3xl bg-warn/10 p-4 sm:p-5">
       <p className="text-xs font-semibold uppercase tracking-wide text-warn">One question</p>
-      <h2 id="question-title" className="mt-1 text-lg font-bold text-ink">
+      <h2 id="question-title" className="mt-1 text-[20px] font-bold tracking-tight text-ink">
         {question.text}
         <Info label="Why we ask">{question.why} Until you answer, we fill the gap with a careful guess, and the forecast shows as incomplete.</Info>
       </h2>

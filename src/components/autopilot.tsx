@@ -108,7 +108,7 @@ export function GroupRow({ href, name, color, sub, cents, share }: { href: strin
 export function ListHead({ title, searchHref }: { title: string; searchHref?: string }) {
   return (
     <div className="flex items-center justify-between">
-      <h2 className="text-[17px] font-bold text-ink">{title}</h2>
+      <h2 className="text-[20px] font-bold tracking-tight text-ink">{title}</h2>
       {searchHref && (
         <Link href={searchHref} aria-label="Search" className="press flex size-9 items-center justify-center rounded-full border border-line bg-surface text-muted">
           <Search size={16} aria-hidden />

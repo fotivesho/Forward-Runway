@@ -34,7 +34,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="fixed-title">
       <div className="flex flex-col gap-2">
-        <h2 id="fixed-title" className="flex items-center text-base font-bold text-ink">
+        <h2 id="fixed-title" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
           Bills &amp; savings, by share
           <Info label="Fixed costs">
             Everything that repeats (rent, loans, utilities, subscriptions, savings moves) as a monthly amount, whichever account pays it. Paychecks that come twice a month are added up to a month. Card statements aren&apos;t counted: they pay for things already here (bills on the card) or everyday purchases. What&apos;s left is what you have for everyday life. <b>Share of income</b> shows how much of a typical month&apos;s income each one takes, and what&apos;s left for everyday life. <b>Over time</b> shows what fixed costs actually came to each month, with the next ones ahead dashed. Tap a month to see what made it up.

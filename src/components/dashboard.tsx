@@ -230,7 +230,7 @@ function FoundRepeats({ items }: { items: ReturnType<typeof buildDashboard>["fou
   if (msg) return <p className="panel p-4 text-sm text-brand" aria-live="polite">{msg}</p>;
   return (
     <section className="panel p-4" aria-labelledby="found-repeats">
-      <h2 id="found-repeats" className="flex items-center text-base font-bold text-ink">
+      <h2 id="found-repeats" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
         We found what repeats
         <Info label="What repeats">From your bank history: paychecks, rent, bills and subscriptions that come on a rhythm. Add them and they&apos;re counted ahead of time, so your daily limit already makes room for them. Untick anything that isn&apos;t really repeating.</Info>
       </h2>
@@ -275,7 +275,7 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
     });
   return (
     <section className="panel p-4" aria-labelledby="checkin-title">
-      <h2 id="checkin-title" className="flex items-center text-base font-bold text-ink">
+      <h2 id="checkin-title" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
         Did we match these right?
         <Info label="Did we match these right?">After a plan, we match it to the charge that was probably it (Plan shows it as matched). Confirming teaches the app what plans like this really cost you, so the next estimate is closer.</Info>
       </h2>
@@ -342,7 +342,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="caps-title" className="text-base font-bold text-ink">The days ahead<Info label="The days ahead">Each light is a day: the taller it is, the more room that day has. A solid light is known; an outlined one is an estimate until its pay period starts. A dot above means a plan sits on that day, with its money set aside on top. {toPay.length > 1 && <>Until payday these add up to <Money cents={limitsSum} whole /> of your <Money cents={spare} whole /> spare cash{plansSum > 0 ? <>, with <Money cents={plansSum} whole /> for plans on top</> : null}. </>}A reasonable most to spend each day until payday, not counting plans (a blue dot means that day also has money set aside for a plan). It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
+        <h2 id="caps-title" className="text-[20px] font-bold tracking-tight text-ink">The days ahead<Info label="The days ahead">Each light is a day: the taller it is, the more room that day has. A solid light is known; an outlined one is an estimate until its pay period starts. A dot above means a plan sits on that day, with its money set aside on top. {toPay.length > 1 && <>Until payday these add up to <Money cents={limitsSum} whole /> of your <Money cents={spare} whole /> spare cash{plansSum > 0 ? <>, with <Money cents={plansSum} whole /> for plans on top</> : null}. </>}A reasonable most to spend each day until payday, not counting plans (a blue dot means that day also has money set aside for a plan). It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
         {days.length > 7 && (
           <div role="group" aria-label="How far ahead" className="flex rounded-full bg-surface-2 p-0.5">
             {([7, 30, 90] as const).map((n) => (
@@ -688,7 +688,7 @@ function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; tod
   return (
     <section className="panel p-5" aria-labelledby="week-title">
       <div className="flex items-baseline justify-between">
-        <h2 id="week-title" className="text-[15px] font-semibold text-ink">Your week</h2>
+        <h2 id="week-title" className="text-[20px] font-bold tracking-tight text-ink">Your week</h2>
         <span className="text-xs text-faint">{formatShort(w.from)} – {formatShort(today)}</span>
       </div>
       <p className="mt-2 text-center text-xs text-muted">Days under your limit</p>
