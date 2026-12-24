@@ -21,7 +21,7 @@ struct NoticedTests {
         let cases = try Fixtures.load([Case].self, "noticed")
         #expect(cases.count == 17)
         let kinds = Set(cases.flatMap { $0.expected.map(\.kind) })
-        #expect(kinds.count == 21, "\(kinds.sorted())")
+        #expect(kinds.count == 22, "\(kinds.sorted())")
         for c in cases {
             let got = Noticed.of(c.input, today: c.input.today, limit: c.limit, snoozed: c.snoozed, ratings: c.rating)
             #expect(got.map(\.id) == c.expected.map(\.id), "\(c.name)")

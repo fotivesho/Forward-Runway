@@ -456,20 +456,67 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
             let yearly = list.count == 1 && age >= 300 && age <= 365 && JS.test(yearlyWords, "\(last.description) \(last.category ?? "")")
             let quarterly = list.count >= 3 && age <= 100 && Double(amounts.max()!) <= Double(amounts.min()!) * 1.2
                 && zip(list, list.dropFirst()).allSatisfy { let g = $0.date.days(until: $1.date); return g >= 80 && g <= 100 }
-            if !yearly && !quarterly { continue }
-            let next = yearly ? last.date.adding(months: 12) : last.date.adding(days: 91)
+            let span = list[0].date.days(until: last.date)
+            let half = list.count == 2 && age <= 195 && Double(amounts.max()!) <= Double(amounts.min()!) * 1.2 && span >= 170 && span <= 195
+            if !yearly && !quarterly && !half { continue }
+            let next = yearly ? last.date.adding(months: 12) : half ? last.date.adding(months: 6) : last.date.adding(days: 91)
             let when = next < today ? today : next
             let amt = Double(last.amountCents)
             out.append(Noticed(id: "far-\(name)-\(when.iso)", kind: "renewal", icon: last.category ?? "Subscriptions", tone: "info",
-                title: yearly ? "\(last.description) may renew soon" : "\(last.description) comes every 3 months",
+                title: yearly ? "\(last.description) may renew soon" : half ? "\(last.description) comes twice a year" : "\(last.description) comes every 3 months",
                 stat: usd(amt),
                 detail: yearly
                     ? "You paid \(usd(amt)) about a year ago (\(last.date.short)) and nothing since. If it's yearly, it comes again around \(when.short)."
-                    : "\(list.count) charges about 3 months apart, around \(usd(amt)) each. The next is likely around \(when.short).",
+                    : "\(list.count) charges about \(half ? 6 : 3) months apart, around \(usd(amt)) each. The next is likely around \(when.short).",
                 impactCents: Double(r(amt / 3)), txnIds: list.map(\.id), actions: [],
                 quick: [Quick(kind: "plan", label: "Plan for it · \(when.short)",
                               plan: Plan(title: "\(last.description) (expected)", date: when, cents: r(amt / 100) * 100, category: last.category), primary: true),
                         Quick(kind: "snooze", label: "Not repeating", days: 3650)]))
+        }
+
+        // Yearly memory you can see: a category that ran well above its usual month this time last year
+        // (December gifts). Said as a card, with a plan to tap, instead of quietly raising the forecast.
+        let target = today.dayOfMonth <= 20 ? today.startOfMonth : today.startOfMonth.adding(months: 1).startOfMonth
+        let lastYear = target.adding(months: -12).startOfMonth
+        let since = (0..<10).map { lastYear.adding(months: $0 + 1).startOfMonth }.filter { $0.endOfMonth < today }
+        if since.count >= 8 {
+            let ms = [lastYear] + since
+            var keys: [String] = []
+            var totals: [String: [Double]] = [:]
+            for t in input.transactions {
+                let c = cat(t)
+                if t.status != .posted || t.direction != .outflow || !(t.oneOff ?? "").isEmpty || Patterns.notSpendingTxn(t)
+                    || (t.category ?? "").trimmingCharacters(in: .whitespaces).isEmpty || fixed.contains(c) { continue }
+                guard let k = ms.firstIndex(where: { t.date >= $0 && t.date <= $0.endOfMonth }) else { continue }
+                if totals[c] == nil { keys.append(c); totals[c] = [Double](repeating: 0, count: ms.count) }
+                totals[c]![k] += Double(t.amountCents)
+            }
+            let name = monthNames[target.month - 1]
+            var found: [(c: String, was: Double, usual: Double)] = []
+            for c in keys {
+                let arr = totals[c]!
+                let usual = JS.median(Array(arr.dropFirst()))
+                let floor = max(usual * 1.75, usual + 10_000)
+                // (Not a category a renewal card above already speaks for.)
+                let told = out.contains { $0.kind == "renewal" && $0.icon == c }
+                if arr[0] >= floor && !told { found.append((c: c, was: arr[0], usual: usual)) }
+            }
+            let high = found.stableSorted { a, b in (a.was - a.usual) > (b.was - b.usual) }.prefix(2)
+            for x in high {
+                let usualText: String = x.usual < 1_000 ? "almost nothing" : "about \(usd(x.usual))"
+                let extraText: String = usd(Double(r((x.was - x.usual) / 1_000) * 1_000))
+                let extra = r((x.was - x.usual) / 1_000) * 1_000
+                let tenth = target.adding(days: 9)
+                let when = tenth < today ? today : tenth
+                out.append(Noticed(id: "season-\(x.c)-\(target.iso)", kind: "season", icon: x.c, tone: "info",
+                    title: "Last \(name) ran high on \(x.c)",
+                    stat: usd(x.was),
+                    detail: "You spent \(usd(x.was)) on \(x.c) last \(name), against \(usualText) in a usual month. If it's coming again, planning \(extraText) for it keeps the month on track.",
+                    impactCents: Double(r((x.was - x.usual) / 3)), actions: [],
+                    quick: [Quick(kind: "plan", label: "Plan \(extraText) for it",
+                                  plan: Plan(title: "\(x.c) (\(name))", date: when, cents: extra, category: x.c), primary: true),
+                            Quick(kind: "snooze", label: "Not this year", days: 330)]))
+            }
         }
 
         // Snoozed ones stay away until their time is up; kinds you've said aren't useful rank lower.
@@ -618,7 +665,7 @@ extension Noticed {
         "hot": "Last few months", "creep": "Last few months", "pace": "This month", "often": "This month", "basket": "This month",
         "mix": "This month", "small": "This month", "regular": "New pattern", "win": "Last month", "unusual": "This month",
         "spike": "This month", "double": "Check this", "net": "In vs out", "price": "Price change", "payday": "Around payday",
-        "lumpy": "Coming up", "renewal": "Coming up", "subs": "Subscriptions", "weekday": "Your week", "pay": "Your pay", "newcharge": "New charge",
+        "lumpy": "Coming up", "renewal": "Coming up", "season": "This time last year", "subs": "Subscriptions", "weekday": "Your week", "pay": "Your pay", "newcharge": "New charge",
     ]
 
     /// The card's eyebrow: its time frame, and the category when there is one ("This month · Dining").

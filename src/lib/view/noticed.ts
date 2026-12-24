@@ -18,7 +18,7 @@ import { moneyChanges } from "./changes";
 export interface Noticed {
   id: string;
   /** What kind of thing it is (for learning which kinds you find useful). */
-  kind: "hot" | "creep" | "pace" | "often" | "basket" | "mix" | "small" | "regular" | "win" | "unusual" | "spike" | "double" | "net" | "price" | "payday" | "lumpy" | "subs" | "weekday" | "renewal" | "pay" | "newcharge";
+  kind: "hot" | "creep" | "pace" | "often" | "basket" | "mix" | "small" | "regular" | "win" | "unusual" | "spike" | "double" | "net" | "price" | "payday" | "lumpy" | "subs" | "weekday" | "renewal" | "season" | "pay" | "newcharge";
   icon: string;
   tone: "good" | "warn" | "info";
   /** A few words. */
@@ -465,22 +465,63 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     const amounts = list.map((t) => t.amountCents);
     const yearly = list.length === 1 && age >= 300 && age <= 365 && YEARLY.test(`${last.description} ${last.category ?? ""}`);
     const quarterly = list.length >= 3 && age <= 100 && Math.max(...amounts) <= Math.min(...amounts) * 1.2 && list.slice(1).every((t, i) => { const g = diffDays(list[i]!.date, t.date); return g >= 80 && g <= 100; });
-    if (!yearly && !quarterly) continue;
-    const next = yearly ? addMonths(last.date, 12) : addDays(last.date, 91);
+    const half = list.length === 2 && age <= 195 && Math.max(...amounts) <= Math.min(...amounts) * 1.2 && diffDays(list[0]!.date, last.date) >= 170 && diffDays(list[0]!.date, last.date) <= 195;
+    if (!yearly && !quarterly && !half) continue;
+    const next = yearly ? addMonths(last.date, 12) : half ? addMonths(last.date, 6) : addDays(last.date, 91);
     const when = next < today ? today : next;
     out.push({
       id: `far-${name}-${when}`, kind: "renewal", icon: last.category ?? "Subscriptions", tone: "info",
-      title: yearly ? `${last.description} may renew soon` : `${last.description} comes every 3 months`,
+      title: yearly ? `${last.description} may renew soon` : half ? `${last.description} comes twice a year` : `${last.description} comes every 3 months`,
       stat: usd(last.amountCents),
       detail: yearly
         ? `You paid ${usd(last.amountCents)} about a year ago (${formatShort(last.date)}) and nothing since. If it's yearly, it comes again around ${formatShort(when)}.`
-        : `${list.length} charges about 3 months apart, around ${usd(last.amountCents)} each. The next is likely around ${formatShort(when)}.`,
+        : `${list.length} charges about ${half ? 6 : 3} months apart, around ${usd(last.amountCents)} each. The next is likely around ${formatShort(when)}.`,
       impactCents: Math.round(last.amountCents / 3), txnIds: list.map((t) => t.id), actions: [],
       quick: [
         { kind: "plan", label: `Plan for it · ${formatShort(when)}`, plan: { title: `${last.description} (expected)`, date: when, cents: Math.round(last.amountCents / 100) * 100, category: last.category ?? null }, primary: true },
         { kind: "snooze", label: "Not repeating", days: 3650 },
       ],
     });
+  }
+
+  // Yearly memory you can see: a category that ran well above its usual month this time last year
+  // (December gifts). Said as a card, with a plan to tap, instead of quietly raising the forecast.
+  const target = parts(today).d <= 20 ? startOfMonth(today) : startOfMonth(addMonths(startOfMonth(today), 1));
+  const lastYear = startOfMonth(addMonths(target, -12));
+  const since = Array.from({ length: 10 }, (_, k) => startOfMonth(addMonths(lastYear, k + 1))).filter((mm) => endOfMonth(mm) < today);
+  if (since.length >= 8) {
+    const ms = [lastYear, ...since];
+    const totals = new Map<string, number[]>();
+    for (const t of s.transactions) {
+      if (t.status !== "posted" || t.direction !== "out" || t.oneOff || notSpendingTxn(t) || !t.category?.trim() || fixed.has(cat(t))) continue;
+      const k = ms.findIndex((mm) => t.date >= mm && t.date <= endOfMonth(mm));
+      if (k < 0) continue;
+      const arr = totals.get(cat(t)) ?? new Array<number>(ms.length).fill(0);
+      arr[k]! += t.amountCents;
+      totals.set(cat(t), arr);
+    }
+    const name = MONTH[parts(target).m - 1]!;
+    const high = [...totals.entries()]
+      .map(([c, arr]) => ({ c, was: arr[0]!, usual: median(arr.slice(1)) }))
+      // (Not a category a renewal card above already speaks for.)
+      .filter((x) => x.was >= Math.max(x.usual * 1.75, x.usual + 10_000) && !out.some((n) => n.kind === "renewal" && n.icon === x.c))
+      .sort((a, b) => b.was - b.usual - (a.was - a.usual))
+      .slice(0, 2);
+    for (const x of high) {
+      const extra = Math.round((x.was - x.usual) / 1_000) * 1_000;
+      const when = addDays(target, 9) < today ? today : addDays(target, 9);
+      out.push({
+        id: `season-${x.c}-${target}`, kind: "season", icon: x.c, tone: "info",
+        title: `Last ${name} ran high on ${x.c}`,
+        stat: usd(x.was),
+        detail: `You spent ${usd(x.was)} on ${x.c} last ${name}, against ${x.usual < 1_000 ? "almost nothing" : `about ${usd(x.usual)}`} in a usual month. If it's coming again, planning ${usd(extra)} for it keeps the month on track.`,
+        impactCents: Math.round((x.was - x.usual) / 3), actions: [],
+        quick: [
+          { kind: "plan", label: `Plan ${usd(extra)} for it`, plan: { title: `${x.c} (${name})`, date: when, cents: extra, category: x.c }, primary: true },
+          { kind: "snooze", label: "Not this year", days: 330 },
+        ],
+      });
+    }
   }
 
   // Snoozed ones stay away until their time is up; kinds you've said aren't useful rank lower.
@@ -521,7 +562,7 @@ const FRAME: Record<Noticed["kind"], string> = {
   hot: "Last few months", creep: "Last few months", pace: "This month", often: "This month", basket: "This month",
   mix: "This month", small: "This month", regular: "New pattern", win: "Last month", unusual: "This month",
   spike: "This month", double: "Check this", net: "In vs out", price: "Price change", payday: "Around payday",
-  lumpy: "Coming up", renewal: "Coming up", subs: "Subscriptions", weekday: "Your week", pay: "Your pay", newcharge: "New charge",
+  lumpy: "Coming up", renewal: "Coming up", season: "This time last year", subs: "Subscriptions", weekday: "Your week", pay: "Your pay", newcharge: "New charge",
 };
 
 /** The card's eyebrow: its time frame, and the category when there is one ("This month · Dining"). */

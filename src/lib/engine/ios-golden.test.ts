@@ -1437,6 +1437,11 @@ describe("iOS golden fixtures", () => {
         // Not bills: a dinner at a place with "membership" in its name; three hotel stays 90 days apart; a refunded renewal.
         { id: "far-grill", date: addDays(input.today, -320), amountCents: 14_000, description: "Membership Grill", category: "Dining" },
         ...[220, 130, 40].map((n, i) => ({ id: `far-h${i}`, date: addDays(input.today, -n), amountCents: 24_000, description: "Harbor Hotel", category: "Travel" })),
+        // Twice a year (two, about six months apart), and a heavy December for gifts last year.
+        { id: "far-s1", date: addDays(input.today, -200), amountCents: 42_000, description: "Northside Auto Cover", category: "Car" },
+        { id: "far-s2", date: addDays(input.today, -18), amountCents: 43_500, description: "Northside Auto Cover", category: "Car" },
+        { id: "far-gift1", date: addDays(input.today, -353), amountCents: 26_000, description: "Toy Lantern", category: "Presents" },
+        { id: "far-gift2", date: addDays(input.today, -348), amountCents: 19_500, description: "Paper & Bow", category: "Presents" },
         { id: "far-back", date: addDays(input.today, -335), amountCents: 12_000, description: "Mapbook annual", category: "Software" },
       ].map((t) => ({ ...t, direction: "out" as const, status: "posted" as const, accountId: input.accounts[0]!.id }));
       const back = { id: "far-back-in", date: addDays(input.today, -330), amountCents: 12_000, description: "Mapbook annual", category: "Software", direction: "in" as const, status: "posted" as const, accountId: input.accounts[0]!.id };

@@ -59918,6 +59918,46 @@
      "accountId": "00000000-0000-4000-8000-000000000001"
     },
     {
+     "id": "far-s1",
+     "date": "2026-05-17",
+     "amountCents": 42000,
+     "description": "Northside Auto Cover",
+     "category": "Car",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-s2",
+     "date": "2026-11-15",
+     "amountCents": 43500,
+     "description": "Northside Auto Cover",
+     "category": "Car",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-gift1",
+     "date": "2025-12-15",
+     "amountCents": 26000,
+     "description": "Toy Lantern",
+     "category": "Presents",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-gift2",
+     "date": "2025-12-20",
+     "amountCents": 19500,
+     "description": "Paper & Bow",
+     "category": "Presents",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
      "id": "far-back",
      "date": "2026-01-02",
      "amountCents": 12000,
@@ -60223,22 +60263,84 @@
     "kind": "lumpy",
     "icon": "Car",
     "tone": "warn",
-    "title": "Car every ~3 mo",
-    "stat": "~$285",
-    "detail": "This cost shows up about every 89 days and is usually around $285. The next one is likely around Dec 29. Setting aside $97 a month means it's already covered when it comes.",
-    "impactCents": 7125,
+    "title": "Car every ~2 mo",
+    "stat": "~$365",
+    "detail": "This cost shows up about every 61 days and is usually around $365. The next one is likely around Jan 15. Setting aside $182 a month means it's already covered when it comes.",
+    "impactCents": 9125,
     "actions": [],
     "quick": [
      {
       "kind": "plan",
-      "label": "Plan for it · Dec 29",
+      "label": "Plan for it · Jan 15",
       "plan": {
        "title": "Car (expected)",
-       "date": "2026-12-29",
-       "cents": 28500,
+       "date": "2027-01-15",
+       "cents": 36500,
        "category": "Car"
       },
       "primary": true
+     }
+    ]
+   },
+   {
+    "id": "season-Presents-2026-12-01",
+    "kind": "season",
+    "icon": "Presents",
+    "tone": "info",
+    "title": "Last December ran high on Presents",
+    "stat": "$455",
+    "detail": "You spent $455 on Presents last December, against almost nothing in a usual month. If it's coming again, planning $460 for it keeps the month on track.",
+    "impactCents": 15167,
+    "actions": [],
+    "quick": [
+     {
+      "kind": "plan",
+      "label": "Plan $460 for it",
+      "plan": {
+       "title": "Presents (December)",
+       "date": "2026-12-10",
+       "cents": 46000,
+       "category": "Presents"
+      },
+      "primary": true
+     },
+     {
+      "kind": "snooze",
+      "label": "Not this year",
+      "days": 330
+     }
+    ]
+   },
+   {
+    "id": "far-northside auto cover-2027-05-15",
+    "kind": "renewal",
+    "icon": "Car",
+    "tone": "info",
+    "title": "Northside Auto Cover comes twice a year",
+    "stat": "$435",
+    "detail": "2 charges about 6 months apart, around $435 each. The next is likely around May 15.",
+    "impactCents": 14500,
+    "txnIds": [
+     "far-s1",
+     "far-s2"
+    ],
+    "actions": [],
+    "quick": [
+     {
+      "kind": "plan",
+      "label": "Plan for it · May 15",
+      "plan": {
+       "title": "Northside Auto Cover (expected)",
+       "date": "2027-05-15",
+       "cents": 43500,
+       "category": "Car"
+      },
+      "primary": true
+     },
+     {
+      "kind": "snooze",
+      "label": "Not repeating",
+      "days": 3650
      }
     ]
    },
@@ -60377,6 +60479,8 @@
    "Coming up",
    "Last month · Groceries",
    "Coming up",
+   "This time last year",
+   "Coming up",
    "Coming up",
    "Coming up",
    "Around payday",
@@ -60390,7 +60494,7 @@
    "far-harbor insurance annual-2026-12-28",
    "win-Groceries-2026-11-01",
    "lumpy-Car",
-   "lumpy-Travel"
+   "season-Presents-2026-12-01"
   ]
  },
  {
