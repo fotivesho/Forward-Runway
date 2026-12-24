@@ -30,7 +30,7 @@ import { CategoryEditButton } from "./category-editor";
 import { MerchantDrill } from "./transaction-list";
 
 const COLOR: Record<CategoryGroup, string> = { needs: "bg-info", wants: "bg-brand", savings: "bg-warn" };
-const seg = (active: boolean) => `min-h-9 tap flex-1 rounded-md px-2 text-xs font-medium sm:text-sm ${active ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`;
+const seg = (active: boolean) => `seg-opt flex-1 ${active ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`;
 /** "$557", "$3.5k": short enough to sit above a bar. */
 const short = (c: number) => (c >= 100_000 ? `$${(c / 100_000).toFixed(1).replace(/\.0$/, "")}k` : `$${Math.round(c / 100)}`);
 
@@ -111,16 +111,16 @@ export function ReportsView({
           )}
         </div>
         <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="flex rounded-lg border border-line p-0.5" role="group" aria-label="Group by">
+          <div className="flex rounded-full bg-surface-2 p-[3px]" role="group" aria-label="Group by">
             <button type="button" className={seg(by === "month")} aria-pressed={by === "month"} onClick={() => { setBy("month"); setPick(null); }}>Monthly</button>
             <button type="button" className={seg(by === "period")} aria-pressed={by === "period"} onClick={() => { setBy("period"); setPick(null); }} disabled={byPeriod.length === 0}>Pay period</button>
           </div>
-          <div className="flex rounded-lg border border-line p-0.5" role="group" aria-label="How many">
+          <div className="flex rounded-full bg-surface-2 p-[3px]" role="group" aria-label="How many">
             <button type="button" className={seg(range === 6)} aria-pressed={range === 6} onClick={() => { setRange(6); setPick(null); }}>Last 6</button>
             <button type="button" className={seg(range === 12)} aria-pressed={range === 12} onClick={() => { setRange(12); setPick(null); }}>Last 12</button>
           </div>
         </div>
-        <div className="mt-2 flex rounded-lg border border-line p-0.5" role="group" aria-label="Group">
+        <div className="mt-2 flex rounded-full bg-surface-2 p-[3px]" role="group" aria-label="Group">
           <button type="button" className={seg(focus === "all")} aria-pressed={focus === "all"} onClick={() => { setFocus("all"); setCat(null); }}>All</button>
           {GROUPS.map((g) => (
             <button key={g.id} type="button" className={seg(focus === g.id)} aria-pressed={focus === g.id} onClick={() => { setFocus(g.id); setCat(null); }}>{g.label}</button>

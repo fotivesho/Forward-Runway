@@ -85,7 +85,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
               { g: "plan", t: "Your calendars", b: "Google, iCloud or Outlook, shared ones too. Every plan gets a price and a verdict." },
               { g: "💸", t: "Every morning", b: "What's safe today, what's coming, and what your habits say you'll spend. Ask anything, anytime." },
             ].map((x) => (
-              <li key={x.t} className="border-t-2 border-brand/60 pt-5">
+              <li key={x.t} className="border-t border-line pt-5">
                 <Glyph name={x.g} size="md" />
                 <span className="mt-4 block text-lg font-semibold text-ink">{x.t}</span>
                 <span className="mt-1.5 block text-[15px] leading-relaxed text-muted">{x.b}</span>

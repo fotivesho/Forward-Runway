@@ -74,7 +74,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
             })()}
           </div>
           {showToggle && (
-            <div role="group" aria-label="Which numbers" className="flex rounded-full bg-surface-2 p-0.5">
+            <div role="group" aria-label="Which numbers" className="flex rounded-full bg-surface-2 p-[3px]">
               <button type="button" className={pill(view === "so_far")} aria-pressed={view === "so_far"} onClick={() => setView("so_far")}>So far</button>
               <button type="button" className={pill(view === "expected")} aria-pressed={view === "expected"} onClick={() => setView("expected")}>With plans & budgets</button>
             </div>
@@ -125,7 +125,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
   );
 }
 
-const pill = (active: boolean) => `min-h-9 tap rounded-full px-3 text-[13px] font-semibold transition ${active ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`;
+const pill = (active: boolean) => `seg-opt ${active ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`;
 
 function FlowList({ title, total, tone, groups, max }: { title: string; total: number; tone: "in" | "out"; groups: FlowGroup[]; max: number }) {
   return (

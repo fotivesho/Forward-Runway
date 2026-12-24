@@ -149,11 +149,11 @@ export function PlanCalendar({
                   onClick={() => setSelected(isSel ? null : d)}
                   aria-pressed={isSel}
                   aria-label={label}
-                  className={`flex h-12 w-full flex-col items-center justify-start rounded-lg border pt-1 text-xs transition sm:h-16 ${
-                    isSel ? "border-brand bg-brand/15" : d === today ? "border-brand/60" : "border-transparent hover:border-line"
+                  className={`flex h-12 w-full flex-col items-center justify-start rounded-xl border pt-1 text-xs transition sm:h-16 ${
+                    isSel ? "border-brand bg-brand/15" : "border-transparent hover:border-line"
                   } ${past || outside ? "opacity-35" : ""} ${plans.length ? "bg-surface-2/70" : ""}`}
                 >
-                  <span className={`tabular ${d === today ? "font-bold text-brand" : "text-ink"}`}>{Number(d.slice(8))}</span>
+                  <span className={`tabular ${d === today ? "inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-ink px-1 font-bold text-bg" : "text-ink"}`}>{Number(d.slice(8))}</span>
                   {!past && !outside && dayTotal(d) != null && (
                     <span className={`text-[12px] leading-tight sm:text-[12px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`}>{about(d)}<Money cents={dayTotal(d)!} whole /></span>
                   )}
@@ -165,7 +165,7 @@ export function PlanCalendar({
                     </span>
                   )}
                   <span className="flex items-center gap-0.5 text-[12px] leading-none sm:text-[12px]">
-                    {payday && <span className="rounded bg-brand px-1 text-[12px] font-bold leading-[1.4] text-brand-ink sm:text-[12px]">Pay</span>}
+                    {payday && <span className="rounded-full bg-brand/15 px-1.5 text-[11px] font-bold leading-[1.5] text-brand">Pay</span>}
                     {bills > 0 && <span className="rounded bg-out px-1 text-[12px] font-bold leading-[1.4] text-surface sm:text-[12px]">Bill</span>}
                     {moves && <span className="rounded bg-warn px-1 text-[12px] font-bold leading-[1.4] text-surface sm:text-[12px]">Save</span>}
                   </span>
@@ -182,7 +182,7 @@ export function PlanCalendar({
             <Info label="Calendar key">
               <span className="block">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan.</span>
               <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                <span><span className="mr-1 rounded bg-brand px-1 text-[12px] font-bold text-brand-ink">Pay</span>Payday</span>
+                <span><span className="mr-1 rounded-full bg-brand/15 px-1.5 text-[11px] font-bold text-brand">Pay</span>Payday</span>
                 <span><span className="mr-1 rounded bg-out px-1 text-[12px] font-bold text-surface">Bill</span>Bill due</span>
                 <span><span className="mr-1 rounded bg-warn px-1 text-[12px] font-bold text-surface">Save</span>From savings</span>
               </span>

@@ -62,7 +62,7 @@ export function Showcase({ tabs }: { tabs: ShowcaseTab[] }) {
         <div className="mt-4 sm:mt-8">{t.content}</div>
         <Link
           href={t.cta.href}
-          className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#1f4531] px-5 text-sm font-semibold text-[#63dc8e] shadow-[0_10px_24px_-10px_rgba(31,69,49,0.7)] ring-4 ring-brand/15 transition hover:bg-brand hover:text-white sm:max-w-sm"
+          className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0f1210] px-5 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(31,69,49,0.7)] ring-4 ring-brand/15 transition hover:bg-brand hover:text-white sm:max-w-sm"
         >
           {t.cta.label} →
         </Link>

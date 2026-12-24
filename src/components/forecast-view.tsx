@@ -61,10 +61,10 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               <h2 id="fc-title" className="text-sm font-bold text-muted">
                 Lowest in {horizon} days
               </h2>
-              <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-2 p-1">
+              <div role="group" aria-label="Forecast horizon" className="flex rounded-full bg-surface-2 p-[3px]">
                 {HORIZONS.map((h) => (
                   <button key={h} type="button" onClick={() => setHorizon(h)} aria-pressed={horizon === h}
-                    className={`min-h-8 tap rounded-full px-3.5 text-xs font-bold transition ${horizon === h ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
+                    className={`seg-opt ${horizon === h ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
                     {h}d
                   </button>
                 ))}

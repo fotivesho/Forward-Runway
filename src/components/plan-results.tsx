@@ -64,7 +64,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
       )}
       {acc.length > 0 && (
         <details className="mt-3 rounded-2xl bg-surface-2/60 p-3">
-          <summary className="cursor-pointer text-xs font-bold text-ink">How close your estimates run ›</summary>
+          <summary className="cursor-pointer text-[15px] font-semibold text-ink">How close your estimates run ›</summary>
           <ul className="mt-2 space-y-2">
             {acc.slice(0, accLimit).map((a) => {
               const within = Math.round(a.withinPct * 100);

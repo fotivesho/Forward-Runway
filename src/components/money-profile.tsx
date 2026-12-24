@@ -27,7 +27,7 @@ function fallback(p: MoneyProfile): string {
 }
 
 /** A light card (deep green in dark mode): only Today keeps the dark hero. */
-const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand-fill)", over: "var(--color-warn-fill)" };
+const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand)", over: "var(--color-warn)" };
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 
 /** Insights' top card: this month's everyday spending against a usual month by now, and what's different. */
@@ -160,7 +160,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
               <MessageCircle size={15} aria-hidden /> Ask how
             </button>
           )}
-          <button type="button" onClick={() => { try { localStorage.setItem(key, "1"); } catch {} setHidden(true); }} className="inline-flex items-center gap-1 rounded-full border border-line px-3 py-2 text-sm text-muted hover:text-ink">
+          <button type="button" onClick={() => { try { localStorage.setItem(key, "1"); } catch {} setHidden(true); }} className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-3.5 py-2 text-sm font-semibold text-muted hover:text-ink">
             <X size={14} aria-hidden /> Not for me
           </button>
         </div>

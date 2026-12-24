@@ -95,12 +95,12 @@ export function ButtonLink({ href, children, variant = "secondary", className = 
 
 export function Disclosure({ summary, children, defaultOpen }: { summary: React.ReactNode; children: React.ReactNode; defaultOpen?: boolean }) {
   return (
-    <details className="group rounded-xl border border-line bg-surface-2/40" open={defaultOpen}>
-      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-sm font-medium text-ink">
+    <details className="group rounded-[20px] bg-surface-2" open={defaultOpen}>
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-4 py-2 text-[15px] font-semibold text-ink">
         <span>{summary}</span>
         <svg aria-hidden viewBox="0 0 12 12" className="h-3.5 w-3.5 shrink-0 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
       </summary>
-      <div className="border-t border-line p-3">{children}</div>
+      <div className="border-t border-line p-4">{children}</div>
     </details>
   );
 }

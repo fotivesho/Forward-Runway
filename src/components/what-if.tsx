@@ -283,8 +283,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   };
   const goalCost = useMemo(() => (cents ? goalDelays(snapshot, m.forecast90.openingByAccount, cents) : []), [snapshot, m, cents]);
   const savings = [...m.savings.map((v) => v.valueCents), ...m.goals.filter((g) => !g.goal.protected).map((g) => g.balanceCents)].reduce((a, b) => a + b, 0);
-  const seg = (on: boolean) => `min-h-8 tap rounded-full px-3 text-[13px] font-medium ${on ? "bg-seg text-ink shadow-sm" : "text-muted"}`;
-  const chip = (on: boolean) => `min-h-9 tap shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition active:scale-95 ${on ? "bg-surface-3 font-semibold text-ink ring-1 ring-brand/40" : "bg-surface-2/80 text-muted"}`;
+  const seg = (on: boolean) => `seg-opt ${on ? "bg-seg text-ink shadow-sm" : "text-muted"}`;
+  const chip = (on: boolean) => `min-h-9 tap shrink-0 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition active:scale-95 ${on ? "bg-ink font-semibold text-bg" : "bg-surface-2/80 text-muted"}`;
 
   if (!hasAccounts) return <EmptyState title="Add a cash account first">What if needs a checking balance to work from.</EmptyState>;
 
@@ -310,7 +310,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           </label>
           <input
             aria-label="On what"
-            className="mt-1 w-full border-b border-line bg-transparent pb-1 text-base text-ink outline-none placeholder:text-faint focus:border-brand"
+            className="input mt-2 text-base"
             value={what}
             onChange={(e) => { setWhat(e.target.value); setReserved(0); setPlanId(undefined); }}
             placeholder="on what?"
@@ -357,7 +357,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
               <button type="button" className={chip(false)} onClick={() => setOtherDay(true)}>Other day ›</button>
             )}
             {cards.length > 0 && (
-              <span className="ml-auto flex rounded-full bg-surface-2/80 p-0.5" role="group" aria-label="Pay with">
+              <span className="ml-auto flex rounded-full bg-surface-2 p-[3px]" role="group" aria-label="Pay with">
                 <button type="button" aria-pressed={payWith === null} className={seg(payWith === null)} onClick={() => setPayWith(null)}>Debit{fitsMark(null)}</button>
                 {cards.map((c) => (
                   <button key={c.id} type="button" aria-pressed={payWith === c.id} className={seg(payWith === c.id)} onClick={() => setPayWith(c.id)}>{cards.length === 1 ? "Credit" : cardName(c.name)}{fitsMark(c.id)}</button>

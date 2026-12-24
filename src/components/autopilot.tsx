@@ -110,7 +110,7 @@ export function ListHead({ title, searchHref }: { title: string; searchHref?: st
     <div className="flex items-center justify-between">
       <h2 className="text-[20px] font-bold tracking-tight text-ink">{title}</h2>
       {searchHref && (
-        <Link href={searchHref} aria-label="Search" className="press flex size-9 items-center justify-center rounded-full border border-line bg-surface text-muted">
+        <Link href={searchHref} aria-label="Search" className="press flex size-10 items-center justify-center rounded-full bg-surface-2 text-ink">
           <Search size={16} aria-hidden />
         </Link>
       )}

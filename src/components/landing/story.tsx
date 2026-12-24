@@ -31,17 +31,17 @@ export function Difference() {
         <div className="relative grid grid-cols-3">
           <div>
             <span className="block h-[17px] w-[17px] rounded-full border-[3px] border-line bg-bg" />
-            <p className="mt-4 text-[12px] font-semibold sm:text-xs sm:tracking-[0.14em] text-faint">Last month</p>
+            <p className="mt-4 text-[12px] font-semibold sm:text-xs text-faint">Last month</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-faint sm:text-base">What you spent. Where every other budget starts.</p>
           </div>
           <div className="flex flex-col items-center text-center">
             <span className="block h-[17px] w-[17px] rounded-full bg-brand ring-[6px] ring-brand/20" />
-            <p className="mt-4 text-[12px] font-semibold sm:text-xs sm:tracking-[0.14em] text-brand">Today</p>
+            <p className="mt-4 text-[12px] font-semibold sm:text-xs text-brand">Today</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-ink sm:text-base">What&apos;s safe to spend, right now.</p>
           </div>
           <div className="flex flex-col items-end text-right">
             <span className="block h-[17px] w-[17px] rounded-full border-[3px] border-brand bg-bg" />
-            <p className="mt-4 text-[12px] font-semibold sm:text-xs sm:tracking-[0.14em] text-brand">The next 30 days</p>
+            <p className="mt-4 text-[12px] font-semibold sm:text-xs text-brand">The next 30 days</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-ink sm:text-base">Every bill, plan and habit, already counted.</p>
           </div>
         </div>
@@ -55,13 +55,13 @@ function Chapter({ n, title, body, flip, children }: { n: string; title: string;
   return (
     <li className="reveal grid grid-cols-[minmax(0,1fr)] items-center gap-8 py-16 sm:py-24 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-20">
       <div className={flip ? "lg:order-2" : ""}>
-        <p className="font-display text-6xl leading-none text-brand/25 sm:text-7xl">{n}</p>
+        <p className="font-display text-6xl leading-none text-ink/15 sm:text-7xl">{n}</p>
         <h3 className="font-display mt-4 text-4xl leading-[1.05] text-display sm:text-5xl">{title}</h3>
-        <div className="mt-5 max-w-md space-y-3 text-base leading-relaxed text-muted sm:text-lg">{body}</div>
+        <div className="mt-5 max-w-md space-y-3 text-[17px] leading-relaxed text-muted sm:text-lg">{body}</div>
       </div>
       <div className={flip ? "lg:order-1" : ""}>
-        <div className="stage rounded-[2rem] px-4 py-8 sm:px-10 sm:py-14" aria-hidden>
-          <div className="mx-auto max-w-md rounded-3xl bg-surface p-5 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_30px_60px_-30px_rgba(20,40,28,0.45)] sm:p-6">{children}</div>
+        <div className="sm:px-10" aria-hidden>
+          <div className="mx-auto max-w-md panel p-5 sm:p-6">{children}</div>
         </div>
       </div>
     </li>
@@ -91,7 +91,6 @@ export function Story({ d }: { d: LandingData }) {
         body={
           <>
             <p>Dinners, a concert, a weekend away. Your calendar already knows what&apos;s coming, so every plan gets a real price and a verdict before you go.</p>
-            <p>Name the place and it prices <em>that place</em>: the restaurant, the venue, how many of you. Afterwards it checks the real charge and gets sharper.</p>
           </>
         }
       >
@@ -138,7 +137,6 @@ export function Story({ d }: { d: LandingData }) {
           body={
             <>
               <p>&ldquo;Can I afford a weekend in Asheville?&rdquo; Ask it the way you&apos;d say it. Smart help prices the actual trip, then the forecast runs it against every bill, paycheck and plan you have.</p>
-              <p>You get a straight answer, what it does to the weeks after, and your options if it&apos;s tight. Try a what-if before you book anything, not after.</p>
             </>
           }
         >
@@ -160,7 +158,7 @@ export function Story({ d }: { d: LandingData }) {
               <div className="mt-5"><Label>Ways to make it work</Label></div>
               <ul className="mt-2 space-y-1.5">
                 {d.scenario.options.map((o, i) => (
-                  <li key={o} className={`flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-ink ${i === 0 ? "bg-warn/10 ring-1 ring-warn/40" : "bg-surface-2/70"}`}>
+                  <li key={o} className={`flex items-center gap-2 rounded-full bg-surface-2 px-4 py-2 text-sm font-semibold text-ink`}>
                     {i === 0 && <span className="text-warn">★</span>}
                     <span className="min-w-0 flex-1 truncate">{o}</span>
                   </li>
@@ -177,7 +175,6 @@ export function Story({ d }: { d: LandingData }) {
         body={
           <>
             <p>Smart help reads your month the way a friend would. The Austin weekend was a one-off. The Tuesday lunches are a habit.</p>
-            <p>One-offs stay out of your normal, so a single trip never throws off next month. What&apos;s left is a clear read on the life you actually live.</p>
           </>
         }
       >
