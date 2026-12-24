@@ -451,8 +451,14 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
     if (k) far.set(k, [...(far.get(k) ?? []), t]);
   }
   const ruleNames = s.rules.filter((r) => r.active !== false).map((r) => cleanName(r.name)).filter((r) => r.length > 0);
+  // Money back from the same name (a refunded renewal) means there's nothing to expect.
+  const refunded = new Set(s.transactions.filter((t) => t.direction === "in" && t.date >= addDays(today, -400)).map((t) => cleanName(t.description)));
   for (const [name, raw] of far) {
-    if (ruleNames.some((r) => r.includes(name) || name.includes(r))) continue;
+    if (ruleNames.some((r) => r.includes(name) || name.includes(r)) || refunded.has(name)) continue;
+    if (raw.some((t) => NOT_BILLS.has(t.category ?? ""))) continue;
+    // A repeating item in the same category at about the same amount already covers it, whatever it's called.
+    const amt = raw[raw.length - 1]!.amountCents;
+    if (s.rules.some((r) => r.active !== false && r.kind !== "income" && !!r.category && r.category === raw[0]!.category && Math.abs(r.amountCents - amt) <= amt * 0.1)) continue;
     const list = [...raw].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
     const last = list[list.length - 1]!;
     const age = diffDays(last.date, today);
@@ -506,7 +512,9 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
 }
 
 /** Words that mark a charge as the kind that comes once a year. */
-const YEARLY = /\b(annual|yearly|renew(al)?|membership|insurance|registration|licen[cs]e|domain|prime|tax(es)?|tuition|dues)\b/i;
+const YEARLY = /\b(annual|yearly|renew(al)?|membership|insurance|registration|licen[cs]e|domain|tuition|dues)\b/i;
+/** Outings and shopping are never a bill, however evenly they fall. */
+const NOT_BILLS = new Set(["Dining", "Coffee", "Groceries", "Shopping", "Entertainment", "Travel", "Transport", "Personal care", "Gifts"]);
 
 /** Each kind's time frame, so a card always says which window its number is about. */
 const FRAME: Record<Noticed["kind"], string> = {

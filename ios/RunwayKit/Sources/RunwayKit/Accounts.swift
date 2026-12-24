@@ -282,7 +282,7 @@ public struct CardGuard: Codable, Sendable, Hashable {
         if gapCents <= -100 {
             let over = -gapCents
             // Short by more than the whole bill: cash itself runs short around then, and no card habit fixes that.
-            if over > billCents {
+            if over - billCents >= 100 {
                 return BudgetPill(tone: .red, label: "Card bill over · expect a transfer", details: [
                     "\(card) bill about \(usd(billCents)), due \(day(due))", "Cash can't cover it",
                     "Cash runs about \(usd(over - billCents)) short around then even without this bill",
@@ -291,7 +291,7 @@ public struct CardGuard: Codable, Sendable, Hashable {
             var details = ["\(card) bill about \(usd(billCents)), due \(day(due))", "Cash can pay \(usd(max(0, maxCents)))", "\(usd(over)) more than cash can pay"]
             // "Less a day" only when everyday spending on this bill could really give that much.
             let everyday = billLines.count > 3 ? billLines[3].cents : 0
-            if let per = perDayCents, per != 0, let closes, let left = daysLeft, left != 0, per * left <= everyday { details.append("Or about \(usd(per)) less a day until \(day(closes))") }
+            if let per = perDayCents, per != 0, let closes, let left = daysLeft, left != 0, per * left * 2 <= everyday { details.append("Or about \(usd(per)) less a day until \(day(closes))") }
             return BudgetPill(tone: .red, label: "Card bill over · expect a transfer", details: details)
         }
         if let at = atBudgetsCents, at - maxCents >= 100 {

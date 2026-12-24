@@ -439,8 +439,16 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
             far[k, default: []].append(t)
         }
         let ruleNames = input.rules.filter { $0.active != false }.map { Budget.cleanName($0.name) }.filter { !$0.isEmpty }
+        // Money back from the same name (a refunded renewal) means there's nothing to expect.
+        let refunded = Set(input.transactions.filter { $0.direction == .inflow && $0.date >= farFrom }.map { Budget.cleanName($0.description) })
         for name in farKeys {
-            if ruleNames.contains(where: { $0.contains(name) || name.contains($0) }) { continue }
+            if ruleNames.contains(where: { $0.contains(name) || name.contains($0) }) || refunded.contains(name) { continue }
+            let raw = far[name]!
+            if raw.contains(where: { notBills.contains($0.category ?? "") }) { continue }
+            // A repeating item in the same category at about the same amount already covers it, whatever it's called.
+            let rawAmt = raw[raw.count - 1].amountCents
+            if input.rules.contains(where: { $0.active != false && $0.kind != .income && !($0.category ?? "").isEmpty && $0.category == raw[0].category
+                && Double(abs($0.amountCents - rawAmt)) <= Double(rawAmt) * 0.1 }) { continue }
             let list = far[name]!.stableSorted { $0.date < $1.date }
             let last = list[list.count - 1]
             let age = last.date.days(until: today)
@@ -602,7 +610,9 @@ public struct MoneyChange: Codable, Sendable, Hashable {
 // Port of noticed.ts noticedFrame / digest: each card says which window its number is about.
 extension Noticed {
     /// Words that mark a charge as the kind that comes once a year.
-    static let yearlyWords = "\\b(annual|yearly|renew(al)?|membership|insurance|registration|licen[cs]e|domain|prime|tax(es)?|tuition|dues)\\b"
+    static let yearlyWords = "\\b(annual|yearly|renew(al)?|membership|insurance|registration|licen[cs]e|domain|tuition|dues)\\b"
+    /// Outings and shopping are never a bill, however evenly they fall.
+    static let notBills: Set<String> = ["Dining", "Coffee", "Groceries", "Shopping", "Entertainment", "Travel", "Transport", "Personal care", "Gifts"]
 
     static let frames: [String: String] = [
         "hot": "Last few months", "creep": "Last few months", "pace": "This month", "often": "This month", "basket": "This month",

@@ -176,7 +176,7 @@ export function cardPill(card: string, g: CardGuard, atBudgetsCents: number | nu
   if (g.gapCents <= -100) {
     const over = -g.gapCents;
     // Short by more than the whole bill: cash itself runs short around then, and no card habit fixes that.
-    if (over > g.billCents) {
+    if (over - g.billCents >= 100) {
       return {
         tone: "red",
         label: "Card bill over · expect a transfer",
@@ -187,9 +187,9 @@ export function cardPill(card: string, g: CardGuard, atBudgetsCents: number | nu
         ],
       };
     }
-    // "Less a day" only when everyday spending on this bill could really give that much.
+    // "Less a day" only when it asks for at most half the everyday spending on this bill.
     const everyday = g.billLines[3]?.cents ?? 0;
-    const perDay = g.perDayCents && g.closes && g.daysLeft && g.perDayCents * g.daysLeft <= everyday ? g.perDayCents : null;
+    const perDay = g.perDayCents && g.closes && g.daysLeft && g.perDayCents * g.daysLeft * 2 <= everyday ? g.perDayCents : null;
     return {
       tone: "red",
       label: "Card bill over · expect a transfer",

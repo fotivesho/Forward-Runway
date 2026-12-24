@@ -1434,8 +1434,13 @@ describe("iOS golden fixtures", () => {
         { id: "far-q3", date: addDays(input.today, -40), amountCents: 17_900, description: "City Water", category: "Utilities" },
         { id: "far-sofa", date: addDays(input.today, -330), amountCents: 90_000, description: "Oak Home Sofa", category: "Shopping" },
         { id: "far-old", date: addDays(input.today, -390), amountCents: 30_000, description: "Club membership", category: "Entertainment" },
+        // Not bills: a dinner at a place with "membership" in its name; three hotel stays 90 days apart; a refunded renewal.
+        { id: "far-grill", date: addDays(input.today, -320), amountCents: 14_000, description: "Membership Grill", category: "Dining" },
+        ...[220, 130, 40].map((n, i) => ({ id: `far-h${i}`, date: addDays(input.today, -n), amountCents: 24_000, description: "Harbor Hotel", category: "Travel" })),
+        { id: "far-back", date: addDays(input.today, -335), amountCents: 12_000, description: "Mapbook annual", category: "Software" },
       ].map((t) => ({ ...t, direction: "out" as const, status: "posted" as const, accountId: input.accounts[0]!.id }));
-      return { ...input, transactions: [...input.transactions, ...extra] };
+      const back = { id: "far-back-in", date: addDays(input.today, -330), amountCents: 12_000, description: "Mapbook annual", category: "Software", direction: "in" as const, status: "posted" as const, accountId: input.accounts[0]!.id };
+      return { ...input, transactions: [...input.transactions, ...extra, back] };
     };
     const variants: Array<{ name: string; input: EngineInput; snoozed?: Record<string, string>; rating?: Record<string, number>; limit?: number }> = [
       ...["2026-12-03", "2026-12-15", "2026-12-21", "2027-01-20", "2027-02-26", "2027-04-12", "2027-07-02", "2028-02-29"].map((today) => ({ name: `demo-${today}`, input: demoInput(today) })),

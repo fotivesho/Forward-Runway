@@ -59876,6 +59876,66 @@
      "direction": "out",
      "status": "posted",
      "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-grill",
+     "date": "2026-01-17",
+     "amountCents": 14000,
+     "description": "Membership Grill",
+     "category": "Dining",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-h0",
+     "date": "2026-04-27",
+     "amountCents": 24000,
+     "description": "Harbor Hotel",
+     "category": "Travel",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-h1",
+     "date": "2026-07-26",
+     "amountCents": 24000,
+     "description": "Harbor Hotel",
+     "category": "Travel",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-h2",
+     "date": "2026-10-24",
+     "amountCents": 24000,
+     "description": "Harbor Hotel",
+     "category": "Travel",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-back",
+     "date": "2026-01-02",
+     "amountCents": 12000,
+     "description": "Mapbook annual",
+     "category": "Software",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
+    },
+    {
+     "id": "far-back-in",
+     "date": "2026-01-07",
+     "amountCents": 12000,
+     "description": "Mapbook annual",
+     "category": "Software",
+     "direction": "in",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001"
     }
    ],
    "transfers": [],
@@ -60183,6 +60243,30 @@
     ]
    },
    {
+    "id": "lumpy-Travel",
+    "kind": "lumpy",
+    "icon": "Travel",
+    "tone": "info",
+    "title": "Travel every ~3 mo",
+    "stat": "~$240",
+    "detail": "This cost shows up about every 90 days and is usually around $240. The next one is likely around Jan 22. Setting aside $81 a month means it's already covered when it comes.",
+    "impactCents": 6000,
+    "actions": [],
+    "quick": [
+     {
+      "kind": "plan",
+      "label": "Plan for it · Jan 22",
+      "plan": {
+       "title": "Travel (expected)",
+       "date": "2027-01-22",
+       "cents": 24000,
+       "category": "Travel"
+      },
+      "primary": true
+     }
+    ]
+   },
+   {
     "id": "far-city water-2027-01-23",
     "kind": "renewal",
     "icon": "Utilities",
@@ -60281,7 +60365,7 @@
     "tone": "info",
     "title": "Thursdays are your big day",
     "stat": "~$80",
-    "detail": "A typical Thursday comes to about $80, 1.4× your average day. That's fine: your budget and calendar already expect it, so it won't catch you off guard.",
+    "detail": "A typical Thursday comes to about $80, 1.3× your average day. That's fine: your budget and calendar already expect it, so it won't catch you off guard.",
     "impactCents": 500,
     "actions": [],
     "quick": []
@@ -60292,6 +60376,7 @@
    "Last few months · Shopping",
    "Coming up",
    "Last month · Groceries",
+   "Coming up",
    "Coming up",
    "Coming up",
    "Around payday",
@@ -60305,7 +60390,7 @@
    "far-harbor insurance annual-2026-12-28",
    "win-Groceries-2026-11-01",
    "lumpy-Car",
-   "far-city water-2027-01-23"
+   "lumpy-Travel"
   ]
  },
  {
