@@ -11727,7 +11727,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "not_covered",
-    "summary": "Unprotected savings cover $4,200.00 of the $8,242.50 needed. The rest would have to come from protected savings (Wedding).",
+    "summary": "Savings you can use cover $4,200.00 of the $8,242.50 needed. The rest isn't covered: protected savings (Wedding) stay untouched.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
@@ -11793,34 +11793,33 @@
    "name": "demo #3",
    "input": "demo",
    "request": {
-    "label": "Used car",
-    "amountCents": 1200000,
-    "date": "2026-12-23",
-    "allowProtected": true
+    "label": "Sofa",
+    "amountCents": 90000,
+    "date": "2026-12-11"
    },
    "horizon": 90,
    "expected": {
-    "verdict": "needs_protected_savings",
-    "summary": "Covering it needs $8,242.50, including money from protected savings.",
+    "verdict": "fits",
+    "summary": "Covered by cash flow. Your daily allowance goes from $105.75 to $95.75 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
      "dailyAllowanceCents": 10575
     },
     "withPurchase": {
-     "lowestCents": -774250,
-     "lowestDate": "2027-01-01",
-     "dailyAllowanceCents": 0
+     "lowestCents": 280750,
+     "lowestDate": "2026-12-18",
+     "dailyAllowanceCents": 9575
     },
-    "shortfallCents": 824250,
-    "transferDate": "2026-12-23",
+    "shortfallCents": 0,
+    "transferDate": null,
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
       "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
-      "useCents": 420000
+      "useCents": 0
      },
      {
       "accountId": "00000000-0000-4000-8000-000000000003",
@@ -11828,39 +11827,14 @@
       "availableCents": 960000,
       "protected": true,
       "goalName": "Wedding",
-      "useCents": 404250
+      "useCents": 0
      }
     ],
     "protectedAvailableCents": 960000,
-    "rebuild": [
-     {
-      "months": 3,
-      "monthlyCents": 274750,
-      "dailyImpactCents": 9038,
-      "doneBy": "2027-03-01",
-      "feasible": true
-     },
-     {
-      "months": 6,
-      "monthlyCents": 137375,
-      "dailyImpactCents": 4519,
-      "doneBy": "2027-06-01",
-      "feasible": true
-     },
-     {
-      "months": 12,
-      "monthlyCents": 68688,
-      "dailyImpactCents": 2260,
-      "doneBy": "2027-12-01",
-      "feasible": true
-     }
-    ],
-    "cashLeavesOn": "2026-12-23",
+    "rebuild": [],
+    "cashLeavesOn": "2026-12-11",
     "steps": [
-     "Move $4,200.00 from Emergency fund to checking by Dec 23.",
-     "Move $4,042.50 from Wedding Fund to checking by Dec 23.",
-     "Buy on Dec 23 with Everyday Checking.",
-     "Rebuild with $2,747.50/month for 3 months (about $90.38 less per day of flexible spending), done by Mar 1."
+     "Buy on Dec 11 with Everyday Checking."
     ]
    }
   },
@@ -11870,13 +11844,12 @@
    "request": {
     "label": "Roof repair",
     "amountCents": 6000000,
-    "date": "2027-01-02",
-    "allowProtected": true
+    "date": "2027-01-02"
    },
    "horizon": 90,
    "expected": {
     "verdict": "not_covered",
-    "summary": "Even with savings, $42,442.50 of the $56,242.50 needed isn't covered. Consider a smaller purchase, a later date, or paying over time.",
+    "summary": "Even with savings, $52,042.50 of the $56,242.50 needed isn't covered. Consider a smaller purchase, a later date, or paying over time.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2026-12-03",
@@ -11903,29 +11876,29 @@
       "availableCents": 960000,
       "protected": true,
       "goalName": "Wedding",
-      "useCents": 960000
+      "useCents": 0
      }
     ],
     "protectedAvailableCents": 960000,
     "rebuild": [
      {
       "months": 3,
-      "monthlyCents": 460000,
-      "dailyImpactCents": 15132,
+      "monthlyCents": 140000,
+      "dailyImpactCents": 4606,
       "doneBy": "2027-04-01",
-      "feasible": false
+      "feasible": true
      },
      {
       "months": 6,
-      "monthlyCents": 230000,
-      "dailyImpactCents": 7566,
+      "monthlyCents": 70000,
+      "dailyImpactCents": 2303,
       "doneBy": "2027-07-01",
       "feasible": true
      },
      {
       "months": 12,
-      "monthlyCents": 115000,
-      "dailyImpactCents": 3783,
+      "monthlyCents": 35000,
+      "dailyImpactCents": 1152,
       "doneBy": "2028-01-01",
       "feasible": true
      }
@@ -11933,9 +11906,8 @@
     "cashLeavesOn": "2027-01-02",
     "steps": [
      "Move $4,200.00 from Emergency fund to checking by Jan 2.",
-     "Move $9,600.00 from Wedding Fund to checking by Jan 2.",
      "Buy on Jan 2 with Everyday Checking.",
-     "Rebuild with $2,300.00/month for 6 months (about $75.66 less per day of flexible spending), done by Jul 1."
+     "Rebuild with $1,400.00/month for 3 months (about $46.06 less per day of flexible spending), done by Apr 1."
     ]
    }
   },
@@ -12212,7 +12184,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "not_covered",
-    "summary": "Unprotected savings cover $4,200.00 of the $12,742.50 needed. The rest would have to come from protected savings (Wedding).",
+    "summary": "Savings you can use cover $4,200.00 of the $12,742.50 needed. The rest isn't covered: protected savings (Wedding) stay untouched.",
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
@@ -12278,34 +12250,33 @@
    "name": "short #3",
    "input": "short",
    "request": {
-    "label": "Used car",
-    "amountCents": 1200000,
-    "date": "2026-12-23",
-    "allowProtected": true
+    "label": "Sofa",
+    "amountCents": 90000,
+    "date": "2026-12-11"
    },
    "horizon": 90,
    "expected": {
-    "verdict": "needs_protected_savings",
-    "summary": "Covering it needs $12,742.50, including money from protected savings.",
+    "verdict": "fits_with_savings",
+    "summary": "Cash would dip $2,192.50 below your minimum ($1,292.50 of that gap exists even without this purchase). Move $2,192.50 from savings to cover it.",
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
      "dailyAllowanceCents": 1959
     },
     "withPurchase": {
-     "lowestCents": -1224250,
-     "lowestDate": "2027-01-01",
+     "lowestCents": -169250,
+     "lowestDate": "2026-12-18",
      "dailyAllowanceCents": 0
     },
-    "shortfallCents": 1274250,
-    "transferDate": "2026-12-15",
+    "shortfallCents": 219250,
+    "transferDate": "2026-12-11",
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
       "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
-      "useCents": 420000
+      "useCents": 219250
      },
      {
       "accountId": "00000000-0000-4000-8000-000000000003",
@@ -12313,39 +12284,38 @@
       "availableCents": 960000,
       "protected": true,
       "goalName": "Wedding",
-      "useCents": 854250
+      "useCents": 0
      }
     ],
     "protectedAvailableCents": 960000,
     "rebuild": [
      {
       "months": 3,
-      "monthlyCents": 424750,
-      "dailyImpactCents": 13973,
+      "monthlyCents": 73084,
+      "dailyImpactCents": 2405,
       "doneBy": "2027-03-01",
       "feasible": false
      },
      {
       "months": 6,
-      "monthlyCents": 212375,
-      "dailyImpactCents": 6987,
+      "monthlyCents": 36542,
+      "dailyImpactCents": 1203,
       "doneBy": "2027-06-01",
-      "feasible": false
+      "feasible": true
      },
      {
       "months": 12,
-      "monthlyCents": 106188,
-      "dailyImpactCents": 3494,
+      "monthlyCents": 18271,
+      "dailyImpactCents": 602,
       "doneBy": "2027-12-01",
-      "feasible": false
+      "feasible": true
      }
     ],
-    "cashLeavesOn": "2026-12-23",
+    "cashLeavesOn": "2026-12-11",
     "steps": [
-     "Move $4,200.00 from Emergency fund to checking by Dec 15.",
-     "Move $8,542.50 from Wedding Fund to checking by Dec 15.",
-     "Buy on Dec 23 with Everyday Checking.",
-     "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
+     "Move $2,192.50 from Emergency fund to checking by Dec 11.",
+     "Buy on Dec 11 with Everyday Checking.",
+     "Rebuild with $365.42/month for 6 months (about $12.03 less per day of flexible spending), done by Jun 1."
     ]
    }
   },
@@ -12355,13 +12325,12 @@
    "request": {
     "label": "Roof repair",
     "amountCents": 6000000,
-    "date": "2027-01-02",
-    "allowProtected": true
+    "date": "2027-01-02"
    },
    "horizon": 90,
    "expected": {
     "verdict": "not_covered",
-    "summary": "Even with savings, $46,942.50 of the $60,742.50 needed isn't covered. Consider a smaller purchase, a later date, or paying over time.",
+    "summary": "Even with savings, $56,542.50 of the $60,742.50 needed isn't covered. Consider a smaller purchase, a later date, or paying over time.",
     "baseline": {
      "lowestCents": -79250,
      "lowestDate": "2026-12-18",
@@ -12388,39 +12357,38 @@
       "availableCents": 960000,
       "protected": true,
       "goalName": "Wedding",
-      "useCents": 960000
+      "useCents": 0
      }
     ],
     "protectedAvailableCents": 960000,
     "rebuild": [
      {
       "months": 3,
-      "monthlyCents": 460000,
-      "dailyImpactCents": 15132,
+      "monthlyCents": 140000,
+      "dailyImpactCents": 4606,
       "doneBy": "2027-04-01",
       "feasible": false
      },
      {
       "months": 6,
-      "monthlyCents": 230000,
-      "dailyImpactCents": 7566,
+      "monthlyCents": 70000,
+      "dailyImpactCents": 2303,
       "doneBy": "2027-07-01",
       "feasible": false
      },
      {
       "months": 12,
-      "monthlyCents": 115000,
-      "dailyImpactCents": 3783,
+      "monthlyCents": 35000,
+      "dailyImpactCents": 1152,
       "doneBy": "2028-01-01",
-      "feasible": false
+      "feasible": true
      }
     ],
     "cashLeavesOn": "2027-01-02",
     "steps": [
      "Move $4,200.00 from Emergency fund to checking by Dec 15.",
-     "Move $9,600.00 from Wedding Fund to checking by Dec 15.",
      "Buy on Jan 2 with Everyday Checking.",
-     "Even a 12-month rebuild is larger than your current daily allowance; consider spreading the purchase out."
+     "Rebuild with $350.00/month for 12 months (about $11.52 less per day of flexible spending), done by Jan 1."
     ]
    }
   },
@@ -12697,7 +12665,7 @@
    "horizon": 90,
    "expected": {
     "verdict": "not_covered",
-    "summary": "Unprotected savings cover $4,200.00 of the $8,242.50 needed. The rest would have to come from protected savings (Wedding).",
+    "summary": "Savings you can use cover $4,200.00 of the $8,242.50 needed. The rest isn't covered: protected savings (Wedding) stay untouched.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
@@ -12763,34 +12731,33 @@
    "name": "later #3",
    "input": "later",
    "request": {
-    "label": "Used car",
-    "amountCents": 1200000,
-    "date": "2027-07-22",
-    "allowProtected": true
+    "label": "Sofa",
+    "amountCents": 90000,
+    "date": "2027-07-10"
    },
    "horizon": 90,
    "expected": {
-    "verdict": "needs_protected_savings",
-    "summary": "Covering it needs $8,242.50, including money from protected savings.",
+    "verdict": "fits",
+    "summary": "Covered by cash flow. Your daily allowance goes from $127.56 to $117.56 this pay period.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
      "dailyAllowanceCents": 12756
     },
     "withPurchase": {
-     "lowestCents": -774250,
-     "lowestDate": "2027-07-31",
-     "dailyAllowanceCents": 0
+     "lowestCents": 280750,
+     "lowestDate": "2027-07-18",
+     "dailyAllowanceCents": 11756
     },
-    "shortfallCents": 824250,
-    "transferDate": "2027-07-22",
+    "shortfallCents": 0,
+    "transferDate": null,
     "sources": [
      {
       "accountId": "00000000-0000-4000-8000-000000000002",
       "name": "Emergency fund",
       "availableCents": 420000,
       "protected": false,
-      "useCents": 420000
+      "useCents": 0
      },
      {
       "accountId": "00000000-0000-4000-8000-000000000003",
@@ -12798,39 +12765,14 @@
       "availableCents": 990000,
       "protected": true,
       "goalName": "Wedding",
-      "useCents": 404250
+      "useCents": 0
      }
     ],
     "protectedAvailableCents": 990000,
-    "rebuild": [
-     {
-      "months": 3,
-      "monthlyCents": 274750,
-      "dailyImpactCents": 9038,
-      "doneBy": "2027-10-01",
-      "feasible": true
-     },
-     {
-      "months": 6,
-      "monthlyCents": 137375,
-      "dailyImpactCents": 4519,
-      "doneBy": "2028-01-01",
-      "feasible": true
-     },
-     {
-      "months": 12,
-      "monthlyCents": 68688,
-      "dailyImpactCents": 2260,
-      "doneBy": "2028-07-01",
-      "feasible": true
-     }
-    ],
-    "cashLeavesOn": "2027-07-22",
+    "rebuild": [],
+    "cashLeavesOn": "2027-07-10",
     "steps": [
-     "Move $4,200.00 from Emergency fund to checking by Jul 22.",
-     "Move $4,042.50 from Wedding Fund to checking by Jul 22.",
-     "Buy on Jul 22 with Everyday Checking.",
-     "Rebuild with $2,747.50/month for 3 months (about $90.38 less per day of flexible spending), done by Oct 1."
+     "Buy on Jul 10 with Everyday Checking."
     ]
    }
   },
@@ -12840,13 +12782,12 @@
    "request": {
     "label": "Roof repair",
     "amountCents": 6000000,
-    "date": "2027-08-01",
-    "allowProtected": true
+    "date": "2027-08-01"
    },
    "horizon": 90,
    "expected": {
     "verdict": "not_covered",
-    "summary": "Even with savings, $42,142.50 of the $56,242.50 needed isn't covered. Consider a smaller purchase, a later date, or paying over time.",
+    "summary": "Even with savings, $52,042.50 of the $56,242.50 needed isn't covered. Consider a smaller purchase, a later date, or paying over time.",
     "baseline": {
      "lowestCents": 282750,
      "lowestDate": "2027-07-02",
@@ -12873,29 +12814,29 @@
       "availableCents": 990000,
       "protected": true,
       "goalName": "Wedding",
-      "useCents": 990000
+      "useCents": 0
      }
     ],
     "protectedAvailableCents": 990000,
     "rebuild": [
      {
       "months": 3,
-      "monthlyCents": 470000,
-      "dailyImpactCents": 15461,
+      "monthlyCents": 140000,
+      "dailyImpactCents": 4606,
       "doneBy": "2027-11-01",
-      "feasible": false
+      "feasible": true
      },
      {
       "months": 6,
-      "monthlyCents": 235000,
-      "dailyImpactCents": 7731,
+      "monthlyCents": 70000,
+      "dailyImpactCents": 2303,
       "doneBy": "2028-02-01",
       "feasible": true
      },
      {
       "months": 12,
-      "monthlyCents": 117500,
-      "dailyImpactCents": 3866,
+      "monthlyCents": 35000,
+      "dailyImpactCents": 1152,
       "doneBy": "2028-08-01",
       "feasible": true
      }
@@ -12903,9 +12844,8 @@
     "cashLeavesOn": "2027-08-01",
     "steps": [
      "Move $4,200.00 from Emergency fund to checking by Aug 1.",
-     "Move $9,900.00 from Wedding Fund to checking by Aug 1.",
      "Buy on Aug 1 with Everyday Checking.",
-     "Rebuild with $2,350.00/month for 6 months (about $77.31 less per day of flexible spending), done by Feb 1."
+     "Rebuild with $1,400.00/month for 3 months (about $46.06 less per day of flexible spending), done by Nov 1."
     ]
    }
   },

@@ -11,8 +11,6 @@ export interface PurchaseRequest {
   date: ISODate;
   /** Cash account or credit card used to pay. Defaults to the primary cash account. */
   paymentAccountId?: string | null;
-  /** Allow drawing from protected goals (e.g. the wedding fund). Default false. */
-  allowProtected?: boolean;
 }
 
 export interface FundingSource {
@@ -34,7 +32,7 @@ export interface RebuildOption {
 }
 
 export interface PurchasePlan {
-  verdict: "fits" | "fits_with_savings" | "needs_protected_savings" | "not_covered";
+  verdict: "fits" | "fits_with_savings" | "not_covered";
   summary: string;
   baseline: { lowestCents: Cents; lowestDate: ISODate; dailyAllowanceCents: Cents };
   withPurchase: { lowestCents: Cents; lowestDate: ISODate; dailyAllowanceCents: Cents };
@@ -133,7 +131,7 @@ export function planPurchase(input: EngineInput, req: PurchaseRequest, horizonDa
   let remaining = need;
   for (const s of sources) {
     if (remaining <= 0) break;
-    if (s.protected && !req.allowProtected) continue;
+    if (s.protected) continue; // protected savings are never drawn on
     s.useCents = Math.min(s.availableCents, remaining);
     remaining -= s.useCents;
   }
@@ -167,17 +165,14 @@ export function planPurchase(input: EngineInput, req: PurchaseRequest, horizonDa
     verdict = "fits";
     summary = `Covered by cash flow. Your daily allowance goes from ${formatCents(baseAllowance.current.dailyRateCents)} to ${formatCents(withAllowance.current.dailyRateCents)} this pay period.`;
     steps.push(`Buy on ${formatShort(req.date)}${payAcct ? ` with ${payAcct.name}` : ""}.`);
-  } else if (remaining <= 0 && !sources.some((s) => s.protected && s.useCents > 0)) {
+  } else if (remaining <= 0) {
     verdict = "fits_with_savings";
     summary = `Cash would dip ${formatCents(need)} below your minimum${caused < need ? ` (${formatCents(need - caused)} of that gap exists even without this purchase)` : ""}. Move ${formatCents(moved)} from savings to cover it.`;
-  } else if (remaining <= 0) {
-    verdict = "needs_protected_savings";
-    summary = `Covering it needs ${formatCents(need)}, including money from protected savings.`;
   } else {
     verdict = "not_covered";
     summary =
-      unprotectedAvailable + (req.allowProtected ? 0 : protectedAvailable) >= need && !req.allowProtected
-        ? `Unprotected savings cover ${formatCents(moved)} of the ${formatCents(need)} needed. The rest would have to come from protected savings (${[...protectedAccounts.values()].join(", ")}).`
+      unprotectedAvailable + protectedAvailable >= need
+        ? `Savings you can use cover ${formatCents(moved)} of the ${formatCents(need)} needed. The rest isn't covered: protected savings (${[...protectedAccounts.values()].join(", ")}) stay untouched.`
         : `Even with savings, ${formatCents(remaining)} of the ${formatCents(need)} needed isn't covered. Consider a smaller purchase, a later date, or paying over time.`;
   }
   if (need > 0) {

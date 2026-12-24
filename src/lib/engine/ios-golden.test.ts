@@ -425,8 +425,8 @@ describe("iOS golden fixtures", () => {
           { label: "Headphones", amountCents: 9_900, date: addDays(input.today, 2) },
           { label: "Laptop", amountCents: 240_000, date: addDays(input.today, 5) },
           { label: "Used car", amountCents: 1_200_000, date: addDays(input.today, 20) },
-          { label: "Used car", amountCents: 1_200_000, date: addDays(input.today, 20), allowProtected: true },
-          { label: "Roof repair", amountCents: 6_000_000, date: addDays(input.today, 30), allowProtected: true },
+          { label: "Sofa", amountCents: 90_000, date: addDays(input.today, 8) },
+          { label: "Roof repair", amountCents: 6_000_000, date: addDays(input.today, 30) },
           { label: "", amountCents: 75_000, date: addDays(input.today, 1), paymentAccountId: card?.id ?? null },
           { label: "Flights", amountCents: 300_000, date: addDays(input.today, 12), paymentAccountId: card?.id ?? null },
         ];

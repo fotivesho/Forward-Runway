@@ -372,7 +372,6 @@ export const purchaseSchema = z.object({
   amount: money("the price", { min: 1 }),
   date: date("purchase date"),
   paymentAccountId: optionalUuid,
-  allowProtected: checkbox,
 });
 
 /* ---------------------------------------------------------------------------

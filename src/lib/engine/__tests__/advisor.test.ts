@@ -174,13 +174,10 @@ describe("planPurchase (savings ammo)", () => {
     expect(p.rebuild[0]!.monthlyCents * 3).toBeGreaterThanOrEqual(p.shortfallCents);
   });
 
-  it("does not touch the wedding fund unless allowed", () => {
+  it("never touches the wedding fund", () => {
     const p = planPurchase(base(), { label: "Car repair", amountCents: 600_000, date: "2026-01-05" });
     expect(p.sources.find((s) => s.accountId === "wed")!.useCents).toBe(0);
     expect(p.verdict).toBe("not_covered");
-    const allowed = planPurchase(base(), { label: "Car repair", amountCents: 600_000, date: "2026-01-05", allowProtected: true });
-    expect(allowed.verdict).toBe("needs_protected_savings");
-    expect(allowed.sources.find((s) => s.accountId === "wed")!.useCents).toBeGreaterThan(0);
   });
 
   it("a purchase on a card is paid at the statement due date", () => {

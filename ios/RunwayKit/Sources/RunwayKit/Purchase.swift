@@ -10,14 +10,12 @@ public struct PurchaseRequest: Codable, Sendable, Hashable {
     /// Cash account or credit card used to pay. Defaults to the primary cash account.
     public var paymentAccountId: String?
     /// Allow drawing from protected goals (e.g. the wedding fund). Default false.
-    public var allowProtected: Bool?
 
-    public init(label: String, amountCents: Cents, date: Day, paymentAccountId: String? = nil, allowProtected: Bool? = nil) {
+    public init(label: String, amountCents: Cents, date: Day, paymentAccountId: String? = nil) {
         self.label = label
         self.amountCents = amountCents
         self.date = date
         self.paymentAccountId = paymentAccountId
-        self.allowProtected = allowProtected
     }
 }
 
@@ -43,7 +41,6 @@ public struct PurchasePlan: Codable, Sendable, Hashable {
     public enum Verdict: String, Codable, Sendable {
         case fits
         case fitsWithSavings = "fits_with_savings"
-        case needsProtectedSavings = "needs_protected_savings"
         case notCovered = "not_covered"
     }
 
@@ -155,7 +152,7 @@ public enum Purchase {
         var remaining = need
         for i in sources.indices {
             if remaining <= 0 { break }
-            if sources[i].protected && req.allowProtected != true { continue }
+            if sources[i].protected { continue } // protected savings are never drawn on
             sources[i].useCents = min(sources[i].availableCents, remaining)
             remaining -= sources[i].useCents
         }
@@ -187,17 +184,13 @@ public enum Purchase {
             verdict = .fits
             summary = "Covered by cash flow. Your daily allowance goes from \(Money.format(baseAllowance.current.dailyRateCents)) to \(Money.format(withAllowance.current.dailyRateCents)) this pay period."
             steps.append("Buy on \(req.date.short)\(withName).")
-        } else if remaining <= 0 && !sources.contains(where: { $0.protected && $0.useCents > 0 }) {
+        } else if remaining <= 0 {
             verdict = .fitsWithSavings
             summary = "Cash would dip \(Money.format(need)) below your minimum\(caused < need ? " (\(Money.format(need - caused)) of that gap exists even without this purchase)" : ""). Move \(Money.format(moved)) from savings to cover it."
-        } else if remaining <= 0 {
-            verdict = .needsProtectedSavings
-            summary = "Covering it needs \(Money.format(need)), including money from protected savings."
         } else {
             verdict = .notCovered
-            let allowProtected = req.allowProtected == true
-            summary = unprotectedAvailable + (allowProtected ? 0 : protectedAvailable) >= need && !allowProtected
-                ? "Unprotected savings cover \(Money.format(moved)) of the \(Money.format(need)) needed. The rest would have to come from protected savings (\(protectedAccounts.map(\.name).joined(separator: ", ")))."
+            summary = unprotectedAvailable + protectedAvailable >= need
+                ? "Savings you can use cover \(Money.format(moved)) of the \(Money.format(need)) needed. The rest isn't covered: protected savings (\(protectedAccounts.map(\.name).joined(separator: ", "))) stay untouched."
                 : "Even with savings, \(Money.format(remaining)) of the \(Money.format(need)) needed isn't covered. Consider a smaller purchase, a later date, or paying over time."
         }
         if need > 0 {
