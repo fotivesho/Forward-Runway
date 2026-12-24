@@ -60,6 +60,8 @@ export interface SpendModel {
   rare: string[];
   /** The top of the range of all your everyday purchases: the cap for a category with too little history of its own. */
   capAll?: Cents;
+  /** Yearly memory, January first: how each month ran against your average month (1 = average). Only with 13+ full months of history. */
+  season?: number[];
 }
 
 /** Spending that the forecast doesn't already know about: not bills, not plans, not transfers. */
@@ -210,6 +212,7 @@ function learnSpendModel(s: Snapshot, today: ISODate, windowDays: number): Spend
   const pdDays = all.filter(inWindow);
   const payday = pdDays.length >= PAYDAY_WINDOW ? shrink(mean(pdDays) / base, pdDays.length) : 1;
 
+  const season = seasonOf(s, today, rare);
   return {
     from,
     days,
@@ -223,11 +226,48 @@ function learnSpendModel(s: Snapshot, today: ISODate, windowDays: number): Spend
     caps: Object.fromEntries([...capOf].filter(([, v]) => Number.isFinite(v)).sort(([a], [b]) => (a < b ? -1 : 1))),
     rare: [...rare].sort(),
     ...(Number.isFinite(usualCap(raw.map((t) => t.amountCents))) ? { capAll: usualCap(raw.map((t) => t.amountCents)) } : {}),
+    ...(season ? { season } : {}),
   };
 }
 
-function weightOf(m: SpendModel, d: ISODate): number {
+/** The day's weight within its week and pay cycle. */
+function dayWeight(m: SpendModel, d: ISODate): number {
   return m.paydays.some((p) => d >= p && diffDays(p, d) < PAYDAY_WINDOW) ? m.payday : m.weekday[dayOfWeek(d)]!;
+}
+
+/** That, times how its month ran last year (the history's own months divide back out in `norm`). */
+function weightOf(m: SpendModel, d: ISODate): number {
+  return dayWeight(m, d) * (m.season?.[Number(d.slice(5, 7)) - 1] ?? 1);
+}
+
+/**
+ * Yearly memory: each calendar month's everyday spending per day against the average of the last twelve
+ * full months. One year is thin evidence, so each month moves only halfway from average, within 0.75–1.5.
+ * Needs thirteen full months of history with spending in each; big rare costs stay out, and a steady
+ * rise or fall across the year is taken out first.
+ */
+function seasonOf(s: Snapshot, today: ISODate, rare: Set<string>): number[] | undefined {
+  const first = startOfMonth(today);
+  const months = Array.from({ length: 13 }, (_, k) => startOfMonth(addMonths(first, -(k + 1))));
+  const txns = everyday(s, months[12]!, addDays(first, -1)).filter((t) => !rare.has(t.category ?? "Other"));
+  const rate = months.map((mm) => {
+    const end = endOfMonth(mm);
+    return txns.reduce((t, x) => (x.date >= mm && x.date <= end ? t + x.amountCents : t), 0) / (diffDays(mm, end) + 1);
+  });
+  if (rate.some((r) => r <= 0)) return undefined;
+  // Spending that grew or shrank over the year isn't a season: last month against the same month a year
+  // before gives the drift, and each older month is brought to today's level first. Too much drift (a
+  // history that only fills in lately) and the year can't be compared at all.
+  const drift = rate[0]! / rate[12]!;
+  if (drift < 0.5 || drift > 2) return undefined;
+  for (let k = 0; k < 12; k++) rate[k] = rate[k]! * Math.pow(drift, k / 12);
+  const avg = rate.slice(0, 12).reduce((a, b) => a + b, 0) / 12;
+  const out = new Array<number>(12).fill(1);
+  for (let k = 0; k < 12; k++) {
+    const x = 1 + (rate[k]! / avg - 1) * 0.5;
+    out[Number(months[k]!.slice(5, 7)) - 1] = Math.round(Math.min(1.5, Math.max(0.75, x)) * 1000) / 1000;
+  }
+  return out;
 }
 
 /** The average weight over the history, so predictions add up to the same total as the past. */
@@ -263,9 +303,9 @@ export function predict(m: SpendModel, start: ISODate, end: ISODate): Prediction
 export function typicalDay(m: SpendModel, d: ISODate): { cents: Cents; why: string | null } {
   const n = norm(m);
   const pd = m.paydays.some((p) => d >= p && diffDays(p, d) < PAYDAY_WINDOW);
-  const w = weightOf(m, d);
+  const w = dayWeight(m, d);
   return {
-    cents: Math.round((m.perDayCents * w) / n),
+    cents: Math.round((m.perDayCents * weightOf(m, d)) / n),
     why: pd && m.payday >= 1.25 ? "right after payday" : w >= 1.25 ? `${DOW[dayOfWeek(d)]} run high` : w <= 0.75 ? `${DOW[dayOfWeek(d)]} run quiet` : null,
   };
 }

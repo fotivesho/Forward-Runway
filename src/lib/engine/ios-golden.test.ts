@@ -1505,9 +1505,19 @@ describe("iOS golden fixtures", () => {
       ].map((t) => ({ ...t, direction: "out" as const, status: "posted" as const, accountId: input.accounts[0]!.id, description: t.category ?? "Thing" }));
       return { ...input, transactions: [...input.transactions, ...extra] };
     };
+    // Fourteen months of weekly shops, with a heavy December and a quiet February: the yearly memory.
+    const withYear = (): EngineInput => {
+      const input = demoInput("2026-11-20");
+      const extra = Array.from({ length: 62 }, (_, i) => addDays(input.today, -(i * 7 + 3))).map((date, i) => ({
+        id: `yr-${i}`, date, amountCents: date.slice(5, 7) === "12" ? 21_000 : date.slice(5, 7) === "02" ? 3_000 : 8_000 + (i % 5) * 700, category: "Market runs",
+        direction: "out" as const, status: "posted" as const, accountId: input.accounts[0]!.id, description: "Market",
+      }));
+      return { ...input, transactions: [...input.transactions.filter((t) => t.direction !== "out"), ...extra] };
+    };
     const cases = [
       ...["2026-12-03", "2026-12-21", "2027-02-26", "2028-02-29"].map((today) => ({ name: `demo-${today}`, input: demoInput(today) })),
       { name: "lumpy", input: withLumpy() },
+      { name: "seasonal", input: withYear() },
       { name: "short", input: shortInput() },
       { name: "edge", input: edgeInput() },
     ];

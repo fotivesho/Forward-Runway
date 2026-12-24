@@ -21742,6 +21742,1269 @@
   }
  },
  {
+  "name": "seasonal",
+  "input": {
+   "today": "2026-11-20",
+   "accounts": [
+    {
+     "id": "00000000-0000-4000-8000-000000000001",
+     "name": "Everyday Checking",
+     "kind": "checking",
+     "balanceCents": 284000,
+     "balanceAsOf": "2026-11-20",
+     "balanceSource": "manual",
+     "balanceUpdatedAt": "2026-11-20T12:00:00.000Z",
+     "isSpendable": true
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000002",
+     "name": "Emergency fund",
+     "kind": "savings",
+     "balanceCents": 420000,
+     "balanceAsOf": "2026-11-18",
+     "balanceSource": "manual",
+     "balanceUpdatedAt": "2026-11-18T13:00:00.000Z",
+     "isSpendable": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000003",
+     "name": "Wedding Fund",
+     "kind": "savings",
+     "balanceCents": 960000,
+     "balanceAsOf": "2026-11-18",
+     "balanceSource": "manual",
+     "balanceUpdatedAt": "2026-11-18T13:00:00.000Z",
+     "isSpendable": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000004",
+     "name": "Visa Rewards",
+     "kind": "credit_card",
+     "balanceCents": 124000,
+     "balanceAsOf": "2026-11-20",
+     "balanceSource": "statement",
+     "balanceUpdatedAt": "2026-11-20T12:00:00.000Z",
+     "isSpendable": false,
+     "creditLimitCents": 800000,
+     "statementCloseDay": 20,
+     "paymentDueDay": 15,
+     "paymentAccountId": "00000000-0000-4000-8000-000000000001",
+     "payInFull": true,
+     "aprBps": 2499
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000005",
+     "name": "Car Loan",
+     "kind": "loan",
+     "balanceCents": 1087500,
+     "balanceAsOf": "2026-11-15",
+     "balanceSource": "statement",
+     "balanceUpdatedAt": "2026-11-15T15:00:00.000Z",
+     "isSpendable": false,
+     "aprBps": 690,
+     "minimumPaymentCents": 32000
+    }
+   ],
+   "rules": [
+    {
+     "id": "00000000-0000-4000-a000-000000000001",
+     "name": "Paycheck",
+     "kind": "income",
+     "amountCents": 250000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Salary",
+     "schedule": {
+      "frequency": "biweekly",
+      "startDate": "2026-05-26"
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000002",
+     "name": "Rent",
+     "kind": "bill",
+     "amountCents": 165000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Housing",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-04",
+      "dayOfMonth": 1,
+      "weekendAdjust": "before"
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000003",
+     "name": "Electric & gas",
+     "kind": "bill",
+     "amountCents": 14000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "category": "Utilities",
+     "isEstimate": true,
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-04",
+      "dayOfMonth": 18
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000004",
+     "name": "Phone",
+     "kind": "bill",
+     "amountCents": 6500,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Utilities",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-04",
+      "dayOfMonth": 8
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000005",
+     "name": "Streaming",
+     "kind": "subscription",
+     "amountCents": 1799,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-04",
+      "dayOfMonth": 22
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000016",
+     "name": "Music app",
+     "kind": "subscription",
+     "amountCents": 1199,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Subscriptions",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-12-11",
+      "dayOfMonth": 11
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000006",
+     "name": "Gym",
+     "kind": "subscription",
+     "amountCents": 4000,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Fitness",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-04",
+      "dayOfMonth": 3
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000007",
+     "name": "Car loan payment",
+     "kind": "loan_payment",
+     "amountCents": 32000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "toAccountId": "00000000-0000-4000-8000-000000000005",
+     "category": "Debt",
+     "schedule": {
+      "frequency": "monthly",
+      "startDate": "2026-05-04",
+      "dayOfMonth": 12
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000008",
+     "name": "Wedding savings",
+     "kind": "savings_transfer",
+     "amountCents": 30000,
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "toAccountId": "00000000-0000-4000-8000-000000000003",
+     "category": "Savings",
+     "schedule": {
+      "frequency": "semimonthly",
+      "startDate": "2026-05-04",
+      "dayOfMonth": 15,
+      "secondDayOfMonth": -1
+     }
+    },
+    {
+     "id": "00000000-0000-4000-a000-000000000009",
+     "name": "Weekly groceries",
+     "kind": "expense",
+     "amountCents": 10000,
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "category": "Groceries",
+     "isEstimate": true,
+     "schedule": {
+      "frequency": "weekly",
+      "startDate": "2026-11-22"
+     }
+    }
+   ],
+   "overrides": [
+    {
+     "id": "00000000-0000-4000-f000-000000000001",
+     "ruleId": "00000000-0000-4000-a000-000000000001",
+     "originalDate": "2026-11-10",
+     "action": "modify",
+     "amountCents": 314000
+    },
+    {
+     "id": "00000000-0000-4000-f000-000000000002",
+     "ruleId": "00000000-0000-4000-a000-000000000001",
+     "originalDate": "2026-10-27",
+     "action": "modify",
+     "amountCents": 186000
+    },
+    {
+     "id": "00000000-0000-4000-f000-000000000003",
+     "ruleId": "00000000-0000-4000-a000-000000000001",
+     "originalDate": "2026-10-13",
+     "action": "modify",
+     "amountCents": 241000
+    },
+    {
+     "id": "00000000-0000-4000-f000-000000000004",
+     "ruleId": "00000000-0000-4000-a000-000000000001",
+     "originalDate": "2026-09-29",
+     "action": "modify",
+     "amountCents": 268000
+    },
+    {
+     "id": "00000000-0000-4000-f000-000000000005",
+     "ruleId": "00000000-0000-4000-a000-000000000001",
+     "originalDate": "2026-09-15",
+     "action": "modify",
+     "amountCents": 222000
+    },
+    {
+     "id": "00000000-0000-4000-f000-000000000006",
+     "ruleId": "00000000-0000-4000-a000-000000000001",
+     "originalDate": "2026-09-01",
+     "action": "modify",
+     "amountCents": 259000
+    }
+   ],
+   "transactions": [
+    {
+     "id": "yr-0",
+     "date": "2026-11-17",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-1",
+     "date": "2026-11-10",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-2",
+     "date": "2026-11-03",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-3",
+     "date": "2026-10-27",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-4",
+     "date": "2026-10-20",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-5",
+     "date": "2026-10-13",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-6",
+     "date": "2026-10-06",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-7",
+     "date": "2026-09-29",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-8",
+     "date": "2026-09-22",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-9",
+     "date": "2026-09-15",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-10",
+     "date": "2026-09-08",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-11",
+     "date": "2026-09-01",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-12",
+     "date": "2026-08-25",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-13",
+     "date": "2026-08-18",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-14",
+     "date": "2026-08-11",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-15",
+     "date": "2026-08-04",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-16",
+     "date": "2026-07-28",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-17",
+     "date": "2026-07-21",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-18",
+     "date": "2026-07-14",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-19",
+     "date": "2026-07-07",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-20",
+     "date": "2026-06-30",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-21",
+     "date": "2026-06-23",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-22",
+     "date": "2026-06-16",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-23",
+     "date": "2026-06-09",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-24",
+     "date": "2026-06-02",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-25",
+     "date": "2026-05-26",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-26",
+     "date": "2026-05-19",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-27",
+     "date": "2026-05-12",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-28",
+     "date": "2026-05-05",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-29",
+     "date": "2026-04-28",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-30",
+     "date": "2026-04-21",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-31",
+     "date": "2026-04-14",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-32",
+     "date": "2026-04-07",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-33",
+     "date": "2026-03-31",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-34",
+     "date": "2026-03-24",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-35",
+     "date": "2026-03-17",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-36",
+     "date": "2026-03-10",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-37",
+     "date": "2026-03-03",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-38",
+     "date": "2026-02-24",
+     "amountCents": 3000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-39",
+     "date": "2026-02-17",
+     "amountCents": 3000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-40",
+     "date": "2026-02-10",
+     "amountCents": 3000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-41",
+     "date": "2026-02-03",
+     "amountCents": 3000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-42",
+     "date": "2026-01-27",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-43",
+     "date": "2026-01-20",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-44",
+     "date": "2026-01-13",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-45",
+     "date": "2026-01-06",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-46",
+     "date": "2025-12-30",
+     "amountCents": 21000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-47",
+     "date": "2025-12-23",
+     "amountCents": 21000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-48",
+     "date": "2025-12-16",
+     "amountCents": 21000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-49",
+     "date": "2025-12-09",
+     "amountCents": 21000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-50",
+     "date": "2025-12-02",
+     "amountCents": 21000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-51",
+     "date": "2025-11-25",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-52",
+     "date": "2025-11-18",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-53",
+     "date": "2025-11-11",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-54",
+     "date": "2025-11-04",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-55",
+     "date": "2025-10-28",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-56",
+     "date": "2025-10-21",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-57",
+     "date": "2025-10-14",
+     "amountCents": 9400,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-58",
+     "date": "2025-10-07",
+     "amountCents": 10100,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-59",
+     "date": "2025-09-30",
+     "amountCents": 10800,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-60",
+     "date": "2025-09-23",
+     "amountCents": 8000,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    },
+    {
+     "id": "yr-61",
+     "date": "2025-09-16",
+     "amountCents": 8700,
+     "category": "Market runs",
+     "direction": "out",
+     "status": "posted",
+     "accountId": "00000000-0000-4000-8000-000000000001",
+     "description": "Market"
+    }
+   ],
+   "transfers": [],
+   "statements": [
+    {
+     "id": "00000000-0000-4000-b000-000000000001",
+     "accountId": "00000000-0000-4000-8000-000000000004",
+     "closingDate": "2026-10-20",
+     "statementBalanceCents": 86000,
+     "minimumDueCents": 3500,
+     "dueDate": "2026-11-15",
+     "paidCents": 86000,
+     "status": "paid"
+    }
+   ],
+   "goals": [
+    {
+     "id": "00000000-0000-4000-c000-000000000001",
+     "name": "Wedding",
+     "kind": "wedding",
+     "accountId": "00000000-0000-4000-8000-000000000003",
+     "targetCents": 2500000,
+     "targetDate": "2027-09-16",
+     "monthlyContributionCents": 80000,
+     "protected": true
+    },
+    {
+     "id": "00000000-0000-4000-c000-000000000002",
+     "name": "Emergency fund",
+     "kind": "emergency",
+     "accountId": "00000000-0000-4000-8000-000000000002",
+     "targetCents": 600000,
+     "protected": false
+    }
+   ],
+   "settings": {
+    "cashFloorCents": 50000,
+    "defaultHorizonDays": 90,
+    "staleAfterDays": 3,
+    "autoPayStatements": true,
+    "unseenPlansBufferPct": 15
+   }
+  },
+  "model": {
+   "from": "2026-08-22",
+   "days": 90,
+   "perDayCents": 1334,
+   "byCategory": [
+    {
+     "category": "Market runs",
+     "perDayCents": 1334.4444444444443
+    }
+   ],
+   "weekday": [
+    0.3157894736842105,
+    0.3157894736842105,
+    3,
+    0.46153846153846156,
+    0.46153846153846156,
+    0.3333333333333333,
+    0.3157894736842105
+   ],
+   "payday": 2.8447204968944093,
+   "paydays": [
+    "2026-08-04",
+    "2026-08-18",
+    "2026-09-01",
+    "2026-09-15",
+    "2026-09-29",
+    "2026-10-13",
+    "2026-10-27",
+    "2026-11-10",
+    "2026-11-24",
+    "2026-12-08",
+    "2026-12-22",
+    "2027-01-05",
+    "2027-01-19",
+    "2027-02-02",
+    "2027-02-16",
+    "2027-03-02",
+    "2027-03-16",
+    "2027-03-30",
+    "2027-04-13",
+    "2027-04-27",
+    "2027-05-11",
+    "2027-05-25",
+    "2027-06-08",
+    "2027-06-22",
+    "2027-07-06",
+    "2027-07-20",
+    "2027-08-03",
+    "2027-08-17",
+    "2027-08-31",
+    "2027-09-14",
+    "2027-09-28",
+    "2027-10-12",
+    "2027-10-26",
+    "2027-11-09",
+    "2027-11-23",
+    "2027-12-07",
+    "2027-12-21"
+   ],
+   "lumpy": [],
+   "excluded": [
+    "Housing",
+    "Utilities",
+    "Subscriptions",
+    "Fitness",
+    "Groceries"
+   ],
+   "caps": {
+    "Market runs": 13625
+   },
+   "rare": [],
+   "capAll": 13625,
+   "season": [
+    0.938,
+    0.75,
+    1.034,
+    0.932,
+    0.908,
+    1.046,
+    0.937,
+    0.928,
+    1.041,
+    0.918,
+    0.963,
+    1.5
+   ]
+  },
+  "windows": [
+   {
+    "start": "2026-11-20",
+    "end": "2026-12-03",
+    "expected": {
+     "totalCents": 21504,
+     "byCategory": [
+      {
+       "category": "Market runs",
+       "cents": 21507
+      }
+     ],
+     "byDay": {
+      "2026-11-20": 417,
+      "2026-11-21": 395,
+      "2026-11-22": 395,
+      "2026-11-23": 395,
+      "2026-11-24": 3555,
+      "2026-11-25": 3555,
+      "2026-11-26": 3555,
+      "2026-11-27": 417,
+      "2026-11-28": 395,
+      "2026-11-29": 395,
+      "2026-11-30": 395,
+      "2026-12-01": 5839,
+      "2026-12-02": 898,
+      "2026-12-03": 898
+     },
+     "lumpy": []
+    }
+   },
+   {
+    "start": "2026-11-21",
+    "end": "2027-02-18",
+    "expected": {
+     "totalCents": 140505,
+     "byCategory": [
+      {
+       "category": "Market runs",
+       "cents": 140550
+      }
+     ],
+     "byDay": {
+      "2026-11-21": 395,
+      "2026-11-22": 395,
+      "2026-11-23": 395,
+      "2026-11-24": 3555,
+      "2026-11-25": 3555,
+      "2026-11-26": 3555,
+      "2026-11-27": 417,
+      "2026-11-28": 395,
+      "2026-11-29": 395,
+      "2026-11-30": 395,
+      "2026-12-01": 5839,
+      "2026-12-02": 898,
+      "2026-12-03": 898,
+      "2026-12-04": 649,
+      "2026-12-05": 615,
+      "2026-12-06": 615,
+      "2026-12-07": 615,
+      "2026-12-08": 5537,
+      "2026-12-09": 5537,
+      "2026-12-10": 5537,
+      "2026-12-11": 649,
+      "2026-12-12": 615,
+      "2026-12-13": 615,
+      "2026-12-14": 615,
+      "2026-12-15": 5839,
+      "2026-12-16": 898,
+      "2026-12-17": 898,
+      "2026-12-18": 649,
+      "2026-12-19": 615,
+      "2026-12-20": 615,
+      "2026-12-21": 615,
+      "2026-12-22": 5537,
+      "2026-12-23": 5537,
+      "2026-12-24": 5537,
+      "2026-12-25": 649,
+      "2026-12-26": 615,
+      "2026-12-27": 615,
+      "2026-12-28": 615,
+      "2026-12-29": 5839,
+      "2026-12-30": 898,
+      "2026-12-31": 898,
+      "2027-01-01": 406,
+      "2027-01-02": 384,
+      "2027-01-03": 384,
+      "2027-01-04": 384,
+      "2027-01-05": 3462,
+      "2027-01-06": 3462,
+      "2027-01-07": 3462,
+      "2027-01-08": 406,
+      "2027-01-09": 384,
+      "2027-01-10": 384,
+      "2027-01-11": 384,
+      "2027-01-12": 3651,
+      "2027-01-13": 562,
+      "2027-01-14": 562,
+      "2027-01-15": 406,
+      "2027-01-16": 384,
+      "2027-01-17": 384,
+      "2027-01-18": 384,
+      "2027-01-19": 3462,
+      "2027-01-20": 3462,
+      "2027-01-21": 3462,
+      "2027-01-22": 406,
+      "2027-01-23": 384,
+      "2027-01-24": 384,
+      "2027-01-25": 384,
+      "2027-01-26": 3651,
+      "2027-01-27": 562,
+      "2027-01-28": 562,
+      "2027-01-29": 406,
+      "2027-01-30": 384,
+      "2027-01-31": 384,
+      "2027-02-01": 307,
+      "2027-02-02": 2768,
+      "2027-02-03": 2768,
+      "2027-02-04": 2768,
+      "2027-02-05": 324,
+      "2027-02-06": 307,
+      "2027-02-07": 307,
+      "2027-02-08": 307,
+      "2027-02-09": 2919,
+      "2027-02-10": 449,
+      "2027-02-11": 449,
+      "2027-02-12": 324,
+      "2027-02-13": 307,
+      "2027-02-14": 307,
+      "2027-02-15": 307,
+      "2027-02-16": 2768,
+      "2027-02-17": 2768,
+      "2027-02-18": 2768
+     },
+     "lumpy": []
+    }
+   },
+   {
+    "start": "2026-11-20",
+    "end": "2026-11-20",
+    "expected": {
+     "totalCents": 417,
+     "byCategory": [
+      {
+       "category": "Market runs",
+       "cents": 417
+      }
+     ],
+     "byDay": {
+      "2026-11-20": 417
+     },
+     "lumpy": []
+    }
+   }
+  ],
+  "line": {
+   "horizon": 90,
+   "real": [
+    283583,
+    283188,
+    282793,
+    282398,
+    528843,
+    525288,
+    521733,
+    521316,
+    520921,
+    520526,
+    490131,
+    319292,
+    318394,
+    317496,
+    316847,
+    316232,
+    315617,
+    315002,
+    559465,
+    553928,
+    548391,
+    547742,
+    515127,
+    514512,
+    513897,
+    354058,
+    353160,
+    352262,
+    337613,
+    336998,
+    336383,
+    335768,
+    580231,
+    574694,
+    569157,
+    568508,
+    567893,
+    567278,
+    566663,
+    560824,
+    559926,
+    529028,
+    363622,
+    363238,
+    362854,
+    362470,
+    609008,
+    605546,
+    602084,
+    601678,
+    601294,
+    600910,
+    600526,
+    564875,
+    564313,
+    563751,
+    469847,
+    469463,
+    469079,
+    454695,
+    701233,
+    697771,
+    694309,
+    693903,
+    693519,
+    693135,
+    692751,
+    689100,
+    688538,
+    687976,
+    687570,
+    687186,
+    656802,
+    491495,
+    738727,
+    735959,
+    733191,
+    732867,
+    732560,
+    732253,
+    731946,
+    729027,
+    728578,
+    728129,
+    695805,
+    695498,
+    695191,
+    664884,
+    858618,
+    855850
+   ],
+   "everyday": 138154,
+   "low": {
+    "cents": 282398,
+    "date": "2026-11-23"
+   },
+   "hasModel": true,
+   "why": [
+    {
+     "key": "start",
+     "label": "In checking today",
+     "cents": 284000
+    },
+    {
+     "key": "everyday",
+     "label": "Usual everyday spending, plus plans on cards",
+     "cents": -1600
+    }
+   ]
+  }
+ },
+ {
   "name": "short",
   "input": {
    "today": "2026-12-03",

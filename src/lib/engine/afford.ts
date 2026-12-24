@@ -262,7 +262,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
     ...(reserved > 0 ? { reservedCents: reserved } : {}),
     belowZero,
     // (Not on the day of the purchase itself: that's the reason.)
-    zeroCause: belowZero && belowZero.date !== req.date ? biggestOut(usualAfterIn, usualWith, belowZero.date) : null,
+    zeroCause: belowZero && belowZero.date !== req.date ? biggestOut(usualAfterIn, usualWith, belowZero.date, ctx.usualByDay) : null,
   });
 
   // Already budgeted in full.
@@ -545,11 +545,11 @@ export function usualLow(input: EngineInput, f: Forecast, byDay?: Record<ISODate
 /** The first day the balance (with your usual everyday spending) goes under $0, and how far. */
 /** The biggest single thing taking cash out that day or in the week before it (at least $25), if any: what
  * pushed the balance down (the latest, of the same size). */
-function biggestOut(input: EngineInput, f: Forecast, date: ISODate): { label: string; kind: string; cents: Cents; date: ISODate } | null {
+function biggestOut(input: EngineInput, f: Forecast, date: ISODate, byDay?: Record<ISODate, Cents>): { label: string; kind: string; cents: Cents; date: ISODate } | null {
   // A card bill counts your usual card spending and plans on it too: the whole bill, worked out the way the
   // card's details work it out (cardRoomFor), so the two say the same amount.
-  const b = spendingBaseline(input);
-  const cash = everydayCash(input, f, (d) => (b.reliable ? b.byWeekday[dayOfWeek(d)]! : b.avgDailyCents));
+  const b = byDay ? null : spendingBaseline(input);
+  const cash = everydayCash(input, f, (d) => (byDay ? (byDay[d] ?? 0) : b!.reliable ? b!.byWeekday[dayOfWeek(d)]! : b!.avgDailyCents));
   const out = (it: Forecast["days"][number]["items"][number], day: ISODate) => {
     let cents = -it.cashEffectCents;
     if (it.kind === "card_payment") {

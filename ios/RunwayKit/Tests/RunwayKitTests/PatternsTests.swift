@@ -67,6 +67,7 @@ struct PatternsTests {
         let file = try Fixtures.load([Case].self, "patterns")
         #expect(file.contains { $0.model == nil })
         #expect(file.contains { ($0.model?.lumpy.count ?? 0) > 1 })
+        #expect(file.contains { $0.model?.season != nil })
         for c in file {
             let line = RealLine.compute(c.input, ForecastEngine.build(c.input, horizonDays: c.line.horizon))
             #expect(line.real == c.line.real, "\(c.name) real line")
@@ -92,6 +93,8 @@ struct PatternsTests {
             #expect(m.paydays == web.paydays, "\(c.name) paydays")
             #expect(m.lumpy == web.lumpy, "\(c.name) lumpy")
             #expect(m.excluded == web.excluded, "\(c.name) excluded")
+            #expect((m.season == nil) == (web.season == nil), "\(c.name) yearly memory present")
+            for (i, (x, y)) in zip(m.season ?? [], web.season ?? []).enumerated() { #expect(Self.close(x, y), "\(c.name) season \(i)") }
 
             for w in c.windows {
                 let p = Patterns.predict(m, start: w.start, end: w.end)

@@ -114,9 +114,9 @@ extension Patterns {
     public static func typicalDay(_ m: SpendModel, _ d: Day) -> (cents: Cents, why: String?) {
         let n = norm(m)
         let pd = m.paydays.contains { d >= $0 && $0.days(until: d) < paydayWindow }
-        let w = weightOf(m, d)
+        let w = dayWeight(m, d)
         let why: String? = pd && m.payday >= 1.25 ? "right after payday" : w >= 1.25 ? "\(dow[d.weekday]) run high" : w <= 0.75 ? "\(dow[d.weekday]) run quiet" : nil
-        return (ForecastEngine.jsRound(Double(m.perDayCents) * w / n), why)
+        return (ForecastEngine.jsRound(Double(m.perDayCents) * weightOf(m, d) / n), why)
     }
 
     static func times(_ x: Double) -> String {

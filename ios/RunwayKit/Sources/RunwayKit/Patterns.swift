@@ -44,6 +44,9 @@ public struct SpendModel: Codable, Sendable, Hashable {
     public var rare: [String]
     /// The top of the range of all your everyday purchases: the cap for a category with too little history of its own.
     public var capAll: Cents?
+    /// Yearly memory, January first: how each month ran against your average month (1 = average). Only with
+    /// 13+ full months of history.
+    public var season: [Double]?
 }
 
 public struct Prediction: Sendable, Hashable {
@@ -231,12 +234,44 @@ public enum Patterns {
             excluded: excluded,
             caps: capOf.filter { $0.value.isFinite }.mapValues { Cents($0) },
             rare: rare.sorted(),
-            capAll: { let c = usualCap(raw.map(\.amountCents)); return c.isFinite ? Cents(c) : nil }()
+            capAll: { let c = usualCap(raw.map(\.amountCents)); return c.isFinite ? Cents(c) : nil }(),
+            season: seasonOf(input, today: today, rare: Set(rare))
         )
     }
 
-    static func weightOf(_ m: SpendModel, _ d: Day) -> Double {
+    /// The day's weight within its week and pay cycle.
+    static func dayWeight(_ m: SpendModel, _ d: Day) -> Double {
         m.paydays.contains { d >= $0 && $0.days(until: d) < paydayWindow } ? m.payday : m.weekday[d.weekday]
+    }
+
+    /// That, times how its month ran last year (the history's own months divide back out in `norm`).
+    static func weightOf(_ m: SpendModel, _ d: Day) -> Double {
+        dayWeight(m, d) * (m.season?[d.month - 1] ?? 1)
+    }
+
+    /// patterns.ts seasonOf: each calendar month's everyday spending per day against the average of the last
+    /// twelve full months, moved halfway from average, within 0.75–1.5. Needs thirteen full months.
+    static func seasonOf(_ input: EngineInput, today: Day, rare: Set<String>) -> [Double]? {
+        let first = today.startOfMonth
+        let months = (0..<13).map { first.adding(months: -($0 + 1)).startOfMonth }
+        let txns = everyday(input, from: months[12], to: first.adding(days: -1)).filter { !rare.contains($0.category ?? "Other") }
+        var rate = months.map { mm -> Double in
+            let end = mm.endOfMonth
+            let sum = txns.reduce(0) { $1.date >= mm && $1.date <= end ? $0 + $1.amountCents : $0 }
+            return Double(sum) / Double(mm.days(until: end) + 1)
+        }
+        if rate.contains(where: { $0 <= 0 }) { return nil }
+        // A steady rise or fall across the year isn't a season: take the drift out first; too much, no memory.
+        let drift = rate[0] / rate[12]
+        if drift < 0.5 || drift > 2 { return nil }
+        for k in 0..<12 { rate[k] = rate[k] * pow(drift, Double(k) / 12) }
+        let avg = rate.prefix(12).reduce(0, +) / 12
+        var out = [Double](repeating: 1, count: 12)
+        for k in 0..<12 {
+            let x = 1 + (rate[k] / avg - 1) * 0.5
+            out[months[k].month - 1] = Double(ForecastEngine.jsRound(min(1.5, max(0.75, x)) * 1000)) / 1000
+        }
+        return out
     }
 
     /// The average weight over the history, so predictions add up to the same total as the past.

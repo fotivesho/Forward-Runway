@@ -503,7 +503,7 @@ public enum Afford {
                         alreadyShort: floorShortBefore > 0 ? LowPoint(date: base.lowest.date, cents: floorShortBefore) : nil,
                         belowZero: belowZero,
                         // (Not on the day of the purchase itself: that's the reason.)
-                        zeroCause: belowZero.flatMap { $0.date != req.date ? biggestOut(usualAfterIn, usualWith, $0.date) : nil },
+                        zeroCause: belowZero.flatMap { $0.date != req.date ? biggestOut(usualAfterIn, usualWith, $0.date, ctx.usualByDay) : nil },
                         cash: cash, card: card, action: action, alternatives: alternatives, plan: plan,
                         reservedCents: reserved > 0 ? reserved : nil)
         }
@@ -772,8 +772,8 @@ public enum Afford {
     /// That day or in the week before it: what pushed the balance down (the latest, of the same size).
     /// A card bill counts your usual card spending and plans on it too: the whole bill, worked out the way the
     /// card's details work it out (card room), so the two say the same amount (afford.ts biggestOut).
-    static func biggestOut(_ input: EngineInput, _ f: Forecast, _ date: Day) -> AffordCheck.ZeroCause? {
-        let cash = EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
+    static func biggestOut(_ input: EngineInput, _ f: Forecast, _ date: Day, _ byDay: [Day: Cents]? = nil) -> AffordCheck.ZeroCause? {
+        let cash = byDay.map { m in EverydayCash.compute(input, f) { m[$0] ?? 0 } } ?? EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
         func out(_ it: ForecastItem, _ day: Day) -> Cents {
             var cents = -it.cashEffectCents
             if it.kind == .cardPayment, let cardId = it.postings.first(where: { $0.deltaCents > 0 })?.accountId,
