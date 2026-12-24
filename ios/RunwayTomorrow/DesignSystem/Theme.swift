@@ -4,24 +4,26 @@ import UIKit
 /// Runway's palette: the same greens as the web app, tuned for light and dark.
 /// Colour only carries meaning: green is money in and "fine", red is short, amber is tight.
 enum Theme {
-    static let brand = Color(light: 0x0F7A3D, dark: 0x63DC8E)
+    static let brand = Color(light: 0x0F743A, dark: 0x63DC8E)
     /// Fills (buttons, bars, lights, chart marks): the vivid green. `brand` stays the deeper green for words.
     static let brandFill = Color(light: 0x4FD47F, dark: 0x63DC8E)
     /// Amber as a fill (bars, dots); `warn` is for words.
     static let warnFill = Color(light: 0xF5A623, dark: 0xFFB547)
-    /// The black pill on the chosen tab (white in dark mode), and the text on it.
-    static let ink = Color(light: 0x0F1210, dark: 0xF5F5F2)
-    static let onInk = Color(light: 0xFFFFFF, dark: 0x0B0D0C)
+    /// The pill on the chosen tab: the logo's deep green in light mode, cream in dark; and the text on it.
+    static let ink = Color(light: 0x1F4531, dark: 0xF6F1E4)
+    static let onInk = Color(light: 0xFFFFFF, dark: 0x0C110E)
+    /// Everyday text: near-black in light mode, cream (never pure white) in dark.
+    static let text = Color(light: 0x0F1210, dark: 0xF6F1E4)
     static let brandStrong = Color(light: 0x0B6431, dark: 0x86E6A6)
-    static let inflow = Color(light: 0x0F7A3D, dark: 0x63DC8E)
-    static let outflow = Color(light: 0xA8502A, dark: 0xF0A37A)
+    static let inflow = Color(light: 0x0F743A, dark: 0x63DC8E)
+    static let outflow = Color(light: 0xA24C28, dark: 0xF0A37A)
     /// Money out in "In vs out": neutral, so it isn't read as a category (web --color-flow-out).
     static let flowOut = Color(light: 0x6D7176, dark: 0xA0A6A2)
     static let warn = Color(light: 0x8A5300, dark: 0xFFB547)
     static let danger = Color(light: 0xB3261E, dark: 0xFF9A90)
     /// Savings and other money set aside (charts only; never a status).
     static let info = Color(light: 0x2F6690, dark: 0x8EC3EA)
-    static let display = Color(light: 0x0F1210, dark: 0xFFFFFF)
+    static let display = Color(light: 0x0F1210, dark: 0xF6F1E4)
     /// Text and symbols on a brand (or amber, red) fill: white on deep green in light mode, deep green-black
     /// on the bright mint of dark mode, so it always reads.
     static let onBrand = Color(light: 0x06140B, dark: 0x06140B)
@@ -79,7 +81,7 @@ extension UIColor {
 enum HeroInk {
     static let bg = Color(red: 0.122, green: 0.271, blue: 0.192)
     static let line = Color(red: 0.208, green: 0.400, blue: 0.294)
-    static let cream = Color(red: 1, green: 1, blue: 1)
+    static let cream = Color(light: 0xFFFFFF, dark: 0xF6F1E4)
     static let soft = Color(red: 0.702, green: 0.722, blue: 0.706)
     static let mint = Color(red: 0.388, green: 0.863, blue: 0.557)
     static let over = Color(red: 1, green: 0.541, blue: 0.478)

@@ -33,7 +33,7 @@ struct RunwayTomorrowApp: App {
 
     /// Screen titles in the website's heavy, tight sans, so every tab opens on-brand.
     private static func styleNavigationTitles() {
-        let display = UIColor.dynamic(light: 0x0F1210, dark: 0xFFFFFF)
+        let display = UIColor.dynamic(light: 0x0F1210, dark: 0xF6F1E4)
         let bar = UINavigationBar.appearance()
         bar.largeTitleTextAttributes = [.font: UIFont.systemFont(ofSize: 34, weight: .heavy), .foregroundColor: display, .kern: -1.0]
         bar.titleTextAttributes = [.font: UIFont.systemFont(ofSize: 17, weight: .bold), .foregroundColor: display]
@@ -80,6 +80,7 @@ struct RootView: View {
             }
         }
         .tint(Theme.brand)
+        .foregroundStyle(Theme.text)
         // Ask: a small round glass button above the tab bar, on every tab.
         .overlay(alignment: .bottomTrailing) {
             Button { asking = true } label: {

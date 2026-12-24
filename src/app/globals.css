@@ -11,20 +11,21 @@
   --color-line: #e6dcc6;
   --color-ink: #0f1210;
   --color-muted: #50555a;
-  --color-faint: #666b70;
-  --color-brand: #0f7a3d;
+  --color-faint: #60656a;
+  --color-brand: #0f743a;
   --color-brand-strong: #0b6431;
   --color-brand-ink: #06140b;
   --color-brand-fill: #4fd47f;
   --color-warn-fill: #f5a623;
-  --color-in: #0f7a3d;
-  --color-out: #a8502a;
+  --color-in: #0f743a;
+  --color-out: #a24c28;
   --color-flow-out: #6d7176; /* money out in "In vs out": neutral, so it isn't read as a category */
   --color-warn: #8a5300;
   --color-danger: #b3261e;
   --color-info: #2a6190;
   /* Headlines and big numbers: New York on Apple devices (as the app), Newsreader elsewhere; lining figures. */
   --color-display: #0f1210;
+  --color-pill: #1f4531; /* chosen tabs and chips: deep green in light mode, cream in dark */
   /* The brand's green ramp: one set of greens everywhere (web and app). */
   --color-pine-950: #0f1210;
   --color-pine-800: #1f4531;
@@ -83,7 +84,7 @@
     --color-surface-3: #1b3024;
     --color-seg: #34423a;
     --color-line: #26322b;
-    --color-ink: #f5f5f2;
+    --color-ink: #f6f1e4;
     --color-muted: #aab0ac;
     --color-faint: #989e9a;
     --color-brand: #63dc8e;
@@ -97,7 +98,7 @@
     --color-warn: #ffb547;
     --color-danger: #ff9a90;
     --color-info: #93c4f5;
-    --color-display: #ffffff;
+    --color-display: #f6f1e4;
     --color-field: #191d1b;
     --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
   }
@@ -111,7 +112,7 @@
   --color-surface-3: #1b3024;
   --color-seg: #34423a;
   --color-line: #26322b;
-  --color-ink: #f5f5f2;
+  --color-ink: #f6f1e4;
   --color-muted: #aab0ac;
   --color-faint: #989e9a;
   --color-brand: #63dc8e;
@@ -125,7 +126,7 @@
   --color-warn: #ffb547;
   --color-danger: #ff9a90;
   --color-info: #93c4f5;
-  --color-display: #ffffff;
+  --color-display: #f6f1e4;
   --color-field: #191d1b;
   --card-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
 }
@@ -139,7 +140,7 @@
   --color-line: #35664b;
   --color-ink: #ffffff;
   --color-muted: #b3b8b4;
-  --color-faint: #a2a8a4;
+  --color-faint: #a6aca8;
   --color-brand: #63dc8e;
   --color-brand-strong: #86e6a6;
   --color-brand-ink: #06140b;
@@ -686,3 +687,15 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-dark { background: #1f4531; box-shadow: none; } }
 /* Flat lists inside a card: dividers stop at the card's padding on both sides. */
 .list-flat { margin-inline: 0; }
+
+/* Chosen pills: the logo's deep green in light mode, cream in dark. */
+.bg-ink { background-color: var(--color-pill); }
+:root[data-theme="dark"] { --color-pill: #f6f1e4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-pill: #f6f1e4; } }
+/* Dark mode: cream, not pure white, on the green card and band too. */
+:root[data-theme="dark"] .hero-dark { --color-ink: #f6f1e4; --color-display: #f6f1e4; color: #f6f1e4; }
+:root[data-theme="dark"] .brand-band { --band-ink: #f6f1e4; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hero-dark { --color-ink: #f6f1e4; --color-display: #f6f1e4; color: #f6f1e4; }
+  :root:not([data-theme="light"]) .brand-band { --band-ink: #f6f1e4; }
+}
