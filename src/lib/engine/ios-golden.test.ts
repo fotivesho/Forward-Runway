@@ -1423,6 +1423,20 @@ describe("iOS golden fixtures", () => {
       ].map((t) => ({ ...t, direction: "out" as const, category: t.id.startsWith("cloud") ? "Subscriptions" : "Shopping", status: "posted" as const, accountId: acct }));
       return { ...input, transactions: [...input.transactions, ...ins, ...outs] };
     };
+    // Bills too far apart for the repeating finder: a yearly renewal (one charge 11 months back), a quarterly
+    // one (three, 91 days apart), and two that must not show (a one-off sofa; a yearly one that already has a rule).
+    const farApart = (): EngineInput => {
+      const input = demoInput("2026-12-03");
+      const extra = [
+        { id: "far-y", date: addDays(input.today, -340), amountCents: 61_200, description: "Harbor Insurance annual", category: "Insurance" },
+        { id: "far-q1", date: addDays(input.today, -222), amountCents: 18_000, description: "City Water", category: "Utilities" },
+        { id: "far-q2", date: addDays(input.today, -131), amountCents: 18_600, description: "City Water", category: "Utilities" },
+        { id: "far-q3", date: addDays(input.today, -40), amountCents: 17_900, description: "City Water", category: "Utilities" },
+        { id: "far-sofa", date: addDays(input.today, -330), amountCents: 90_000, description: "Oak Home Sofa", category: "Shopping" },
+        { id: "far-old", date: addDays(input.today, -390), amountCents: 30_000, description: "Club membership", category: "Entertainment" },
+      ].map((t) => ({ ...t, direction: "out" as const, status: "posted" as const, accountId: input.accounts[0]!.id }));
+      return { ...input, transactions: [...input.transactions, ...extra] };
+    };
     const variants: Array<{ name: string; input: EngineInput; snoozed?: Record<string, string>; rating?: Record<string, number>; limit?: number }> = [
       ...["2026-12-03", "2026-12-15", "2026-12-21", "2027-01-20", "2027-02-26", "2027-04-12", "2027-07-02", "2028-02-29"].map((today) => ({ name: `demo-${today}`, input: demoInput(today) })),
       { name: "changes-less", input: changes("less"), limit: 30 },
@@ -1430,6 +1444,7 @@ describe("iOS golden fixtures", () => {
       { name: "changes-missing", input: changes("missing"), limit: 30 },
       { name: "busy", input: busy(), limit: 30 },
       { name: "busy-8", input: busy() },
+      { name: "far-apart", input: farApart(), limit: 40 },
       { name: "tuned", input: demoInput("2026-12-03"), snoozed: { "mix-2026-12": "2026-12-31", "subs": "2026-11-30" }, rating: { win: 2, lumpy: -4, payday: 1 }, limit: 30 },
       { name: "edge", input: edgeInput() },
       { name: "empty", input: emptyInput() },

@@ -425,6 +425,45 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                 detail: c.detail, impactCents: Double(c.impactCents), merchant: c.merchant, txnIds: c.txnIds, actions: [], quick: quick))
         }
 
+        // Bills that come once a year or every three months: too far apart for the repeating-bill finder.
+        // Yearly from one charge 10–12 months back that reads like a renewal; quarterly from three or more, evenly apart.
+        var farKeys: [String] = []
+        var far: [String: [OneTimeTransaction]] = [:]
+        let farFrom = today.adding(days: -400)
+        for t in input.transactions {
+            if t.status != .posted || t.direction != .outflow || t.amountCents < 5_000 || t.date < farFrom || t.date >= today
+                || !(t.calendarEventId ?? "").isEmpty || Patterns.notSpendingTxn(t) { continue }
+            let k = Budget.cleanName(t.description)
+            if k.isEmpty { continue }
+            if far[k] == nil { farKeys.append(k) }
+            far[k, default: []].append(t)
+        }
+        let ruleNames = input.rules.filter { $0.active != false }.map { Budget.cleanName($0.name) }.filter { !$0.isEmpty }
+        for name in farKeys {
+            if ruleNames.contains(where: { $0.contains(name) || name.contains($0) }) { continue }
+            let list = far[name]!.stableSorted { $0.date < $1.date }
+            let last = list[list.count - 1]
+            let age = last.date.days(until: today)
+            let amounts = list.map(\.amountCents)
+            let yearly = list.count == 1 && age >= 300 && age <= 365 && JS.test(yearlyWords, "\(last.description) \(last.category ?? "")")
+            let quarterly = list.count >= 3 && age <= 100 && Double(amounts.max()!) <= Double(amounts.min()!) * 1.2
+                && zip(list, list.dropFirst()).allSatisfy { let g = $0.date.days(until: $1.date); return g >= 80 && g <= 100 }
+            if !yearly && !quarterly { continue }
+            let next = yearly ? last.date.adding(months: 12) : last.date.adding(days: 91)
+            let when = next < today ? today : next
+            let amt = Double(last.amountCents)
+            out.append(Noticed(id: "far-\(name)-\(when.iso)", kind: "renewal", icon: last.category ?? "Subscriptions", tone: "info",
+                title: yearly ? "\(last.description) may renew soon" : "\(last.description) comes every 3 months",
+                stat: usd(amt),
+                detail: yearly
+                    ? "You paid \(usd(amt)) about a year ago (\(last.date.short)) and nothing since. If it's yearly, it comes again around \(when.short)."
+                    : "\(list.count) charges about 3 months apart, around \(usd(amt)) each. The next is likely around \(when.short).",
+                impactCents: Double(r(amt / 3)), txnIds: list.map(\.id), actions: [],
+                quick: [Quick(kind: "plan", label: "Plan for it · \(when.short)",
+                              plan: Plan(title: "\(last.description) (expected)", date: when, cents: r(amt / 100) * 100, category: last.category), primary: true),
+                        Quick(kind: "snooze", label: "Not repeating", days: 3650)]))
+        }
+
         // Snoozed ones stay away until their time is up; kinds you've said aren't useful rank lower.
         let weight = ["warn": 1.0, "info": 0.6, "good": 0.55]
         var storied = Set<String>()
@@ -562,11 +601,14 @@ public struct MoneyChange: Codable, Sendable, Hashable {
 
 // Port of noticed.ts noticedFrame / digest: each card says which window its number is about.
 extension Noticed {
+    /// Words that mark a charge as the kind that comes once a year.
+    static let yearlyWords = "\\b(annual|yearly|renew(al)?|membership|insurance|registration|licen[cs]e|domain|prime|tax(es)?|tuition|dues)\\b"
+
     static let frames: [String: String] = [
         "hot": "Last few months", "creep": "Last few months", "pace": "This month", "often": "This month", "basket": "This month",
         "mix": "This month", "small": "This month", "regular": "New pattern", "win": "Last month", "unusual": "This month",
         "spike": "This month", "double": "Check this", "net": "In vs out", "price": "Price change", "payday": "Around payday",
-        "lumpy": "Coming up", "subs": "Subscriptions", "weekday": "Your week", "pay": "Your pay", "newcharge": "New charge",
+        "lumpy": "Coming up", "renewal": "Coming up", "subs": "Subscriptions", "weekday": "Your week", "pay": "Your pay", "newcharge": "New charge",
     ]
 
     /// The card's eyebrow: its time frame, and the category when there is one ("This month · Dining").
