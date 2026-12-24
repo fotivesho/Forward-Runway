@@ -7,7 +7,7 @@ import { addDays, diffDays, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import { isNotSpending, notSpendingTxn } from "../categories";
 import type { Snapshot } from "../data/snapshot";
-import { isKindWord, readTitle, scalesWithPeople, typicalAmount, type LearnedCost } from "./estimate";
+import { estimatePlan, isKindWord, readTitle, scalesWithPeople, typicalAmount, type LearnedCost } from "./estimate";
 
 export interface PlanResult {
   eventId: string;
@@ -50,7 +50,9 @@ export function planResults(s: Snapshot, today: ISODate, days = 60): PlanResult[
   const pinned = new Map<string, string>();
   for (const [eventId, c] of checks) if (c.ok === true && c.txnId) pinned.set(c.txnId, eventId);
   for (const e of events) {
-    const planned = e.capCents ?? e.estimateCents;
+    // A plan priced automatically (no amount of its own) still teaches: its title's plain estimate stands in.
+    const facts = e.capCents == null && e.estimateCents == null && e.estimateSource !== "not_spending" ? readTitle(e.title, e.category) : null;
+    const planned = e.capCents ?? e.estimateCents ?? (facts?.known ? estimatePlan(facts, null).cents : null);
     const check = checks.get(e.id);
     if (check?.ok === false && !check.txnId) continue; // "Didn't spend": nothing to learn from.
     if (!planned || planned <= 0 || e.estimateSource === "not_spending") continue;

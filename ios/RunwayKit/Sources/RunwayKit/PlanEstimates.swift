@@ -819,7 +819,9 @@ public enum PlanResults {
         var pinned: [String: String] = [:]
         for (eventId, c) in checks where c.ok == true { if let id = c.txnId { pinned[id] = eventId } }
         for e in past {
-            let planned = e.capCents ?? e.estimateCents
+            // A plan priced automatically (no amount of its own) still teaches: its title's plain estimate stands in.
+            let facts = e.capCents == nil && e.estimateCents == nil && e.estimateSource != "not_spending" ? SmartEstimate.readTitle(e.title, fallbackCategory: e.category) : nil
+            let planned = e.capCents ?? e.estimateCents ?? (facts?.known == true ? SmartEstimate.estimate(facts!, nil).cents : nil)
             let check = checks[e.id]
             if check?.ok == false && check?.txnId == nil { continue }
             guard let planned, planned > 0, e.estimateSource != "not_spending" else { continue }

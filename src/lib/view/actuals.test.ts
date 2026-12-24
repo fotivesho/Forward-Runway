@@ -20,4 +20,12 @@ describe("how plans went", () => {
     expect(dining.bias).toBeGreaterThan(1.05);
     expect(biasByCategory(s, today).Dining).toBeGreaterThan(1.05);
   });
+
+  it("a plan priced automatically still counts: its title's plain estimate stands in for the amount", () => {
+    const osteria = s.calendarEvents.find((e) => e.title.includes("Osteria") && e.date < today)!;
+    const auto = { ...s, calendarEvents: s.calendarEvents.map((e) => (e.id === osteria.id ? { ...e, capCents: null, estimateCents: null } : e)) };
+    const r = planResults(auto, today).find((x) => x.eventId === osteria.id)!;
+    expect(r.plannedCents).toBeGreaterThan(0);
+    expect(r.actual?.description).toBe("Osteria Nove");
+  });
 });
