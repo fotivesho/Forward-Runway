@@ -183,7 +183,8 @@ public enum CardRoom {
             let beforeBill = f.startingCashCents + paydays + savingsIn - bills - usual
             // Your minimum has to hold for the rest of the forecast (as "Can I afford it?" checks), not just to the next payday.
             let lowAfter = real[di...].min()!
-            let stillNeeded = max(0, beforeBill - bill - lowAfter)
+            // The lowest day is already net of plans, so plans before the bill (their own line below) come off here, not twice.
+            let stillNeeded = max(0, beforeBill - plansBy - bill - lowAfter)
             let md = st.dueDate.short
             let lines = [
                 CardRoomLine(label: "Cash now", cents: f.startingCashCents),

@@ -956,12 +956,15 @@ public struct EventView: Codable, Sendable, Hashable, Identifiable {
 }
 
 public extension EngineInput {
-    /// snapshot.ts toEngineInput's plans: what each plan ahead costs, and the card it goes on.
-    func withPlans(_ events: [CalendarEvent]) -> EngineInput {
+    /// plan-costs.ts planCosts (toEngineInput's plans): what each plan ahead costs, and the card it goes on.
+    /// A plan counts at the amount the app shows for it (your limit, the amount you set, or its estimate), so
+    /// "Can I afford it?", the Plan chart and a card's biggest bill see the same plans as Today.
+    func withPlans(_ events: [CalendarEvent], corrections: [CorrectionRow] = [], sources: [CalendarSourceName] = []) -> EngineInput {
         var copy = self
-        copy.plans = events
-            .filter { !$0.cancelled && ($0.duplicateOf ?? "").isEmpty && $0.date >= today && $0.decision != .skip && $0.decision != .postpone && $0.estimateSource != "not_spending" }
-            .map { PlanCost(id: $0.id, date: $0.date, cents: max(0, $0.capCents ?? $0.estimateCents ?? 0), paymentAccountId: $0.paymentAccountId) }
+        copy.plans = EventViews.build(self, events: events, corrections: corrections, sources: sources, from: today, to: today.adding(days: 400))
+            .filter { $0.duplicate == nil && ($0.event.duplicateOf ?? "").isEmpty && $0.event.decision != .skip && $0.event.decision != .postpone
+                && $0.event.estimateSource != "not_spending" && $0.estimate.source != .notSpending }
+            .map { PlanCost(id: $0.event.id, date: $0.event.date, cents: max(0, $0.plannedCents), paymentAccountId: $0.event.paymentAccountId) }
             .filter { $0.cents > 0 }
         return copy
     }

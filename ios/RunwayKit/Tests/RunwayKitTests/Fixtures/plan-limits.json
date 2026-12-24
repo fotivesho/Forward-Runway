@@ -4245,9 +4245,45 @@
   "calendarIncomplete": false,
   "plans": [
    {
+    "id": "00000000-0000-4000-e000-000000000001",
+    "date": "2026-12-06",
+    "cents": 7000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000003",
+    "date": "2026-12-10",
+    "cents": 8000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000004",
+    "date": "2026-12-13",
+    "cents": 8000,
+    "paymentAccountId": null
+   },
+   {
     "id": "00000000-0000-4000-e000-000000000011",
     "date": "2027-01-12",
     "cents": 180000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000007",
+    "date": "2027-01-18",
+    "cents": 30000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000009",
+    "date": "2027-01-22",
+    "cents": 4500,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000010",
+    "date": "2027-01-25",
+    "cents": 30000,
     "paymentAccountId": null
    }
   ],
@@ -8660,8 +8696,8 @@
    ],
    "fits": {
     "demo-1": "2026-12-05",
-    "demo-2": "2026-12-05",
-    "demo-3": "2026-12-05",
+    "demo-2": null,
+    "demo-3": "2027-02-17",
     "x1": "2026-12-05",
     "x2": null
    },
@@ -8673,12 +8709,13 @@
     "x2"
    ],
    "ways": {
-    "x2": "Needs $1,194 from savings, including a $100 buffer."
+    "demo-2": "Needs $512 from savings, including a $100 buffer.",
+    "x2": "Needs $1,812 from savings, including a $100 buffer."
    },
    "slows": {
     "demo-1": "Wedding",
-    "demo-2": "Wedding",
-    "demo-3": "Wedding"
+    "demo-3": "Wedding",
+    "x1": "Wedding"
    }
   },
   "views": [
@@ -8722,11 +8759,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 219197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -8812,11 +8849,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 219197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -8901,11 +8938,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 219197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -8921,10 +8958,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 79589,
-      "usualCents": 144089,
-      "withCents": 151089,
-      "capCents": 245866,
+      "typicalCents": 91510,
+      "usualCents": 156010,
+      "withCents": 163010,
+      "capCents": 248883,
       "capLines": [
        {
         "label": "Cash now",
@@ -8940,7 +8977,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -45892
+        "cents": -49971
        },
        {
         "label": "Everyday until then",
@@ -8948,7 +8985,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -210947
+        "cents": -203851
        },
        {
         "label": "Your minimum",
@@ -9077,11 +9114,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 220197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9167,11 +9204,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 220197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9256,11 +9293,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 220197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9276,10 +9313,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 79589,
-      "usualCents": 144089,
-      "withCents": 152089,
-      "capCents": 246866,
+      "typicalCents": 90765,
+      "usualCents": 155265,
+      "withCents": 163265,
+      "capCents": 250138,
       "capLines": [
        {
         "label": "Cash now",
@@ -9295,7 +9332,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -45892
+        "cents": -49716
        },
        {
         "label": "Everyday until then",
@@ -9303,7 +9340,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -210947
+        "cents": -203851
        },
        {
         "label": "Your minimum",
@@ -9415,11 +9452,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 220197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9505,11 +9542,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 220197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9594,11 +9631,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 220197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9614,10 +9651,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 79589,
-      "usualCents": 144089,
-      "withCents": 152089,
-      "capCents": 246866,
+      "typicalCents": 90765,
+      "usualCents": 155265,
+      "withCents": 163265,
+      "capCents": 250138,
       "capLines": [
        {
         "label": "Cash now",
@@ -9633,7 +9670,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -45892
+        "cents": -49716
        },
        {
         "label": "Everyday until then",
@@ -9641,7 +9678,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -210947
+        "cents": -203851
        },
        {
         "label": "Your minimum",
@@ -9789,11 +9826,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277721,
+       "cents": 275937,
        "date": "2026-12-08"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9808,7 +9845,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $2,239 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,621 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -9880,11 +9917,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277721,
+       "cents": 275937,
        "date": "2026-12-08"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9899,7 +9936,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $2,239 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,621 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -9968,11 +10005,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277721,
+       "cents": 275937,
        "date": "2026-12-08"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -9988,10 +10025,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 144049,
-      "usualCents": 207547,
-      "withCents": 387547,
-      "capCents": 528216,
+      "typicalCents": 166400,
+      "usualCents": 229898,
+      "withCents": 409898,
+      "capCents": 488771,
       "capLines": [
        {
         "label": "Cash now",
@@ -10007,7 +10044,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": 0
+        "cents": -39445
        },
        {
         "label": "Everyday until then",
@@ -10026,7 +10063,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "Your card bill on Feb 15 can be up to about $5,282 and still be paid off in full when it's due. That already counts about $1,440 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
+      "detail": "Your card bill on Feb 15 can be up to about $4,888 and still be paid off in full when it's due. That already counts about $1,664 of your normal card spending (groceries, gas, lunch) before the statement closes Jan 20."
      },
      "alternatives": [],
      "plan": {
@@ -10122,11 +10159,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 242197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -10212,11 +10249,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 242197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -10301,11 +10338,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 242197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -10324,7 +10361,7 @@
       "typicalCents": 278157,
       "usualCents": 341655,
       "withCents": 371655,
-      "capCents": 466432,
+      "capCents": 480528,
       "capLines": [
        {
         "label": "Cash now",
@@ -10340,7 +10377,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -45892
+        "cents": -77688
        },
        {
         "label": "Everyday until then",
@@ -10348,7 +10385,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -45892
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -10460,11 +10497,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 213344,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -10550,11 +10587,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 213344,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -10640,11 +10677,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 213344,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 213344,
        "date": "2027-02-16"
       }
      },
@@ -10765,11 +10802,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 219846,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -10855,11 +10892,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 219846,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 212197,
        "date": "2027-02-16"
       }
      },
@@ -10945,11 +10982,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 273993,
+       "cents": 219846,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 273993,
+       "cents": 219846,
        "date": "2027-02-16"
       }
      },
@@ -15454,9 +15491,15 @@
   "calendarIncomplete": false,
   "plans": [
    {
-    "id": "00000000-0000-4000-e000-000000000011",
-    "date": "2027-01-12",
-    "cents": 180000,
+    "id": "y8",
+    "date": "2026-12-05",
+    "cents": 2500,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000001",
+    "date": "2026-12-06",
+    "cents": 7000,
     "paymentAccountId": null
    },
    {
@@ -15466,9 +15509,27 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    {
+    "id": "00000000-0000-4000-e000-000000000003",
+    "date": "2026-12-10",
+    "cents": 8000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000004",
+    "date": "2026-12-13",
+    "cents": 8000,
+    "paymentAccountId": null
+   },
+   {
     "id": "y5",
     "date": "2026-12-25",
     "cents": 60000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000011",
+    "date": "2027-01-12",
+    "cents": 180000,
     "paymentAccountId": null
    },
    {
@@ -15478,9 +15539,21 @@
     "paymentAccountId": null
    },
    {
-    "id": "y8",
-    "date": "2026-12-05",
-    "cents": 2500,
+    "id": "00000000-0000-4000-e000-000000000007",
+    "date": "2027-01-18",
+    "cents": 30000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000009",
+    "date": "2027-01-22",
+    "cents": 4500,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000010",
+    "date": "2027-01-25",
+    "cents": 30000,
     "paymentAccountId": null
    }
   ],
@@ -20098,10 +20171,10 @@
     "2027-03-03"
    ],
    "fits": {
-    "demo-1": "2026-12-05",
+    "demo-1": null,
     "demo-2": null,
     "demo-3": null,
-    "x1": "2026-12-05",
+    "x1": null,
     "x2": null
    },
    "sorted": [
@@ -20112,14 +20185,13 @@
     "x2"
    ],
    "ways": {
-    "demo-2": "Needs $1,089 from savings, including a $100 buffer.",
-    "demo-3": "Needs $689 from savings, including a $100 buffer.",
-    "x2": "Needs $2,389 from savings, including a $100 buffer."
+    "demo-1": "Fits if you keep to about $8 a day until Dec 8.",
+    "demo-2": "Needs $1,129 from savings.",
+    "demo-3": "Needs $729 from savings.",
+    "x1": "Needs a change.",
+    "x2": "Needs $2,429 from savings."
    },
-   "slows": {
-    "demo-1": "Wedding",
-    "x1": "Wedding"
-   }
+   "slows": {}
   },
   "views": [
    {
@@ -20162,11 +20234,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 156993,
+       "cents": 95197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -20252,11 +20324,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 156993,
+       "cents": 95197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -20326,7 +20398,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 48994,
+      "shortfall": 38127,
       "borrowed": 0
      },
      "lowest": {
@@ -20341,11 +20413,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 156993,
+       "cents": 95197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -20361,10 +20433,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 91589,
-      "usualCents": 156089,
-      "withCents": 158589,
-      "capCents": 109595,
+      "typicalCents": 108725,
+      "usualCents": 173225,
+      "withCents": 175725,
+      "capCents": 137598,
       "capLines": [
        {
         "label": "Cash now",
@@ -20380,7 +20452,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -72663
+        "cents": -78527
        },
        {
         "label": "Everyday until then",
@@ -20388,7 +20460,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -315947
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -20500,11 +20572,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 99697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -20590,11 +20662,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 99697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -20664,7 +20736,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 52131,
+      "shortfall": 33627,
       "borrowed": 0
      },
      "lowest": {
@@ -20679,11 +20751,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 99697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -20699,10 +20771,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 164952,
-      "capCents": 112821,
+      "typicalCents": 105372,
+      "usualCents": 169872,
+      "withCents": 176872,
+      "capCents": 143245,
       "capLines": [
        {
         "label": "Cash now",
@@ -20718,7 +20790,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77380
        },
        {
         "label": "Everyday until then",
@@ -20726,7 +20798,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -20823,7 +20895,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 40131,
+      "shortfall": 28627,
       "borrowed": 0
      },
      "lowest": {
@@ -20838,11 +20910,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 166493,
+       "cents": 104697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -20858,10 +20930,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 81452,
-      "usualCents": 145952,
-      "withCents": 157952,
-      "capCents": 117821,
+      "typicalCents": 98588,
+      "usualCents": 163088,
+      "withCents": 175088,
+      "capCents": 146461,
       "capLines": [
        {
         "label": "Cash now",
@@ -20877,7 +20949,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -20885,7 +20957,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -20979,11 +21051,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 166493,
+       "cents": 104697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -21053,7 +21125,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 40131,
+      "shortfall": 28627,
       "borrowed": 0
      },
      "lowest": {
@@ -21068,11 +21140,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 166493,
+       "cents": 104697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -21088,10 +21160,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 81452,
-      "usualCents": 145952,
-      "withCents": 157952,
-      "capCents": 117821,
+      "typicalCents": 98588,
+      "usualCents": 163088,
+      "withCents": 175088,
+      "capCents": 146461,
       "capLines": [
        {
         "label": "Cash now",
@@ -21107,7 +21179,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -21115,7 +21187,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -21282,11 +21354,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -21372,11 +21444,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -21446,7 +21518,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 52131,
+      "shortfall": 32627,
       "borrowed": 0
      },
      "lowest": {
@@ -21461,11 +21533,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -21481,10 +21553,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 165952,
-      "capCents": 113821,
+      "typicalCents": 104627,
+      "usualCents": 169127,
+      "withCents": 177127,
+      "capCents": 144500,
       "capLines": [
        {
         "label": "Cash now",
@@ -21500,7 +21572,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77125
        },
        {
         "label": "Everyday until then",
@@ -21508,7 +21580,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -21620,11 +21692,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -21710,11 +21782,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -21784,7 +21856,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 52131,
+      "shortfall": 32627,
       "borrowed": 0
      },
      "lowest": {
@@ -21799,11 +21871,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -21819,10 +21891,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 165952,
-      "capCents": 113821,
+      "typicalCents": 104627,
+      "usualCents": 169127,
+      "withCents": 177127,
+      "capCents": 144500,
       "capLines": [
        {
         "label": "Cash now",
@@ -21838,7 +21910,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77125
        },
        {
         "label": "Everyday until then",
@@ -21846,7 +21918,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -21958,11 +22030,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 124493,
+       "cents": 62697,
        "date": "2027-02-16"
       }
      },
@@ -22047,11 +22119,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 124493,
+       "cents": 62697,
        "date": "2027-02-16"
       }
      },
@@ -22122,7 +22194,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 82131
+      "cushion": 70627
      },
      "lowest": {
       "before": {
@@ -22136,11 +22208,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 124493,
+       "cents": 62697,
        "date": "2027-02-16"
       }
      },
@@ -22156,10 +22228,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 187952,
-      "capCents": 105821,
+      "typicalCents": 110588,
+      "usualCents": 175088,
+      "withCents": 205088,
+      "capCents": 134461,
       "capLines": [
        {
         "label": "Cash now",
@@ -22175,7 +22247,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -22183,7 +22255,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -22194,7 +22266,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than what checking can cover on that card bill, so $822 comes from your cushion above your minimum. At your usual pace your balance stays at least $744 above your minimum."
+      "detail": "It's more than what checking can cover on that card bill, so $707 comes from your cushion above your minimum. At your usual pace your balance stays at least $126 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -22324,11 +22396,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 214493,
+       "cents": 152697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -22414,11 +22486,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 214493,
+       "cents": 152697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -22503,11 +22575,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 214493,
+       "cents": 152697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -22523,10 +22595,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 311684,
-      "usualCents": 375182,
-      "withCents": 435182,
-      "capCents": 444486,
+      "typicalCents": 334035,
+      "usualCents": 397533,
+      "withCents": 457533,
+      "capCents": 476906,
       "capLines": [
        {
         "label": "Cash now",
@@ -22542,7 +22614,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -71865
+        "cents": -111310
        },
        {
         "label": "Everyday until then",
@@ -22550,7 +22622,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -71865
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -22664,11 +22736,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277084,
-       "date": "2026-12-08"
+       "cents": 272697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -22683,7 +22755,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,044 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $426 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -22755,11 +22827,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277084,
-       "date": "2026-12-08"
+       "cents": 272697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -22774,7 +22846,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,044 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $426 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -22830,7 +22902,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 20102
+      "cushion": 40627
      },
      "lowest": {
       "before": {
@@ -22844,11 +22916,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277084,
-       "date": "2026-12-08"
+       "cents": 272697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -22864,10 +22936,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 222278,
-      "usualCents": 285776,
-      "withCents": 465776,
-      "capCents": 445674,
+      "typicalCents": 244630,
+      "usualCents": 308128,
+      "withCents": 488128,
+      "capCents": 447501,
       "capLines": [
        {
         "label": "Cash now",
@@ -22883,7 +22955,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -41271
+        "cents": -80715
        },
        {
         "label": "Everyday until then",
@@ -22891,7 +22963,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -41271
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -22902,7 +22974,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than what checking can cover on that card bill, so $202 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,044 above your minimum."
+      "detail": "It's more than what checking can cover on that card bill, so $407 comes from your cushion above your minimum. At your usual pace your balance stays at least $426 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -22998,11 +23070,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 199493,
+       "cents": 137697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -23088,11 +23160,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 199493,
+       "cents": 137697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -23162,7 +23234,7 @@
       "end": "2027-02-16",
       "before": 148666,
       "after": 148666,
-      "shortfall": 9521,
+      "shortfall": 0,
       "borrowed": 0
      },
      "lowest": {
@@ -23177,11 +23249,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 199493,
+       "cents": 137697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -23197,10 +23269,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 322859,
-      "usualCents": 386357,
-      "withCents": 431357,
-      "capCents": 421836,
+      "typicalCents": 345210,
+      "usualCents": 408708,
+      "withCents": 453708,
+      "capCents": 458081,
       "capLines": [
        {
         "label": "Cash now",
@@ -23216,7 +23288,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -75690
+        "cents": -115135
        },
        {
         "label": "Everyday until then",
@@ -23224,7 +23296,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -75690
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -23336,11 +23408,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 122697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -23426,11 +23498,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 122697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -23500,7 +23572,7 @@
       "end": "2027-02-16",
       "before": 148666,
       "after": 148666,
-      "shortfall": 65994,
+      "shortfall": 10627,
       "borrowed": 0
      },
      "lowest": {
@@ -23515,11 +23587,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 122697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -23538,7 +23610,7 @@
       "typicalCents": 356386,
       "usualCents": 419884,
       "withCents": 449884,
-      "capCents": 383890,
+      "capCents": 439257,
       "capLines": [
        {
         "label": "Cash now",
@@ -23554,7 +23626,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -87163
+        "cents": -118959
        },
        {
         "label": "Everyday until then",
@@ -23562,7 +23634,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -87163
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -23674,11 +23746,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 93844,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -23764,11 +23836,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 93844,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -23854,11 +23926,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 93844,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 93844,
        "date": "2027-02-16"
       }
      },
@@ -23979,11 +24051,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100346,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -24069,11 +24141,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100346,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -24159,11 +24231,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100346,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 100346,
        "date": "2027-02-16"
       }
      },
@@ -28677,9 +28749,15 @@
   "calendarIncomplete": false,
   "plans": [
    {
-    "id": "00000000-0000-4000-e000-000000000011",
-    "date": "2027-01-12",
-    "cents": 180000,
+    "id": "y8",
+    "date": "2026-12-05",
+    "cents": 2500,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000001",
+    "date": "2026-12-06",
+    "cents": 7000,
     "paymentAccountId": null
    },
    {
@@ -28689,9 +28767,27 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    {
+    "id": "00000000-0000-4000-e000-000000000003",
+    "date": "2026-12-10",
+    "cents": 8000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000004",
+    "date": "2026-12-13",
+    "cents": 8000,
+    "paymentAccountId": null
+   },
+   {
     "id": "y5",
     "date": "2026-12-25",
     "cents": 60000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000011",
+    "date": "2027-01-12",
+    "cents": 180000,
     "paymentAccountId": null
    },
    {
@@ -28701,9 +28797,21 @@
     "paymentAccountId": null
    },
    {
-    "id": "y8",
-    "date": "2026-12-05",
-    "cents": 2500,
+    "id": "00000000-0000-4000-e000-000000000007",
+    "date": "2027-01-18",
+    "cents": 30000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000009",
+    "date": "2027-01-22",
+    "cents": 4500,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000010",
+    "date": "2027-01-25",
+    "cents": 30000,
     "paymentAccountId": null
    }
   ],
@@ -33362,11 +33470,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -97007,
+       "cents": -158803,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -33453,13 +33561,13 @@
      },
      "reservedCents": 2500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -33487,11 +33595,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -97007,
+       "cents": -158803,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -33578,13 +33686,13 @@
      },
      "reservedCents": 2500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -33596,7 +33704,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 302994,
+      "shortfall": 292127,
       "borrowed": 0
      },
      "lowest": {
@@ -33611,11 +33719,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -97007,
+       "cents": -158803,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -33631,10 +33739,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 91589,
-      "usualCents": 156089,
-      "withCents": 158589,
-      "capCents": -144405,
+      "typicalCents": 108725,
+      "usualCents": 173225,
+      "withCents": 175725,
+      "capCents": -116402,
       "capLines": [
        {
         "label": "Cash now",
@@ -33650,7 +33758,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -72663
+        "cents": -78527
        },
        {
         "label": "Everyday until then",
@@ -33658,7 +33766,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -315947
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -33753,13 +33861,13 @@
      },
      "reservedCents": 2500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -33805,11 +33913,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -154303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -33896,13 +34004,13 @@
      },
      "reservedCents": 7000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -33930,11 +34038,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -154303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -34021,13 +34129,13 @@
      },
      "reservedCents": 7000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -34039,7 +34147,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 306131,
+      "shortfall": 287627,
       "borrowed": 0
      },
      "lowest": {
@@ -34054,11 +34162,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -154303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -34074,10 +34182,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 164952,
-      "capCents": -141179,
+      "typicalCents": 105372,
+      "usualCents": 169872,
+      "withCents": 176872,
+      "capCents": -110755,
       "capLines": [
        {
         "label": "Cash now",
@@ -34093,7 +34201,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77380
        },
        {
         "label": "Everyday until then",
@@ -34101,7 +34209,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -34196,13 +34304,13 @@
      },
      "reservedCents": 7000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -34233,9 +34341,9 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 297631,
+      "shortfall": 286127,
       "borrowed": 0,
-      "cushion": 138031
+      "cushion": 64727
      },
      "lowest": {
       "before": {
@@ -34249,11 +34357,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -87507,
+       "cents": -149303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -34269,10 +34377,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 81452,
-      "usualCents": 145952,
-      "withCents": 157952,
-      "capCents": -139679,
+      "typicalCents": 98588,
+      "usualCents": 163088,
+      "withCents": 175088,
+      "capCents": -111039,
       "capLines": [
        {
         "label": "Cash now",
@@ -34288,7 +34396,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -34296,7 +34404,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -34310,13 +34418,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,596 from Emergency fund by Jan 15",
-      "detail": "Move $1,596 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $266/month for 6 months to refill your savings.",
+      "title": "Move $2,214 from Emergency fund by Jan 15",
+      "detail": "Move $2,214 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $369/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 159600
+         "cents": 221400
         }
        ],
        "date": "2027-01-15"
@@ -34325,8 +34433,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Flights to Mia's wedding and move $1,177",
-       "detail": "Cancel or move Flights to Mia's wedding: its $1,800 goes toward this. The other $1,177 comes from savings. Afterwards, rebuild it with $197/month for 6 months to refill them.",
+       "title": "Skip Flights to Mia's wedding and move $1,062",
+       "detail": "Cancel or move Flights to Mia's wedding: its $1,800 goes toward this. The other $1,062 comes from savings. Afterwards, rebuild it with $354/month for 3 months to refill them.",
        "apply": {
         "skipEventIds": [
          "00000000-0000-4000-e000-000000000011"
@@ -34335,7 +34443,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 117700
+          "cents": 106200
          }
         ],
         "date": "2027-01-15"
@@ -34419,13 +34527,13 @@
      },
      "reservedCents": 8500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -34454,11 +34562,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -87507,
+       "cents": -149303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -34554,13 +34662,13 @@
      },
      "reservedCents": 8500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -34572,9 +34680,9 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 297631,
+      "shortfall": 286127,
       "borrowed": 0,
-      "cushion": 138031
+      "cushion": 64727
      },
      "lowest": {
       "before": {
@@ -34588,11 +34696,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -87507,
+       "cents": -149303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -34608,10 +34716,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 81452,
-      "usualCents": 145952,
-      "withCents": 157952,
-      "capCents": -139679,
+      "typicalCents": 98588,
+      "usualCents": 163088,
+      "withCents": 175088,
+      "capCents": -111039,
       "capLines": [
        {
         "label": "Cash now",
@@ -34627,7 +34735,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -34635,7 +34743,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -34649,13 +34757,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,596 from Emergency fund by Jan 15",
-      "detail": "Move $1,596 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $266/month for 6 months to refill your savings.",
+      "title": "Move $2,214 from Emergency fund by Jan 15",
+      "detail": "Move $2,214 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $369/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 159600
+         "cents": 221400
         }
        ],
        "date": "2027-01-15"
@@ -34664,8 +34772,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Flights to Mia's wedding and move $1,177",
-       "detail": "Cancel or move Flights to Mia's wedding: its $1,800 goes toward this. The other $1,177 comes from savings. Afterwards, rebuild it with $197/month for 6 months to refill them.",
+       "title": "Skip Flights to Mia's wedding and move $1,062",
+       "detail": "Cancel or move Flights to Mia's wedding: its $1,800 goes toward this. The other $1,062 comes from savings. Afterwards, rebuild it with $354/month for 3 months to refill them.",
        "apply": {
         "skipEventIds": [
          "00000000-0000-4000-e000-000000000011"
@@ -34674,7 +34782,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 117700
+          "cents": 106200
          }
         ],
         "date": "2027-01-15"
@@ -34758,13 +34866,13 @@
      },
      "reservedCents": 8500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -34865,11 +34973,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -34956,13 +35064,13 @@
      },
      "reservedCents": 8000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -34990,11 +35098,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -35081,13 +35189,13 @@
      },
      "reservedCents": 8000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -35099,7 +35207,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 306131,
+      "shortfall": 286627,
       "borrowed": 0
      },
      "lowest": {
@@ -35114,11 +35222,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -35134,10 +35242,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 165952,
-      "capCents": -140179,
+      "typicalCents": 104627,
+      "usualCents": 169127,
+      "withCents": 177127,
+      "capCents": -109500,
       "capLines": [
        {
         "label": "Cash now",
@@ -35153,7 +35261,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77125
        },
        {
         "label": "Everyday until then",
@@ -35161,7 +35269,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -35256,13 +35364,13 @@
      },
      "reservedCents": 8000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -35308,11 +35416,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -35399,13 +35507,13 @@
      },
      "reservedCents": 8000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -35433,11 +35541,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -35524,13 +35632,13 @@
      },
      "reservedCents": 8000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -35542,7 +35650,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 306131,
+      "shortfall": 286627,
       "borrowed": 0
      },
      "lowest": {
@@ -35557,11 +35665,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -35577,10 +35685,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 165952,
-      "capCents": -140179,
+      "typicalCents": 104627,
+      "usualCents": 169127,
+      "withCents": 177127,
+      "capCents": -109500,
       "capLines": [
        {
         "label": "Cash now",
@@ -35596,7 +35704,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77125
        },
        {
         "label": "Everyday until then",
@@ -35604,7 +35712,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -35699,13 +35807,13 @@
      },
      "reservedCents": 8000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -35751,11 +35859,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -129507,
+       "cents": -191303,
        "date": "2027-02-16"
       }
      },
@@ -35841,13 +35949,13 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -129507,
+      "cents": -191303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -35875,11 +35983,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -129507,
+       "cents": -191303,
        "date": "2027-02-16"
       }
      },
@@ -35965,13 +36073,13 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -129507,
+      "cents": -191303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -35983,9 +36091,9 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 336131,
+      "shortfall": 324627,
       "borrowed": 0,
-      "cushion": 146531
+      "cushion": 73227
      },
      "lowest": {
       "before": {
@@ -35999,11 +36107,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -129507,
+       "cents": -191303,
        "date": "2027-02-16"
       }
      },
@@ -36019,10 +36127,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 187952,
-      "capCents": -148179,
+      "typicalCents": 110588,
+      "usualCents": 175088,
+      "withCents": 205088,
+      "capCents": -119539,
       "capLines": [
        {
         "label": "Cash now",
@@ -36038,7 +36146,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -36046,7 +36154,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -36056,13 +36164,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,896 from Emergency fund by Jan 15",
-      "detail": "Move $1,896 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $316/month for 6 months to refill your savings.",
+      "title": "Move $2,514 from Emergency fund by Jan 15",
+      "detail": "Move $2,514 from Emergency fund into checking by Jan 15, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $210/month for 12 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 189600
+         "cents": 251400
         }
        ],
        "date": "2027-01-15"
@@ -36071,8 +36179,8 @@
      "alternatives": [
       {
        "kind": "skip_plan",
-       "title": "Skip Flights to Mia's wedding and move $1,562",
-       "detail": "Cancel or move Flights to Mia's wedding: its $1,800 goes toward this. The other $1,562 comes from savings. Afterwards, rebuild it with $261/month for 6 months to refill them.",
+       "title": "Skip Flights to Mia's wedding and move $1,447",
+       "detail": "Cancel or move Flights to Mia's wedding: its $1,800 goes toward this. The other $1,447 comes from savings. Afterwards, rebuild it with $242/month for 6 months to refill them.",
        "apply": {
         "skipEventIds": [
          "00000000-0000-4000-e000-000000000011"
@@ -36081,7 +36189,7 @@
         "moves": [
          {
           "fromAccountId": "00000000-0000-4000-8000-000000000002",
-          "cents": 156200
+          "cents": 144700
          }
         ],
         "date": "2027-01-15"
@@ -36164,13 +36272,13 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -129507,
+      "cents": -191303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -36250,11 +36358,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -39507,
+       "cents": -101303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -36341,13 +36449,13 @@
      },
      "reservedCents": 60000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -36375,11 +36483,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -39507,
+       "cents": -101303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -36466,13 +36574,13 @@
      },
      "reservedCents": 60000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -36484,7 +36592,7 @@
       "end": "2027-02-16",
       "before": 109158,
       "after": 109158,
-      "shortfall": 244696,
+      "shortfall": 234627,
       "borrowed": 0
      },
      "lowest": {
@@ -36499,11 +36607,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -39507,
+       "cents": -101303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -36519,10 +36627,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 311684,
-      "usualCents": 375182,
-      "withCents": 435182,
-      "capCents": 190486,
+      "typicalCents": 334035,
+      "usualCents": 397533,
+      "withCents": 457533,
+      "capCents": 222906,
       "capLines": [
        {
         "label": "Cash now",
@@ -36538,7 +36646,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -71865
+        "cents": -111310
        },
        {
         "label": "Everyday until then",
@@ -36546,7 +36654,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -71865
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -36641,13 +36749,13 @@
      },
      "reservedCents": 60000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 435181,
+      "cents": 457533,
       "date": "2027-02-16"
      }
     },
@@ -36680,7 +36788,7 @@
       "shortfall": 180000,
       "borrowed": 0,
       "usualAhead": 67357,
-      "cushion": 54079,
+      "cushion": 0,
       "keep": 33679
      },
      "lowest": {
@@ -36695,11 +36803,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 23084,
-       "date": "2026-12-08"
+       "cents": 18697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -36713,13 +36821,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,596 from Emergency fund by Jan 12",
-      "detail": "Move $1,596 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $266/month for 6 months to refill your savings.",
+      "title": "Move $2,137 from Emergency fund by Jan 12",
+      "detail": "Move $2,137 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $357/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 159600
+         "cents": 213700
         }
        ],
        "date": "2027-01-12"
@@ -36807,13 +36915,13 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -36828,7 +36936,7 @@
       "shortfall": 180000,
       "borrowed": 0,
       "usualAhead": 67357,
-      "cushion": 54079,
+      "cushion": 0,
       "keep": 33679
      },
      "lowest": {
@@ -36843,11 +36951,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 23084,
-       "date": "2026-12-08"
+       "cents": 18697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -36861,13 +36969,13 @@
      "card": null,
      "action": {
       "kind": "move",
-      "title": "Move $1,596 from Emergency fund by Jan 12",
-      "detail": "Move $1,596 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $266/month for 6 months to refill your savings.",
+      "title": "Move $2,137 from Emergency fund by Jan 12",
+      "detail": "Move $2,137 from Emergency fund into checking by Jan 12, so this is paid without squeezing your everyday spending. Afterwards, rebuild it with $357/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 159600
+         "cents": 213700
         }
        ],
        "date": "2027-01-12"
@@ -36955,13 +37063,13 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -36973,9 +37081,9 @@
       "end": "2027-02-16",
       "before": 109158,
       "after": 0,
-      "shortfall": 274102,
+      "shortfall": 294627,
       "borrowed": 0,
-      "cushion": 114502
+      "cushion": 73227
      },
      "lowest": {
       "before": {
@@ -36989,11 +37097,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 23084,
-       "date": "2026-12-08"
+       "cents": 18697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -37009,10 +37117,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 222278,
-      "usualCents": 285776,
-      "withCents": 465776,
-      "capCents": 191674,
+      "typicalCents": 244630,
+      "usualCents": 308128,
+      "withCents": 488128,
+      "capCents": 193501,
       "capLines": [
        {
         "label": "Cash now",
@@ -37028,7 +37136,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -41271
+        "cents": -80715
        },
        {
         "label": "Everyday until then",
@@ -37036,7 +37144,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -41271
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -37046,13 +37154,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,596 from Emergency fund by Feb 16",
-      "detail": "Move $1,596 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $266/month for 6 months to refill your savings.",
+      "title": "Move $2,214 from Emergency fund by Feb 16",
+      "detail": "Move $2,214 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $369/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 159600
+         "cents": 221400
         }
        ],
        "date": "2027-02-16"
@@ -37135,13 +37243,13 @@
       "date": "2026-12-05"
      },
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 465776,
+      "cents": 488127,
       "date": "2027-02-16"
      }
     },
@@ -37187,11 +37295,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -54507,
+       "cents": -116303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -37278,13 +37386,13 @@
      },
      "reservedCents": 45000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -37312,11 +37420,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -54507,
+       "cents": -116303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -37403,13 +37511,13 @@
      },
      "reservedCents": 45000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -37421,7 +37529,7 @@
       "end": "2027-02-16",
       "before": 109158,
       "after": 109158,
-      "shortfall": 263521,
+      "shortfall": 249627,
       "borrowed": 0
      },
      "lowest": {
@@ -37436,11 +37544,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -54507,
+       "cents": -116303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -37456,10 +37564,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 322859,
-      "usualCents": 386357,
-      "withCents": 431357,
-      "capCents": 167836,
+      "typicalCents": 345210,
+      "usualCents": 408708,
+      "withCents": 453708,
+      "capCents": 204081,
       "capLines": [
        {
         "label": "Cash now",
@@ -37475,7 +37583,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -75690
+        "cents": -115135
        },
        {
         "label": "Everyday until then",
@@ -37483,7 +37591,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -75690
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -37578,13 +37686,13 @@
      },
      "reservedCents": 45000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 431357,
+      "cents": 453708,
       "date": "2027-02-16"
      }
     },
@@ -37631,11 +37739,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -131303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -110507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -37756,13 +37864,13 @@
      },
      "reservedCents": 19000,
      "belowZero": {
-      "cents": -110507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -37791,11 +37899,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -131303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -110507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -37916,13 +38024,13 @@
      },
      "reservedCents": 19000,
      "belowZero": {
-      "cents": -110507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -37934,9 +38042,9 @@
       "end": "2027-02-16",
       "before": 109158,
       "after": 98158,
-      "shortfall": 330994,
+      "shortfall": 275627,
       "borrowed": 0,
-      "cushion": 160394
+      "cushion": 54227
      },
      "lowest": {
       "before": {
@@ -37950,11 +38058,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -131303,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -110507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -37973,7 +38081,7 @@
       "typicalCents": 356386,
       "usualCents": 419884,
       "withCents": 449884,
-      "capCents": 118890,
+      "capCents": 174257,
       "capLines": [
        {
         "label": "Cash now",
@@ -37989,7 +38097,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -87163
+        "cents": -118959
        },
        {
         "label": "Everyday until then",
@@ -37997,7 +38105,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -87163
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -38011,13 +38119,13 @@
      },
      "action": {
       "kind": "move",
-      "title": "Move $1,706 from Emergency fund by Feb 16",
-      "detail": "Move $1,706 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $285/month for 6 months to refill your savings.",
+      "title": "Move $2,214 from Emergency fund by Feb 16",
+      "detail": "Move $2,214 from Emergency fund into checking by Feb 16, so this is paid without squeezing your everyday spending. That includes $100 so you don't land right on your minimum. Afterwards, rebuild it with $369/month for 6 months to refill your savings.",
       "apply": {
        "moves": [
         {
          "fromAccountId": "00000000-0000-4000-8000-000000000002",
-         "cents": 170600
+         "cents": 221400
         }
        ],
        "date": "2027-02-16"
@@ -38101,13 +38209,13 @@
      },
      "reservedCents": 19000,
      "belowZero": {
-      "cents": -110507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 430884,
+      "cents": 449884,
       "date": "2027-02-16"
      }
     },
@@ -38153,11 +38261,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -160156,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -38244,13 +38352,13 @@
      },
      "reservedCents": 4500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -38278,11 +38386,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -160156,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -38369,13 +38477,13 @@
      },
      "reservedCents": 4500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -38403,11 +38511,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -160156,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -160156,
        "date": "2027-02-16"
       }
      },
@@ -38511,13 +38619,13 @@
      },
      "reservedCents": 4500,
      "belowZero": {
-      "cents": -99507,
+      "cents": -160156,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -38563,11 +38671,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153654,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -38654,13 +38762,13 @@
      },
      "reservedCents": 30000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -38688,11 +38796,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153654,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -161303,
        "date": "2027-02-16"
       }
      },
@@ -38779,13 +38887,13 @@
      },
      "reservedCents": 30000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -161303,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -38813,11 +38921,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": -99507,
+       "cents": -153654,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": -99507,
+       "cents": -153654,
        "date": "2027-02-16"
       }
      },
@@ -38921,13 +39029,13 @@
      },
      "reservedCents": 30000,
      "belowZero": {
-      "cents": -99507,
+      "cents": -153654,
       "date": "2027-02-16"
      },
      "zeroCause": {
       "label": "Visa Rewards statement payment (in full)",
       "kind": "card_payment",
-      "cents": 419884,
+      "cents": 442235,
       "date": "2027-02-16"
      }
     },
@@ -43357,9 +43465,15 @@
   "calendarIncomplete": true,
   "plans": [
    {
-    "id": "00000000-0000-4000-e000-000000000011",
-    "date": "2027-01-12",
-    "cents": 180000,
+    "id": "y8",
+    "date": "2026-12-05",
+    "cents": 2500,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000001",
+    "date": "2026-12-06",
+    "cents": 7000,
     "paymentAccountId": null
    },
    {
@@ -43369,9 +43483,27 @@
     "paymentAccountId": "00000000-0000-4000-8000-000000000004"
    },
    {
+    "id": "00000000-0000-4000-e000-000000000003",
+    "date": "2026-12-10",
+    "cents": 8000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000004",
+    "date": "2026-12-13",
+    "cents": 8000,
+    "paymentAccountId": null
+   },
+   {
     "id": "y5",
     "date": "2026-12-25",
     "cents": 60000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000011",
+    "date": "2027-01-12",
+    "cents": 180000,
     "paymentAccountId": null
    },
    {
@@ -43381,9 +43513,21 @@
     "paymentAccountId": null
    },
    {
-    "id": "y8",
-    "date": "2026-12-05",
-    "cents": 2500,
+    "id": "00000000-0000-4000-e000-000000000007",
+    "date": "2027-01-18",
+    "cents": 30000,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000009",
+    "date": "2027-01-22",
+    "cents": 4500,
+    "paymentAccountId": null
+   },
+   {
+    "id": "00000000-0000-4000-e000-000000000010",
+    "date": "2027-01-25",
+    "cents": 30000,
     "paymentAccountId": null
    }
   ],
@@ -47999,10 +48143,10 @@
     "2027-03-03"
    ],
    "fits": {
-    "demo-1": "2026-12-05",
+    "demo-1": null,
     "demo-2": null,
     "demo-3": null,
-    "x1": "2026-12-05",
+    "x1": null,
     "x2": null
    },
    "sorted": [
@@ -48013,14 +48157,13 @@
     "x2"
    ],
    "ways": {
-    "demo-2": "Needs $1,089 from savings, including a $100 buffer.",
-    "demo-3": "Needs $689 from savings, including a $100 buffer.",
-    "x2": "Needs $2,389 from savings, including a $100 buffer."
+    "demo-1": "Needs $172 from savings.",
+    "demo-2": "Needs $1,193 from savings.",
+    "demo-3": "Needs $793 from savings.",
+    "x1": "Fits if you keep to about $32 a day until Dec 8.",
+    "x2": "Needs $2,493 from savings."
    },
-   "slows": {
-    "demo-1": "Wedding",
-    "x1": "Wedding"
-   }
+   "slows": {}
   },
   "views": [
    {
@@ -48063,11 +48206,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 156993,
+       "cents": 95197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48153,11 +48296,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 156993,
+       "cents": 95197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48227,7 +48370,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 48994,
+      "shortfall": 38127,
       "borrowed": 0
      },
      "lowest": {
@@ -48242,11 +48385,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 156993,
+       "cents": 95197,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48262,10 +48405,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 91589,
-      "usualCents": 156089,
-      "withCents": 158589,
-      "capCents": 109595,
+      "typicalCents": 108725,
+      "usualCents": 173225,
+      "withCents": 175725,
+      "capCents": 137598,
       "capLines": [
        {
         "label": "Cash now",
@@ -48281,7 +48424,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -72663
+        "cents": -78527
        },
        {
         "label": "Everyday until then",
@@ -48289,7 +48432,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -315947
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -48401,11 +48544,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 99697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48491,11 +48634,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 99697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48565,7 +48708,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 52131,
+      "shortfall": 33627,
       "borrowed": 0
      },
      "lowest": {
@@ -48580,11 +48723,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 99697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48600,10 +48743,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 164952,
-      "capCents": 112821,
+      "typicalCents": 105372,
+      "usualCents": 169872,
+      "withCents": 176872,
+      "capCents": 143245,
       "capLines": [
        {
         "label": "Cash now",
@@ -48619,7 +48762,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77380
        },
        {
         "label": "Everyday until then",
@@ -48627,7 +48770,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -48724,7 +48867,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 40131,
+      "shortfall": 28627,
       "borrowed": 0
      },
      "lowest": {
@@ -48739,11 +48882,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 166493,
+       "cents": 104697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48759,10 +48902,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 81452,
-      "usualCents": 145952,
-      "withCents": 157952,
-      "capCents": 117821,
+      "typicalCents": 98588,
+      "usualCents": 163088,
+      "withCents": 175088,
+      "capCents": 146461,
       "capLines": [
        {
         "label": "Cash now",
@@ -48778,7 +48921,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -48786,7 +48929,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -48880,11 +49023,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 166493,
+       "cents": 104697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48954,7 +49097,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 40131,
+      "shortfall": 28627,
       "borrowed": 0
      },
      "lowest": {
@@ -48969,11 +49112,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 166493,
+       "cents": 104697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -48989,10 +49132,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 81452,
-      "usualCents": 145952,
-      "withCents": 157952,
-      "capCents": 117821,
+      "typicalCents": 98588,
+      "usualCents": 163088,
+      "withCents": 175088,
+      "capCents": 146461,
       "capLines": [
        {
         "label": "Cash now",
@@ -49008,7 +49151,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -49016,7 +49159,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -49183,11 +49326,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -49273,11 +49416,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -49347,7 +49490,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 52131,
+      "shortfall": 32627,
       "borrowed": 0
      },
      "lowest": {
@@ -49362,11 +49505,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -49382,10 +49525,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 165952,
-      "capCents": 113821,
+      "typicalCents": 104627,
+      "usualCents": 169127,
+      "withCents": 177127,
+      "capCents": 144500,
       "capLines": [
        {
         "label": "Cash now",
@@ -49401,7 +49544,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77125
        },
        {
         "label": "Everyday until then",
@@ -49409,7 +49552,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -49521,11 +49664,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -49611,11 +49754,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -49685,7 +49828,7 @@
       "end": "2027-01-19",
       "before": 0,
       "after": 0,
-      "shortfall": 52131,
+      "shortfall": 32627,
       "borrowed": 0
      },
      "lowest": {
@@ -49700,11 +49843,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -49720,10 +49863,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 165952,
-      "capCents": 113821,
+      "typicalCents": 104627,
+      "usualCents": 169127,
+      "withCents": 177127,
+      "capCents": 144500,
       "capLines": [
        {
         "label": "Cash now",
@@ -49739,7 +49882,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -77125
        },
        {
         "label": "Everyday until then",
@@ -49747,7 +49890,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -49859,11 +50002,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 124493,
+       "cents": 62697,
        "date": "2027-02-16"
       }
      },
@@ -49948,11 +50091,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 124493,
+       "cents": 62697,
        "date": "2027-02-16"
       }
      },
@@ -50023,7 +50166,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 82131
+      "cushion": 70627
      },
      "lowest": {
       "before": {
@@ -50037,11 +50180,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 124493,
+       "cents": 62697,
        "date": "2027-02-16"
       }
      },
@@ -50057,10 +50200,10 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 64500,
-      "typicalCents": 93452,
-      "usualCents": 157952,
-      "withCents": 187952,
-      "capCents": 105821,
+      "typicalCents": 110588,
+      "usualCents": 175088,
+      "withCents": 205088,
+      "capCents": 134461,
       "capLines": [
        {
         "label": "Cash now",
@@ -50076,7 +50219,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -73300
+        "cents": -79164
        },
        {
         "label": "Everyday until then",
@@ -50084,7 +50227,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -316584
+        "cents": -282080
        },
        {
         "label": "Your minimum",
@@ -50095,7 +50238,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than what checking can cover on that card bill, so $822 comes from your cushion above your minimum. At your usual pace your balance stays at least $744 above your minimum."
+      "detail": "It's more than what checking can cover on that card bill, so $707 comes from your cushion above your minimum. At your usual pace your balance stays at least $126 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -50225,11 +50368,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 214493,
+       "cents": 152697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -50315,11 +50458,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 214493,
+       "cents": 152697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -50404,11 +50547,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 214493,
+       "cents": 152697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -50424,10 +50567,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 311684,
-      "usualCents": 375182,
-      "withCents": 435182,
-      "capCents": 444486,
+      "typicalCents": 334035,
+      "usualCents": 397533,
+      "withCents": 457533,
+      "capCents": 476906,
       "capLines": [
        {
         "label": "Cash now",
@@ -50443,7 +50586,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -71865
+        "cents": -111310
        },
        {
         "label": "Everyday until then",
@@ -50451,7 +50594,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -71865
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -50565,11 +50708,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277084,
-       "date": "2026-12-08"
+       "cents": 272697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -50584,7 +50727,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,044 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $426 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -50656,11 +50799,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277084,
-       "date": "2026-12-08"
+       "cents": 272697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -50675,7 +50818,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,044 above your minimum."
+      "detail": "It's more than this pay period's spare cash, so $2,137 comes from your cushion above your minimum. At your usual pace your balance stays at least $426 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -50731,7 +50874,7 @@
       "after": 0,
       "shortfall": 0,
       "borrowed": 0,
-      "cushion": 20102
+      "cushion": 40627
      },
      "lowest": {
       "before": {
@@ -50745,11 +50888,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 277084,
-       "date": "2026-12-08"
+       "cents": 272697,
+       "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -50765,10 +50908,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 222278,
-      "usualCents": 285776,
-      "withCents": 465776,
-      "capCents": 445674,
+      "typicalCents": 244630,
+      "usualCents": 308128,
+      "withCents": 488128,
+      "capCents": 447501,
       "capLines": [
        {
         "label": "Cash now",
@@ -50784,7 +50927,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -41271
+        "cents": -80715
        },
        {
         "label": "Everyday until then",
@@ -50792,7 +50935,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -41271
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -50803,7 +50946,7 @@
      "action": {
       "kind": "go",
       "title": "Go ahead",
-      "detail": "It's more than what checking can cover on that card bill, so $202 comes from your cushion above your minimum. At your usual pace your balance stays at least $1,044 above your minimum."
+      "detail": "It's more than what checking can cover on that card bill, so $407 comes from your cushion above your minimum. At your usual pace your balance stays at least $426 above your minimum."
      },
      "alternatives": [],
      "plan": {
@@ -50899,11 +51042,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 199493,
+       "cents": 137697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -50989,11 +51132,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 199493,
+       "cents": 137697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -51063,7 +51206,7 @@
       "end": "2027-02-16",
       "before": 126366,
       "after": 126366,
-      "shortfall": 9521,
+      "shortfall": 0,
       "borrowed": 0
      },
      "lowest": {
@@ -51078,11 +51221,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 199493,
+       "cents": 137697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -51098,10 +51241,10 @@
       "due": "2027-02-15",
       "closes": "2027-01-20",
       "onCardCents": 63498,
-      "typicalCents": 322859,
-      "usualCents": 386357,
-      "withCents": 431357,
-      "capCents": 421836,
+      "typicalCents": 345210,
+      "usualCents": 408708,
+      "withCents": 453708,
+      "capCents": 458081,
       "capLines": [
        {
         "label": "Cash now",
@@ -51117,7 +51260,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -75690
+        "cents": -115135
        },
        {
         "label": "Everyday until then",
@@ -51125,7 +51268,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -75690
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -51237,11 +51380,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 122697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -51327,11 +51470,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 122697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -51401,7 +51544,7 @@
       "end": "2027-02-16",
       "before": 126366,
       "after": 126366,
-      "shortfall": 65994,
+      "shortfall": 10627,
       "borrowed": 0
      },
      "lowest": {
@@ -51416,11 +51559,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 122697,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -51439,7 +51582,7 @@
       "typicalCents": 356386,
       "usualCents": 419884,
       "withCents": 449884,
-      "capCents": 383890,
+      "capCents": 439257,
       "capLines": [
        {
         "label": "Cash now",
@@ -51455,7 +51598,7 @@
        },
        {
         "label": "Plans before then",
-        "cents": -87163
+        "cents": -118959
        },
        {
         "label": "Everyday until then",
@@ -51463,7 +51606,7 @@
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -87163
+        "cents": 0
        },
        {
         "label": "Your minimum",
@@ -51575,11 +51718,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 93844,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -51665,11 +51808,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 93844,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -51755,11 +51898,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 93844,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 93844,
        "date": "2027-02-16"
       }
      },
@@ -51880,11 +52023,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100346,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -51970,11 +52113,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100346,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 92697,
        "date": "2027-02-16"
       }
      },
@@ -52060,11 +52203,11 @@
      },
      "lowestUsual": {
       "before": {
-       "cents": 154493,
+       "cents": 100346,
        "date": "2027-02-16"
       },
       "after": {
-       "cents": 154493,
+       "cents": 100346,
        "date": "2027-02-16"
       }
      },

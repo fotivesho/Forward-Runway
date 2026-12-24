@@ -5,6 +5,7 @@ import type { Cents } from "../money";
 import type { Recommendation } from "../engine/advisor";
 import type { Adjustment } from "../engine/scenario";
 import { withPayFloors } from "../engine/pay-varies";
+import { planCosts } from "../view/plan-costs";
 import type {
   Account,
   CardStatement,
@@ -144,10 +145,7 @@ export function toEngineInput(s: Snapshot, today: ISODate): EngineInput {
     statements: s.statements,
     goals: s.goals,
     settings: s.settings,
-    plans: s.calendarEvents
-      .filter((e) => !e.cancelled && !e.duplicateOf && e.date >= today && e.decision !== "skip" && e.decision !== "postpone" && e.estimateSource !== "not_spending")
-      .map((e) => ({ id: e.id, date: e.date, cents: Math.max(0, e.capCents ?? e.estimateCents ?? 0), paymentAccountId: e.paymentAccountId }))
-      .filter((p) => p.cents > 0),
+    plans: planCosts(s, today),
     strictYes: (s.corrections.find((c) => c.kind === "preference" && c.matchKey === "afford_strict")?.value as { on?: boolean } | undefined)?.on === true || undefined,
     everydayPay: String((s.corrections.find((c) => c.kind === "preference" && c.matchKey === "pay_everyday_with")?.value as { with?: string } | undefined)?.with ?? "auto"),
   };

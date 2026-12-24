@@ -339,7 +339,7 @@ public struct DayLimits: Sendable {
     /// Without calendars connected, upcoming plans are unknown and a buffer is held back for them.
     public static func of(_ base: EngineInput, events cal: [CalendarEvent] = [], corrections: [CorrectionRow] = [],
                           sources: [CalendarSourceName] = [], calendarIncomplete: Bool = true) -> DayLimits {
-        let input = cal.isEmpty ? base : base.withPlans(cal)
+        let input = cal.isEmpty ? base : base.withPlans(cal, corrections: corrections, sources: sources)
         let today = input.today
         let forecast90 = ForecastEngine.build(input, horizonDays: 90)
         var events = cal.isEmpty ? [] : EventViews.build(input, events: cal, corrections: corrections, sources: sources, from: today, to: forecast90.endDate)

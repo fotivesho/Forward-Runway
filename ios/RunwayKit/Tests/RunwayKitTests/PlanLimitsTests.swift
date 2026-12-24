@@ -62,7 +62,7 @@ struct PlanLimitsTests {
         let cases = try Fixtures.load([Case].self, "plan-limits")
         #expect(cases.count == 4)
         for c in cases {
-            #expect(c.input.withPlans(c.events).plans == c.plans, "\(c.name) plans")
+            #expect(c.input.withPlans(c.events, corrections: c.corrections, sources: c.sources).plans == c.plans, "\(c.name) plans")
             #expect(c.own.isEmpty, "\(c.name) own budgets")
             let mine = DayLimits.of(c.input, events: c.events, corrections: c.corrections, sources: c.sources, calendarIncomplete: c.calendarIncomplete)
             #expect(mine.budgetDays == c.budgetDays, "\(c.name) budget days")
@@ -74,7 +74,7 @@ struct PlanLimitsTests {
             #expect(mine.leanDates == Set(c.leanDates), "\(c.name) lean dates")
             #expect(mine.payPeriods == c.payPeriods, "\(c.name) pay periods")
             #expect(mine.planned == c.planned, "\(c.name) planned")
-            let ctx = AffordContext(input: c.input.withPlans(c.events), events: mine.planned, calendarIncomplete: c.calendarIncomplete, nextPayday: c.nextPayday)
+            let ctx = AffordContext(input: c.input.withPlans(c.events, corrections: c.corrections, sources: c.sources), events: mine.planned, calendarIncomplete: c.calendarIncomplete, nextPayday: c.nextPayday)
             let fits = Someday.fits(ctx, c.someday.items, paydays: mine.payPeriods.map(\.start), today: c.input.today)
             #expect(c.someday.paydays == mine.payPeriods.map(\.start), "\(c.name) someday paydays")
             #expect(fits == c.someday.fits.compactMapValues { $0 }, "\(c.name) someday fits")

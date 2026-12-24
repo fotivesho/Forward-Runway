@@ -67,7 +67,8 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
     const beforeBill = f.startingCashCents + paydays + savingsIn - bills - usual;
     // Your minimum has to hold for the rest of the forecast (as "Can I afford it?" checks), not just to the next payday.
     const lowAfter = Math.min(...real.slice(di));
-    const stillNeeded = Math.max(0, beforeBill - bill - lowAfter);
+    // The lowest day is already net of plans, so plans before the bill (their own line below) come off here, not twice.
+    const stillNeeded = Math.max(0, beforeBill - plansBy - bill - lowAfter);
     const lines = [
       { label: "Cash now", cents: f.startingCashCents },
       { label: `Paychecks by ${formatShort(st.dueDate)}`, cents: paydays },

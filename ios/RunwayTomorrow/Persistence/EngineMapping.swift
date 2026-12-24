@@ -72,7 +72,8 @@ enum EngineMapping {
         }
         input.budgetPrefs = CloudSync.budgetPrefs()
         // Your plans count in the forecast, as on the website (toEngineInput's plans).
-        return plans.isEmpty ? input : input.withPlans(plans)
+        // Each plan at the amount the app shows for it (plan-costs.ts), auto-priced ones included.
+        return plans.isEmpty ? input : input.withPlans(plans, corrections: PlanStore.load().corrections, sources: PlanStore.calendarSources())
     }
 
     static func transfer(_ r: TransferRecord) -> Transfer? {
