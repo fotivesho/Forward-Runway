@@ -213,7 +213,7 @@ function MoveNow({ action, by, today, names }: { action: AffordCheck["action"]; 
           if (demo) return setDone(`Demo: ${dollars(total)} from ${from} would be planned for ${formatShort(by)}.`);
           for (const m of moves) {
             const r = await coverShortfall(m.fromAccountId, m.cents, by);
-            if (!r.ok) return setDone(r.error ?? "Couldn't plan it.");
+            if (!r.ok) return setDone(r.error ?? "Couldn't plan it. Try again.");
           }
           setDone(`✓ Planned: ${dollars(total)} from ${from} by ${formatShort(by)}. It's in your forecast now.`);
         })

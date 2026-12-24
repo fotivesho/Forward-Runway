@@ -54,7 +54,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
           </p>
           <p className="mt-1 flex items-baseline gap-1.5">
             <Money cents={spent} whole className="font-num text-[28px] leading-none text-display" />
-            {day ? <span className="text-sm text-faint">of <Money cents={limit} whole /> limit</span> : <span className="text-sm text-faint">spent · no limit written down that day</span>}
+            {day ? <span className="text-sm text-faint">of <Money cents={limit} whole /> limit</span> : <span className="text-sm text-faint">spent · no limit saved that day</span>}
           </p>
           {/* Each category's share, against that morning's limit (the line). */}
           <div className="relative mt-3 h-3 rounded-full bg-surface-3/70">
@@ -132,7 +132,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
               );
             })}
           </div>
-          <p className="mt-3 text-[12px] text-faint">A ✓ is a day under that morning&apos;s limit (gold: under on a needs-only day). A number with no colour is a day with no limit written down.</p>
+          <p className="mt-3 text-[12px] text-faint">A ✓ is a day under that morning&apos;s limit (gold: under on a needs-only day). A number with no color is a day with no limit saved.</p>
         </section>
       </div>
     </Modal>

@@ -12,7 +12,7 @@ export function LoginForm({ initialMode, next, callbackError }: { initialMode: M
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(callbackError ? "That sign-in link is invalid or expired. Please try again." : null);
+  const [error, setError] = useState<string | null>(callbackError ? "That sign-in link didn't work. Please try again." : null);
   const [info, setInfo] = useState<string | null>(null);
   const [fieldErr, setFieldErr] = useState<{ email?: string; password?: string }>({});
   const router = useRouter();

@@ -22,7 +22,7 @@ export function AddCalendarForm() {
     <ActionForm action={addCalendarSource} className="grid gap-3" resetOnSuccess aria-label="Connect a calendar">
       <Field name="name" label="Calendar name" placeholder="Personal, Shared with partner…" maxLength={60} required />
       <Field name="url" label="Secret iCal address" type="url" inputMode="url" autoComplete="off" placeholder="https://… or webcal://…" required
-        hint="Stored privately and only read by the server. It's never shown back in full or exported." />
+        hint="Stored privately. Never shown in full or exported." />
       <Submit pendingLabel="Connecting…">Connect & sync</Submit>
     </ActionForm>
   );

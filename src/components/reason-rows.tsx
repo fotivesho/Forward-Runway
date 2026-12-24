@@ -100,7 +100,7 @@ export function ReasonRows({ reasons, className = "", compact = false, date, cap
                     </label>
                     {x.every && (
                       <button type="button" role="menuitem" className={`${MENU_ITEM} border-t border-line`} onClick={() => later(x.cat, addDays(date as ISODate, x.every!), "gone")}>
-                        Skip this time <span className="ml-auto text-[12px] text-faint">next ~{formatShort(addDays(date as ISODate, x.every))}</span>
+                        Skip this time <span className="ml-auto text-[12px] text-faint">next around {formatShort(addDays(date as ISODate, x.every))}</span>
                       </button>
                     )}
                   </span>

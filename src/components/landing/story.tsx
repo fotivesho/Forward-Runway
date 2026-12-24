@@ -136,7 +136,7 @@ export function Story({ d }: { d: LandingData }) {
           title="Ask before you spend."
           body={
             <>
-              <p>&ldquo;Can I afford a weekend in Asheville?&rdquo; Ask it the way you&apos;d say it. Smart help prices the actual trip, then the forecast runs it against every bill, paycheck and plan you have.</p>
+              <p>&ldquo;Can I afford a weekend in Asheville?&rdquo; Ask it the way you&apos;d say it. Smart help prices the actual trip, then checks it against every bill, paycheck and plan you have.</p>
             </>
           }
         >

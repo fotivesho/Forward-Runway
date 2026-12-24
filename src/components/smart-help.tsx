@@ -486,7 +486,7 @@ export function CategoryFixReview({ smart, initial }: { smart: boolean; initial:
   return (
     <section className="panel p-4" aria-label="Better categories">
       <div className="mb-1 flex items-center justify-between gap-3">
-        <p className="text-[15px] font-semibold text-ink">{open.length ? `${open.length === 1 ? "One place looks" : `${open.length} places look`} miscategorized` : "Categories"}</p>
+        <p className="text-[15px] font-semibold text-ink">{open.length ? `${open.length === 1 ? "One place looks" : `${open.length} places look`} misfiled` : "Categories"}</p>
         <SmartTag />
       </div>
       {open.length > 0 && <p className="text-sm text-muted">Your bank filed these somewhere odd. Move them and your budget reads truer.</p>}

@@ -10,7 +10,7 @@ export default async function WhatIfPage() {
   const { snapshot, today, nowIso } = await getAppSession();
   return (
     <>
-      <PageHeader title="Plan" subtitle="Thinking about buying something? Enter it here before you buy. You'll see if it fits, what it does to your money, the best day to buy it, and whether debit or credit works better." />
+      <PageHeader title="Plan" subtitle="Thinking of buying something? Try it here first. You'll see if it fits, the best day to buy, and whether debit or credit works better." />
       <PlanTabs />
       <WhatIf snapshot={snapshot} today={today} nowIso={nowIso} />
     </>

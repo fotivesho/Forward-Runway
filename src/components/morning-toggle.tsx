@@ -38,7 +38,7 @@ export function MorningToggle({ demo = false }: { demo?: boolean }) {
       const r = await savePush(sub.toJSON() as { endpoint: string; keys: { p256dh: string; auth: string } });
       if (!r.ok) {
         await sub.unsubscribe();
-        return setNote(r.message ?? "Couldn't turn it on.");
+        return setNote(r.message ?? "Couldn't turn it on. Try again.");
       }
       setState("on");
       setNote("On. You'll get today's limit each morning around 7am.");
@@ -103,7 +103,7 @@ export function MorningPrompt({ demo = false }: { demo?: boolean }) {
       const r = await savePush(sub.toJSON() as { endpoint: string; keys: { p256dh: string; auth: string } });
       if (!r.ok) {
         await sub.unsubscribe();
-        return setNote(r.message ?? "Couldn't turn it on.");
+        return setNote(r.message ?? "Couldn't turn it on. Try again.");
       }
       setNote("On. Today's limit arrives each morning.");
       window.setTimeout(() => setShow(false), 2500);

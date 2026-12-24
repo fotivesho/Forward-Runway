@@ -53,7 +53,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
   if (accounts.length === 0) {
     return (
       <EmptyState icon="income" title="Let's set up your runway" action={<Link className="btn btn-primary" href={base + "/onboarding"}>Start setup</Link>}>
-        Add your checking balance, payday and main bills to see your forecast and what you can safely spend.
+        Add your checking balance, payday and main bills to see what&apos;s safe to spend.
       </EmptyState>
     );
   }
@@ -123,7 +123,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 <StatusPill tone="warn">Running hot</StatusPill>
               ) : (
                 <StatusPill tone={allowance.status === "shortfall" ? "bad" : allowance.status === "tight" ? "warn" : "good"}>
-                  {allowance.status === "shortfall" ? "Shortfall" : allowance.status === "tight" ? "Tight" : "On track"}
+                  {allowance.status === "shortfall" ? "Short" : allowance.status === "tight" ? "Tight" : "On track"}
                 </StatusPill>
               )}
             </div>
@@ -132,7 +132,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             </p>
             {(m.lean || allowance.status === "shortfall" || (incomplete && m.coverage.status !== "none")) && <p className="mt-3 text-sm text-faint">
               {m.lean ? (
-                <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">We recommend lean mode until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries when they&apos;re due, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
+                <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">Best to run lean until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries on your usual days, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
               ) : allowance.status === "shortfall" ? (
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
               ) : null}
@@ -232,7 +232,7 @@ function FoundRepeats({ items }: { items: ReturnType<typeof buildDashboard>["fou
     <section className="panel p-4" aria-labelledby="found-repeats">
       <h2 id="found-repeats" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
         We found what repeats
-        <Info label="What repeats">From your bank history: paychecks, rent, bills and subscriptions that come on a rhythm. Add them and they&apos;re counted ahead of time, so your daily limit already makes room for them. Untick anything that isn&apos;t really repeating.</Info>
+        <Info label="What repeats">From your bank history: paychecks, rent, bills and subscriptions that come on a rhythm. Add them and they&apos;re counted ahead of time, so your daily limit already makes room for them. Untick anything that doesn&apos;t repeat.</Info>
       </h2>
       <ul className="mt-2 divide-y divide-line rounded-xl border border-line">
         {items.map((x) => {
@@ -271,13 +271,13 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
   const answer = (r: (typeof items)[number], ok: boolean | null) =>
     start(async () => {
       if (!demo) await (ok === true ? checkPlan(r.eventId, true, r.actual!.txnId) : unmatchPlan(r.eventId, ok === false ? r.actual!.txnId : null));
-      setDone((d) => ({ ...d, [r.eventId]: ok === true ? "Thanks: estimates for plans like this will follow it." : ok === false ? "Got it: it'll look for the real charge." : "Got it: nothing spent." }));
+      setDone((d) => ({ ...d, [r.eventId]: ok === true ? "Thanks. Your next estimate will be closer." : ok === false ? "Got it. We'll look for the real charge." : "Got it. Nothing spent." }));
     });
   return (
     <section className="panel p-4" aria-labelledby="checkin-title">
       <h2 id="checkin-title" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
         Did we match these right?
-        <Info label="Did we match these right?">After a plan, we match it to the charge that was probably it (Plan shows it as matched). Confirming teaches the app what plans like this really cost you, so the next estimate is closer.</Info>
+        <Info label="Did we match these right?">After a plan, we match it to the charge that looks like it. Confirm, and your next estimate for plans like this gets closer.</Info>
       </h2>
       <ul className="mt-2 space-y-2">
         {items.map((r) => {
@@ -342,7 +342,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   return (
     <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 id="caps-title" className="text-[20px] font-bold whitespace-nowrap tracking-tight text-ink">Days ahead<Info label="Days ahead">Each light is a day: the taller it is, the more room that day has. A solid light is known; an outlined one is an estimate until its pay period starts. A dot above means a plan sits on that day, with its money set aside on top. {toPay.length > 1 && <>Until payday these add up to <Money cents={limitsSum} whole /> of your <Money cents={spare} whole /> spare cash{plansSum > 0 ? <>, with <Money cents={plansSum} whole /> for plans on top</> : null}. </>}A reasonable most to spend each day until payday, not counting plans (a blue dot means that day also has money set aside for a plan). It starts from what you have left after bills and savings, adds room on days with a plan (blue dot), and follows your habits: busier weekdays and payday get more, quiet days less, and a trip that&apos;s due (like groceries, when it&apos;s been a while) gets room on the day it&apos;s likely (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
+        <h2 id="caps-title" className="text-[20px] font-bold whitespace-nowrap tracking-tight text-ink">Days ahead<Info label="Days ahead">Each light is a day: the taller it is, the more room that day has. A solid light is known; an outlined one is an estimate until its pay period starts. A dot above means a plan sits on that day, with its money set aside on top. {toPay.length > 1 && <>Until payday these add up to <Money cents={limitsSum} whole /> of your <Money cents={spare} whole /> spare cash{plansSum > 0 ? <>, with <Money cents={plansSum} whole /> for plans on top</> : null}. </>}Each limit is a sensible most to spend that day, not counting plans. It starts from what&apos;s left after bills and savings and follows your habits: busier weekdays and payday get more, quiet days less, and a regular trip (like groceries, when it&apos;s been a while) gets room on its likely day (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
         {days.length > 7 && (
           <div role="group" aria-label="How far ahead" className="flex rounded-full bg-surface-2 p-[3px]">
             {([7, 30, 90] as const).map((n) => (
@@ -434,7 +434,7 @@ function LeanWhy({ lean, demo }: { lean: NonNullable<ReturnType<typeof buildDash
     start(async () => {
       if (demo) return setDone("Demo: not saved.");
       const r = await coverShortfall(lean.from!.id, lean.moveCents, lean.moveBy);
-      if (!r.ok) return setDone(r.error ?? "Couldn't plan that.");
+      if (!r.ok) return setDone(r.error ?? "Couldn't plan that. Try again.");
       setDone(`Planned for ${formatShort(lean.moveBy)}. It's in your forecast now.`);
       router.refresh();
     });
@@ -589,7 +589,7 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
     start(async () => {
       if (demo) return setNote("Demo: not saved.");
       const r = await coverShortfall(id, amt, ways.moveDate);
-      if (!r.ok) return setNote(r.error ?? "Couldn't plan that.");
+      if (!r.ok) return setNote(r.error ?? "Couldn't plan that. Try again.");
       setNote(`Planned: move it by ${formatShort(date)}. It's in your forecast now.`);
       router.refresh();
     });
@@ -622,7 +622,7 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
                   })}
                 </ul>
               ) : (
-                <p className="text-xs text-muted">No savings free to use (protected goals are never touched).</p>
+                <p className="text-xs text-muted">No savings free to use. Protected goals stay untouched.</p>
               )}
               <p className="mt-1 text-[12px] text-faint">Plans the move by {formatShort(date)}; you make it in your bank. Lean mode then refills it faster.</p>
             </section>
@@ -694,7 +694,7 @@ function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; tod
       <p className="mt-2 text-center text-xs text-muted">Days under your limit</p>
       <p className="text-center font-num text-5xl text-display">{w.under} of {w.days.length}{w.days.length < 7 && <span className="ml-1.5 font-sans text-base text-muted">so far</span>}</p>
       {/* The day-by-day ticks live once, in Daily limits below (tap a day there); this card keeps the week's count. */}
-      {w.limitCents > 0 && <p className="mt-2 text-center text-xs text-muted">Spent <Money cents={w.spentCents} whole /> of <Money cents={w.limitCents} whole />{kept > 0 && <> · <span className="text-brand"><Money cents={kept} whole /> kept</span></>}</p>}
+      {w.limitCents > 0 && <p className="mt-2 text-center text-xs text-muted">Spent <Money cents={w.spentCents} whole /> of <Money cents={w.limitCents} whole />{kept > 0 && <> · <span className="text-brand"><Money cents={kept} whole /> under</span></>}</p>}
       {smart && (
         <div className="mt-4 rounded-2xl bg-brand/[0.06] px-4 py-3">
           <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold text-brand"><Sparkles size={12} aria-hidden /> Your check-in</span>

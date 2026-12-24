@@ -181,7 +181,7 @@ export function PatternExplorer({ data, compact = false }: { data: ExploreData; 
               ))}
             </ul>
             <Ahead>
-              Your next four {wp.name}s will likely cost about <Money cents={wp.next4Cents} whole className="font-bold" />. Your daily caps already give them that room.
+              Your next four {wp.name}s will likely cost about <Money cents={wp.next4Cents} whole className="font-bold" />. Your daily limits already make room.
             </Ahead>
           </div>
         </div>

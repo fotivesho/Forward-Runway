@@ -118,7 +118,7 @@ export function BankConnections({
         handler.open();
       });
     } catch (e) {
-      setNote({ ok: false, message: e instanceof Error ? e.message : "Couldn't open Plaid." });
+      setNote({ ok: false, message: e instanceof Error ? e.message : "Couldn't open Plaid. Try again." });
     }
   };
 

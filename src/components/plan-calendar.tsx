@@ -87,7 +87,7 @@ export function PlanCalendar({
     if (action === "delete" && !window.confirm(`Delete ${chosen.size === 1 ? "this plan" : `${chosen.size} plans`}? Events from your calendar stay (mark them Not spending instead).`)) return;
     start(async () => {
       const r = await bulkPlans([...chosen], action, category);
-      setNote(r.ok ? (action === "delete" ? `Deleted ${r.count}.` : "Done.") : "Couldn't do that.");
+      setNote(r.ok ? (action === "delete" ? `Deleted ${r.count}.` : "Done.") : "Couldn't do that. Try again.");
       endPick();
       router.refresh();
     });

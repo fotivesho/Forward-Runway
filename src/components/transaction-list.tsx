@@ -172,7 +172,7 @@ export function TransactionList({
     startBulk(async () => {
       const res = await bulkTransactions(ids, what, category);
       if (res.ok && what === "category") setCatNow((m) => { const n = { ...m }; for (const id of ids) n[id] = category ?? null; return n; });
-      setBulkNote(res.ok ? (what === "delete" ? `Deleted ${res.count}.` : "Done.") : "Couldn't do that.");
+      setBulkNote(res.ok ? (what === "delete" ? `Deleted ${res.count}.` : "Done.") : "Couldn't do that. Try again.");
       endPick();
       bulkRouter.refresh();
     });
@@ -183,7 +183,7 @@ export function TransactionList({
   for (const t of shown) groups.set(t.date, [...(groups.get(t.date) ?? []), t]);
 
   if (txns.length === 0) {
-    return <EmptyState icon="spend" title="No transactions yet" action={<a className="btn btn-primary btn-sm" href={home + "/accounts"}>Connect a bank</a>}>Connect a bank and they appear by themselves, or log one with + Add.</EmptyState>;
+    return <EmptyState icon="spend" title="No transactions yet" action={<a className="btn btn-primary btn-sm" href={home + "/accounts"}>Connect a bank</a>}>Connect a bank and they show up on their own, or add one with + Add.</EmptyState>;
   }
   return (
     <div className={picking ? "pb-20" : undefined}>
@@ -433,7 +433,7 @@ function CatProvider({ txn, txns = [], startOpen = false, children }: { txn: One
       const r = await setTransactionCategory(txn.id, c, scope);
       if (!r.ok) {
         setCat(before);
-        setNote(r.error ?? "Couldn't save that.");
+        setNote(r.error ?? "Couldn't save that. Try again.");
       } else setNote(scope === "all" ? `${r.count && r.count > 1 ? `All ${r.count}` : "Every"} “${txn.description}” now ${c}, and new ones will be too.` : null);
     });
   };
@@ -1009,7 +1009,7 @@ function RowCategory({ txn, txns, categories, onClose, onChanged }: { txn: OneTi
     if (demo) return;
     start(async () => {
       const r = await setTransactionCategory(txn.id, c, scope);
-      if (!r.ok) { onChanged(txn.category ?? null, scope); setErr(r.error ?? "Couldn't save that."); }
+      if (!r.ok) { onChanged(txn.category ?? null, scope); setErr(r.error ?? "Couldn't save that. Try again."); }
       else router.refresh();
     });
   };

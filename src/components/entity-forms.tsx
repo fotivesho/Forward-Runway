@@ -63,7 +63,7 @@ export function AccountForm({ account, accounts, today, onDone, initialKind }: {
           <MoneyField name="creditLimit" label="Credit limit (optional)" defaultValue={centsToInput(account?.creditLimitCents)} />
           <SelectField name="paymentAccountId" label="Paid from" defaultValue={account?.paymentAccountId ?? cashAccounts[0]?.id ?? ""} options={[{ value: "", label: "Main checking" }, ...opt(cashAccounts)]} />
           <div className="sm:col-span-2">
-            <CheckboxField name="payInFull" label="I pay the statement in full" defaultChecked={account ? account.payInFull !== false : true} hint="Recommended. Paying the full statement balance each month means you pay no interest. If you turn this off, only the minimum payment is planned and we warn you about interest." />
+            <CheckboxField name="payInFull" label="I pay the statement in full" defaultChecked={account ? account.payInFull !== false : true} hint="Recommended. Pay in full each month and you pay no interest. Turn this off and we plan only the minimum, and warn you about interest." />
           </div>
         </>
       )}
@@ -133,9 +133,9 @@ export function GoalForm({ goal, accounts }: { goal?: SavingsGoal; accounts: Acc
       <SelectField name="accountId" label="Held in" defaultValue={goal?.accountId ?? ""} options={[{ value: "", label: "Not linked yet" }, ...opt(savings)]} hint="Keep goal money in its own savings account, so it's never mistaken for money you can spend." />
       <MoneyField name="target" label="Target" defaultValue={centsToInput(goal?.targetCents)} required />
       <Field name="targetDate" type="date" label="Target date (optional)" defaultValue={goal?.targetDate ?? ""} />
-      <MoneyField name="monthlyContribution" label="Planned monthly contribution" defaultValue={centsToInput(goal?.monthlyContributionCents)} hint="How much you'll add each month. We set it aside for you automatically, unless a repeating transfer already does it." />
+      <MoneyField name="monthlyContribution" label="Add each month" defaultValue={centsToInput(goal?.monthlyContributionCents)} hint="We set it aside for you, unless a repeating transfer already does." />
       <div className="sm:col-span-2">
-        <CheckboxField name="protected" label="Protect this money" defaultChecked={goal ? goal.protected !== false : true} hint="When on, the app will never suggest using this money to pay for something else, even if you're short." />
+        <CheckboxField name="protected" label="Protect this money" defaultChecked={goal ? goal.protected !== false : true} hint="When on, we never suggest spending this money, even if you're short." />
       </div>
       <div className="sm:col-span-2">
         <Submit>{goal ? "Save goal" : "Add goal"}</Submit>
@@ -193,7 +193,7 @@ export function RuleForm({
     { value: "once", label: "Once" },
   ] as const;
   return (
-    <ActionForm demoPreview action={saveRule} onSuccess={onDone} className="grid gap-4" resetOnSuccess={!rule} aria-label={rule ? `Edit ${rule.name}` : "Add recurring item"}>
+    <ActionForm demoPreview action={saveRule} onSuccess={onDone} className="grid gap-4" resetOnSuccess={!rule} aria-label={rule ? `Edit ${rule.name}` : "Add a repeating item"}>
       {rule && <input type="hidden" name="id" value={rule.id} />}
       <input type="hidden" name="frequency" value={freq} />
       {/* The two things that matter most: what it is and how much. */}

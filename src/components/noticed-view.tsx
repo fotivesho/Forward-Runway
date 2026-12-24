@@ -65,7 +65,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
     <section aria-labelledby="noticed-title" className="space-y-3">
       <h2 id="noticed-title" className="flex items-center gap-1.5 text-[20px] font-bold tracking-tight text-ink">
         <Lightbulb size={16} className="text-brand" aria-hidden /> Noticed
-        <Info label="Noticed">What stands out in your money right now, ranked by the dollars at stake. Tap one for the months and charges behind it and what you can do. Tell us if it was useful: the kinds you find useful come first next time.</Info>
+        <Info label="Noticed">What stands out in your money right now, biggest dollars first. Tap one for the charges behind it and what you can do. Tell us if it helped and you&apos;ll see more like it.</Info>
       </h2>
 
       {!list && <article className="panel overflow-hidden">
@@ -422,7 +422,7 @@ function QuickButton({ n, q, base, onDone }: { n: Noticed; q: Quick; base: strin
       let msg = "✓ Done";
       if (q.kind === "exclude") {
         ok = (await excludeTransaction(q.txnId, true)).ok;
-        msg = "✓ Excluded from spending";
+        msg = "✓ Left out of spending";
       } else if (q.kind === "plan") {
         ok = (await planFromInsight(q.plan.title, q.plan.date, q.plan.cents, q.plan.category)).ok;
         msg = "✓ Added as a plan";

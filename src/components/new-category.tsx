@@ -24,7 +24,7 @@ export function NewCategoryForm({ onCreated, initialName = "" }: { onCreated: (n
       if (!n) return setErr("Give it a name.");
       if (!demo) {
         const r = await createCategory(n, icon, color);
-        if (!r.ok) return setErr(r.error ?? "Couldn't save that.");
+        if (!r.ok) return setErr(r.error ?? "Couldn't save that. Try again.");
       }
       add(n, { icon, color });
       onCreated(n);

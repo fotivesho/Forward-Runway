@@ -9,7 +9,7 @@ export default async function Page() {
   const s = await getDemoSession();
   return (
     <>
-      <PageHeader title="Plan" subtitle="Thinking about buying something? Enter it here before you buy. You'll see if it fits, what it does to your money, the best day to buy it, and whether debit or credit works better." />
+      <PageHeader title="Plan" subtitle="Thinking of buying something? Try it here first. You'll see if it fits, the best day to buy, and whether debit or credit works better." />
       <PlanTabs />
       <WhatIf snapshot={s.snapshot} today={s.today} nowIso={s.nowIso} demo />
     </>

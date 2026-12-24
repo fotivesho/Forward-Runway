@@ -182,7 +182,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           go: async () => {
             if (demo) return setMoved(`Demo: a ${formatCentsWhole(moveNeed)} move from ${moveFrom.name} would be planned for ${formatShort(moveBy)}.`);
             const r = await coverShortfall(moveFrom.id, moveNeed, moveBy);
-            setMoved(r.ok ? `✓ Planned: ${formatCentsWhole(moveNeed)} from ${moveFrom.name} ${moveBy <= today ? "today" : `by ${formatShort(moveBy)}`}.` : (r.error ?? "Couldn't plan it."));
+            setMoved(r.ok ? `✓ Planned: ${formatCentsWhole(moveNeed)} from ${moveFrom.name} ${moveBy <= today ? "today" : `by ${formatShort(moveBy)}`}.` : (r.error ?? "Couldn't plan it. Try again."));
           },
         }
       : null;
@@ -222,7 +222,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           if (demo) return setMoved(`Demo: a ${formatCentsWhole(starTotal)} move from ${starFrom} would be planned for ${formatShort(starBy)}.`);
           for (const x of starMoves) {
             const r = await coverShortfall(x.fromAccountId, x.cents, starBy);
-            if (!r.ok) return setMoved(r.error ?? "Couldn't plan it.");
+            if (!r.ok) return setMoved(r.error ?? "Couldn't plan it. Try again.");
           }
           setMoved(`✓ Planned: ${formatCentsWhole(starTotal)} from ${starFrom} ${starBy <= today ? "today" : `by ${formatShort(starBy)}`}.`);
         },
@@ -416,7 +416,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                           if (payWith) f.set("paymentAccountId", payWith);
                           const r = await addManualEvent(null, f);
                           setAddedId(r?.ok ? r.id ?? null : null);
-                          setAdded(r?.ok ? `Added "${title}" to your plans. Open it on Today to pick an option.` : (r && !r.ok ? r.error ?? "Couldn't add it." : "Couldn't add it."));
+                          setAdded(r?.ok ? `Added "${title}" to your plans. Open it on Today to pick an option.` : (r && !r.ok ? r.error ?? "Couldn't add it. Try again." : "Couldn't add it. Try again."));
                         }}
                       >
                         {added ? "✓ Added" : fix ? "Add to my plans as is" : "Add to my plans"}
@@ -625,7 +625,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
           <Dropdown label="Change" value={type} onChange={(v) => setType(v as Adjustment["type"])} buttonClassName="input flex w-full items-center justify-between gap-2 text-left"
             options={[
               { value: "add_one_time", label: "Add a one-time amount", icon: "plan" },
-              ...(snapshot.rules.length ? [{ value: "change_rule_amount", label: "Change a recurring amount", icon: "bill" }, { value: "pause_rule", label: "Stop a recurring item", icon: "Subscriptions" }, { value: "skip_occurrence", label: "Skip one date", icon: "plan" }] : []),
+              ...(snapshot.rules.length ? [{ value: "change_rule_amount", label: "Change a repeating amount", icon: "bill" }, { value: "pause_rule", label: "Stop a repeating item", icon: "Subscriptions" }, { value: "skip_occurrence", label: "Skip one date", icon: "plan" }] : []),
               { value: "set_floor", label: "Different minimum balance", icon: "save" },
             ]} />
         </div>
@@ -672,7 +672,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
             {[
               ["Lowest in 90 days", cmp.base.lowest.cents, cmp.scenario.lowest.cents, cmp.lowestDeltaCents],
               ["Cash in 90 days", cmp.base.endingCashCents, cmp.scenario.endingCashCents, cmp.endingDeltaCents],
-              ["Daily allowance", cmp.baseDailyAllowanceCents, cmp.scenarioDailyAllowanceCents, cmp.dailyAllowanceDeltaCents],
+              ["Daily limit", cmp.baseDailyAllowanceCents, cmp.scenarioDailyAllowanceCents, cmp.dailyAllowanceDeltaCents],
             ].map(([l, b, s, d]) => (
               <div key={l as string} className="rounded-xl bg-surface-2/60 p-2.5">
                 <dt className="text-xs text-faint">{l}</dt>

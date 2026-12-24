@@ -105,7 +105,7 @@ function SaveTheRest({ cents, month, accounts }: { cents: number; month: string;
       }
       const r = await saveTheRest(month, Math.round(amount * 100), to);
       if (!r.ok) {
-        setMsg(r.error ?? "Couldn't plan that.");
+        setMsg(r.error ?? "Couldn't plan that. Try again.");
         return;
       }
       setOpen(false);
@@ -118,7 +118,7 @@ function SaveTheRest({ cents, month, accounts }: { cents: number; month: string;
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="Save what's left" subtitle={`Instead of leaving it for everyday spending, set it aside at the end of ${monthName}.`}>
         {accounts.length === 0 ? (
-          <p className="text-sm text-muted">Add a savings account on Accounts first, then come back to send money there.</p>
+          <p className="text-sm text-muted">Add a savings account in Accounts first, then come back.</p>
         ) : (
           <div className="space-y-4">
             <label className="block">
@@ -317,7 +317,7 @@ function PayBar({ chips, top, income, auto, budgets, spent, ahead = 0, overInRow
           </p>
         </>
       ) : balanced ? (
-        <p className="font-display text-[28px] leading-tight" style={{ color: HERO.mintInk }}>Every dollar has a job</p>
+        <p className="font-display text-[28px] leading-tight" style={{ color: HERO.mintInk }}>All your pay is planned</p>
       ) : (
         <p className="font-display text-[34px] leading-none" style={{ color: free > 0 ? HERO.mintInk : HERO.overInk }}>
           <Money cents={Math.abs(freeW)} whole /> <span className="text-[22px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}</span>

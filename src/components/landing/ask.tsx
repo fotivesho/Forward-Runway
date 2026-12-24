@@ -6,7 +6,7 @@ const QA: Array<{ q: string; a: React.ReactNode }> = [
   { q: "Is it free?", a: <>Yes. Runway Tomorrow is <b>free while it&apos;s in beta</b>. If that ever changes, you&apos;ll hear about it well ahead, and the basics stay free.</> },
   { q: "Is my bank login safe?", a: <>You sign in to your bank through <b>Plaid</b>, the service most finance apps use. Your password goes to your bank, never to us.</> },
   { q: "Can it move my money?", a: <><b>No.</b> The connection is read-only. It can see balances and purchases. It can&apos;t pay, transfer or change anything.</> },
-  { q: "Who sees my data?", a: <><b>Only you.</b> The database itself enforces it, not just the app. Export it or delete it anytime from Settings.</> },
+  { q: "Who sees my data?", a: <><b>Only you.</b> Your data is locked to your account. Export it or delete it anytime from Settings.</> },
   { q: "Which banks work?", a: <>Most US banks and credit cards, through Plaid. No bank? You can type balances in and it still works.</> },
   { q: "No calendar?", a: <>Add plans in a couple of taps. And for everything you don&apos;t plan, it learns your habits and fills in the rest.</> },
   { q: "Is this budgeting?", a: <>Kind of, minus the chores. <b>No categories to set up, no rules, no guilt.</b> Just what&apos;s coming, what it costs, and what&apos;s safe today.</> },

@@ -16,7 +16,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       </Link>
       {!isSupabaseConfigured() ? (
         <div role="alert" className="card p-6 text-center">
-          <h1 className="font-display text-[28px] leading-tight text-display">Sign-in is resting for a moment</h1>
+          <h1 className="font-display text-[28px] leading-tight text-display">Sign-in is paused for a moment</h1>
           <p className="mt-2 text-[15px] text-muted">
             We can&apos;t open accounts right now. Your data is safe. Please try again soon, or look around the demo in the meantime.
           </p>

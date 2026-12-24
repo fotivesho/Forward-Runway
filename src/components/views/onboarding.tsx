@@ -72,7 +72,7 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
           {cards.length > 0 && <ul className="mb-3 text-sm text-muted">{cards.map((c) => <li key={c.id}>{c.name}</li>)}</ul>}
           <AccountForm accounts={snapshot.accounts} today={today} initialKind="credit_card" />
         </Step>
-        <Step n={6} title="Savings goals" done={snapshot.goals.length > 0} optional why="Add the savings account first (as type Savings), then the goal. Goal money is kept apart from spendable cash and protected.">
+        <Step n={6} title="Savings goals" done={snapshot.goals.length > 0} optional why="Add the savings account first (as type Savings), then the goal. Goal money stays apart from spendable cash and is protected.">
           <AccountForm accounts={snapshot.accounts} today={today} initialKind="savings" />
           <div className="mt-4 border-t border-line pt-4"><GoalForm accounts={snapshot.accounts} /></div>
         </Step>
@@ -80,7 +80,7 @@ export function OnboardingView({ snapshot, today, demo = false }: ViewProps) {
           <SettingsForm snapshot={snapshot} />
         </Step>
         <form action={completeOnboarding} className="panel flex flex-wrap items-center justify-between gap-3 p-4">
-          <p className="text-sm text-muted">{ready ? "You're ready. Your first limits split what's left after bills evenly across the days to payday; as your spending comes in, they follow your habits. You can keep adding details anytime." : "Add a checking balance and a payday to get a reliable forecast. You can also continue now and answer later."}</p>
+          <p className="text-sm text-muted">{ready ? "You're ready. Your first limits split what's left after bills evenly across the days to payday, then learn your habits as you spend. Add more details anytime." : "Add a checking balance and a payday for a forecast you can trust. Or continue now and finish later."}</p>
           <button className="btn btn-primary" disabled={demo}>{ready ? "See my runway" : "Continue anyway"}</button>
         </form>
       </div>

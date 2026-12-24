@@ -16,9 +16,9 @@ const INK = "#1f4531";
 
 /** Plans on the little card: what it costs, and the verdict. */
 const PLANS: Array<[string, string, string, string]> = [
-  ["Dinner with Sam", "Fri", "~$70", "Fits"],
-  ["Flights to Mia's wedding", "Dec 6", "~$640", "With a change"],
-  ["Weekend at the lake", "Dec 9", "~$350", "Fits"],
+  ["Dinner with Sam", "Fri", "$70", "Fits"],
+  ["Flights to Mia's wedding", "Dec 6", "$640", "With a change"],
+  ["Weekend at the lake", "Dec 9", "$350", "Fits"],
 ];
 
 /**

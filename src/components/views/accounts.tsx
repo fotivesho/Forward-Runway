@@ -212,7 +212,7 @@ export function AccountsView({
           })()}
           {(() => {
             const acct = active.find((x) => x.id === g.accountId);
-            return acct ? (acct.bankConnectionId ? <p className="text-xs text-muted">Held in {acct.name}, kept up to date by your bank.</p> : <BalanceForm account={acct} today={today} />) : null;
+            return acct ? (acct.bankConnectionId ? <p className="text-xs text-muted">Held in {acct.name}, updated by your bank.</p> : <BalanceForm account={acct} today={today} />) : null;
           })()}
           <Disclosure summary="Edit goal"><GoalForm goal={g} accounts={accounts} /></Disclosure>
           <QuickAction action={deleteGoal} fields={{ id: g.id }} variant="danger" confirm="Delete this goal? The account and its money stay.">Delete goal</QuickAction>

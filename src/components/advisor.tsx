@@ -52,7 +52,7 @@ export function QuestionCard({ question, accounts, today }: { question: Question
       <p className="text-xs font-semibold text-warn">One question</p>
       <h2 id="question-title" className="mt-1 text-[20px] font-bold tracking-tight text-ink">
         {question.text}
-        <Info label="Why we ask">{question.why} Until you answer, we fill the gap with a careful guess, and the forecast shows as incomplete.</Info>
+        <Info label="Why we ask">{question.why} Until you answer, we use a careful guess and mark the forecast incomplete.</Info>
       </h2>
       <div className="mt-3">
         {question.kind === "balance" && account && (
@@ -281,7 +281,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                       <ActionForm action={correctEvent} demoPreview demoNote={false} aria-label="Use the estimate">
                         <input type="hidden" name="eventId" value={event.id} />
                         <input type="hidden" name="estimate" value={String(smart.cents / 100)} />
-                        <Submit variant="secondary" className="btn-sm">Use ~${Math.round(smart.cents / 100).toLocaleString("en-US")}</Submit>
+                        <Submit variant="secondary" className="btn-sm">Use ${Math.round(smart.cents / 100).toLocaleString("en-US")}</Submit>
                       </ActionForm>
                     </div>
                   )}
@@ -482,7 +482,7 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
       if (event.paymentAccountId) f.set("paymentAccountId", event.paymentAccountId);
       if (event.capCents != null) f.set("cap", String(event.capCents / 100));
       const r = await correctEvent({ ok: false, message: "" } as never, f);
-      if (r && "ok" in r && !r.ok) return setNote("Couldn't move it.");
+      if (r && "ok" in r && !r.ok) return setNote("Couldn't move it. Try again.");
       setMoving(false);
       setDate(null);
       router.refresh();
@@ -567,7 +567,7 @@ function NeedCost({ view, likely }: { view: EventView; likely: number | null }) 
         <ActionForm action={correctEvent} demoPreview demoNote={false} className="mt-3 flex justify-center" aria-label="Use the likely cost">
           <input type="hidden" name="eventId" value={id} />
           <input type="hidden" name="estimate" value={String(Math.round(likely / 100))} />
-          <button type="submit" className="press rounded-full bg-brand/15 px-4 py-2 text-sm font-semibold text-brand">Likely ~${Math.round(likely / 100).toLocaleString("en-US")}</button>
+          <button type="submit" className="press rounded-full bg-brand/15 px-4 py-2 text-sm font-semibold text-brand">Likely ${Math.round(likely / 100).toLocaleString("en-US")}</button>
         </ActionForm>
       )}
     </div>

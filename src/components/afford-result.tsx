@@ -230,7 +230,7 @@ export function billNotes(check: AffordCheck): { borrow: React.ReactNode; max: R
   return {
     borrow: (
       <>
-        This purchase is a little bigger than what this paycheck can cover on its own.
+        This is a little more than this paycheck covers on its own.
         <span className="mt-1.5 block">
           The extra <B>{dollars(extra)}</B> comes out of your <B>next paycheck&apos;s everyday money</B>
           {perDay ? <>: about <B>{perDay[1]} a day less</B> to spend until {perDay[2]}</> : null}.
@@ -240,7 +240,7 @@ export function billNotes(check: AffordCheck): { borrow: React.ReactNode; max: R
     ),
     max: c ? (
       <>
-        The biggest bill on <B>{formatShort(c.due)}</B> you can pay from the money you'll have. It&apos;s what&apos;s left after everything else:
+        The biggest bill on <B>{formatShort(c.due)}</B> you can pay from the cash you&apos;ll have, after everything else:
         {c.capLines ? (
           <span className="mt-1.5 block space-y-0.5">
             {c.capLines.map((l) => (
@@ -355,8 +355,8 @@ export function PlanImpact({
           {check.cash.viaCard && !check.cash.beyondHorizon && <> On {check.cash.viaCard.split(" ")[0]}, cash leaves {formatShort(check.cash.date)}.</>}
           <span className="mt-2 block text-muted">
             <strong className="font-semibold">Spare cash</strong> is what&apos;s truly free this pay period: your paycheck minus bills, savings and other plans.
-            <span className="mt-1 block"><strong className="font-semibold">Lowest in 90 days</strong> is the lowest your bank account will dip in the next 90 days with everything scheduled and your usual everyday spending: the same line Forecast draws.</span>
-            <span className="mt-1 block"><strong className="font-semibold">Minimum</strong> ({dollars(floor)}) is a safety amount you never want your account to drop below.</span>
+            <span className="mt-1 block"><strong className="font-semibold">Lowest in 90 days</strong> is the lowest your account gets in the next 90 days, with everything scheduled and your usual spending.</span>
+            <span className="mt-1 block"><strong className="font-semibold">Minimum</strong> ({dollars(floor)}) is the least you want in your account.</span>
           </span>
         </Info>
       </p>
@@ -386,7 +386,7 @@ export function PlanImpact({
           <div className="mt-3">
             <p className="mb-1.5 flex items-center justify-between text-sm font-bold text-ink">
               {more ? "Options" : "Best option"}
-              {more && preview && <span className="text-[12px] font-normal text-faint">{previewed ? <button type="button" className="underline" onClick={() => setTrying(null)}>Back to without</button> : "Tap one to see it"}</span>}
+              {more && preview && <span className="text-[12px] font-normal text-faint">{previewed ? <button type="button" className="underline" onClick={() => setTrying(null)}>Back to before</button> : "Tap one to see it"}</span>}
             </p>
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
               {opts.map((x, i) => (
@@ -487,7 +487,7 @@ function ChosenBanner({ chosen, demo, card }: { chosen: { option: AffordCheck["a
     <div className={`mt-2 rounded-xl border p-3 ${chosen.decline ? "border-line bg-surface-2" : "border-brand/50 bg-brand/[0.08]"}`} role="status">
       <p className={`text-base font-bold ${chosen.decline ? "text-ink" : "text-brand"}`}>{chosen.decline ? "Plan skipped" : "✓ Plan set"}</p>
       <ul className="mt-1 space-y-0.5 text-sm text-ink">{lines.map((l) => <li key={l}>• {l}</li>)}</ul>
-      <p className="mt-1.5 text-[12px] text-muted">{demo ? "Demo preview: in your account this updates your forecast, caps and calendar." : "Your forecast, caps and calendar are updated."}</p>
+      <p className="mt-1.5 text-[12px] text-muted">{demo ? "Demo preview: in your account this updates your forecast, limits and calendar." : "Your forecast, limits and calendar are updated."}</p>
     </div>
   );
 }

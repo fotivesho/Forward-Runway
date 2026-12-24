@@ -79,7 +79,7 @@ export function PatternsView({
               <h2 id="pace-title" className="text-[20px] font-bold tracking-tight text-ink">
                 Usual spend to {formatShort(periodEnd)}
                 <Info label="How this is predicted">
-                  This is our best guess at the everyday spending you'll do before your next payday: groceries, coffee, takeout, rides. We learn it from your last {learnedDays} days: how much you usually spend a day, which weekdays cost more, and whether you spend more right after payday. Bills and calendar plans aren&apos;t included here, because the app already counts them separately.
+                  This is our best guess at the everyday spending you'll do before your next payday: groceries, coffee, takeout, rides. We learn it from your last {learnedDays} days: how much you usually spend a day, which weekdays cost more, and whether you spend more right after payday. Bills and calendar plans aren&apos;t included here, because we already count them.
                 </Info>
               </h2>
               {short ? <Badge tone="warn">Tight</Badge> : <Badge tone="good">Enough</Badge>}

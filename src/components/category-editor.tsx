@@ -39,11 +39,11 @@ export function CategoryEditor({ name, others = [], onDone }: { name: string; ot
       if (demo) return setErr("Demo: changes aren't saved.");
       if (n !== name) {
         const r = await moveCategory(name, n);
-        if (!r.ok) return setErr(r.error ?? "Couldn't save that.");
+        if (!r.ok) return setErr(r.error ?? "Couldn't save that. Try again.");
       }
       if (styled) {
         const r = await createCategory(n, icon, color);
-        if (!r.ok) return setErr(r.error ?? "Couldn't save that.");
+        if (!r.ok) return setErr(r.error ?? "Couldn't save that. Try again.");
         add(n, { icon, color });
       }
       router.refresh();
@@ -53,7 +53,7 @@ export function CategoryEditor({ name, others = [], onDone }: { name: string; ot
     start(async () => {
       if (demo) return setErr("Demo: changes aren't saved.");
       const r = await moveCategory(name, to);
-      if (!r.ok) return setErr(r.error ?? "Couldn't delete that.");
+      if (!r.ok) return setErr(r.error ?? "Couldn't delete that. Try again.");
       router.refresh();
       onDone({ deleted: true, renamed: to });
     });

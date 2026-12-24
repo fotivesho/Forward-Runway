@@ -84,7 +84,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
                   <ChevronDown aria-hidden className="h-4 w-4 text-faint transition group-open:rotate-180" />
                 </summary>
                 {/* How it's worked out, said once here instead of an ⓘ on the title. */}
-                <p className="mt-2 text-[13px] leading-snug text-muted">The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, subtract each bill, card payment and plan{life.hasModel ? ", and also subtract your usual everyday spending (learned from your habits)" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe.</p>
+                <p className="mt-2 text-[13px] leading-snug text-muted">The lowest your checking balance will get, looking ahead. We start from today&apos;s balance, add each paycheck, take out each bill, card payment and plan{life.hasModel ? ", and your usual everyday spending" : ""}. The lowest point is when money is tightest. If it stays above your minimum, you&apos;re safe.</p>
                 <ul className="mt-2 space-y-1.5 text-[13px]">
                   {why.map((r) => (
                     <li key={r.key} className="flex justify-between gap-3">
@@ -190,7 +190,7 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
       <div className="flex items-baseline justify-between gap-2">
         <h2 id={`bill-${card.accountId}`} className="text-[20px] font-bold tracking-tight text-ink">
           {name} next bill
-          <Info label="How this is projected">Your card collects purchases for about a month, then &ldquo;closes&rdquo; and sends a bill. This estimates that bill: what&apos;s on the card so far, plus your usual card spending (about {"$"}{Math.round(data.perDay / 100)} a day) and anything scheduled, until it closes {formatShort(next.closingDate)}. You pay it from checking on {formatShort(next.dueDate)}. That&apos;s when the money actually leaves your account. The dotted line is your last bill, so you can see if this one is running higher or lower.</Info>
+          <Info label="How we estimate this">Your card collects purchases for about a month, then &ldquo;closes&rdquo; and sends a bill. This estimates that bill: what&apos;s on the card so far, plus your usual card spending (about {"$"}{Math.round(data.perDay / 100)} a day) and anything scheduled, until it closes {formatShort(next.closingDate)}. You pay it from checking on {formatShort(next.dueDate)}. That&apos;s when the money actually leaves your account. The dotted line is your last bill, so you can see if this one is running higher or lower.</Info>
         </h2>
         <span className="text-xs text-faint">closes {formatShort(next.closingDate)}</span>
       </div>
@@ -517,7 +517,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                                 <span className="block text-ink [overflow-wrap:anywhere]">{tidy(it.label)}</span>
                                 {card && (
                                   <span className="block text-[12px] text-faint">
-                                    {sheet ? <>Due {formatShort(sheet.due)}{sheet.due !== d.date ? ", paid the next business day" : ""} ({sheet.onCard > 0 ? <><Money cents={sheet.onCard} whole /> on it so far + ~<Money cents={Math.max(0, sheet.cents - sheet.onCard)} whole /> still to come</> : "nothing on it yet"}). The balance already counts your usual card spending day by day, so it drops by less on this day.</> : <><Money cents={card.onCard} whole /> on it now + ~<Money cents={card.toCome} whole /> at your limits until it closes</>}
+                                    {sheet ? <>Due {formatShort(sheet.due)}{sheet.due !== d.date ? ", paid the next business day" : ""} ({sheet.onCard > 0 ? <><Money cents={sheet.onCard} whole /> on it so far + about <Money cents={Math.max(0, sheet.cents - sheet.onCard)} whole /> still to come</> : "nothing on it yet"}). The balance already counts your usual card spending day by day, so it drops by less on this day.</> : <><Money cents={card.onCard} whole /> on it now + about <Money cents={card.toCome} whole /> at your limits until it closes</>}
                                   </span>
                                 )}
                               </span>
@@ -579,7 +579,7 @@ function RoomCard({ s }: { s: RoomSuggestion }) {
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
         <button type="button" disabled={busy} onClick={() => answer(s.mult, `${day} get more room now. The other days give a little.`)} className="btn btn-primary btn-sm">More room on {day}</button>
-        <button type="button" disabled={busy} onClick={() => answer(1, `Kept even. We won't ask about ${day} again.`)} className="btn btn-secondary btn-sm">Keep it even</button>
+        <button type="button" disabled={busy} onClick={() => answer(1, `Staying even. We won't ask about ${day} again.`)} className="btn btn-secondary btn-sm">Keep it even</button>
       </div>
     </div>
   );

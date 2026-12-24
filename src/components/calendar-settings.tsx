@@ -36,7 +36,7 @@ export function CalendarSettings({ snapshot }: { snapshot: Snapshot }) {
                 <div className="mt-2 flex flex-wrap gap-1">
                   {s.kind === "ics_url" && s.enabled && <SyncButton id={s.id} />}
                   <QuickAction action={toggleCalendarSource} fields={{ id: s.id, enabled: s.enabled ? "false" : "true" }} variant="secondary">{s.enabled ? "Turn off" : "Turn on"}</QuickAction>
-                  <QuickAction action={deleteCalendarSource} fields={{ id: s.id }} variant="danger" confirm={`Disconnect ${s.name} and remove its events? Your corrections for similar events are kept.`}>Remove</QuickAction>
+                  <QuickAction action={deleteCalendarSource} fields={{ id: s.id }} variant="danger" confirm={`Disconnect ${s.name} and remove its events? Your corrections for similar events stay.`}>Remove</QuickAction>
                 </div>
               </li>
             );
@@ -53,7 +53,7 @@ export function CalendarSettings({ snapshot }: { snapshot: Snapshot }) {
             <li><strong className="text-ink">Google Calendar:</strong> not in the phone app — open calendar.google.com in a browser (on a phone, choose “Desktop site”). ⚙ Settings → under “Settings for my calendars” tap the calendar → “Integrate calendar” → copy “Secret address in iCal format”. Missing? A work or school account may have it turned off by the admin.</li>
             <li><strong className="text-ink">Apple (iCloud):</strong> iPhone Calendar app → “Calendars” at the bottom → ⓘ next to the calendar → turn on “Public Calendar” → “Share Link…” → Copy. On a Mac: right-click the calendar → “Share Calendar…” → tick “Public Calendar”. Only iCloud calendars have this; “On My iPhone” or Google calendars shown in Apple’s app don’t.</li>
             <li><strong className="text-ink">Outlook.com / Microsoft 365:</strong> Settings → Calendar → Shared calendars → “Publish a calendar” → copy the ICS link.</li>
-            <li>Add each calendar you want included — your own and shared ones. Only calendars you add here are read.</li>
+            <li>Add each calendar you want, yours and shared ones. Only those are read.</li>
           </ul>
         </Disclosure>
       </div>

@@ -139,7 +139,7 @@ function CardTile({ card, cushion, own }: { own: boolean; card: NonNullable<Affo
     { key: "this-over", cents: bill - Math.max(usual, cap), bg: GOLD_STRIPES },
   ];
   // Where it starts without this: the bill as Accounts shows it, minus this plan when it's one of yours.
-  const from = usual > 0 ? `from ~${d(usual)}${own ? " without this plan" : ""} ` : "";
+  const from = usual > 0 ? `from about ${d(usual)}${own ? " without this plan" : ""} ` : "";
   const say =
     over <= 0 ? (
       <>Bill goes {from}to <B>{d(bill)}</B>, <B className="text-brand">all paid from cash</B>.</>

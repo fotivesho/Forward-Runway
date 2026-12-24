@@ -155,7 +155,7 @@ function IncomeList({ items, onHide }: { items: FlowItem[]; onHide: (key: string
       setAsk(null);
       if (!demo) {
         const r = await setTransactionCategory(i.txnId!, c, scope);
-        if (!r.ok) return setNote(r.error ?? "Couldn't save that.");
+        if (!r.ok) return setNote(r.error ?? "Couldn't save that. Try again.");
       }
       setCats((x) => ({ ...x, [i.key]: c }));
       const stays = INCOME_CATEGORIES.has(c);

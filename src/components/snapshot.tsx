@@ -43,7 +43,7 @@ export function SnapshotTiles({ m, today, nowMs }: { m: SnapshotModel; today: IS
       {goal ? (
         <SnapTile
           icon={goal.goal.protected ? "🔒" : "🎯"}
-          title={goal.goal.protected ? "Protected: never suggested as a funding source" : undefined}
+          title={goal.goal.protected ? "Protected: never suggested for spending" : undefined}
           label={goal.goal.name}
           value={<Money cents={goal.balanceCents} whole />}
           sub={<>{goal.pct}% of <Money cents={goal.goal.targetCents} whole /></>}
