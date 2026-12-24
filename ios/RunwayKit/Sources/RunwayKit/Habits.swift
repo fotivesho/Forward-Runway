@@ -186,7 +186,7 @@ extension Patterns {
         }
         let creeping = found.stableSorted { $0.c - $0.a > $1.c - $1.a }
         for k in creeping.prefix(2) {
-            out.append((HabitInsight(id: "creep-\(k.cat)", title: "\(k.cat) is creeping up", stat: "+\(usd(Double(k.c - k.a)))/mo",
+            out.append((HabitInsight(id: "creep-\(k.cat)", title: "\(k.cat) is creeping up", stat: "+\(usd(Double(k.c - k.a))) in 3 mo",
                 detail: "Up three months in a row: \(usd(Double(k.a))), then more, then \(usd(Double(k.c))) last month.",
                 tone: "warn"), 2 + min(1, k.pct)))
         }

@@ -168,7 +168,9 @@ public enum Patterns {
             let gaps = zip(dates, dates.dropFirst()).map { $0.days(until: $1) }
             let everyDays = ForecastEngine.jsRound(Double(gaps.reduce(0, +)) / Double(gaps.count))
             if everyDays < 40 { continue }
-            let avgCents = ForecastEngine.jsRound(Double(amounts.reduce(0, +)) / Double(amounts.count))
+            // The middle one, not the mean: one huge repair doesn't set what the next is "usually around".
+            let mid = amounts.count / 2
+            let avgCents = amounts.count % 2 == 1 ? amounts[mid] : ForecastEngine.jsRound(Double(amounts[mid - 1] + amounts[mid]) / 2)
             let lastDate = dates[dates.count - 1]
             var nextAround = lastDate.adding(days: everyDays)
             if nextAround < today { nextAround = today.adding(days: 7) }

@@ -170,7 +170,9 @@ function learnSpendModel(s: Snapshot, today: ISODate, windowDays: number): Spend
     const gaps = dates.slice(1).map((d, i) => diffDays(dates[i]!, d));
     const everyDays = Math.round(gaps.reduce((a, b) => a + b, 0) / gaps.length);
     if (everyDays < 40) continue; // roughly monthly: that's a repeating bill, not a surprise
-    const avgCents = Math.round(amounts.reduce((a, b) => a + b, 0) / amounts.length);
+    // The middle one, not the mean: one huge repair doesn't set what the next is "usually around".
+    const mid = amounts.length >> 1;
+    const avgCents = amounts.length % 2 ? amounts[mid]! : Math.round((amounts[mid - 1]! + amounts[mid]!) / 2);
     const lastDate = dates[dates.length - 1]!;
     let nextAround = addDays(lastDate, everyDays);
     if (nextAround < today) nextAround = addDays(today, 7);
@@ -349,7 +351,7 @@ export function insights(s: Snapshot, today: ISODate, m: SpendModel | null = spe
     .sort((x, y) => y.c - y.a - (x.c - x.a));
   for (const k of creeping.slice(0, 2)) {
     out.push({
-      id: `creep-${k.cat}`, icon: "📈", stat: `+${usd(k.c - k.a)}/mo`, tone: "warn", score: 2 + Math.min(1, k.pct),
+      id: `creep-${k.cat}`, icon: "📈", stat: `+${usd(k.c - k.a)} in 3 mo`, tone: "warn", score: 2 + Math.min(1, k.pct),
       title: `${k.cat} is creeping up`,
       detail: `Up three months in a row: ${usd(k.a)}, then more, then ${usd(k.c)} last month.`,
     });
