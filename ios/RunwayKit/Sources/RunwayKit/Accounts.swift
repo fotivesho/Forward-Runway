@@ -177,16 +177,16 @@ public struct CardBill: Codable, Sendable, Hashable, Identifiable {
 
     /// card-room.ts plansOnBill: your plans that land on this bill, by name, biggest first: the ones on this card
     /// and the ones with no card picked yet (the same plans withPlans counts).
-    public func plansOnBill(_ events: [CalendarEvent], today: Day, accountId: String) -> [String] {
+    public func plansOnBill(_ events: [CalendarEvent], plans: [EngineInput.PlanCost], accountId: String) -> [String] {
         guard let closes else { return [] }
-        let cost = { (e: CalendarEvent) in e.capCents ?? e.estimateCents ?? 0 }
-        return events
-            .filter { !$0.cancelled && ($0.duplicateOf ?? "").isEmpty && $0.date >= today && $0.decision != .skip && $0.decision != .postpone && $0.estimateSource != "not_spending" }
-            .filter { cost($0) > 0 && ($0.paymentAccountId == accountId || ($0.paymentAccountId ?? "").isEmpty) }
+        // The same plans, at the same amounts, as the bill itself counts (plan-costs.ts): auto-priced ones too.
+        let titles = Dictionary(events.map { ($0.id, $0.title) }, uniquingKeysWith: { a, _ in a })
+        return plans
+            .filter { $0.paymentAccountId == accountId || ($0.paymentAccountId ?? "").isEmpty }
             .filter { (from == nil || $0.date >= from!) && $0.date <= closes }
             .enumerated()
-            .sorted { cost($0.element) != cost($1.element) ? cost($0.element) > cost($1.element) : $0.offset < $1.offset }
-            .map(\.element.title)
+            .sorted { $0.element.cents != $1.element.cents ? $0.element.cents > $1.element.cents : $0.offset < $1.offset }
+            .map { titles[$0.element.id ?? ""] ?? "" }
     }
 
     /// card-room.ts roomWithCushion: a bill that fits, its room from cash, and the most a purchase on this card

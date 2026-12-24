@@ -3,6 +3,7 @@ import { buildForecast, cardRoomFor, checkAffordability, type AffordContext, typ
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { budgetPill, type BudgetDays, type BudgetPill } from "./category-days";
 import { predict, spendModel } from "./patterns";
+import { planCosts } from "./plan-costs";
 
 export type CardRoom = CardRoomResult;
 
@@ -115,12 +116,13 @@ export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
  */
 export function plansOnBill(s: Snapshot, today: ISODate, accountId: string, b: { from: ISODate | null; closes: ISODate | null }): string[] {
   if (!b.closes) return [];
-  return s.calendarEvents
-    .filter((e) => !e.cancelled && !e.duplicateOf && e.date >= today && e.decision !== "skip" && e.decision !== "postpone" && e.estimateSource !== "not_spending")
-    .filter((e) => (e.capCents ?? e.estimateCents ?? 0) > 0 && (e.paymentAccountId === accountId || !e.paymentAccountId))
-    .filter((e) => (!b.from || e.date >= b.from) && e.date <= b.closes!)
-    .sort((x, y) => (y.capCents ?? y.estimateCents ?? 0) - (x.capCents ?? x.estimateCents ?? 0))
-    .map((e) => e.title);
+  // The same plans, at the same amounts, as the bill itself counts (plan-costs.ts): auto-priced ones too.
+  const titles = new Map(s.calendarEvents.map((e) => [e.id, e.title]));
+  return planCosts(s, today)
+    .filter((p) => p.paymentAccountId === accountId || !p.paymentAccountId)
+    .filter((p) => (!b.from || p.date >= b.from) && p.date <= b.closes!)
+    .sort((x, y) => y.cents - x.cents)
+    .map((p) => titles.get(p.id) ?? "");
 }
 
 /**

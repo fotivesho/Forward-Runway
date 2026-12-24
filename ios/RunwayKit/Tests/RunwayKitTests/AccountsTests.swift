@@ -86,7 +86,7 @@ struct AccountsTests {
                 }
                 let ctx = AffordContext(input: c.input, calendarIncomplete: false)
                 #expect(mine.map { $0.roomWithCushion(ctx, accountId: card.accountId) } == card.withCushion, "\(c.name) room with cushion")
-                #expect(mine.map { $0.plansOnBill(c.events, today: c.input.today, accountId: card.accountId) } == card.planNames, "\(c.name) plan names")
+                #expect(mine.map { $0.plansOnBill(c.events, plans: c.input.withPlans(c.events).plans ?? [], accountId: card.accountId) } == card.planNames, "\(c.name) plan names")
             }
         }
     }

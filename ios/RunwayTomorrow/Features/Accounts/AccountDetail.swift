@@ -104,7 +104,7 @@ struct AccountDetail: View {
                 }
                 let events = PlanStore.decode(plansData).events
                 var names: [Day: [String]] = [:]
-                for b in all where b.room.projected { names[b.room.due] = b.plansOnBill(events, today: input.today, accountId: account.id) }
+                for b in all where b.room.projected { names[b.room.due] = b.plansOnBill(events, plans: input.plans ?? [], accountId: account.id) }
                 withAnimation(.snappy) {
                     planNames = names
                     bills = all
