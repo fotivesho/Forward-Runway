@@ -183,7 +183,7 @@ struct WhatIfView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
             Text(Format.dollars(after))
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .font(.system(.headline).weight(.heavy))
                 .foregroundStyle(Theme.display)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)

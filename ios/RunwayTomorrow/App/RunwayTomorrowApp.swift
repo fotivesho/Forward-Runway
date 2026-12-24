@@ -30,16 +30,12 @@ struct RunwayTomorrowApp: App {
         Self.styleNavigationTitles()
     }
 
-    /// Screen titles in the website's serif and deep green, so every tab opens on-brand.
+    /// Screen titles in the website's heavy, tight sans, so every tab opens on-brand.
     private static func styleNavigationTitles() {
-        let display = UIColor.dynamic(light: 0x1F4531, dark: 0xF1E9CF)
-        func serif(_ size: CGFloat, _ weight: UIFont.Weight) -> UIFont {
-            let base = UIFont.systemFont(ofSize: size, weight: weight)
-            return base.fontDescriptor.withDesign(.serif).map { UIFont(descriptor: $0, size: size) } ?? base
-        }
+        let display = UIColor.dynamic(light: 0x0F1210, dark: 0xFFFFFF)
         let bar = UINavigationBar.appearance()
-        bar.largeTitleTextAttributes = [.font: serif(34, .bold), .foregroundColor: display, .kern: -0.4]
-        bar.titleTextAttributes = [.font: serif(17, .semibold), .foregroundColor: display]
+        bar.largeTitleTextAttributes = [.font: UIFont.systemFont(ofSize: 34, weight: .heavy), .foregroundColor: display, .kern: -1.0]
+        bar.titleTextAttributes = [.font: UIFont.systemFont(ofSize: 17, weight: .bold), .foregroundColor: display]
     }
 
     var body: some Scene {

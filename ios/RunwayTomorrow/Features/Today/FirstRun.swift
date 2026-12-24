@@ -207,7 +207,7 @@ struct FirstRun: View {
                 .padding(.top, 36)
             VStack(spacing: 10) {
                 Text("Know what you can spend today")
-                    .font(.system(.largeTitle, design: .serif).weight(.bold))
+                    .font(.system(.largeTitle).weight(.heavy))
                     .foregroundStyle(Theme.display)
                     .multilineTextAlignment(.center)
                 Text("One number a day, with every bill already covered.")
@@ -241,7 +241,7 @@ struct FirstRun: View {
     private func title(_ head: String, _ body: String) -> some View {
         VStack(spacing: 8) {
             Text(head)
-                .font(.system(.title, design: .serif).weight(.bold))
+                .font(.system(.title).weight(.heavy))
                 .foregroundStyle(Theme.display)
                 .multilineTextAlignment(.center)
             Text(body)

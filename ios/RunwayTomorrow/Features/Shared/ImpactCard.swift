@@ -73,7 +73,7 @@ struct ImpactSummary: View {
                     .foregroundStyle(.tertiary)
             }
             Text(Format.dollars(after))
-                .font(.system(.title3, design: .serif).weight(.bold))
+                .font(.system(.title3).weight(.heavy))
                 .foregroundStyle(before == after ? Theme.display : tint)
                 .contentTransition(.numericText(value: Double(after)))
         }

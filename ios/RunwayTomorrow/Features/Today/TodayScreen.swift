@@ -668,7 +668,7 @@ private struct DayCapsStrip: View {
             .frame(height: 78, alignment: .bottom)
             if wide {
                 Text(Format.dollars(limit))
-                    .font(.system(.footnote, design: .serif).weight(.bold))
+                    .font(.system(.footnote).weight(.heavy))
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
@@ -705,7 +705,7 @@ private struct DayCard: View {
                     .font(.headline)
                 Spacer()
                 Text(Format.dollars(max(0, cap.capCents - cap.eventCents)))
-                    .font(.system(.title2, design: .serif).weight(.bold))
+                    .font(.system(.title2).weight(.heavy))
                     .monospacedDigit()
                     .foregroundStyle(Theme.display)
                     .contentTransition(.numericText())

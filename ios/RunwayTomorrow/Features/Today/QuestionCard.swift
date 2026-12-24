@@ -50,7 +50,7 @@ struct QuestionCard: View {
             .foregroundStyle(Theme.warn)
 
             Text(question.text)
-                .font(.system(.title3, design: .serif).weight(.semibold))
+                .font(.system(.title3).weight(.heavy))
                 .foregroundStyle(Theme.display)
                 .fixedSize(horizontal: false, vertical: true)
 

@@ -405,7 +405,7 @@ private struct CardBillRow: View {
                             .foregroundStyle(.secondary)
                         Spacer(minLength: 8)
                         Text((r.projected ? "~" : "") + Format.dollars(r.billCents))
-                            .font(.system(.title2, design: .serif).weight(.bold))
+                            .font(.system(.title2).weight(.heavy))
                             .monospacedDigit()
                             .foregroundStyle(Theme.display)
                     }

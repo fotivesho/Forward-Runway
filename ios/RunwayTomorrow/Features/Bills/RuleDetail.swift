@@ -130,7 +130,7 @@ struct RuleDetail: View {
         return VStack(spacing: 12) {
             Glyph(style: style, size: 56)
             Text(record.name)
-                .font(.system(.title2, design: .serif).weight(.bold))
+                .font(.system(.title2).weight(.heavy))
                 .foregroundStyle(Theme.display)
                 .multilineTextAlignment(.center)
             Text("\(income ? "+" : "")\(Format.dollars(record.amountCents))\(record.isEstimate ? "~" : "")")

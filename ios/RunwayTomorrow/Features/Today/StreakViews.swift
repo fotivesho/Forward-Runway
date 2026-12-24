@@ -124,7 +124,7 @@ struct WeekRecapCard: View {
                         Text(win.title).font(.subheadline).foregroundStyle(.primary)
                         Spacer(minLength: 8)
                         Text(win.stat)
-                            .font(.system(.subheadline, design: .serif).weight(.bold))
+                            .font(.system(.subheadline).weight(.heavy))
                             .monospacedDigit()
                             .foregroundStyle(Theme.brand)
                     }

@@ -82,7 +82,7 @@ struct InsightsView: View {
                 Button { withAnimation(.snappy) { more.toggle() } } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("More insights").font(.system(.title3, design: .serif)).foregroundStyle(Theme.display)
+                            Text("More insights").font(.system(.title3).weight(.bold)).foregroundStyle(Theme.display)
                             Text("Categories, profile, runway and more").font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()
@@ -298,7 +298,7 @@ private struct WeekCard: View {
                 Text("Typical \(name) \(Text("· middle of your last \(p.of)").font(.subheadline).foregroundStyle(.secondary))").font(.subheadline.weight(.semibold))
                 Spacer()
                 Text(Format.dollars(p.typical))
-                    .font(.system(.title3, design: .serif).weight(.bold))
+                    .font(.system(.title3).weight(.heavy))
                     .monospacedDigit()
                     .foregroundStyle(Theme.display)
             }
@@ -603,7 +603,7 @@ private struct CashFlowCard: View {
                             .font(.subheadline)
                         Spacer()
                         Text(Format.signedDollars(net))
-                            .font(.system(.title3, design: .serif).weight(.bold))
+                            .font(.system(.title3).weight(.heavy))
                             .monospacedDigit()
                             .foregroundStyle(net >= 0 ? Theme.inflow : Theme.outflow)
                             .contentTransition(.numericText(value: Double(net)))

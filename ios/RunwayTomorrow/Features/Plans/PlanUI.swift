@@ -269,7 +269,7 @@ struct EstimateCard: View {
                     .tracking(0.6)
                     .foregroundStyle(.secondary)
                 Text("~\(Format.dollars(estimate.cents))")
-                    .font(.system(.title2, design: .serif).weight(.bold))
+                    .font(.system(.title2).weight(.heavy))
                     .monospacedDigit()
                     .foregroundStyle(Theme.display)
                     .contentTransition(.numericText())

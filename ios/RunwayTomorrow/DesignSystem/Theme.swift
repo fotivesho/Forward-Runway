@@ -4,26 +4,26 @@ import UIKit
 /// Runway's palette: the same greens as the web app, tuned for light and dark.
 /// Colour only carries meaning: green is money in and "fine", red is short, amber is tight.
 enum Theme {
-    static let brand = Color(light: 0x2E7346, dark: 0x7FD39A)
-    static let brandStrong = Color(light: 0x255D39, dark: 0x9BE0B1)
-    static let inflow = Color(light: 0x2E7346, dark: 0x7FD39A)
+    static let brand = Color(light: 0x0F7A3D, dark: 0x63DC8E)
+    static let brandStrong = Color(light: 0x0B6431, dark: 0x86E6A6)
+    static let inflow = Color(light: 0x0F7A3D, dark: 0x63DC8E)
     static let outflow = Color(light: 0xA8502A, dark: 0xF0A37A)
     /// Money out in "In vs out": neutral, so it isn't read as a category (web --color-flow-out).
-    static let flowOut = Color(light: 0x6F7468, dark: 0xA3AA9B)
+    static let flowOut = Color(light: 0x6D7176, dark: 0xA0A6A2)
     static let warn = Color(light: 0x865D00, dark: 0xDCC08A)
     static let danger = Color(light: 0xB3261E, dark: 0xFF9A90)
     /// Savings and other money set aside (charts only; never a status).
     static let info = Color(light: 0x2F6690, dark: 0x8EC3EA)
-    static let display = Color(light: 0x1F4531, dark: 0xF1E9CF)
+    static let display = Color(light: 0x0F1210, dark: 0xFFFFFF)
     /// Text and symbols on a brand (or amber, red) fill: white on deep green in light mode, deep green-black
     /// on the bright mint of dark mode, so it always reads.
-    static let onBrand = Color(light: 0xFFFFFF, dark: 0x0B2014)
+    static let onBrand = Color(light: 0xFFFFFF, dark: 0x06140B)
 
-    /// The page: warm paper in light mode, deep green-black in dark.
-    static let background = Color(light: 0xF6F1E4, dark: 0x0E1611)
+    /// The page: soft grey in light mode, near-black in dark.
+    static let background = Color(light: 0xF5F5F7, dark: 0x0B0D0C)
     /// Grouped content on the page.
-    static let surface = Color(light: 0xFFFCF4, dark: 0x172119)
-    static let hairline = Color(light: 0xE2D9C3, dark: 0x2B3B31)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x151816)
+    static let hairline = Color(light: 0xE4E4EA, dark: 0x272C29)
 
     static func tone(_ tone: RunwayTone) -> Color {
         switch tone {
@@ -68,11 +68,11 @@ extension UIColor {
 
 /// The dark green hero card (Activity, Budget, Insights, Plan, Accounts), the same in light and dark mode.
 enum HeroInk {
-    static let bg = Color(red: 0.07, green: 0.153, blue: 0.102)
-    static let line = Color(red: 0.169, green: 0.290, blue: 0.212)
-    static let cream = Color(red: 0.965, green: 0.945, blue: 0.894)
-    static let soft = Color(red: 0.706, green: 0.737, blue: 0.667)
-    static let mint = Color(red: 0.498, green: 0.827, blue: 0.604)
+    static let bg = Color(red: 0.059, green: 0.071, blue: 0.063)
+    static let line = Color(red: 0.169, green: 0.188, blue: 0.173)
+    static let cream = Color(red: 1, green: 1, blue: 1)
+    static let soft = Color(red: 0.702, green: 0.722, blue: 0.706)
+    static let mint = Color(red: 0.388, green: 0.863, blue: 0.557)
     static let over = Color(red: 1, green: 0.541, blue: 0.478)
     // The group colours (web GROUP_COLOR): home, bills, subscriptions, savings.
     static let home = Color(red: 0.784, green: 0.396, blue: 0.227)
@@ -87,7 +87,7 @@ extension View {
     func heroCard(padding: CGFloat = 18) -> some View {
         self
             .padding(padding)
-            .background(HeroInk.bg, in: .rect(cornerRadius: 24, style: .continuous))
+            .background(HeroInk.bg, in: .rect(cornerRadius: 28, style: .continuous))
             .environment(\.colorScheme, .dark)
     }
 }
@@ -112,7 +112,10 @@ private struct ScaledFont: ViewModifier {
 
     func body(content: Content) -> some View {
         let cap: CGFloat = base >= 28 ? 1.3 : 1.6
-        content.font(.system(size: min(max(size, base * 0.85), base * cap), weight: weight, design: design))
+        // Titles and big numbers (once the serif) are a heavy, tight sans, as on the website.
+        let display = design == .serif
+        content.font(.system(size: min(max(size, base * 0.85), base * cap), weight: display ? .heavy : weight, design: display ? .default : design))
+            .tracking(display ? -base * 0.03 : 0)
     }
 }
 

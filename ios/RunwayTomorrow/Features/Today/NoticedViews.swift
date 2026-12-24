@@ -230,7 +230,7 @@ private struct LeadCard: View {
                 Glyph(style: NoticedStyle.glyph(n), size: 44)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(n.title)
-                        .font(.system(.title3, design: .serif).weight(.bold))
+                        .font(.system(.title3).weight(.heavy))
                         .foregroundStyle(Theme.display)
                         .fixedSize(horizontal: false, vertical: true)
                     Text(NoticedStyle.plainStat(n.stat))
@@ -595,7 +595,7 @@ struct DigestSection: View {
         VStack(spacing: 10) {
             Image(systemName: "checkmark").font(.title3.weight(.bold)).foregroundStyle(Theme.brand)
                 .frame(width: 44, height: 44).background(Theme.brand.opacity(0.15), in: .circle)
-            Text("You're caught up").font(.system(.title2, design: .serif))
+            Text("You're caught up").font(.system(.title2).weight(.bold))
             Text("New ones show up as your week unfolds. Everything else is below.")
                 .font(.subheadline).foregroundStyle(.secondary).multilineTextAlignment(.center)
         }
@@ -644,7 +644,7 @@ struct CheckInCard: View {
                 Spacer()
                 Text("\(c.grade.from.short) – \(c.grade.to.short)").font(.caption2).foregroundStyle(.secondary)
             }
-            Text(c.text.headline).font(.system(.title2, design: .serif)).foregroundStyle(.primary)
+            Text(c.text.headline).font(.system(.title2).weight(.bold)).foregroundStyle(.primary)
             Text("The forecast expected \(Format.dollars(c.grade.expectedCents)) of everyday spending. You spent \(Format.dollars(c.grade.actualCents)).")
                 .font(.footnote).foregroundStyle(.secondary)
             // Each day: what it expected (the pale bar) and what you spent (the solid one).

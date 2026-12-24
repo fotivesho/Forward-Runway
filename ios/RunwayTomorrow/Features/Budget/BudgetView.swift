@@ -368,7 +368,7 @@ private struct BudgetHero: View {
                 .padding(.trailing, top == nil ? 0 : 118)
                 // Calm first: what's left to spend; how far budgets run past pay is the small line under it (as on the website).
                 let overPay = pastPay && net >= 0
-                Text("\(Text(Format.dollars(abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(net < 0 ? Self.over : AutoColor.cream)) \(Text(net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
+                Text("\(Text(Format.dollars(abs(net))).font(.system(size: heroSize, weight: .heavy)).foregroundStyle(net < 0 ? Self.over : AutoColor.cream)) \(Text(net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, weight: .heavy)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
                     .padding(.top, 10)
@@ -382,7 +382,7 @@ private struct BudgetHero: View {
                     .scaledFont(28, design: .serif)
                     .foregroundStyle(AutoColor.yours)
             } else {
-                Text("\(Text(Format.dollars(abs(freeW))).font(.system(size: 34, design: .serif))) \(Text(free > 0 ? (month.mode == .past ? "left over" : "not planned yet") : "over your income").font(.system(size: 20, design: .serif)))")
+                Text("\(Text(Format.dollars(abs(freeW))).font(.system(size: 34, weight: .heavy))) \(Text(free > 0 ? (month.mode == .past ? "left over" : "not planned yet") : "over your income").font(.system(size: 20, weight: .heavy)))")
                     .monospacedDigit()
                     .foregroundStyle(free > 0 ? AutoColor.yours : Self.over)
                     .contentTransition(.numericText())

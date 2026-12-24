@@ -616,7 +616,7 @@ private struct StatementMeter: View {
                     .foregroundStyle(.secondary)
                 Spacer()
                 Text(Format.dollars(card.withCents))
-                    .font(.system(.headline, design: .serif).weight(.bold))
+                    .font(.system(.headline).weight(.heavy))
                     .monospacedDigit()
                     .foregroundStyle(over ? Theme.danger : Theme.display)
                     .contentTransition(.numericText(value: Double(card.withCents)))
@@ -911,7 +911,7 @@ private struct LowPointBars: View {
             .frame(height: 12)
             // Under your minimum, whole dollars rounded down, as the answer says it.
             Text(Format.dollars(cents < floorCents ? (cents >= 0 ? cents / 100 : (cents - 99) / 100) * 100 : cents))
-                .font(.system(.subheadline, design: .serif).weight(.bold))
+                .font(.system(.subheadline).weight(.heavy))
                 .monospacedDigit()
                 .foregroundStyle(cents < 0 ? Theme.danger : Theme.display)
                 .contentTransition(.numericText(value: Double(cents)))
@@ -931,7 +931,7 @@ private struct BeforeAfter: View {
                 Image(systemName: "arrow.right").font(.caption2.weight(.bold)).foregroundStyle(.tertiary)
             }
             Text(Format.dollars(after))
-                .font(.system(.headline, design: .serif).weight(.bold))
+                .font(.system(.headline).weight(.heavy))
                 .foregroundStyle(after == 0 ? Theme.danger : Theme.display)
                 .contentTransition(.numericText(value: Double(after)))
         }

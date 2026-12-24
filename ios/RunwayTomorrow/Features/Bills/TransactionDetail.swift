@@ -116,7 +116,7 @@ struct TransactionDetail: View {
             Glyph(style: style, size: 56)
             VStack(spacing: 4) {
                 Text(record.title)
-                    .font(.system(.title2, design: .serif).weight(.bold))
+                    .font(.system(.title2).weight(.heavy))
                     .foregroundStyle(Theme.display)
                     .multilineTextAlignment(.center)
                 Text("\(isIn ? "+" : "−")\(Format.exact(record.amountCents))")

@@ -411,7 +411,7 @@ struct ActivityList: View {
                 if inn > 0 { Text("+" + Format.exact(inn)).foregroundStyle(Theme.inflow) }
                 if out == 0 && inn == 0 { Text(Format.exact(0)) }
             }
-            .font(.system(.headline, design: .serif).weight(.bold))
+            .font(.system(.headline).weight(.heavy))
             .monospacedDigit()
             Button("Clear") {
                 withAnimation(.smooth) { query = ""; range = nil; accountId = nil; weekday = nil }

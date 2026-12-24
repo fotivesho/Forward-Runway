@@ -34,7 +34,7 @@ struct StatTiles: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.secondary)
             Text(value)
-                .font(.system(.title3, design: .serif).weight(.bold))
+                .font(.system(.title3).weight(.heavy))
                 .monospacedDigit()
                 .foregroundStyle(tint ?? Theme.display)
                 .contentTransition(.numericText())

@@ -317,10 +317,10 @@ button:not(:disabled):active, a:active, summary:active { transform: scale(0.98);
 
 /* The hero band always uses the logo's deep green, in light and dark mode. */
 .brand-band {
-  --band-bg: #182d26;
-  --band-ink: #f1f6ea;
-  --band-muted: #b9cbb4;
-  --band-accent: #7fd39a;
+  --band-bg: #0f1210;
+  --band-ink: #ffffff;
+  --band-muted: #b3b8b4;
+  --band-accent: #63dc8e;
   background:
     radial-gradient(1200px 500px at 85% -10%, rgb(127 211 154 / 0.12), transparent 60%),
     radial-gradient(800px 400px at -10% 110%, rgb(61 165 105 / 0.18), transparent 60%),

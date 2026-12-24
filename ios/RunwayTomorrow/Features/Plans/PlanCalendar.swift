@@ -228,7 +228,7 @@ struct PlanCalendarView: View {
                     Text("Limit").font(.subheadline.weight(.semibold))
                     Spacer()
                     Text(about(d) + (d != today || total % 100 == 0 ? Format.dollars(total) : Format.exact(total)))
-                        .font(.system(.title2, design: .serif).weight(.bold))
+                        .font(.system(.title2).weight(.heavy))
                         .monospacedDigit()
                         .foregroundStyle(Theme.brand)
                 }
