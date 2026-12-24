@@ -23,7 +23,7 @@ const OPTIONS = [
 // Fixed colors: this card is always cream, whatever the page theme.
 const C = { ink: "#1f4531", body: "#1d3324", muted: "#4f6455", good: "#2e7346", warn: "#9a6a00", bad: "#b3261e", line: "#ddd3bb", soft: "#f3efe2" };
 const OPTION_ICON: Record<string, string> = { move: "🛟", skip_plan: "✂️", lean: "🥗", wait: "⏳", goal: "🎯", cheaper: "🏷️", go: "income" };
-const usd = (c: number) => (Math.abs(c) >= 100_000 ? formatCents(c, { compact: true }) : `${c < 0 ? "−" : ""}$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`);
+const usd = (c: number) => `${c < 0 ? "−" : ""}$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 
 const W = 320;
 const H = 80;

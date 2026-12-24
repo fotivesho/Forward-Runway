@@ -213,7 +213,7 @@ export function Story({ d }: { d: LandingData }) {
         {insight && (
           <p className="mt-5 flex gap-2 rounded-2xl bg-surface-2/70 px-3.5 py-3 text-sm leading-snug text-ink">
             <Sparkles size={15} className="mt-0.5 shrink-0 text-brand" />
-            <span><b>{insight.title}</b> <span className="text-muted">{insight.stat}</span></span>
+            <span><b>{insight.title.replace(/ every ~(\d+) mo\b/, ", every $1 months")}</b> <span className="text-muted">{insight.stat.replace(/^~/, "")}</span></span>
           </p>
         )}
       </Chapter>
