@@ -308,8 +308,6 @@ private struct MonthlyBalanceCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Left each month")
                         .font(.footnote.weight(.semibold))
-                        .textCase(.uppercase)
-                        .tracking(0.6)
                         .foregroundStyle(left >= 0 ? Theme.brand : Theme.danger)
                     Text(Format.signedDollars(left))
                         .scaledFont(40, weight: .bold, design: .serif)
@@ -338,7 +336,7 @@ private struct MonthlyBalanceCard: View {
             }
         }
         .padding(18)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 
@@ -594,8 +592,8 @@ struct AutoHero: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)
-        .background(AutoColor.ink, in: .rect(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
+        .background(AutoColor.ink, in: .rect(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline))
     }
 
     /// The bar's key, in the bar's order, each with its swatch.
@@ -748,7 +746,7 @@ struct AutopilotView: View {
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 4)
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             // In vs out, below what repeats (as on the website).
             InOutCard(input: input, own: Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }))
                 .padding(.top, 8)

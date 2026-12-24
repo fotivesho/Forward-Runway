@@ -25,8 +25,6 @@ struct RunwayHeadline: View {
             let below = low.cents < model.floorCents
             Text("Lowest in \(model.horizon.rawValue) days")
                 .font(.footnote.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(0.6)
                 .foregroundStyle(.secondary)
 
             Text(Format.dollars(low.cents))
@@ -92,8 +90,6 @@ struct RunwayHeadline: View {
     private func scrubbing(_ p: BalancePoint, today: Day) -> some View {
         Text(today == p.day ? "Today" : Format.weekdayDate(p.day))
             .font(.footnote.weight(.semibold))
-            .textCase(.uppercase)
-            .tracking(0.6)
             .foregroundStyle(.secondary)
 
         Text(Format.dollars(p.cents))

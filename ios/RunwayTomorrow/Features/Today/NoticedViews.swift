@@ -106,7 +106,7 @@ struct NoticedLine: View {
                         .foregroundStyle(.tertiary)
                 }
                 .padding(14)
-                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             }
             .buttonStyle(.plain)
             .accessibilityHint("Opens everything noticed")
@@ -213,7 +213,7 @@ struct NoticedSection: View {
         }
         .padding(28)
         .frame(maxWidth: .infinity)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }
 
@@ -259,9 +259,9 @@ private struct LeadCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             LinearGradient(colors: [tint.opacity(0.16), Theme.surface], startPoint: .topLeading, endPoint: .bottomTrailing)
-                .clipShape(.rect(cornerRadius: 26, style: .continuous))
+                .clipShape(.rect(cornerRadius: 28, style: .continuous))
         }
-        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(tint.opacity(0.25), lineWidth: 0.5))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(tint.opacity(0.25), lineWidth: 0.5))
     }
 }
 
@@ -317,7 +317,7 @@ struct NoticedDetail: View {
                 if let bars = n.bars, bars.count > 1 {
                     HistoryBars(bars: bars.map(\.historyBar), tint: n.tone == "good" ? Theme.brand : Theme.outflow, selected: $selected)
                         .padding(16)
-                        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
                 }
                 if !evidence.isEmpty { charges }
                 NoticedActions(n: n, today: today) { dismiss() }
@@ -558,7 +558,7 @@ struct DigestSection: View {
         NavigationLink(value: n) {
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top) {
-                    Text(n.frame.uppercased()).font(.caption2.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                    Text(n.frame).font(.caption2.weight(.bold)).foregroundStyle(.secondary)
                     Spacer()
                     Menu {
                         Button("Snooze for a week", systemImage: "moon.zzz") { hide(n, useful: nil) }
@@ -640,7 +640,7 @@ struct CheckInCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(alignment: .firstTextBaseline) {
-                Text("WEEKLY CHECK-IN").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(Theme.brand)
+                Text("Weekly check-in").font(.caption2.weight(.bold)).foregroundStyle(Theme.brand)
                 Spacer()
                 Text("\(c.grade.from.short) – \(c.grade.to.short)").font(.caption2).foregroundStyle(.secondary)
             }

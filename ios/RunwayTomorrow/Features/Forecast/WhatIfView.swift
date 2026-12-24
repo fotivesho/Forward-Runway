@@ -90,9 +90,9 @@ struct WhatIfView: View {
             .padding(16)
             .background(
                 LinearGradient(colors: [Theme.brand.opacity(0.16), Theme.brand.opacity(0.04)], startPoint: .topLeading, endPoint: .bottomTrailing),
-                in: .rect(cornerRadius: 24, style: .continuous)
+                in: .rect(cornerRadius: 28, style: .continuous)
             )
-            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.brand.opacity(0.3), lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.brand.opacity(0.3), lineWidth: 1))
         }
         .buttonStyle(.plain)
     }
@@ -246,7 +246,7 @@ struct WhatIfView: View {
             .foregroundStyle(.secondary)
         }
         .padding(14)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Lowest in 90 days with changes \(Format.dollars(c.scenario.lowest.cents)) on \(c.scenario.lowest.date.short)")
     }

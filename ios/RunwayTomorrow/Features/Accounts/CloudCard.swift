@@ -50,9 +50,9 @@ struct CloudCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
             HeroGlow(tint: Theme.brand)
-                .clipShape(.rect(cornerRadius: 24, style: .continuous))
+                .clipShape(.rect(cornerRadius: 28, style: .continuous))
         }
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 1))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline.opacity(0.6), lineWidth: 1))
     }
 
     private var signedIn: some View {
@@ -61,7 +61,7 @@ struct CloudCard: View {
             connect
         }
         .padding(14)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .animation(.snappy, value: cloud.status)
         .animation(.snappy, value: bank.working)
     }
@@ -291,8 +291,6 @@ struct SmartHelpNote: View {
         VStack(alignment: .leading, spacing: 4) {
             Label(title, systemImage: "sparkles")
                 .font(.caption2.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(0.5)
                 .foregroundStyle(onHero ? HeroInk.mint : Theme.brand)
             Text(text)
                 .font(.subheadline)

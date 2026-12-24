@@ -414,7 +414,7 @@ struct TransactionDetail: View {
                     .foregroundStyle(.tertiary)
             }
             .padding(16)
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
 
             VStack(alignment: .leading, spacing: 8) {
                 Text("\(monthPick != nil ? "In \(picked?.title ?? "")" : "Every time") · \(rows.count)")
@@ -494,7 +494,7 @@ struct TransactionDetail: View {
                     }
                 }
                 .padding(16)
-                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             }
         }
     }

@@ -134,7 +134,7 @@ struct WeekRecapCard: View {
             }
             .padding(18)
             .frame(maxWidth: .infinity)
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         }
     }
 }
@@ -229,7 +229,7 @@ struct StreakSheet: View {
                 .font(.caption2).foregroundStyle(.tertiary)
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     private func categoryRow(_ p: Streaks.DaySpend, limit: Cents) -> some View {

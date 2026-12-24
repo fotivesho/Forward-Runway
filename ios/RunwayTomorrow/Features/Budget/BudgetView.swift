@@ -145,14 +145,14 @@ struct BudgetView: View {
             if offset == 0, let h = smart?.headline { SmartHelpNote(text: h) }
             if !m.bills.lines.isEmpty {
                 FoldingSection(title: "Fixed costs", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
-                    TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.brand, solidPlanned: true)
+                    TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.flowOut, solidPlanned: true)
                 } content: {
                     lines(m.bills.lines, m, .bills)
                 }
             }
             if !m.save.lines.isEmpty {
                 FoldingSection(title: "Savings & debt", share: share(m.save.cents, m), cents: m.save.cents, open: $saveOpen) {
-                    TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.brand, solidPlanned: true)
+                    TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.flowOut, solidPlanned: true)
                 } content: {
                     lines(m.save.lines, m, .save)
                 }
@@ -165,7 +165,7 @@ struct BudgetView: View {
             FoldingSection(title: "Everyday", share: everydayOver > 0 ? "\(Format.dollars(everydayBudgets)) budget + \(Format.dollars(everydayOver)) over" : everydayShare,
                            cents: everydayBudgets + max(0, everydayOver), open: $everydayOpen,
                            action: everydayOpen ? AnyView(editButton) : nil) {
-                TriBar(spent: m.everyday.spent, planned: m.everyday.planned, budget: m.everyday.cents, tint: Theme.brand, pace: m.mode == .now ? m.pace : nil)
+                TriBar(spent: m.everyday.spent, planned: m.everyday.planned, budget: m.everyday.cents, tint: Theme.brandFill, pace: m.mode == .now ? m.pace : nil)
             } content: {
                 ForEach(m.everyday.categories.filter { $0.oneOffRow == true || $0.budgetCents > 0 || $0.spentCents > 0 || !$0.planned.isEmpty }) { c in
                     if c.oneOffRow == true {
@@ -343,8 +343,8 @@ private struct BudgetHero: View {
                 let headColor = pastPay ? AutoColor.yours : Self.color(v.status)
                 HStack(spacing: 6) {
                     Circle().fill(headColor).frame(width: 8, height: 8)
-                    Text((pastPay ? "Bills and plans covered" : Self.title(v.status)).uppercased())
-                        .font(.caption.weight(.bold)).tracking(1)
+                    Text(pastPay ? "Bills and plans covered" : Self.title(v.status))
+                        .font(.caption.weight(.bold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
                     if bridge != nil {
@@ -501,8 +501,8 @@ private struct BudgetHero: View {
         // Without the status line, the headline starts under the month switcher.
         .padding(.top, top != nil && verdict.map({ $0.status != .none }) != true ? 34 : 0)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AutoColor.ink, in: .rect(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
+        .background(AutoColor.ink, in: .rect(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline))
         .overlay(alignment: .topTrailing) {
             if let top { top.padding(.top, 12).padding(.trailing, 6) }
         }
@@ -655,7 +655,7 @@ struct TriBar: View {
     let budget: Cents
     let tint: Color
     var pace: Double? = nil
-    var height: CGFloat = 5
+    var height: CGFloat = 8
     /// Draw the planned part as a soft solid rather than stripes (bills still to come).
     var solidPlanned = false
 
@@ -745,8 +745,8 @@ private struct FoldingSection<Bar: View, Content: View>: View {
                     .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
-        .clipShape(.rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
+        .clipShape(.rect(cornerRadius: 28, style: .continuous))
     }
 }
 
@@ -782,7 +782,7 @@ private struct CategoryRow: View {
                         Spacer(minLength: 8)
                     }
                     TriBar(spent: category.spentCents, planned: category.plannedCents, budget: category.budgetCents,
-                           tint: category.freeCents < -50 ? overTint : (CategoryStyle.of(category.category) ?? CategoryStyle.other).tint, pace: pace, height: 5)
+                           tint: category.freeCents < -50 ? Theme.warnFill : Theme.brandFill, pace: pace, height: 8)
                 }
                 if !editing {
                     VStack(alignment: .trailing, spacing: 1) {
@@ -860,7 +860,7 @@ private struct CategorySheet: View {
                 VStack(alignment: .leading, spacing: 22) {
                     VStack(alignment: .leading, spacing: 10) {
                         AmountField(caption: "Budget for \(month.start.date().formatted(.dateTime.month(.wide)))", amount: $amount, tint: Theme.display)
-                        TriBar(spent: category.spentCents, planned: category.plannedCents, budget: category.budgetCents, tint: tone, pace: month.mode == .now ? month.pace : nil, height: 8)
+                        TriBar(spent: category.spentCents, planned: category.plannedCents, budget: category.budgetCents, tint: tone == Theme.warn ? Theme.warnFill : Theme.brandFill, pace: month.mode == .now ? month.pace : nil, height: 8)
                         HStack(spacing: 0) {
                             stat("Spent", category.spentCents, .primary)
                             // A one-off inside that: cash covers it, it takes nothing from your days.
@@ -871,7 +871,7 @@ private struct CategorySheet: View {
                         .padding(.top, 6)
                     }
                     .padding(18)
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
 
                     if history.bars.contains(where: { $0.cents > 0 }) {
                         HistoryCard(history: history, picked: $picked, usualCents: usualCents)
@@ -1013,7 +1013,7 @@ struct HistoryCard: View {
             chart
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     private func tile(_ title: String, _ value: String, sub: String, subTone: CategoryHistory.Tone, valueTone: Color, symbol: String? = nil) -> some View {
@@ -1055,7 +1055,7 @@ struct HistoryCard: View {
                 ForEach(history.bars) { bar in
                     let on = picked == bar.month || (picked == nil && bar.current)
                     let hot = isHot(bar)
-                    let tint = hot ? Theme.warn : Theme.brand
+                    let tint = hot ? Theme.warnFill : Theme.brandFill
                     Button {
                         withAnimation(.snappy) { picked = bar.current || picked == bar.month ? nil : bar.month }
                     } label: {
@@ -1555,8 +1555,6 @@ private struct DrillStage: View {
         VStack(alignment: .leading, spacing: 0) {
             Text(eyebrow)
                 .font(.caption.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(1.6)
                 .foregroundStyle(.secondary)
             Text(Format.dollars(now ? still : section.cents))
                 .scaledFont(48, weight: .bold, design: .serif)
@@ -1826,7 +1824,7 @@ private struct SaveTrend: View {
 private struct BudgetLoading: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
                 .fill(AutoColor.ink)
                 .frame(height: 220)
                 .overlay { ProgressView().tint(AutoColor.soft) }

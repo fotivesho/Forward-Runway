@@ -132,11 +132,11 @@ struct AffordSheet: View {
                                     Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                                 }
                                 .padding(16)
-                                .background(Theme.brand.opacity(0.08), in: .rect(cornerRadius: 22, style: .continuous))
+                                .background(Theme.brand.opacity(0.08), in: .rect(cornerRadius: 28, style: .continuous))
                             }
                             .buttonStyle(.plain)
                             .transition(.opacity)
-                            Text("ON DEBIT").font(.caption.weight(.bold)).tracking(1).foregroundStyle(.secondary)
+                            Text("On debit").font(.caption.weight(.bold)).foregroundStyle(.secondary)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         VerdictHero(check: check, title: label.trimmingCharacters(in: .whitespaces),
@@ -403,7 +403,7 @@ struct AffordSheet: View {
             }
         }
         .padding(18)
-        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     private var whenChoices: [Choice<When>] {
@@ -421,8 +421,6 @@ struct AffordSheet: View {
     private func fieldTitle(_ text: String, symbol: String) -> some View {
         Label(text, systemImage: symbol)
             .font(.footnote.weight(.semibold))
-            .textCase(.uppercase)
-            .tracking(0.6)
             .foregroundStyle(.secondary)
     }
 }
@@ -512,8 +510,8 @@ struct VerdictHero: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background { HeroGlow(tint: style.tint).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
-        .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(style.tint.opacity(0.25), lineWidth: 1))
+        .background { HeroGlow(tint: style.tint).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(style.tint.opacity(0.25), lineWidth: 1))
         .accessibilityElement(children: .combine)
     }
 }
@@ -551,7 +549,7 @@ struct MoneyCard: View {
             }
         }
         .padding(18)
-        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     private var cashLine: String {

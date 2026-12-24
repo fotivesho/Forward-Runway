@@ -59,7 +59,7 @@ struct RuleDetail: View {
                                 .foregroundStyle(.tertiary)
                         }
                         .padding(16)
-                        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
                         if let picked = h.bars.first(where: { $0.key == selected }), picked.kind == .ahead, let o = picked.occurrence {
                             dateCard(o)
                         }
@@ -211,7 +211,7 @@ struct RuleDetail: View {
             .buttonStyle(.plain)
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .sensoryFeedback(.success, trigger: o)
     }
 

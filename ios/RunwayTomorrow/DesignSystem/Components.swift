@@ -31,6 +31,7 @@ struct SectionTitle: View {
         HStack(alignment: .firstTextBaseline) {
             Text(text)
                 .font(.title3.weight(.bold))
+                .tracking(-0.4)
                 .foregroundStyle(Theme.display)
             Spacer()
             if let trailing {
@@ -89,9 +90,8 @@ struct ChoiceChips<Value: Hashable>: View {
                 .font(.subheadline.weight(.semibold))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
-                .foregroundStyle(isOn ? Theme.onBrand : Theme.display)
-                .background(isOn ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.background), in: .capsule)
-                .overlay(Capsule().strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
+                .foregroundStyle(isOn ? Theme.onInk : Theme.display)
+                .background(isOn ? AnyShapeStyle(Theme.ink) : AnyShapeStyle(Theme.surface2), in: .capsule)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])
@@ -112,8 +112,6 @@ struct AmountField: View {
         VStack(spacing: 6) {
             Text(caption)
                 .font(.footnote.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(0.6)
                 .foregroundStyle(.secondary)
             HStack(alignment: .firstTextBaseline, spacing: 2) {
                 Text("$")

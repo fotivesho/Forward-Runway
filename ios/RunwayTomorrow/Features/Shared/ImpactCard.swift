@@ -41,8 +41,6 @@ struct ImpactSummary: View {
         return VStack(alignment: .leading, spacing: 14) {
             Text("What this changes")
                 .font(.footnote.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(0.6)
                 .foregroundStyle(.secondary)
             row(title: "Lowest in 90 days", before: c.base.lowest.cents, after: low.cents, tint: tint,
                 detail: low.cents < floor ? "Under your \(Format.dollars(floor)) minimum on \(low.date.short)" : "On \(low.date.short)")

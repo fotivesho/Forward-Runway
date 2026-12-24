@@ -48,7 +48,7 @@ struct StatTiles: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -74,7 +74,7 @@ struct ComingUpList: View {
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(16)
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             } else {
                 VStack(spacing: 0) {
                     ForEach(Array(shown.enumerated()), id: \.element.id) { index, item in
@@ -99,7 +99,7 @@ struct ComingUpList: View {
                         .sensoryFeedback(.selection, trigger: expanded)
                     }
                 }
-                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             }
         }
     }

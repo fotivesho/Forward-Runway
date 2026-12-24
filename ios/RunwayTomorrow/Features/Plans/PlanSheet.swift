@@ -305,7 +305,7 @@ private struct PlanDetail: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity)
-        .background { HeroGlow(tint: Theme.info).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
+        .background { HeroGlow(tint: Theme.info).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
     }
 
     /// The planned amount; tap to set your own (it then counts everywhere instead of the estimate).
@@ -329,7 +329,7 @@ private struct PlanDetail: View {
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity)
-                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             } else {
                 Button {
                     amount = Decimal(cents: view.plannedCents)
@@ -353,7 +353,7 @@ private struct PlanDetail: View {
                         Image(systemName: "pencil").foregroundStyle(.tertiary)
                     }
                     .padding(16)
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
                 }
                 .buttonStyle(.plain)
             }
@@ -444,7 +444,7 @@ private struct PlanDetail: View {
             }
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     // MARK: Actions
@@ -541,7 +541,7 @@ private struct PlanDetail: View {
             }
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .transition(.opacity.combined(with: .move(edge: .top)))
     }
 }
@@ -593,7 +593,7 @@ struct PlanEditor: View {
                     }
                 }
                 .padding(18)
-                .background { HeroGlow(tint: check.map { PlanTone.color($0.verdict) } ?? Theme.brand).clipShape(.rect(cornerRadius: 26, style: .continuous)) }
+                .background { HeroGlow(tint: check.map { PlanTone.color($0.verdict) } ?? Theme.brand).clipShape(.rect(cornerRadius: 28, style: .continuous)) }
 
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(spacing: 12) {
@@ -621,7 +621,7 @@ struct PlanEditor: View {
                 }
                 .tint(Theme.brand)
                 .padding(18)
-                .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
 
                 if let check {
                     VerdictHero(check: check, title: title)

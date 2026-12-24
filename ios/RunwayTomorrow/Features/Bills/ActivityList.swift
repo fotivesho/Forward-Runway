@@ -433,7 +433,6 @@ struct ActivityList: View {
                 if dayOut > 0 { Text("\u{2212}" + Format.exact(dayOut)).monospacedDigit() }
             }
             .font(.caption.weight(.bold))
-            .textCase(.uppercase)
             .kerning(0.5)
             .foregroundStyle(.secondary)
             .padding(.horizontal, 2)
@@ -682,8 +681,8 @@ private struct ActivityHeroView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
-        .background(Self.hero, in: .rect(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
+        .background(Self.hero, in: .rect(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline))
         .sheet(isPresented: $explain) {
             UsualMonthSheet(m: m)
                 .presentationDetents([.medium, .large])
@@ -714,7 +713,7 @@ private struct UsualMonthSheet: View {
                     .font(.subheadline).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
                     Text("Where it usually goes · this month so far")
-                        .font(.caption.weight(.bold)).textCase(.uppercase).foregroundStyle(.secondary)
+                        .font(.caption.weight(.bold)).foregroundStyle(.secondary)
                         .padding(.top, 4)
                     VStack(spacing: 14) {
                         ForEach(shown, id: \.category) { u in row(u) }
@@ -1148,7 +1147,7 @@ struct TransferEditor: View {
             Divider().overlay(Theme.hairline).padding(.leading, 70)
             accountCard("To", id: to, options: accounts.filter { $0.id != from }) { toId = $0 }
         }
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .overlay(alignment: .trailing) {
             Button(action: swap) {
                 Image(systemName: "arrow.up.arrow.down")
@@ -1189,7 +1188,7 @@ struct TransferEditor: View {
             HStack(spacing: 14) {
                 Glyph(style: a.map { CategoryStyle.of(account: kind($0)) } ?? CategoryStyle.transfer, size: 42)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title.uppercased())
+                    Text(title)
                         .font(.caption2.weight(.semibold))
                         .tracking(1.2)
                         .foregroundStyle(.secondary)
@@ -1232,7 +1231,7 @@ struct TransferEditor: View {
             PillSwitch(options: [PillOption(value: false, label: "Planned"), PillOption(value: true, label: "Already done")], selection: $done.animation(.snappy))
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     private func chip(_ label: String, on: Bool, action: @escaping () -> Void) -> some View {
@@ -1260,7 +1259,7 @@ struct TransferEditor: View {
             }
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     private var noteField: some View {
@@ -1270,7 +1269,7 @@ struct TransferEditor: View {
                 .onChange(of: note) { _, v in if v.count > 120 { note = String(v.prefix(120)) } }
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     // MARK: Saving

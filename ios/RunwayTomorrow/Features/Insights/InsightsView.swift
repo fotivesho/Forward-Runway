@@ -91,7 +91,7 @@ struct InsightsView: View {
                     }
                     .padding(16)
                     .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
@@ -203,7 +203,7 @@ private extension View {
     func card() -> some View {
         padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }
 
@@ -1064,7 +1064,7 @@ private struct MonthPulseCard: View {
         let gap = m.vsUsualCents
         let even = abs(gap) < 2_500
         VStack(alignment: .leading, spacing: 10) {
-            Text("THIS MONTH SO FAR").font(.caption2.weight(.bold)).tracking(1.2).foregroundStyle(Hero.soft)
+            Text("This month so far").font(.caption2.weight(.bold)).tracking(1.2).foregroundStyle(Hero.soft)
             Group {
                 if even {
                     Text("Right on your usual pace").foregroundStyle(Hero.cream)
@@ -1126,8 +1126,8 @@ private struct MonthPulseCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Hero.bg, in: .rect(cornerRadius: 24, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
+        .background(Hero.bg, in: .rect(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.hairline))
     }
 }
 
@@ -1153,7 +1153,7 @@ private struct ProfileHeroCard: View {
         let summary = smart?.summary ?? fallbackLine(p)
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("YOUR MONEY PROFILE").font(.caption2.weight(.bold)).tracking(1.2).foregroundStyle(.secondary)
+                Text("Your money profile").font(.caption2.weight(.bold)).tracking(1.2).foregroundStyle(.secondary)
                 Spacer()
                 if smart?.profile != nil {
                     Label("Smart help", systemImage: "sparkles").font(.caption2.weight(.semibold)).foregroundStyle(Theme.brand)
@@ -1176,7 +1176,7 @@ private struct ProfileHeroCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }
 
@@ -1229,7 +1229,7 @@ private struct BestMoveCard: View {
         if dismissed != key {
             VStack(alignment: .leading, spacing: 10) {
                 Label("YOUR BEST MOVE THIS MONTH", systemImage: "sparkles")
-                    .font(.caption2.weight(.bold)).tracking(1).foregroundStyle(Theme.brand)
+                    .font(.caption2.weight(.bold)).foregroundStyle(Theme.brand)
                 HStack(alignment: .top, spacing: 12) {
                     Glyph(style: CategoryStyle.of(move.category) ?? CategoryStyle.other, size: 44)
                     VStack(alignment: .leading, spacing: 4) {
@@ -1255,9 +1255,9 @@ private struct BestMoveCard: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 LinearGradient(colors: [Theme.brand.opacity(0.12), .clear], startPoint: .topLeading, endPoint: .bottomTrailing),
-                in: .rect(cornerRadius: 24, style: .continuous)
+                in: .rect(cornerRadius: 28, style: .continuous)
             )
-            .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         }
     }
 }
@@ -1311,7 +1311,7 @@ private struct Every100Card: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }
 
@@ -1355,7 +1355,7 @@ private struct RunwayCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }
 
@@ -1375,7 +1375,7 @@ private struct PatternsCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("PATTERNS I NOTICED", systemImage: "sparkles").font(.caption2.weight(.bold)).tracking(1).foregroundStyle(Theme.brand)
+            Label("PATTERNS I NOTICED", systemImage: "sparkles").font(.caption2.weight(.bold)).foregroundStyle(Theme.brand)
             ForEach(Array(read.observations.enumerated()), id: \.offset) { i, o in
                 let look = icon(o.kind)
                 HStack(alignment: .top, spacing: 12) {
@@ -1401,6 +1401,6 @@ private struct PatternsCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }

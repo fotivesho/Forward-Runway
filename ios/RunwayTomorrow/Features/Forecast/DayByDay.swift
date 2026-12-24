@@ -119,7 +119,7 @@ struct DayByDayCard: View {
             HStack(alignment: .bottom, spacing: 3) {
                 ForEach(days.rows) { r in
                     let h: CGFloat = 12 + 40 * min(1, CGFloat(amount(r)) / CGFloat(tallest))
-                    let tone: Color = r.lean ? Theme.warn : Theme.brand
+                    let tone: Color = r.lean ? Theme.warnFill : Theme.brandFill
                     Button {
                         withAnimation(.snappy) { all = true; open = r.date }
                     } label: {
@@ -199,7 +199,7 @@ struct DayByDayCard: View {
                     .buttonStyle(.plain)
                 }
             }
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         }
         .sensoryFeedback(.selection, trigger: open)
         .onAppear(perform: rememberLow)
@@ -233,7 +233,7 @@ struct DayByDayCard: View {
                         }
                         if r.lean { Text("needs only").font(.caption2.weight(.medium)).foregroundStyle(Theme.warn.opacity(0.85)) }
                         if isLow(r) {
-                            Text("LOWEST").scaledFont(11, weight: .heavy).foregroundStyle(Theme.warn)
+                            Text("Lowest").scaledFont(11, weight: .heavy).foregroundStyle(Theme.warn)
                         }
                     }
                     .lineLimit(1)

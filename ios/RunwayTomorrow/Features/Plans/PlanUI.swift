@@ -194,7 +194,7 @@ struct UpcomingPlansCard: View {
                         Spacer()
                     }
                     .padding(14)
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
                 }
                 .buttonStyle(.plain)
             } else {
@@ -265,8 +265,6 @@ struct EstimateCard: View {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text("Likely cost")
                     .font(.caption.weight(.bold))
-                    .textCase(.uppercase)
-                    .tracking(0.6)
                     .foregroundStyle(.secondary)
                 Text("~\(Format.dollars(estimate.cents))")
                     .font(.system(.title2).weight(.heavy))

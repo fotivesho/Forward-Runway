@@ -68,8 +68,6 @@ struct ShortfallSheet: View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Short by \(date.short)")
                 .font(.footnote.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(0.6)
                 .foregroundStyle(.secondary)
             Text(Format.dollars(cents))
                 .scaledFont(56, weight: .bold, design: .serif)
@@ -112,7 +110,7 @@ struct ShortfallSheet: View {
                     .foregroundStyle(.secondary)
                     .padding(16)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             } else {
                 SurfaceCard {
                     ForEach(Array(ways.savings.enumerated()), id: \.element.id) { i, s in
@@ -200,7 +198,7 @@ struct ShortfallSheet: View {
                     Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
                 }
                 .padding(16)
-                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             }
             .buttonStyle(.plain)
         }

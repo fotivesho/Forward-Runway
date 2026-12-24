@@ -125,8 +125,6 @@ struct AccountDetail: View {
                 Glyph(style: CategoryStyle.of(account: kind), size: 34)
                 Text(ItemStyle.name(account: kind))
                     .font(.footnote.weight(.semibold))
-                    .textCase(.uppercase)
-                    .tracking(0.6)
                     .foregroundStyle(Theme.brand)
             }
             Text(account.balanceCents.map(Format.dollars) ?? "—")
@@ -189,7 +187,7 @@ struct AccountDetail: View {
                 .sensoryFeedback(.success, trigger: balanceSaved) { _, new in new }
             }
             .padding(14)
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             Text(Format.updated(asOf, today: today) + ". Saving stamps it as today's.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
@@ -231,7 +229,7 @@ struct AccountDetail: View {
                 }
                 Spacer(minLength: 14)
             }
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         }
     }
 

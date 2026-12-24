@@ -237,8 +237,6 @@ private struct NetWorthCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text("Net worth")
                     .font(.footnote.weight(.semibold))
-                    .textCase(.uppercase)
-                    .tracking(0.6)
                     .foregroundStyle(HeroInk.soft)
                     // About 10pt of air before the number (with the stack's own 6).
                     .padding(.bottom, 4)

@@ -142,7 +142,7 @@ struct PlanCalendarView: View {
             legend
         }
         .padding(12)
-        .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 
     private func cell(_ d: Day) -> some View {
@@ -190,7 +190,7 @@ struct PlanCalendarView: View {
     }
 
     private func tag(_ text: String, _ color: Color) -> some View {
-        Text(text.uppercased())
+        Text(text)
             .scaledFont(11, weight: .heavy)
             .lineLimit(1)
             .minimumScaleFactor(0.7)
@@ -252,8 +252,8 @@ struct PlanCalendarView: View {
             }
         }
         .padding(16)
-        .background(Theme.brand.opacity(0.07), in: .rect(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Theme.brand.opacity(0.3), lineWidth: 1))
+        .background(Theme.brand.opacity(0.07), in: .rect(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.brand.opacity(0.3), lineWidth: 1))
         .transition(.opacity.combined(with: .move(edge: .top)))
     }
 
@@ -298,7 +298,7 @@ struct PlanCalendarView: View {
                         Spacer()
                     }
                     .padding(14)
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
                 }
                 .buttonStyle(.plain)
             }
@@ -330,7 +330,7 @@ struct PlanCalendarView: View {
                     Text("\(free.count) event\(free.count == 1 ? "" : "s") that cost nothing").font(.subheadline.weight(.semibold))
                 }
                 .padding(14)
-                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
             }
         }
     }
@@ -385,7 +385,7 @@ struct PlanCalendarView: View {
             Text("\(state.duplicates.count) hidden duplicate\(state.duplicates.count == 1 ? "" : "s") (counted once)").font(.subheadline.weight(.semibold))
         }
         .padding(14)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }
 
@@ -417,14 +417,14 @@ struct PlanResultsCard: View {
                 }
                 if !waiting.isEmpty {
                     VStack(alignment: .leading, spacing: 0) {
-                        Text("WAITING FOR A CHARGE").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+                        Text("Waiting for a charge").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
                             .padding(.horizontal, 14).padding(.top, 12)
                         ForEach(Array(waiting.enumerated()), id: \.element.eventId) { i, r in
                             if i > 0 { RowDivider() }
                             waitingRow(r)
                         }
                     }
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
                 }
                 if !acc.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
@@ -452,7 +452,7 @@ struct PlanResultsCard: View {
                         }
                     }
                     .padding(14)
-                    .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+                    .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
                 }
             }
         }

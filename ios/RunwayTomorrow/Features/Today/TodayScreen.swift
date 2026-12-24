@@ -307,8 +307,6 @@ struct TodayScreen: View {
             HStack {
                 Text("Left today")
                     .font(.footnote.weight(.semibold))
-                    .textCase(.uppercase)
-                    .tracking(0.6)
                     .foregroundStyle(HeroInk.soft)
                 Button { showLimitInfo = true } label: {
                     Image(systemName: "info.circle").font(.footnote).foregroundStyle(HeroInk.soft)
@@ -541,7 +539,7 @@ private struct PeriodCard: View {
             .monospacedDigit()
         }
         .padding(18)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .accessibilityElement(children: .combine)
     }
 }
@@ -647,7 +645,7 @@ private struct DayCapsStrip: View {
         let limit = max(0, d.capCents - d.eventCents)
         let full = isToday ? limit + d.spentCents : limit
         let h: CGFloat = 24 + 48 * min(1, CGFloat(full) / CGFloat(tallest))
-        let tone: Color = d.lean == true ? Theme.warn : Theme.brand
+        let tone: Color = d.lean == true ? Theme.warnFill : Theme.brandFill
         let w: CGFloat = wide ? (isToday ? 44 : 24) : 10
         return VStack(spacing: 6) {
             Circle().fill(d.eventCents > 0 ? Color.primary : Color.clear).frame(width: 6, height: 6)
@@ -767,7 +765,7 @@ private struct DayCard: View {
             }
         }
         .padding(16)
-        .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         .animation(.snappy, value: cap.date)
     }
 }
@@ -858,7 +856,7 @@ struct CardGuardCard: View {
                     row(it)
                 }
             }
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         }
     }
 

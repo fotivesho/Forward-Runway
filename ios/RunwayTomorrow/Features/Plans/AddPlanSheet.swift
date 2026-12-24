@@ -202,7 +202,7 @@ struct PlanBuilder: View {
                 }
             }
             .padding(16)
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         }
     }
 
@@ -356,7 +356,7 @@ struct PlanBuilder: View {
                 if !state.cards.isEmpty { PayWithSwitch(cards: state.cards, selection: $payWith) }
             }
             .padding(16)
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
         }
         .transition(.opacity.combined(with: .move(edge: .bottom)))
     }
@@ -427,8 +427,6 @@ struct PlanBuilder: View {
                 .background(Theme.brandFill, in: .circle)
             Text(text)
                 .font(.footnote.weight(.semibold))
-                .textCase(.uppercase)
-                .tracking(0.6)
                 .foregroundStyle(.secondary)
         }
     }

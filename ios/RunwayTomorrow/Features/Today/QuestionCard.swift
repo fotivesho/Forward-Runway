@@ -30,8 +30,6 @@ struct QuestionCard: View {
             HStack(spacing: 6) {
                 Image(systemName: "questionmark.bubble.fill")
                 Text("One question")
-                    .textCase(.uppercase)
-                    .tracking(0.6)
                 Spacer()
                 Button { showingWhy = true } label: {
                     Image(systemName: "info.circle")
@@ -58,8 +56,8 @@ struct QuestionCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Theme.warn.opacity(0.12), in: .rect(cornerRadius: 22, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Theme.warn.opacity(0.25), lineWidth: 0.5))
+        .background(Theme.warn.opacity(0.12), in: .rect(cornerRadius: 28, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous).strokeBorder(Theme.warn.opacity(0.25), lineWidth: 0.5))
         .sheet(isPresented: $addingPayday) {
             if let cash {
                 RuleEditor(rule: nil, prefill: .init(name: "Paycheck", amountCents: 0, kind: .income, accountId: cash.id, next: today))

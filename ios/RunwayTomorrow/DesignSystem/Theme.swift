@@ -30,6 +30,8 @@ enum Theme {
     static let background = Color(light: 0xF5F5F7, dark: 0x0B0D0C)
     /// Grouped content on the page.
     static let surface = Color(light: 0xFFFFFF, dark: 0x151816)
+    /// Soft grey for pills, tracks and quiet buttons (web --color-surface-2).
+    static let surface2 = Color(light: 0xEEEEF2, dark: 0x1E2220)
     static let hairline = Color(light: 0xE4E4EA, dark: 0x272C29)
 
     static func tone(_ tone: RunwayTone) -> Color {
