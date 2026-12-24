@@ -267,7 +267,7 @@ export function TransactionList({
           const dayOut = list.filter((t) => t.direction === "out").reduce((s, t) => s + t.amountCents, 0);
           return (
             <section key={date} aria-label={formatLong(date)}>
-              <h3 className="flex justify-between px-0.5 pb-0.5 text-[13px] font-bold uppercase tracking-[0.05em] text-muted">
+              <h3 className="flex justify-between px-0.5 pb-0.5 text-[13px] font-bold text-muted">
                 <span>{date === today ? "Today" : formatLong(date)}</span>
                 {dayOut > 0 && <Money cents={-dayOut} sign className="tabular" />}
               </h3>
@@ -904,7 +904,7 @@ function TxnNote({ txn }: { txn: OneTimeTransaction }) {
   };
   return (
     <label className="block rounded-2xl border border-line bg-surface-2/40 px-3.5 py-2.5 transition focus-within:border-brand/60">
-      <span className="flex items-center justify-between text-[12px] font-semibold uppercase tracking-wide text-faint">
+      <span className="flex items-center justify-between text-[12px] font-semibold text-faint">
         Note
         <span className="font-normal normal-case tracking-normal">{state === "saving" ? "Saving…" : state === "saved" ? (demo ? "Demo: not saved" : "Saved") : ""}</span>
       </span>

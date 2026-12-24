@@ -52,7 +52,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
           <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted">Nothing stands out right now. With a few weeks of spending, we point out habits that changed, what&apos;s run high for months and what you&apos;re doing well.</p>
         </div>
         <div className="panel p-4 opacity-55" aria-hidden>
-          <p className="text-[12px] font-semibold uppercase tracking-wide text-faint">Example</p>
+          <p className="text-[12px] font-semibold text-faint">Example</p>
           <p className="text-sm font-semibold text-ink">Transport down last month</p>
           <p className="font-num text-2xl text-brand">−$62</p>
         </div>
@@ -138,7 +138,7 @@ export function DigestView({ items, base, story, smart = false, checkIn }: { ite
     return (
       <>
       <section aria-labelledby="digest-title" className="panel p-5">
-        <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand-strong">This week</p>
+        <p className="text-[12px] font-bold text-brand-strong">This week</p>
         <h2 id="digest-title" className="mt-1 font-display text-[22px] leading-tight text-ink">Quiet week</h2>
         <p className="mt-1 text-[15px] text-muted">Nothing unusual. Your full picture is below.</p>
       </section>
@@ -163,7 +163,7 @@ export function DigestView({ items, base, story, smart = false, checkIn }: { ite
         {story && (
           <li className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label="Your month">
             <div className="panel flex h-full flex-col p-5">
-              <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand-strong">Last month, in a few lines</p>
+              <p className="text-[12px] font-bold text-brand-strong">Last month, in a few lines</p>
               <div className="mt-2 flex-1 text-[15px] leading-relaxed text-ink">{story}</div>
             </div>
           </li>
@@ -215,7 +215,7 @@ function CheckInCard({ c }: { c: CheckIn }) {
   return (
     <article className="panel flex h-full min-h-[220px] flex-col p-5" aria-labelledby="checkin-title">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand-strong">Weekly check-in</p>
+        <p className="text-[12px] font-bold text-brand-strong">Weekly check-in</p>
         <span className="text-[12px] text-faint">{formatShort(c.from)} – {formatShort(c.to)}</span>
       </div>
       <h3 id="checkin-title" className="mt-1 text-[19px] font-semibold leading-snug text-ink">{c.text.headline}</h3>
@@ -257,7 +257,7 @@ function DigestCard({ n, base, smart, onOpen, onHide }: { n: Noticed; base: stri
   return (
     <article className={`panel relative flex h-full min-h-[220px] flex-col overflow-hidden bg-gradient-to-br ${WASH[n.tone]} to-transparent p-5`}>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted">{noticedFrame(n)}</p>
+        <p className="text-[12px] font-bold text-muted">{noticedFrame(n)}</p>
         <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="More options" className="tap -mr-2 -mt-2 flex size-9 items-center justify-center rounded-full text-muted hover:bg-surface-2"><MoreHorizontal size={18} aria-hidden /></button>
         {menu && (
           <div role="menu" className="absolute right-3 top-11 z-10 w-48 overflow-hidden rounded-xl border border-line bg-surface shadow-lg">

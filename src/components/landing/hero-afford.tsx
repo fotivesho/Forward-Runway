@@ -21,7 +21,7 @@ const OPTIONS = [
 ];
 
 // Fixed colors: this card is always cream, whatever the page theme.
-const C = { ink: "#0f1210", body: "#0f1210", muted: "#50555a", good: "#0f7a3d", warn: "#9a6a00", bad: "#b3261e", line: "#ddd3bb", soft: "#f3efe2" };
+const C = { ink: "#0f1210", body: "#0f1210", muted: "#50555a", good: "#0f7a3d", warn: "#8a5300", bad: "#b3261e", line: "#e4e4ea", soft: "#f5f5f7" };
 const OPTION_ICON: Record<string, string> = { move: "🛟", skip_plan: "✂️", lean: "🥗", wait: "⏳", goal: "🎯", cheaper: "🏷️", go: "income" };
 const usd = (c: number) => `${c < 0 ? "−" : ""}$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 
@@ -32,14 +32,14 @@ const H = 80;
 function Meter({ label, when, before, after, limit, sub, tone }: { label: string; when: string; before: number; after: number; limit?: number; sub: string; tone: string }) {
   const scale = Math.max(1, before, after, limit ?? 0);
   return (
-    <div className="min-w-0 rounded-2xl bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(31,69,49,0.06),0_8px_20px_-12px_rgba(31,69,49,0.25)]">
+    <div className="min-w-0 rounded-2xl bg-[#f5f5f7] px-3 py-2.5">
       <p className="text-[12px] font-bold" style={{ color: C.body }}>{label}</p>
       <p className="text-[12px]" style={{ color: C.muted }}>{when}</p>
       <p className="mt-1 flex items-baseline gap-1.5">
         <span className="font-num text-xl" style={{ color: C.ink }}>{usd(after)}</span>
         {after !== before && <span className="text-xs line-through" style={{ color: C.muted }}>{usd(before)}</span>}
       </p>
-      <div className="relative mt-1.5 h-1.5 rounded-full" style={{ background: "#ebe4d2" }}>
+      <div className="relative mt-1.5 h-1.5 rounded-full" style={{ background: "#e4e4ea" }}>
         <div className="h-1.5 rounded-full" style={{ width: `${Math.max(2, Math.min(100, (Math.max(0, after) / scale) * 100))}%`, background: tone }} />
         {limit != null && <span className="absolute -inset-y-1 w-0.5 rounded" style={{ left: `${Math.min(100, (limit / scale) * 100)}%`, background: C.body }} />}
       </div>
@@ -128,33 +128,33 @@ export function HeroAfford({
   const low = shown ? (shown.lowestUsual ?? shown.lowest) : null;
   const cushion = shown && low ? low.after.cents - shown.floorCents : 0;
   const bill = shown?.card && !shown.cash.beyondHorizon ? shown.card : null;
-  const VERDICT_BG = { yes: "linear-gradient(135deg,#2e7346,#1f5a37)", yes_with_plan: "linear-gradient(135deg,#a87708,#865d00)", not_yet: "linear-gradient(135deg,#c0392b,#8f1f17)" } as const;
+  const VERDICT_BG = { yes: "#0f7a3d", yes_with_plan: "#8a5300", not_yet: "#b3261e" } as const;
   const VERDICT_ICON = { yes: "✓", yes_with_plan: "↺", not_yet: "✕" } as const;
   const dot = (v: AffordCheck["verdict"]) => (v === "yes" ? "#5fbf83" : v === "yes_with_plan" ? "#e0a92a" : "#e5584b");
-  const chip = (on: boolean) => (on ? "bg-[#1f4531] text-[#f1e9cf] shadow-md" : "bg-white shadow-[0_1px_2px_rgba(31,69,49,0.08)]");
+  const chip = (on: boolean) => (on ? "bg-[#0f1210] text-white" : "bg-[#eeeef2]");
   const short = (t: string) => t.replace(/\.$/, "").replace(/ from ([A-Z][a-z]+ )?Savings/, " from savings").replace(/ by [A-Z][a-z]{2} \d+$/, "").replace(/ and move (\$[\d,]+)$/, " + $1 from savings");
   const reset = (fn: () => void) => { fn(); setTrying(null); };
 
   return (
     <div
       ref={cardRef}
-      className="glow relative mx-auto w-full max-w-md scroll-mt-3 overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl"
-      style={{ color: C.body, background: "linear-gradient(180deg,#fbf7ec 0%,#f1efe2 55%,#e9efe0 100%)" }}
+      className="glow relative mx-auto w-full max-w-md scroll-mt-3 overflow-hidden rounded-[28px] shadow-2xl"
+      style={{ color: C.body, background: "#ffffff" }}
       role="group"
       aria-label="Try it: can I afford it? Sample data"
     >
       {/* The number, on deep green */}
-      <div className="relative px-5 pb-3 pt-4" style={{ background: "radial-gradient(120% 140% at 100% 0%,#2f6b47 0%,#1f4531 55%,#183a29 100%)", color: "#f1e9cf" }}>
+      <div className="relative px-5 pb-3 pt-4" style={{ color: C.ink }}>
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold opacity-80">Left today</span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-[#63dc8e]">Sample</span>
+          <span className="text-[13px] font-semibold text-[#50555a]">Left today</span>
+          <span className="rounded-full bg-[#eeeef2] px-2 py-0.5 text-[12px] font-semibold text-[#50555a]">Sample</span>
         </div>
         <div className="mt-1 flex items-end justify-between gap-3">
-          <p className="font-num text-5xl leading-none sm:text-6xl">{formatCents(Math.round(safe / 100) * 100).replace(/\.00$/, "")}</p>
+          <p className="font-num text-[64px] leading-none">{formatCents(Math.round(safe / 100) * 100).replace(/\.00$/, "")}</p>
           <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-12 w-32 shrink-0 overflow-visible" aria-hidden>
-            <line x1="0" x2={W} y1={y(hero.floorCents)} y2={y(hero.floorCents)} stroke="#e8c26a" strokeOpacity="0.45" strokeDasharray="2 5" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-            <path d={`${line(after ?? vals)}L${W},${H}L0,${H}Z`} fill="#9be0b1" fillOpacity="0.12" />
-            <path d={line(vals)} fill="none" stroke="#9be0b1" strokeOpacity={after ? 0.35 : 1} strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
+            <line x1="0" x2={W} y1={y(hero.floorCents)} y2={y(hero.floorCents)} stroke="#f5a623" strokeOpacity="0.7" strokeDasharray="2 5" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+            <path d={`${line(after ?? vals)}L${W},${H}L0,${H}Z`} fill="#4fd47f" fillOpacity="0.14" />
+            <path d={line(vals)} fill="none" stroke="#1fae5b" strokeOpacity={after ? 0.35 : 1} strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
             {after && shown && <path d={line(after)} fill="none" stroke={dot(shown.verdict)} strokeWidth="2.25" vectorEffect="non-scaling-stroke" />}
           </svg>
         </div>
@@ -180,10 +180,10 @@ export function HeroAfford({
             <div className="fade-up space-y-2.5">
               {/* Debit or credit, first: see the difference */}
               {payChecks.length === 2 && (
-                <div className="grid grid-cols-2 gap-1 rounded-xl bg-white/70 p-1 shadow-[inset_0_0_0_1px_rgba(31,69,49,0.08)]" role="group" aria-label="Pay with">
+                <div className="grid grid-cols-2 gap-1 rounded-full bg-[#eeeef2] p-1" role="group" aria-label="Pay with">
                   {payChecks.map(({ cc, c }) => (
                     <button key={String(cc)} type="button" onClick={() => reset(() => setCredit(cc))} aria-pressed={credit === cc}
-                      className={`flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-xs font-bold transition ${credit === cc ? "bg-[#1f4531] text-[#f1e9cf] shadow" : ""}`}>
+                      className={`flex items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-bold transition ${credit === cc ? "bg-white text-[#0f1210] shadow-sm" : ""}`}>
                       <span className="h-1.5 w-1.5 rounded-full" style={{ background: dot(c.verdict) }} />
                       {cc ? "Credit" : "Debit"}
                       <span className="font-normal opacity-70">· {cc ? `pays ${formatShort(c.cash.date)}` : "today"}</span>
@@ -211,7 +211,7 @@ export function HeroAfford({
                     capCents={bill.capCents}
                     due={bill.due}
                     fits={shown.verdict === "yes"}
-                    palette={{ ink: C.body, muted: C.muted, good: C.good, warn: "#b07d0a", bad: C.bad, track: "#ebe4d2", usual: "#a9b8ac", box: "#ffffff" }}
+                    palette={{ ink: C.body, muted: C.muted, good: C.good, warn: "#b07d0a", bad: C.bad, track: "#e4e4ea", usual: "#a9b8ac", box: "#ffffff" }}
                     borrowNote={billNotes(shown).borrow}
                     maxNote={billNotes(shown).max}
                     info={(label, text) => <InfoDot label={label}>{text}</InfoDot>}
@@ -281,7 +281,7 @@ export function HeroAfford({
                 </div>
               )}
 
-              <Link href="/demo" className="flex min-h-11 items-center justify-center rounded-full bg-[#1f4531] px-5 text-sm font-semibold text-[#63dc8e] shadow-lg ring-4 ring-[#2e7346]/20 transition hover:bg-[#2e7346] hover:text-white">
+              <Link href="/demo" className="flex min-h-11 items-center justify-center rounded-full bg-[#0f1210] px-5 text-sm font-semibold text-white transition hover:bg-[#2b302c] hover:text-white">
                 See your day in the demo →
               </Link>
             </div>

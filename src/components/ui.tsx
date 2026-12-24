@@ -106,8 +106,8 @@ export function Disclosure({ summary, children, defaultOpen }: { summary: React.
 }
 
 const PILL = {
-  good: "bg-brand/12 text-brand [--dot:var(--color-brand)]",
-  warn: "bg-warn/12 text-warn [--dot:var(--color-warn)]",
+  good: "bg-brand/12 text-brand [--dot:var(--color-brand-fill)]",
+  warn: "bg-warn/12 text-warn [--dot:var(--color-warn-fill)]",
   bad: "bg-danger/12 text-danger [--dot:var(--color-danger)]",
   info: "bg-info/12 text-info [--dot:var(--color-info)]",
   neutral: "bg-surface-3 text-muted [--dot:var(--color-faint)]",

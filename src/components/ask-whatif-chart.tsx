@@ -52,7 +52,7 @@ export function AskWhatIfChart({ w }: { w: AskWhatIf }) {
       <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-muted tabular-nums" aria-live="polite">
         <span className="text-faint">{formatShort(dates[i]!)}{at == null ? " · lowest" : ""}</span>
         <span className="inline-flex items-center gap-1"><svg width="14" height="6" aria-hidden><line x1="0" y1="3" x2="14" y2="3" stroke="var(--color-faint)" strokeWidth="2" strokeDasharray="3 3" /></svg>{w.labels.now} <b className="font-semibold text-ink">{usd(now[i]!)}</b></span>
-        <span className="inline-flex items-center gap-1"><svg width="14" height="6" aria-hidden><line x1="0" y1="3" x2="14" y2="3" stroke="var(--color-brand)" strokeWidth="2" /></svg>{w.labels.then} <b className="font-semibold text-ink">{usd(then[i]!)}</b></span>
+        <span className="inline-flex items-center gap-1"><svg width="14" height="6" aria-hidden><line x1="0" y1="3" x2="14" y2="3" stroke="var(--color-brand-fill)" strokeWidth="2" /></svg>{w.labels.then} <b className="font-semibold text-ink">{usd(then[i]!)}</b></span>
       </p>
       <svg
         viewBox={`0 0 ${W} ${H}`}
@@ -64,20 +64,20 @@ export function AskWhatIfChart({ w }: { w: AskWhatIf }) {
         onPointerLeave={() => setAt(null)}
       >
         {/* Your minimum. */}
-        <line x1={PAD.l} x2={W - PAD.r} y1={y(floorCents)} y2={y(floorCents)} stroke="var(--color-warn)" strokeWidth="1" strokeDasharray="2 4" opacity="0.7" />
+        <line x1={PAD.l} x2={W - PAD.r} y1={y(floorCents)} y2={y(floorCents)} stroke="var(--color-warn-fill)" strokeWidth="1" strokeDasharray="2 4" opacity="0.7" />
         <text x={W - PAD.r} y={y(floorCents) - 3} textAnchor="end" fontSize="9" fill="var(--color-faint)">minimum {usd(floorCents)}</text>
         {/* The day it happens. */}
         <line x1={x(markAt)} x2={x(markAt)} y1={PAD.t} y2={H - PAD.b} stroke="var(--color-line)" strokeWidth="1" />
         <path d={path(now)} fill="none" stroke="var(--color-faint)" strokeWidth="2" strokeDasharray="4 4" strokeLinejoin="round" strokeLinecap="round" />
-        <path d={path(then)} fill="none" stroke="var(--color-brand)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+        <path d={path(then)} fill="none" stroke="var(--color-brand-fill)" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
         {/* The lowest point with the change. */}
-        <circle cx={x(lowAt)} cy={y(then[lowAt]!)} r="4.5" fill="var(--color-brand)" stroke="var(--color-surface)" strokeWidth="2" />
+        <circle cx={x(lowAt)} cy={y(then[lowAt]!)} r="4.5" fill="var(--color-brand-fill)" stroke="var(--color-surface)" strokeWidth="2" />
         {at == null && <text x={labelX} y={y(then[lowAt]!) + (labelBelow ? 16 : -9)} textAnchor="middle" fontSize="10" fontWeight="600" fill="var(--color-ink)">{usd(low.then.cents)}</text>}
         {at != null && (
           <>
             <line x1={x(at)} x2={x(at)} y1={PAD.t} y2={H - PAD.b} stroke="var(--color-muted)" strokeWidth="1" />
             <circle cx={x(at)} cy={y(now[at]!)} r="3.5" fill="var(--color-faint)" stroke="var(--color-surface)" strokeWidth="2" />
-            <circle cx={x(at)} cy={y(then[at]!)} r="3.5" fill="var(--color-brand)" stroke="var(--color-surface)" strokeWidth="2" />
+            <circle cx={x(at)} cy={y(then[at]!)} r="3.5" fill="var(--color-brand-fill)" stroke="var(--color-surface)" strokeWidth="2" />
           </>
         )}
         <text x={PAD.l} y={H - 4} fontSize="9" fill="var(--color-faint)">{formatShort(dates[0]!)}</text>

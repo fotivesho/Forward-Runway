@@ -39,7 +39,7 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
   const pct = (v: number, of: number) => `${(v / of) * 100}%`;
   const ahead = m.usualMonthCents > 0 && m.vsUsualCents < 0;
   // The line takes today's colour: coral when you're more than $25 over a normal month by now, green otherwise.
-  const tone = m.usualMonthCents > 0 && m.vsUsualCents <= -2500 ? "var(--color-danger)" : "var(--color-brand)";
+  const tone = m.usualMonthCents > 0 && m.vsUsualCents <= -2500 ? "var(--color-danger)" : "var(--color-brand-fill)";
   return (
     <section className="hero-soft mb-4 px-4 pb-3 pt-3.5 text-ink sm:px-5" aria-label={`Spending in ${month}`}>
       <div className="flex items-baseline justify-between gap-2">
@@ -118,7 +118,7 @@ function UsualMonth({ m, open, onClose }: { m: ActivityMonth; open: boolean; onC
         <p><span className="font-semibold text-ink">Not included:</span> rent, bills and subscriptions (they&apos;re about the same every month, so they live in Bills), and trips or big one-time buys (so one pricey month doesn&apos;t throw it off).</p>
         <p><span className="font-semibold text-ink">Reading the chart:</span> the dashed line is a normal month adding up day by day. If your green line is above it, you&apos;re spending faster than usual. Below it, slower.</p>
       </div>
-      <h3 className="mt-5 text-xs font-bold uppercase tracking-wide text-faint">Where it usually goes · this month so far</h3>
+      <h3 className="mt-5 text-xs font-bold text-faint">Where it usually goes · this month so far</h3>
       <ul className="mt-3 space-y-3">
         {shown.map((u) => {
           const over = u.nowCents > u.usualCents;

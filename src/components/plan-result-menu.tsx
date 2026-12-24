@@ -59,7 +59,7 @@ export function PlanResultMenu({ eventId, txnId, title, confirmed, options = [],
         <div role="menu" className="pop-in absolute right-0 top-full z-30 mt-1 w-72 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]">
           {picking ? (
             <>
-              <p className="px-3.5 pb-1 pt-2.5 text-[12px] font-semibold uppercase tracking-wide text-faint">Which charge was {title}?</p>
+              <p className="px-3.5 pb-1 pt-2.5 text-[12px] font-semibold text-faint">Which charge was {title}?</p>
               {choices.length === 0 && <p className="px-3.5 pb-2.5 text-sm text-muted">No charges within 10 days of it yet.</p>}
               {choices.map((o) => (
                 <button key={o.id} type="button" role="menuitem" disabled={busy} className={item} onClick={() => pick(o)}>

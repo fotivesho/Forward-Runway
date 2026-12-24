@@ -277,7 +277,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
               {/* The same nudges as Plan: the card bill against what cash can pay, and the month's budgets. */}
               {budgetSmart?.smart?.headline && (
                 <div className="rounded-2xl bg-brand/[0.07] px-4 py-3.5">
-                  <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Smart help</span>
+                  <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold text-brand"><Sparkles size={12} aria-hidden /> Smart help</span>
                   <p className="text-[15px] leading-snug text-ink">{budgetSmart.smart.headline}</p>
                 </div>
               )}

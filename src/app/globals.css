@@ -14,11 +14,13 @@
   --color-faint: #666b70;
   --color-brand: #0f7a3d;
   --color-brand-strong: #0b6431;
-  --color-brand-ink: #ffffff;
+  --color-brand-ink: #06140b;
+  --color-brand-fill: #4fd47f;
+  --color-warn-fill: #f5a623;
   --color-in: #0f7a3d;
   --color-out: #a8502a;
   --color-flow-out: #6d7176; /* money out in "In vs out": neutral, so it isn't read as a category */
-  --color-warn: #865d00;
+  --color-warn: #8a5300;
   --color-danger: #b3261e;
   --color-info: #2a6190;
   /* Headlines and big numbers: New York on Apple devices (as the app), Newsreader elsewhere; lining figures. */
@@ -76,10 +78,10 @@
     color-scheme: dark;
     --color-bg: #0b0d0c;
     --color-surface: #151816;
-    --color-dock: #0b0d0c;
+    --color-dock: #1e2220;
     --color-surface-2: #1e2220;
     --color-surface-3: #1b3024;
-    --color-seg: #2c322e;
+    --color-seg: #3a403c;
     --color-line: #272c29;
     --color-ink: #f5f5f2;
     --color-muted: #aab0ac;
@@ -87,11 +89,12 @@
     --color-brand: #63dc8e;
     --color-brand-strong: #86e6a6;
     --color-brand-ink: #06140b;
+    --color-brand-fill: #63dc8e;
+    --color-warn-fill: #ffb547;
     --color-in: #63dc8e;
     --color-out: #f0a37a;
-  --color-flow-out: #a0a6a2;
     --color-flow-out: #a0a6a2;
-    --color-warn: #dcc08a;
+    --color-warn: #ffb547;
     --color-danger: #ff9a90;
     --color-info: #93c4f5;
     --color-display: #ffffff;
@@ -103,10 +106,10 @@
   color-scheme: dark;
   --color-bg: #0b0d0c;
   --color-surface: #151816;
-  --color-dock: #0b0d0c;
+  --color-dock: #1e2220;
   --color-surface-2: #1e2220;
   --color-surface-3: #1b3024;
-  --color-seg: #2c322e;
+  --color-seg: #3a403c;
   --color-line: #272c29;
   --color-ink: #f5f5f2;
   --color-muted: #aab0ac;
@@ -114,9 +117,12 @@
   --color-brand: #63dc8e;
   --color-brand-strong: #86e6a6;
   --color-brand-ink: #06140b;
+  --color-brand-fill: #63dc8e;
+  --color-warn-fill: #ffb547;
+  --color-flow-out: #a0a6a2;
   --color-in: #63dc8e;
   --color-out: #f0a37a;
-  --color-warn: #dcc08a;
+  --color-warn: #ffb547;
   --color-danger: #ff9a90;
   --color-info: #93c4f5;
   --color-display: #ffffff;
@@ -137,6 +143,9 @@
   --color-brand: #63dc8e;
   --color-brand-strong: #86e6a6;
   --color-brand-ink: #06140b;
+  --color-brand-fill: #63dc8e;
+  --color-warn-fill: #ffb547;
+  --color-flow-out: #a0a6a2;
   --color-in: #63dc8e;
   --color-out: #f0a37a;
   --color-warn: #f2c96b;
@@ -185,7 +194,7 @@ body {
 @layer components {
 .input {
   width: 100%;
-  border-radius: 0.85rem;
+  border-radius: 1rem;
   border: 1px solid transparent;
   background: color-mix(in srgb, var(--color-surface-2) 85%, transparent);
   transition: border-color 120ms ease, box-shadow 120ms ease;
@@ -223,11 +232,11 @@ select.input {
   transition: background 120ms, border-color 120ms;
 }
 .btn-primary {
-  background: var(--color-brand);
+  background: var(--color-brand-fill);
   color: var(--color-brand-ink);
 }
 .btn-primary:hover {
-  background: var(--color-brand-strong);
+  background: color-mix(in srgb, var(--color-brand-fill) 88%, #000);
 }
 .btn-secondary {
   border: 1px solid transparent;
@@ -272,14 +281,13 @@ select.input {
 
 /* Design tokens: one radius, one spacing scale, one card. Everything reads from these. */
 :root {
-  --radius-card: 1.25rem;
+  --radius-card: 1.75rem;
   --radius-control: 0.75rem;
   --radius-pill: 999px;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
 }
 .card {
   border-radius: var(--radius-card);
-  border: 1px solid color-mix(in srgb, var(--color-line) 75%, transparent);
   background: var(--color-surface);
   box-shadow: var(--card-shadow);
 }
@@ -321,19 +329,16 @@ button:not(:disabled):active, a:active, summary:active { transform: scale(0.98);
   --band-ink: #ffffff;
   --band-muted: #b3b8b4;
   --band-accent: #63dc8e;
-  background:
-    radial-gradient(1200px 500px at 85% -10%, rgb(127 211 154 / 0.12), transparent 60%),
-    radial-gradient(800px 400px at -10% 110%, rgb(61 165 105 / 0.18), transparent 60%),
-    var(--band-bg);
+  background: var(--band-bg);
   color: var(--band-ink);
 }
 
 /* Scroll-in reveal: content is visible by default (no JS, print, reduced motion). */
 /* Never fully hidden: a section that hasn't scrolled in yet is already readable, just settling into place. */
 .reveal-ready .reveal {
-  opacity: 0.55;
+  opacity: 0;
   transform: translateY(14px);
-  transition: opacity 700ms ease, transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: opacity 450ms ease, transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .reveal-ready .reveal[data-shown="true"] {
   opacity: 1;
@@ -585,9 +590,9 @@ h1, h2, h3 { text-wrap: balance; }
   box-shadow: var(--card-shadow);
 }
 /* Dark mode: other screens' heroes are ordinary cards; Today's keeps a deeper green with a soft glow, so it still stands out. */
-:root[data-theme="dark"] .hero-dark { background: radial-gradient(420px 220px at 90% -20%, rgb(99 220 142 / 0.14), transparent 70%), #171b18; box-shadow: inset 0 0 0 1px rgb(99 220 142 / 0.2); }
+:root[data-theme="dark"] .hero-dark { background: #1e2220; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-dark { background: radial-gradient(420px 220px at 90% -20%, rgb(99 220 142 / 0.14), transparent 70%), #171b18; box-shadow: inset 0 0 0 1px rgb(99 220 142 / 0.2); }
+  :root:not([data-theme="light"]) .hero-dark { background: #1e2220; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
 }
 
 /* The lights: each day's capsule switches on from the baseline, left to right. */
@@ -637,3 +642,31 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
   .btn, .press, .dock a, .dock button { transition: none; }
   main .panel, main .hero-dark, main .hero-soft, main .list-group { animation: none; }
 }
+
+
+/* ---- Finish: one green in two roles, flat details ---- */
+/* Fills (buttons, bars, lights, chart marks) are the vivid green; --color-brand stays the deep green for words. */
+.bg-brand { background-color: var(--color-brand-fill); }
+.bg-warn { background-color: var(--color-warn-fill); }
+.stage, :root[data-theme="dark"] .stage, :root:not([data-theme="light"]) .stage { background: transparent; }
+.glow { animation: none; }
+/* The info dot and its pop-up: flat, no metal. */
+.info-dot, :root[data-theme="dark"] .info-dot, :root:not([data-theme="light"]) .info-dot {
+  background: var(--color-surface-2); box-shadow: none; font-family: var(--font-sans); font-style: normal; font-weight: 700;
+}
+.hero-dark .info-dot { background: rgb(255 255 255 / 0.14); box-shadow: none; color: #ffffff; }
+.info-bubble, :root[data-theme="dark"] .info-bubble, :root:not([data-theme="light"]) .info-bubble {
+  background: var(--color-surface); color: var(--color-ink); border: 0;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 8%, transparent), 0 18px 40px -16px rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.info-bubble-title, :root[data-theme="dark"] .info-bubble-title, :root:not([data-theme="light"]) .info-bubble-title {
+  color: var(--color-muted); letter-spacing: 0; text-transform: none;
+}
+/* Dark: the floating menu needs an edge of its own. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dock { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.7); }
+}
+:root[data-theme="dark"] .dock { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.7); }
+
+.bg-in { background-color: var(--color-brand-fill); }

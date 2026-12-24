@@ -27,7 +27,7 @@ export function EstimateLine({ e, selected, onPick }: { e: Estimate; selected?: 
   return (
     <div className="rounded-2xl border border-brand/25 bg-brand/[0.07] p-3">
       <p className="flex flex-wrap items-baseline gap-x-2">
-        <span className="text-xs font-bold uppercase tracking-wide text-faint">Likely cost</span>
+        <span className="text-xs font-bold text-faint">Likely cost</span>
         <span className="font-num text-2xl text-display">~<Money cents={e.cents} whole /></span>
         <Info label="How we estimated">
           <span className="block">{e.reasons.map((r) => <span key={r} className="block">• {r}</span>)}</span>

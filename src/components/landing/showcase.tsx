@@ -56,7 +56,7 @@ export function Showcase({ tabs }: { tabs: ShowcaseTab[] }) {
           if (dx > 70 && i > 0) go(i - 1, false);
         }}
       >
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-brand sm:text-sm">{t.kicker}</p>
+        <p className="text-xs font-semibold text-brand sm:text-sm">{t.kicker}</p>
         <h2 className="font-display mt-1 max-w-3xl text-3xl leading-tight text-display sm:text-5xl">{t.title}</h2>
         <p className="mt-2 max-w-2xl text-sm text-muted sm:text-lg">{t.blurb}</p>
         <div className="mt-4 sm:mt-8">{t.content}</div>

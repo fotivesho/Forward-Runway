@@ -192,7 +192,7 @@ export function BudgetView({
               const cats = everyday.filter((c) => c.group === g.id);
               return { id: g.id, label: g.label, color: GROUP_COLOR[g.id], hint: g.hint, cats, budgetCents: compact ? cats.reduce((t, c) => t + c.budgetCents, 0) : plan.groups[g.id].budgetCents - (g.id === "wants" ? plan.plansCents : 0) };
             })
-          : [{ id: "everyday", label: "Everything else", color: "bg-[#d6a136]", hint: "Everyday spending: everything that isn't a bill", cats: [...everyday].sort((x, y) => y.spentCents - x.spentCents), budgetCents: everyday.reduce((t, c) => t + c.budgetCents, 0), open: true }];
+          : [{ id: "everyday", label: "Everything else", color: "bg-[var(--color-warn-fill)]", hint: "Everyday spending: everything that isn't a bill", cats: [...everyday].sort((x, y) => y.spentCents - x.spentCents), budgetCents: everyday.reduce((t, c) => t + c.budgetCents, 0), open: true }];
         return sections.filter((g) => g.cats.length || own).map((g) => {
           const cats = g.cats;
           const group = { spentCents: cats.reduce((t, c) => t + c.spentCents, 0), budgetCents: g.budgetCents };
@@ -316,7 +316,7 @@ function BudgetEditor({ c, history, demo, onDone }: { c: CategoryBudget; history
         step={sliderMax > 20_000 ? 1000 : 500}
         value={Math.min(budget, sliderMax)}
         onChange={(e) => setValue(String(Math.round(Number(e.target.value) / 100)))}
-        className="w-full accent-[var(--color-brand)]"
+        className="w-full accent-[var(--color-brand-fill)]"
         aria-label="Drag to set the budget"
       />
       <p id="budget-hint" className="-mt-1 flex flex-wrap gap-2 text-xs">

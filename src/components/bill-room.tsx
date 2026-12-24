@@ -15,8 +15,8 @@ export interface BillRoomPalette {
 export const APP_PALETTE: BillRoomPalette = {
   ink: "var(--color-ink)",
   muted: "var(--color-muted)",
-  good: "var(--color-brand)",
-  warn: "var(--color-warn)",
+  good: "var(--color-brand-fill)",
+  warn: "var(--color-warn-fill)",
   bad: "var(--color-danger)",
   track: "var(--color-surface-3)",
   usual: "color-mix(in srgb, var(--color-muted) 45%, transparent)",

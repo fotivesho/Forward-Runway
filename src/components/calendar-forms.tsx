@@ -157,7 +157,7 @@ function EditPlanForm({ snapshot, today, nextPayday, events, calendarIncomplete,
           <div className="grid gap-2 sm:grid-cols-2">
             <CheckboxField name="essential" label="Can't skip this" defaultChecked={ev.essential} />
             <label className="flex items-start gap-3 text-sm">
-              <input type="checkbox" name="notSpending" className="mt-0.5 h-5 w-5 accent-[var(--color-brand)]" checked={notSpending} onChange={(e) => setNotSpending(e.target.checked)} />
+              <input type="checkbox" name="notSpending" className="mt-0.5 h-5 w-5 accent-[var(--color-brand-fill)]" checked={notSpending} onChange={(e) => setNotSpending(e.target.checked)} />
               <span>Not a spending event</span>
             </label>
           </div>

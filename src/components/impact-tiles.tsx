@@ -6,9 +6,9 @@ import type { AffordCheck } from "@/lib/engine";
 /** Whole dollars, with a real minus sign. */
 const d = (c: number) => (c < 0 ? "−$" : "$") + Math.abs(Math.round(c / 100)).toLocaleString("en-US");
 const B = ({ children, className = "text-ink" }: { children: React.ReactNode; className?: string }) => <b className={`font-semibold ${className}`}>{children}</b>;
-const GOLD = "#d6a136";
+const GOLD = "var(--color-warn-fill)";
 const STRIPES = "repeating-linear-gradient(135deg, var(--color-danger) 0 5px, color-mix(in srgb, var(--color-danger) 40%, transparent) 5px 10px)";
-const GOLD_STRIPES = "repeating-linear-gradient(135deg, #d6a136 0 5px, color-mix(in srgb, var(--color-danger) 55%, transparent) 5px 10px)";
+const GOLD_STRIPES = "repeating-linear-gradient(135deg, var(--color-warn-fill) 0 5px, color-mix(in srgb, var(--color-danger) 55%, transparent) 5px 10px)";
 
 type Seg = { cents: number; bg: string; key: string };
 
@@ -62,7 +62,7 @@ export function ImpactTiles({ check, reservedCents = 0, own = false }: { check: 
 }
 
 /** The extra money already in checking above your minimum. */
-const CUSHION = "color-mix(in srgb, var(--color-brand) 45%, transparent)";
+const CUSHION = "color-mix(in srgb, var(--color-brand-fill) 45%, transparent)";
 
 function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: number }) {
   const r = { ...check.room, before: check.room.before + reservedCents };
@@ -97,22 +97,22 @@ function PotTile({ check, reservedCents }: { check: AffordCheck; reservedCents: 
             segs={[
               { key: "this", cents: take, bg: GOLD },
               { key: "cushion", cents: fromExtra, bg: CUSHION },
-              { key: "moved", cents: moved, bg: "var(--color-warn)" },
+              { key: "moved", cents: moved, bg: "var(--color-warn-fill)" },
             ]}
           />
-          <Key items={[[GOLD, "spare cash"], [CUSHION, "cushion"], ...(moved > 0 ? [["var(--color-warn)", "from savings"] as [string, string]] : [])]} />
+          <Key items={[[GOLD, "spare cash"], [CUSHION, "cushion"], ...(moved > 0 ? [["var(--color-warn-fill)", "from savings"] as [string, string]] : [])]} />
         </>
       ) : (
         <>
           <Parts
             label={`Spare cash: ${d(left)} left, ${d(take)} this${over > 0 ? `, ${d(over)} short` : ""}`}
             segs={[
-              { key: "left", cents: left, bg: "var(--color-brand)" },
+              { key: "left", cents: left, bg: "var(--color-brand-fill)" },
               { key: "this", cents: take, bg: GOLD },
               { key: "over", cents: over, bg: STRIPES },
             ]}
           />
-          <Key items={[...(left > 0 ? [["var(--color-brand)", "left"] as [string, string]] : []), [GOLD, "this"], ...(over > 0 ? [["var(--color-danger)", r.borrowed > 0 && !r.shortfall ? "next pay" : "short"] as [string, string]] : [])]} />
+          <Key items={[...(left > 0 ? [["var(--color-brand-fill)", "left"] as [string, string]] : []), [GOLD, "this"], ...(over > 0 ? [["var(--color-danger)", r.borrowed > 0 && !r.shortfall ? "next pay" : "short"] as [string, string]] : [])]} />
         </>
       )}
       <p className="mt-2 text-[13px] leading-snug text-muted">{say}</p>
@@ -133,7 +133,7 @@ function CardTile({ card, cushion, own }: { own: boolean; card: NonNullable<Affo
   const name = card.name.replace(/^credit card\s*/i, "Card ").trim();
   const short = /^Card\b/.test(name) ? name : name.split(" ")[0]!;
   const segs: Seg[] = [
-    { key: "usual-ok", cents: Math.min(usual, cap), bg: "var(--color-brand)" },
+    { key: "usual-ok", cents: Math.min(usual, cap), bg: "var(--color-brand-fill)" },
     { key: "usual-over", cents: Math.max(0, usual - cap), bg: STRIPES },
     { key: "this-ok", cents: Math.max(0, cap - usual), bg: GOLD },
     { key: "this-over", cents: bill - Math.max(usual, cap), bg: GOLD_STRIPES },
@@ -155,7 +155,7 @@ function CardTile({ card, cushion, own }: { own: boolean; card: NonNullable<Affo
   return (
     <Shell label={`${short} bill`} when={`due ${formatShort(card.due)}`}>
       <Parts label={`${short} bill ${d(bill)}`} segs={segs} />
-      <Key items={[...(cap > 0 ? [["var(--color-brand)", "cash covers"] as [string, string]] : []), [GOLD, "this"], ...(overSaid > 0 ? [["var(--color-danger)", "from savings"] as [string, string]] : [])]} />
+      <Key items={[...(cap > 0 ? [["var(--color-brand-fill)", "cash covers"] as [string, string]] : []), [GOLD, "this"], ...(overSaid > 0 ? [["var(--color-danger)", "from savings"] as [string, string]] : [])]} />
       <p className="mt-2 text-[13px] leading-snug text-muted">{say}</p>
     </Shell>
   );
@@ -184,7 +184,7 @@ function LowTile({ before, after, date, floor, own, moved = 0 }: { before: numbe
   return (
     <Shell label="Lowest in 90 days" when={formatShort(date)}>
       <div className="relative mx-2 mb-1 mt-3 h-9" role="img" aria-label={`Lowest in 90 days from ${d(before)} to ${d(after)}, minimum ${d(floor)}`}>
-        <div className="absolute inset-x-0 top-[13px] h-1.5 rounded-full" style={{ background: `linear-gradient(90deg, color-mix(in srgb, var(--color-danger) 30%, transparent) ${c}%, color-mix(in srgb, var(--color-brand) 25%, transparent) ${c}%)` }} />
+        <div className="absolute inset-x-0 top-[13px] h-1.5 rounded-full" style={{ background: `linear-gradient(90deg, color-mix(in srgb, var(--color-danger) 30%, transparent) ${c}%, color-mix(in srgb, var(--color-brand-fill) 25%, transparent) ${c}%)` }} />
         <div className="absolute top-[4px] h-6 border-l-2 border-dashed border-muted" style={{ left: `${c}%` }} />
         <span className="absolute top-[26px] -translate-x-1/2 text-[12px] text-faint" style={{ left: `${c}%` }}>minimum</span>
         {drop > 0 && <div className="absolute top-[15px] h-0.5 bg-ink" style={{ left: `${x(after)}%`, width: `${x(before) - x(after)}%` }} />}

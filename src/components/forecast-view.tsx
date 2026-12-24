@@ -78,7 +78,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               <span className="text-faint"> · {formatShort(life.low.date)}</span>
             </p>
             {why.length > 1 && (
-              <details className="group mt-3 rounded-2xl bg-surface-3/60 px-3.5 py-2.5">
+              <details className="group mt-3 rounded-[20px] bg-surface-2 px-4 py-2.5">
                 <summary className="flex cursor-pointer list-none items-center justify-between text-[13px] font-semibold text-ink">
                   Why it gets this low by {formatShort(life.low.date)}
                   <ChevronDown aria-hidden className="h-4 w-4 text-faint transition group-open:rotate-180" />
@@ -279,7 +279,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
         <span className="font-semibold text-ink">Your last 6 {name}s</span>
         <span className="flex items-center gap-2.5 text-[12px] text-faint">
           <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-brand" />needs</span>
-          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-[#d6a136]" />extras</span>
+          <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-[var(--color-warn-fill)]" />extras</span>
         </span>
       </p>
       <div className="relative">
@@ -296,7 +296,7 @@ function PastWeekdays({ snapshot, today, date, everydayLimit }: { snapshot: Snap
                 <span className="flex h-14 w-full items-end justify-center">
                   <span className="relative flex w-full max-w-[18px] flex-col-reverse overflow-hidden rounded-full bg-surface-3" style={{ height: `${h}%` }} title={`${formatShort(x.date)}: needs ${Math.round(x.needs / 100)}, extras ${Math.round(x.extras / 100)}`}>
                     <span className="block w-full bg-brand" style={{ height: `${x.total ? (x.needs / x.total) * 100 : 0}%` }} />
-                    <span className="block w-full bg-[#d6a136]" style={{ height: `${x.total ? (x.extras / x.total) * 100 : 0}%` }} />
+                    <span className="block w-full bg-[var(--color-warn-fill)]" style={{ height: `${x.total ? (x.extras / x.total) * 100 : 0}%` }} />
                     {clipped && <span className="absolute inset-x-0 top-1.5 h-[3px] bg-surface-2/90" aria-hidden />}
                   </span>
                 </span>
@@ -405,14 +405,14 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           const cardItems = d.nonCashItems.filter((it) => it.kind === "card_purchase");
           const marks = d.items.length + cardItems.length + plans.length;
           return (
-            <li key={d.date} id={`day-${d.date}`} className={low ? "rounded-xl bg-warn/10" : undefined}>
+            <li key={d.date} id={`day-${d.date}`} className={low ? "rounded-2xl bg-surface-2" : undefined}>
               <button type="button" onClick={() => setOpen(on ? null : d.date)} aria-expanded={on} className="grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 px-1 py-2 text-left">
                 <span className="min-w-0">
                 <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-sm">
                   <span className={`font-semibold ${d.date === today ? "text-brand" : "text-ink"}`}>{d.date === today ? "Today" : formatWeekday(d.date)}</span>
                   <span className="text-xs text-faint">{formatShort(d.date)}</span>
                   {r.lean && <span className="text-[12px] font-medium text-warn/80">needs only</span>}
-                  {low && <span className="shrink-0 text-[12px] font-bold uppercase text-warn">Lowest</span>}
+                  {low && <span className="shrink-0 rounded-full bg-warn/15 px-2 py-0.5 text-[12px] font-bold text-warn">Lowest</span>}
                 </span>
                 {label ? <span className="line-clamp-2 text-[12px] text-muted break-words">{label}</span> : cardItems.length > 0 && <span className="line-clamp-2 text-[12px] text-muted break-words">{cardItems.map((it) => tidy(it.label)).join(", ")}</span>}
 
@@ -541,7 +541,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         })}
       </ul>
       {f.days.length > 14 && (
-        <button type="button" onClick={() => setAll((x) => !x)} className="mt-2 text-xs font-semibold text-brand">{all ? "Show fewer" : `Show all ${f.days.length} days`}</button>
+        <button type="button" onClick={() => setAll((x) => !x)} className="mt-2 min-h-11 text-[15px] font-semibold text-brand">{all ? "Show fewer" : `Show all ${f.days.length} days`}</button>
       )}
       </div>
     </section>
@@ -624,7 +624,7 @@ function DayLights({ rows, today, open, onPick }: { rows: ReturnType<typeof plan
           const isToday = r.date === today;
           const h = 24 + Math.round(48 * Math.min(1, amount(r) / tallest));
           const firm = r.limit?.firm ?? false;
-          const tone = r.lean ? "var(--color-warn)" : "var(--color-brand)";
+          const tone = r.lean ? "var(--color-warn-fill)" : "var(--color-brand-fill)";
           const on = open === r.date;
           return (
             <li key={r.date} className={`flex shrink-0 flex-col items-center ${isToday ? "w-[60px]" : "w-11"}`}>

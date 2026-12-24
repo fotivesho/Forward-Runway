@@ -44,7 +44,7 @@ function Bars({ items, selected, onSelect, height = 72, tone = "bg-brand" }: { i
 function Stat({ label, children, sub }: { label: string; children: React.ReactNode; sub?: React.ReactNode }) {
   return (
     <div className="min-w-0 rounded-2xl bg-surface-2/60 p-2.5">
-      <p className="truncate text-[12px] font-bold uppercase tracking-wide text-faint">{label}</p>
+      <p className="truncate text-[12px] font-bold text-faint">{label}</p>
       <p className="font-num truncate text-lg text-display">{children}</p>
       {sub && <p className="truncate text-[12px] text-faint">{sub}</p>}
     </div>

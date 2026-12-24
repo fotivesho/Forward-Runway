@@ -53,7 +53,7 @@ export function CardGuards({ snapshot, today, note = null, place = "top" }: { sn
         {guards.map(({ card, g }) => {
           const fits = g.gapCents >= 0;
           const tight = fits && g.gapCents < g.maxCents * 0.05;
-          const tone = !fits ? "var(--color-danger)" : tight ? "var(--color-warn)" : "var(--color-brand)";
+          const tone = !fits ? "var(--color-danger)" : tight ? "var(--color-warn-fill)" : "var(--color-brand-fill)";
           const scale = Math.max(g.billCents, g.maxCents, 1) * 1.04;
           const pct = (c: number) => `${(Math.max(0, c) / scale) * 100}%`;
           const full = isShown(card.id);

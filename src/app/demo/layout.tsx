@@ -23,12 +23,12 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
      <CategoryStylesProvider styles={{}}>
       <DemoProvider demo>
         <div className="mx-auto min-h-dvh max-w-7xl px-4 pb-44 pt-4 sm:px-6 lg:pb-28">
-          <div role="note" className="mb-3 flex items-center justify-between gap-3 rounded-full bg-info/10 py-1.5 pl-4 pr-1.5 text-[13px]">
+          <div role="note" className="mb-3 flex items-center justify-between gap-3 rounded-full bg-surface-2 py-1.5 pl-4 pr-1.5 text-[13px]">
             <p className="min-w-0 truncate">
               <strong className="font-semibold text-ink">Demo</strong>
               <span className="text-muted"> · fictional data</span>
             </p>
-            <Link href="/login?mode=signup" className="btn btn-primary btn-sm shrink-0 !min-h-8 tap !px-3">Create yours</Link>
+            <Link href="/login?mode=signup" className="btn btn-sm shrink-0 bg-ink text-bg !min-h-8 tap !px-3">Create yours</Link>
           </div>
           <header data-demo className="pointer-events-none relative z-10 -mb-11 flex h-11 items-center justify-end gap-3 lg:pointer-events-auto lg:mb-4 lg:h-auto lg:flex-wrap lg:justify-between [&>*]:pointer-events-auto">
             <Link href="/" className="hidden items-center lg:flex">

@@ -38,7 +38,7 @@ export function PlannerTry({ periods, history, bias = {} }: { periods: Array<{ s
       <div className="bg-gradient-to-br from-surface-3 to-surface p-4" aria-live="polite">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-wide text-faint">
+            <p className="text-[12px] font-bold text-faint">
               Will likely cost
               <Info label="How we estimated">
                 {est.reasons.map((r) => <span key={r} className="block">• {r}</span>)}

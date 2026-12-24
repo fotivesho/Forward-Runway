@@ -11,7 +11,7 @@ import { Info } from "./info";
 import { Money } from "./privacy";
 
 const NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-const GOLD = "#d6a136";
+const GOLD = "var(--color-warn-fill)";
 
 /**
  * Your week: what a typical day of each weekday comes to (the median of the last 12, so one big day

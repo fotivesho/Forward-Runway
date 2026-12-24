@@ -22,7 +22,7 @@ export function StreakSheet({ snapshot, today, start, run, onClose }: { snapshot
   const day = byDate.get(date) ?? null;
   const parts = useMemo(() => daySpend(snapshot, today, date), [snapshot, today, date]);
   const { styles } = useCategoryStyles();
-  const color = (c: string) => styleFor(c, styles[c])?.[1] ?? "var(--color-brand)";
+  const color = (c: string) => styleFor(c, styles[c])?.[1] ?? "var(--color-brand-fill)";
   const [openCat, setOpenCat] = useState<string | null>(null);
 
   // Months, newest first, from the first day written down.

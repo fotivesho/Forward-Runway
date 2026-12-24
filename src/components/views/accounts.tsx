@@ -245,7 +245,7 @@ export function AccountsView({
           <UpdatedAgo snapshot={snapshot} className="mt-1" />
           <div className="mt-3 space-y-1.5">
             <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
-              <span className="bg-pine-300" style={{ width: `${(cash / scale) * 100}%` }} />
+              <span className="bg-brand" style={{ width: `${(cash / scale) * 100}%` }} />
               <span className="bg-grp-save" style={{ width: `${(saved / scale) * 100}%` }} />
             </div>
             <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
@@ -255,7 +255,7 @@ export function AccountsView({
           </div>
           <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs sm:grid-cols-4">
             {[
-              ["bg-pine-300", "Cash", cash],
+              ["bg-brand", "Cash", cash],
               ["bg-grp-save", "Savings", saved],
               ["bg-grp-bills", "Cards", -cardsOwed],
               ["bg-grp-home", "Loans", -loans],

@@ -10,8 +10,8 @@ import { useResolvedTheme } from "./theme";
 // Both palettes validated with the dataviz palette checker against their surfaces
 // (light #fffcf4, dark #18231c): lightness band, chroma, CVD separation and contrast all pass.
 const PALETTES = {
-  light: { balance: "#2e8a52", allowance: "#3a78c2", floor: "#b8860b", grid: "#e6dcc6", tick: "#4f6455", label: "#1d3324", ring: "#fffcf4", tipBg: "#fffcf4" },
-  dark: { balance: "#45b06b", allowance: "#5d9be0", floor: "#e8c26a", grid: "#2b3d31", tick: "#bfc6b4", label: "#efe9d8", ring: "#18231c", tipBg: "#1f2c24" },
+  light: { balance: "#1fae5b", allowance: "#3a78c2", floor: "#f5a623", grid: "#e4e4ea", tick: "#50555a", label: "#0f1210", ring: "#ffffff", tipBg: "#ffffff" },
+  dark: { balance: "#63dc8e", allowance: "#5d9be0", floor: "#ffb547", grid: "#272c29", tick: "#aab0ac", label: "#f5f5f2", ring: "#151816", tipBg: "#1e2220" },
 } as const;
 
 interface Point {

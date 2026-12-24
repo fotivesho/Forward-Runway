@@ -21,7 +21,7 @@ import { Modal } from "./modal";
 /** The small label every AI answer carries, so it's never mistaken for the app's own math. */
 export function SmartTag({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full bg-brand/12 px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wide text-brand ${className}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full bg-brand/12 px-2 py-0.5 text-[12px] font-semibold text-brand ${className}`}>
       <Sparkles size={11} aria-hidden /> Smart help
     </span>
   );
@@ -587,7 +587,7 @@ export function SmartTrends({ read, patterns = false }: { read: TrendsRead; patt
     <section className="panel overflow-hidden p-0" aria-labelledby="trends-read-title">
       <div className={`bg-gradient-to-br from-brand/[0.10] via-transparent to-transparent ${patterns ? "px-5 pb-1 pt-4" : "p-5"}`}>
         <div className="flex items-center justify-between gap-3">
-          <h2 id="trends-read-title" className={patterns ? "flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-brand" : "text-sm font-bold text-muted"}>
+          <h2 id="trends-read-title" className={patterns ? "flex items-center gap-1.5 text-[12px] font-bold text-brand" : "text-sm font-bold text-muted"}>
             {patterns ? <><Sparkles size={12} aria-hidden /> Patterns I noticed</> : "Your trends, read"}
           </h2>
           {!patterns && <SmartTag />}
@@ -616,7 +616,7 @@ export function SmartTrends({ read, patterns = false }: { read: TrendsRead; patt
       )}
       {read.suggestions.length > 0 && (
         <div className="border-t border-line bg-surface-2/50 px-5 py-4">
-          <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={12} aria-hidden /> Ideas, if you like</p>
+          <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold text-faint"><Lightbulb size={12} aria-hidden /> Ideas, if you like</p>
           <ul className="space-y-2.5">
             {read.suggestions.map((x, i) => (
               <li key={i} className="text-[13px] leading-snug">

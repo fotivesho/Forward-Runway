@@ -211,7 +211,7 @@ function LookScreen(p: AutoProps & { here: string; looks: Look[]; autoTile: (r: 
         const fields = { id: l.ruleId, kind: l.kind, date };
         return (
           <section key={lookKey(l)} className="rounded-3xl border border-line bg-surface p-3.5">
-            <p className="text-[13px] font-bold uppercase tracking-wide text-out">{l.kind === "price_up" ? "Price went up" : "May have stopped"}</p>
+            <p className="text-[13px] font-bold text-out">{l.kind === "price_up" ? "Price went up" : "May have stopped"}</p>
             <RecurringTiles layout="auto" tiles={[p.autoTile(r)]} accounts={p.accounts} today={p.today} />
             <p className="mt-1 text-[15px] leading-snug text-muted">
               {l.kind === "price_up"

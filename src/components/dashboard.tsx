@@ -154,7 +154,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             {guardNote && !note && (m.lean || allowance.shortfallDate) && <PlainWords text={guardNote} className="mt-3" />}
             {note && (
               <div className="mt-4 border-t border-line/70 pt-4">
-                <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your game plan</span>
+                <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold text-brand"><Sparkles size={12} aria-hidden /> Your game plan</span>
                 <p className="text-[15px] leading-snug text-ink">{note}</p>
               </div>
             )}
@@ -200,7 +200,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         <CardGuards snapshot={snapshot} today={today} base={base} place="top" note={guardNote && !m.lean && !allowance.shortfallDate ? guardNote : null} />
         {(m.checkins.length > 0 || snapshot.accounts.some((a) => a.kind === "credit_card" && !a.archived)) && (
           <details className="group">
-            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-full border border-line bg-surface-2/60 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-full bg-surface-2 text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
               More for today <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
             </summary>
             <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4">
@@ -240,7 +240,7 @@ function FoundRepeats({ items }: { items: ReturnType<typeof buildDashboard>["fou
           return (
             <li key={x.key}>
               <label className="flex cursor-pointer items-center gap-3 px-3 py-2">
-                <input type="checkbox" checked={checked} onChange={() => setOn((s) => { const n = new Set(s); if (n.has(x.key)) n.delete(x.key); else n.add(x.key); return n; })} className="h-4 w-4 accent-[var(--color-brand)]" />
+                <input type="checkbox" checked={checked} onChange={() => setOn((s) => { const n = new Set(s); if (n.has(x.key)) n.delete(x.key); else n.add(x.key); return n; })} className="h-4 w-4 accent-[var(--color-brand-fill)]" />
                 <Glyph name={x.kind === "income" ? "income" : x.category} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-ink">{x.name}</span>
@@ -365,7 +365,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           const full = isToday ? limit + spent : limit;
           const h = 24 + Math.round(48 * Math.min(1, full / tallest));
           const payday = !!m.nextPayday && d.date === m.nextPayday;
-          const tone = d.lean ? "var(--color-warn)" : "var(--color-brand)";
+          const tone = d.lean ? "var(--color-warn-fill)" : "var(--color-brand-fill)";
           const short = `$${Math.round(limit / 100).toLocaleString("en-US")}`;
           return (
             <li key={d.date} className={span === 7 ? (isToday ? "flex-[1.5]" : "flex-1") : "w-3 shrink-0"}>
@@ -697,7 +697,7 @@ function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; tod
       {w.limitCents > 0 && <p className="mt-2 text-center text-xs text-muted">Spent <Money cents={w.spentCents} whole /> of <Money cents={w.limitCents} whole />{kept > 0 && <> · <span className="text-brand"><Money cents={kept} whole /> kept</span></>}</p>}
       {smart && (
         <div className="mt-4 rounded-2xl bg-brand/[0.06] px-4 py-3">
-          <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your check-in</span>
+          <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold text-brand"><Sparkles size={12} aria-hidden /> Your check-in</span>
           <p className="font-display text-lg leading-snug text-ink">{smart.headline}</p>
           <p className="mt-1 text-[15px] leading-snug text-muted">{smart.note}</p>
         </div>

@@ -143,7 +143,7 @@ export function Info({ children, label = "More info", className = "", color }: {
         className={`group/info relative -my-[14px] -mr-[14px] ml-[-10px] inline-flex h-11 w-11 cursor-pointer select-none items-center justify-center align-middle ${color ? "" : "text-faint"}`}
         style={color ? { color } : undefined}
       >
-        <span aria-hidden className={`info-dot inline-flex h-[16px] w-[16px] items-center justify-center rounded-full font-serif text-[12px] italic leading-none transition-[transform,opacity] duration-150 group-active/info:scale-90 ${place && !closing ? "opacity-100" : "opacity-75 group-hover/info:opacity-100"}`}>i</span>
+        <span aria-hidden className={`info-dot inline-flex h-[18px] w-[18px] items-center justify-center rounded-full text-[11px] leading-none transition-[transform,opacity] duration-150 group-active/info:scale-90 ${place && !closing ? "opacity-100" : "opacity-75 group-hover/info:opacity-100"}`}>i</span>
       </span>
       {place && (
         <InfoBubble bubbleRef={bubble} id={id} label={label} place={place} closing={closing} onClose={close} container={trigger.current?.closest("dialog[open]")}>

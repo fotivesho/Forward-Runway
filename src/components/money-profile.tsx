@@ -27,7 +27,7 @@ function fallback(p: MoneyProfile): string {
 }
 
 /** A light card (deep green in dark mode): only Today keeps the dark hero. */
-const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand)", over: "var(--color-warn)" };
+const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand-fill)", over: "var(--color-warn-fill)" };
 const usd = (c: number) => `$${Math.round(Math.abs(c) / 100).toLocaleString("en-US")}`;
 
 /** Insights' top card: this month's everyday spending against a usual month by now, and what's different. */
@@ -105,9 +105,9 @@ export function ProfileHero({ p, name, summary, smart }: { p: MoneyProfile; name
   return (
     <section aria-labelledby="profile-title" className="panel p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-faint">Your money profile</p>
+        <p className="text-[12px] font-bold text-faint">Your money profile</p>
         {smart && name && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wide text-brand">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[12px] font-semibold text-brand">
             <Sparkles size={11} aria-hidden /> Smart help
           </span>
         )}
@@ -139,7 +139,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
   return (
     <section aria-labelledby="move-title" className="panel overflow-hidden p-0">
       <div className="p-4 sm:p-5">
-        <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-brand"><Sparkles size={12} aria-hidden /> Your best move this month</p>
+        <p className="flex items-center gap-1.5 text-[12px] font-bold text-brand"><Sparkles size={12} aria-hidden /> Your best move this month</p>
         <div className="mt-2 flex items-start gap-3">
           <Glyph name={move.category} size="lg" />
           <div className="min-w-0 flex-1">

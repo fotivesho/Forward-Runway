@@ -102,14 +102,14 @@ function Charges({ s }: { s: RecurringSuggestion }) {
             <span className="flex h-14 items-end">
               <span className="w-2 rounded-full" style={{ height: h(c.cents), background: `linear-gradient(to top, color-mix(in srgb, ${color} 55%, transparent), ${color})`, boxShadow: `0 0 10px -2px color-mix(in srgb, ${color} 60%, transparent)` }} />
             </span>
-            <span className="whitespace-nowrap text-[12px] uppercase tracking-wide text-faint">{label(c.date, k)}</span>
+            <span className="whitespace-nowrap text-[12px] text-faint">{label(c.date, k)}</span>
           </span>
         ))}
         <span className="flex flex-1 flex-col items-center gap-1.5">
           <span className="flex h-14 items-end">
             <span className="w-2 rounded-full border border-dashed" style={{ height: h(s.amountCents), borderColor: color }} />
           </span>
-          <span className="whitespace-nowrap text-[12px] font-bold uppercase tracking-wide" style={{ color }}>{label(s.nextDate, dates.length - 1)}</span>
+          <span className="whitespace-nowrap text-[12px] font-bold" style={{ color }}>{label(s.nextDate, dates.length - 1)}</span>
         </span>
       </div>
       <ul className="mt-2 divide-y divide-line rounded-xl border border-line text-xs">

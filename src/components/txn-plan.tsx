@@ -134,9 +134,9 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
               style={{ outline: "none" }} className="min-h-10 w-full bg-transparent text-base text-ink outline-none placeholder:text-faint sm:text-sm" />
           </label>
           <ul className="mt-1 max-h-64 overflow-y-auto">
-            {listNear.length > 0 && <li className="px-3 pb-0.5 pt-2 text-[12px] font-semibold uppercase tracking-wide text-faint">Near this charge</li>}
+            {listNear.length > 0 && <li className="px-3 pb-0.5 pt-2 text-[12px] font-semibold text-faint">Near this charge</li>}
             {listNear.map(option)}
-            {listRest.length > 0 && <li className="px-3 pb-0.5 pt-2 text-[12px] font-semibold uppercase tracking-wide text-faint">{listNear.length ? "All plans" : "Plans, newest first"}</li>}
+            {listRest.length > 0 && <li className="px-3 pb-0.5 pt-2 text-[12px] font-semibold text-faint">{listNear.length ? "All plans" : "Plans, newest first"}</li>}
             {listRest.map(option)}
             {listNear.length + listRest.length === 0 && <li className="px-3 py-3 text-[13px] text-muted">No plan matches "{query}".</li>}
           </ul>

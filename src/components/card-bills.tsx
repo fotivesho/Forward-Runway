@@ -67,7 +67,7 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
           const max = Math.max(0, Math.min(r.maxCents, r.billCents));
           const solid = Math.min(r.onCard, r.billCents);
           const on = open === r.due;
-          const tone = fits ? "var(--color-brand)" : "#d6a136";
+          const tone = fits ? "var(--color-brand-fill)" : "var(--color-warn-fill)";
           return (
             <li key={r.due} className="border-t border-line pt-3 mt-3 first:mt-3">
               <button type="button" aria-expanded={on} onClick={() => setOpen(on ? null : r.due)} className="block w-full text-left">

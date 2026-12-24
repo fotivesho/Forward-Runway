@@ -165,9 +165,9 @@ export function PlanCalendar({
                     </span>
                   )}
                   <span className="flex items-center gap-0.5 text-[12px] leading-none sm:text-[12px]">
-                    {payday && <span className="rounded bg-brand px-1 text-[12px] font-bold uppercase leading-[1.4] text-brand-ink sm:text-[12px]">Pay</span>}
-                    {bills > 0 && <span className="rounded bg-out px-1 text-[12px] font-bold uppercase leading-[1.4] text-surface sm:text-[12px]">Bill</span>}
-                    {moves && <span className="rounded bg-warn px-1 text-[12px] font-bold uppercase leading-[1.4] text-surface sm:text-[12px]">Save</span>}
+                    {payday && <span className="rounded bg-brand px-1 text-[12px] font-bold leading-[1.4] text-brand-ink sm:text-[12px]">Pay</span>}
+                    {bills > 0 && <span className="rounded bg-out px-1 text-[12px] font-bold leading-[1.4] text-surface sm:text-[12px]">Bill</span>}
+                    {moves && <span className="rounded bg-warn px-1 text-[12px] font-bold leading-[1.4] text-surface sm:text-[12px]">Save</span>}
                   </span>
                 </button>
               </li>
@@ -182,9 +182,9 @@ export function PlanCalendar({
             <Info label="Calendar key">
               <span className="block">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan.</span>
               <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                <span><span className="mr-1 rounded bg-brand px-1 text-[12px] font-bold uppercase text-brand-ink">Pay</span>Payday</span>
-                <span><span className="mr-1 rounded bg-out px-1 text-[12px] font-bold uppercase text-surface">Bill</span>Bill due</span>
-                <span><span className="mr-1 rounded bg-warn px-1 text-[12px] font-bold uppercase text-surface">Save</span>From savings</span>
+                <span><span className="mr-1 rounded bg-brand px-1 text-[12px] font-bold text-brand-ink">Pay</span>Payday</span>
+                <span><span className="mr-1 rounded bg-out px-1 text-[12px] font-bold text-surface">Bill</span>Bill due</span>
+                <span><span className="mr-1 rounded bg-warn px-1 text-[12px] font-bold text-surface">Save</span>From savings</span>
               </span>
             </Info>
           </li>

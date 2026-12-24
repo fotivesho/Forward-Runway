@@ -233,7 +233,7 @@ export function AffordIt({
             </div>
 
             <div className="mt-2 rounded-xl border border-line bg-surface px-3 py-2 sm:mt-4 sm:p-4">
-              <p className="hidden text-xs font-semibold uppercase tracking-[0.14em] text-faint sm:block">Suggested move</p>
+              <p className="hidden text-xs font-semibold text-faint sm:block">Suggested move</p>
               <p className="text-base font-semibold leading-snug text-ink sm:mt-1 sm:text-lg">{result.action.title}</p>
               <p className="text-[13px] leading-snug text-muted sm:text-sm">{result.action.detail}</p>
               {result.cash.beyondHorizon && (

@@ -151,7 +151,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const strict = ctx.input.strictYes === true;
   const payDiffers = !strict && payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
   const fitsMark = (id: string | null) =>
-    payDiffers && payChecks.some((o) => o.id === id && fitsOutright(o.c)) ? <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide ${payWith === id ? "bg-white/20" : "bg-brand/15 text-brand"}`}>fits</span> : null;
+    payDiffers && payChecks.some((o) => o.id === id && fitsOutright(o.c)) ? <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[12px] font-bold ${payWith === id ? "bg-white/20" : "bg-brand/15 text-brand"}`}>fits</span> : null;
   const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
   // Waiting for a card's statement to close puts the purchase on the next bill, a month later.
   // Only offered when the close is known (it's on the check) and within a week.
@@ -341,7 +341,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             <button
               type="button"
               onClick={() => setPickerOpen(true)}
-              className="flex min-h-9 tap shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 text-[13px] font-bold text-brand-ink shadow-[0_4px_14px_-6px_var(--color-brand)] transition active:scale-95"
+              className="flex min-h-9 tap shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-3.5 text-[13px] font-bold text-brand-ink shadow-[0_4px_14px_-6px_var(--color-brand-fill)] transition active:scale-95"
             >
               <Plus size={15} strokeWidth={2.6} aria-hidden /> Your own <ChevronDown size={14} strokeWidth={2.6} aria-hidden />
             </button>

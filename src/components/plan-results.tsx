@@ -47,7 +47,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
       </ul>
       {waiting.length > 0 && (
         <div className="mt-2 border-t border-line/60 pt-2">
-          <p className="text-[12px] font-semibold uppercase tracking-wide text-faint">Waiting for a charge</p>
+          <p className="text-[12px] font-semibold text-faint">Waiting for a charge</p>
           <ul className="mt-1 divide-y divide-line/60">
             {waiting.map((r) => (
               <li key={r.eventId} className="flex items-center gap-3 py-2">

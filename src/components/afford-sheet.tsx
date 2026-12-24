@@ -84,7 +84,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
       <Modal open={open} onClose={() => setOpen(false)} title="Can I afford it?" subtitle={input?.strictYes ? <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 text-[12px] font-semibold text-ink">Strict · spare cash only, leaving room for everyday</span> : undefined}>
         <div className="space-y-4">
           <label className="block text-center">
-            <span className="text-xs font-semibold uppercase tracking-wide text-faint">How much?</span>
+            <span className="text-xs font-semibold text-faint">How much?</span>
             {/* One soft amount field: the dollar sign quiet beside the number, no default box. */}
             <span className="mx-auto mt-2 flex w-fit items-baseline justify-center gap-1 rounded-3xl bg-surface-2/80 px-6 py-3 font-display text-[56px] leading-none text-ink ring-1 ring-line/60 transition focus-within:ring-2 focus-within:ring-brand/50">
               <span aria-hidden className="text-[28px] text-faint">$</span><input
@@ -128,7 +128,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                 {/* When the card is the easy way, it leads; paying cash comes second, with what it takes. */}
                 {onCard && (
                   <div className={`rounded-2xl border !border-transparent p-4 ${LOOK.yes.panel}`}>
-                    <p className={`text-xs font-bold uppercase tracking-[0.1em] ${LOOK.yes.word}`}>{LOOK.yes.icon} On credit · Fits</p>
+                    <p className={`text-xs font-bold ${LOOK.yes.word}`}>{LOOK.yes.icon} On credit · Fits</p>
                     <p className="mt-1 text-base font-semibold leading-snug text-ink">Put it on your {onCard.name}{onCard.due ? <> and it&apos;s paid in full with the {formatShort(onCard.due)} bill{onCard.bill ? <> (~{dollars(onCard.bill)})</> : null}</> : null}.</p>
                     <p className="mt-1 text-sm text-muted">Your lowest balance would be {dollars(onCard.low.cents)} ({formatShort(onCard.low.date)}), still {dollars(onCard.low.cents - check.floorCents)} above your minimum.</p>
                   </div>
@@ -141,7 +141,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
                   const t = overToday ? "Over today's limit" : yesEyebrow(check) ?? said.title;
                   return (
                 <div className={`rounded-2xl border !border-transparent ${onCard ? "p-3.5" : "p-4"} ${look.panel}`}>
-                  <p className={`text-xs font-bold uppercase tracking-[0.1em] ${look.word}`}>{look.icon} {onCard ? `On debit · ${t}` : t}</p>
+                  <p className={`text-xs font-bold ${look.word}`}>{look.icon} {onCard ? `On debit · ${t}` : t}</p>
                   {/* The answer in one plain line first; the why underneath. */}
                   {!onCard && <p className="mt-1 text-[17px] font-bold leading-tight text-ink">{line}</p>}
                   {/* One line first; the rest of the why (and the side notes below) behind "Why?". */}

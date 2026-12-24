@@ -10,8 +10,8 @@ export const GROUP_COLOR: Record<AutoGroupKey | "yours" | "in", string> = {
   bills: "var(--color-grp-bills)",
   subs: "var(--color-grp-subs)",
   save: "var(--color-grp-save)",
-  yours: "var(--color-pine-300)",
-  in: "var(--color-pine-600)",
+  yours: "var(--color-brand-fill)",
+  in: "var(--color-brand-fill)",
 };
 // Still to come: the group colour in 45° stripes, so it reads as "not yet" at a glance, in light and dark.
 const stripes = (c: string) => `repeating-linear-gradient(45deg, ${c} 0 2px, color-mix(in srgb, ${c} 30%, transparent) 2px 5px)`;
@@ -47,20 +47,20 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
       <p className="font-display text-[44px] leading-tight">
         <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-muted">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>
-      <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-lg">
+      <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-5 gap-[2px] overflow-hidden rounded-full">
         {a.groups.map((g) => (
           <span key={g.key} className="flex min-w-[6px]" style={{ flex: g.cents / total }}>
-            <span style={{ width: `${g.cents ? (g.doneCents / g.cents) * 100 : 0}%`, background: "var(--color-brand)" }} />
-            <span className="flex-1" style={{ background: stripes("var(--color-brand)") }} />
+            <span style={{ width: `${g.cents ? (g.doneCents / g.cents) * 100 : 0}%`, background: "var(--color-brand-fill)" }} />
+            <span className="flex-1" style={{ background: stripes("var(--color-brand-fill)") }} />
           </span>
         ))}
-        {yours > 0 && <span style={{ flex: yours / total, background: "color-mix(in srgb, var(--color-brand) 18%, transparent)" }} />}
+        {yours > 0 && <span style={{ flex: yours / total, background: "color-mix(in srgb, var(--color-brand-fill) 18%, transparent)" }} />}
       </div>
       {mode === "now" && (
         <p className="mt-2 flex justify-between gap-x-2 whitespace-nowrap text-[12px] text-muted">
-          <span><Swatch c="var(--color-brand)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
-          <span><Swatch c="var(--color-brand)" striped /> To come <Money cents={still} whole className="font-bold text-ink" /></span>
-          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand) 18%, transparent)" /> Yours <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
+          <span><Swatch c="var(--color-brand-fill)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
+          <span><Swatch c="var(--color-brand-fill)" striped /> To come <Money cents={still} whole className="font-bold text-ink" /></span>
+          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand-fill) 18%, transparent)" /> Yours <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
         </p>
       )}
       {(a.yoursCents < 0 || mode !== "now") && (
@@ -79,7 +79,7 @@ function Swatch({ c, striped }: { c: string; striped?: boolean }) {
 export function LookRow({ count, href, words }: { count: number; href: string; words: string }) {
   if (count === 0) return null;
   return (
-    <Link href={href} className="press flex items-center gap-3 rounded-2xl border border-[#e7b07f] bg-[#fbeedd] px-3.5 py-2.5 text-ink dark:border-[#7a5236] dark:bg-[#2e2418]">
+    <Link href={href} className="press flex items-center gap-3 rounded-[20px] bg-warn/10 px-3.5 py-2.5 text-ink">
       <span className="flex size-[30px] shrink-0 items-center justify-center rounded-full bg-out font-extrabold text-white dark:text-[#1d1208]">{count}</span>
       <span className="min-w-0 flex-1 truncate text-[15px]"><b>Needs a look</b> <span className="text-muted">· {words}</span></span>
       <ChevronRight size={20} className="text-faint" aria-hidden />
@@ -95,7 +95,7 @@ export function GroupRow({ href, name, color, sub, cents, share }: { href: strin
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-bold text-ink">{name}</span>
         <span className="block truncate text-[13px] text-muted">{sub}</span>
-        <span aria-hidden className="mt-1.5 block h-1 rounded-full" style={{ width: `${Math.max(3, Math.min(100, share * 100))}%`, background: "color-mix(in srgb, var(--color-brand) 35%, transparent)" }} />
+        <span aria-hidden className="mt-1.5 block h-1 rounded-full" style={{ width: `${Math.max(3, Math.min(100, share * 100))}%`, background: "color-mix(in srgb, var(--color-brand-fill) 35%, transparent)" }} />
       </span>
       <span className="text-right">
         <Money cents={cents} whole className="block text-[15px] font-bold text-ink" />
@@ -125,7 +125,7 @@ export function AutoHeader({ back, backLabel = "Bills", title, line }: { back: s
       <Link href={back} className="-ml-1 inline-flex items-center text-[15px] font-semibold text-brand">
         <ChevronLeft size={20} aria-hidden /> {backLabel}
       </Link>
-      <h1 className="mt-1 font-display text-[34px] leading-tight text-display">{title}</h1>
+      <h1 className="mt-1 font-display text-[40px] leading-[1.05] text-display">{title}</h1>
       {line && <p className="mt-1 text-[15px] text-muted">{line}</p>}
     </header>
   );

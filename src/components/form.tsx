@@ -227,7 +227,7 @@ export function CheckboxField({ name, label, hint, defaultChecked, ...rest }: { 
         type="checkbox"
         name={name}
         defaultChecked={defaultChecked}
-        className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-brand)]"
+        className="mt-1 h-5 w-5 shrink-0 accent-[var(--color-brand-fill)]"
         aria-describedby={hint ? `${id}-hint` : undefined}
         {...rest}
       />

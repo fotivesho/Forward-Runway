@@ -148,7 +148,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
       {/* 1. Which paycheck: what you have, what's committed, what's free */}
       {period && committed && (
         <section aria-labelledby="pb-period" className="min-w-0">
-          <p id="pb-period" className="flex items-center text-xs font-bold uppercase tracking-wide text-faint">
+          <p id="pb-period" className="flex items-center text-xs font-bold text-faint">
             1 · From which paycheck
             <Info label="Pay periods">
               A pay period runs from one payday to the day before the next. Each paycheck already has jobs: bills, savings and the plans you&apos;ve made. What&apos;s left is <strong className="font-semibold">free</strong>, and that&apos;s what a new plan comes out of.
@@ -199,7 +199,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
 
       {/* 2. What kind of plan */}
       <section aria-labelledby="pb-kind" className="min-w-0">
-        <p id="pb-kind" className="text-xs font-bold uppercase tracking-wide text-faint">2 · What kind of plan</p>
+        <p id="pb-kind" className="text-xs font-bold text-faint">2 · What kind of plan</p>
         <div className="mt-2 grid grid-cols-4 gap-1.5">
           {KINDS.map((k) => (
             <button key={k} type="button" onClick={() => setCat(k)} aria-pressed={cat === k}
@@ -247,7 +247,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
       {/* 3. When and how much */}
       {cat && (
         <section aria-labelledby="pb-when" className="fade-up min-w-0">
-          <p id="pb-when" className="text-xs font-bold uppercase tracking-wide text-faint">3 · When and how much</p>
+          <p id="pb-when" className="text-xs font-bold text-faint">3 · When and how much</p>
           <div className="-mx-1 mt-2 flex gap-1.5 overflow-x-auto px-1 pb-1">
             {days.map((d) => {
               const on = date === d;
