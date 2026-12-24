@@ -372,8 +372,8 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
               <button type="button" onClick={() => setSelected(on ? null : d.date)} aria-pressed={on}
                 aria-label={`${formatShort(d.date)}: ${Math.round(limit / 100)} dollars${d.estimate ? ", an estimate" : ""}${d.eventIds.length ? `, plus ${Math.round(d.eventCents / 100)} for a plan` : ""}${d.lean ? ", a tight day" : ""}`}
                 className="group flex w-full flex-col items-center">
-                <span aria-hidden className="flex h-2 items-center">{d.eventIds.length > 0 && <span className="h-1.5 w-1.5 rounded-full bg-ink" />}</span>
-                <span aria-hidden className="mt-1 flex h-[72px] w-full items-end justify-center">
+                <span aria-hidden className="flex h-[82px] w-full flex-col items-center justify-end gap-1">
+                  {d.eventIds.length > 0 && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />}
                   <span className={`light relative block ${span === 7 ? (isToday ? "w-11" : "w-6") : "w-full"} overflow-hidden rounded-full transition-[box-shadow] ${on ? "ring-2 ring-ink ring-offset-2 ring-offset-surface" : ""}`}
                     style={{ height: h, animationDelay: `${Math.min(i, 30) * 28}ms`, ...(d.estimate ? { boxShadow: `inset 0 0 0 1.5px color-mix(in srgb, ${tone} 55%, transparent)` } : { background: isToday ? `color-mix(in srgb, ${tone} 22%, transparent)` : tone }) }}>
                     {isToday && !d.estimate && <span className="absolute inset-x-0 bottom-0 transition-[height] duration-500" style={{ height: `${full > 0 ? Math.round((limit / full) * 100) : 0}%`, background: tone }} />}

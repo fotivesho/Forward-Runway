@@ -104,7 +104,7 @@ export function Story({ d }: { d: LandingData }) {
               <span className="mt-0.5 flex items-center gap-1 text-xs text-brand"><Sparkles size={12} /> Wine bar, about $70 a person</span>
             </span>
             <span className="text-right">
-              <span className="block font-num text-lg leading-none text-ink">~$140</span>
+              <span className="block font-num text-lg leading-none text-ink">$140</span>
               <span className="mt-1 flex items-center justify-end gap-1 text-[12px] font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-brand" />Fits</span>
             </span>
           </li>

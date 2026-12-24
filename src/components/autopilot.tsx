@@ -50,16 +50,16 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
       <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-lg">
         {a.groups.map((g) => (
           <span key={g.key} className="flex min-w-[6px]" style={{ flex: g.cents / total }}>
-            <span style={{ width: `${g.cents ? (g.doneCents / g.cents) * 100 : 0}%`, background: GROUP_COLOR[g.key] }} />
-            <span className="flex-1" style={{ background: stripes(GROUP_COLOR[g.key]) }} />
+            <span style={{ width: `${g.cents ? (g.doneCents / g.cents) * 100 : 0}%`, background: "var(--color-brand)" }} />
+            <span className="flex-1" style={{ background: stripes("var(--color-brand)") }} />
           </span>
         ))}
-        {yours > 0 && <span style={{ flex: yours / total, background: GROUP_COLOR.yours }} />}
+        {yours > 0 && <span style={{ flex: yours / total, background: "color-mix(in srgb, var(--color-brand) 18%, transparent)" }} />}
       </div>
       {mode === "now" && (
         <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[13px] text-muted">
-          <span><Swatch c="var(--color-muted)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
-          <span><Swatch c="var(--color-muted)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
+          <span><Swatch c="var(--color-brand)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
+          <span><Swatch c="var(--color-brand)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
         </p>
       )}
       <p className="mt-3 flex items-center gap-2 border-t border-line pt-3 text-[15px]">

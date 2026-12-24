@@ -52,7 +52,18 @@ export type EverydayRow = {
 const ARROW = "flex h-9 w-9 items-center justify-center rounded-full bg-surface-2/80 text-muted transition active:scale-95";
 
 /** ‹ November 2026 ›, the same on Budget and every screen inside it. */
-export function MonthBar({ label, nav, align = "center" }: { label: string; nav: MonthNav; align?: "center" | "start" }) {
+export function MonthBar({ label, nav, align = "center", compact = false }: { label: string; nav: MonthNav; align?: "center" | "start"; /** Small, for a card's top row. */ compact?: boolean }) {
+  if (compact) {
+    const arrow = "flex h-9 w-8 items-center justify-center rounded-full text-muted transition active:scale-95";
+    return (
+      <div className="flex items-center">
+        {nav.now && <Link href={nav.now} className="mr-1 text-[12px] font-semibold text-brand">This month</Link>}
+        {nav.prev ? <Link href={nav.prev} aria-label="Previous month" className={arrow}><ChevronLeft size={16} /></Link> : <span className="w-8" />}
+        <span className="text-[13px] font-semibold text-ink">{label.replace(/ \d{4}$/, "")}</span>
+        {nav.next ? <Link href={nav.next} aria-label="Next month" className={arrow}><ChevronRight size={16} /></Link> : <span className="w-8" />}
+      </div>
+    );
+  }
   return (
     <div className={`flex flex-col ${align === "center" ? "items-center" : "items-start"}`}>
       <div className="flex items-center gap-4">
@@ -216,19 +227,10 @@ export function BudgetHero({
     );
   }
   return (
-    <section aria-label="This month" className="pt-1">
-      <MonthBar label={month} nav={nav} />
-      <PayBar bridge={bridge} income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} worstOver={worstOver} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
+    <section aria-label="This month">
+      <PayBar top={<MonthBar compact label={month} nav={nav} />} bridge={bridge} income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} worstOver={worstOver} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
         save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={(Math.round(income / 100) - Math.round((b + sv) / 100) - Math.round(ev / 100)) * 100} month={monthStart} accounts={savings} /> : null}
         incomeHref={incomeRow?.href} />
-      {today && (
-        <Link href={today.href} className="press mt-3 flex items-center justify-between rounded-2xl bg-brand/10 px-4 py-3">
-          <span className="min-w-0">
-            <span className="block text-[15px] font-semibold text-ink">Left today</span>
-          </span>
-          <span className="flex items-center gap-1 text-[15px] font-semibold tabular-nums text-brand-strong"><Money cents={today.cents} whole /><ChevronRight size={17} aria-hidden /></span>
-        </Link>
-      )}
     </section>
   );
 }
@@ -242,8 +244,8 @@ const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px
  * as you spend, a mint tick where you should be today), then what's not planned yet (mint stripes).
  * When plans add up to more than pay, the part past the pay line turns red.
  */
-function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worstOver = null, pace, groups, mode, note, save, incomeHref, verdict, bridge }: {
-  bridge?: React.ReactNode; worstOver?: { name: string; cents: number } | null;
+function PayBar({ top, income, auto, budgets, spent, ahead = 0, overInRows = 0, worstOver = null, pace, groups, mode, note, save, incomeHref, verdict, bridge }: {
+  top?: React.ReactNode; bridge?: React.ReactNode; worstOver?: { name: string; cents: number } | null;
   income: number; auto: number; budgets: number; spent: number; ahead?: number; overInRows?: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
   mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string; verdict?: SpendToday | null;
 }) {
@@ -282,7 +284,8 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
   const someOver = mode !== "plan" && (overInRows ?? 0) >= 100;
   const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mint } : verdict.status === "on_track" && someOver ? { title: "On track", color: HERO.mint } : VERDICT[verdict.status]) : null;
   return (
-    <div className="hero-soft mt-4 p-4 sm:p-5">
+    <div className={`hero-soft relative p-4 sm:p-5 ${top && !(verdict && verdict.status !== "none") ? "pt-12" : ""}`}>
+      {top && <div className="absolute right-2 top-2">{top}</div>}
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
       {verdict && verdict.status !== "none" ? (
         <>
@@ -320,7 +323,8 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
           <Money cents={Math.abs(freeW)} whole /> <span className="text-[22px]">{free > 0 ? (mode === "past" ? "left over" : "not planned yet") : "over your income"}</span>
         </p>
       )}
-      <p className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} text-[13px]`} style={{ color: HERO.soft }}>
+      <div className={`${verdict && verdict.status !== "none" ? "mt-3" : "mt-1.5"} flex items-center justify-between gap-3`}>
+      <p className="min-w-0 text-[13px]" style={{ color: HERO.soft }}>
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
           <span>
             {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
@@ -330,11 +334,14 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
           </span>
         ) : (
           <>
-            {incomeHref ? <Link href={incomeHref} className="press underline decoration-line underline-offset-2">Income <Money cents={income} whole /></Link> : <>Income <Money cents={income} whole /></>} · planned <Money cents={whole(auto) + whole(budgets)} whole />
-            {verdict && verdict.status !== "none" && !balanced && free > 0 && <> · <span className="whitespace-nowrap" style={{ color: HERO.mint }}><Money cents={freeW} whole /> not planned</span></>}
+            {verdict && verdict.status !== "none" && !balanced && free > 0
+              ? <span className="whitespace-nowrap font-semibold" style={{ color: HERO.mint }}><Money cents={freeW} whole /> not planned yet</span>
+              : <>{incomeHref ? <Link href={incomeHref} className="press underline decoration-line underline-offset-2"><Money cents={income} whole /> in</Link> : <><Money cents={income} whole /> in</>} · <span className="whitespace-nowrap"><Money cents={whole(auto) + whole(budgets)} whole /> planned</span></>}
           </>
         )}
       </p>
+      {save}
+      </div>
       {/* The pay bar and its key, one tap away: the card leads with one number and one line. */}
       <details className="group mt-3">
         <summary className="press flex min-h-9 tap cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold [&::-webkit-details-marker]:hidden" style={{ color: HERO.mid }}>
@@ -367,12 +374,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
         {!balanced && free < 0 ? <> · <Money cents={-freeW} whole /> over</> : !balanced && free > 0 ? <> · <span className="whitespace-nowrap"><Money cents={freeW} whole /> not planned</span></> : null}
       </p>
       </details>
-      {(note || save) && (
-        <div className="mt-1 flex items-center justify-between gap-3">
-          <p className="min-w-0 text-[13px] leading-snug" style={{ color: HERO.soft }}>{note}</p>
-          {save}
-        </div>
-      )}
+      {note && <p className="mt-1 text-[13px] leading-snug" style={{ color: HERO.soft }}>{note}</p>}
     </div>
   );
 }
@@ -450,7 +452,7 @@ export function FoundRow({ suggestions, accounts, today }: { suggestions: Recurr
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[16px] font-semibold text-ink">{s.name}</span>
           <span className="block truncate text-[13px] text-faint">
-            Looks {FREQ[s.frequency] ?? "repeating"} · ~<Money cents={s.amountCents} whole />
+            Looks {FREQ[s.frequency] ?? "repeating"} · <Money cents={s.amountCents} whole />
             {suggestions.length > 1 ? ` · ${suggestions.length - 1} more` : ""}
           </span>
         </span>
@@ -915,7 +917,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                             {!isOver && mode !== "past" && p > 0 && free < 50 ? <><Money cents={p} whole /> planned</> : <><Money cents={Math.abs(free)} whole /> {isOver ? "over" : mode === "past" ? "unspent" : "left"}</>}
                           </span>
                           {/* Left counts what's planned in it too: say so, so it agrees with "spent" on Activity and Insights. */}
-                          <span className="block text-[13px] text-faint sm:whitespace-nowrap"><>of <Money cents={r.budgetCents} whole />{planOver ? ", after plans" : ""}</></span>
+                          <span className="block text-[13px] text-faint sm:whitespace-nowrap"><>of <Money cents={r.budgetCents} whole /></></span>
                         </span>
                       )}
                     </button>

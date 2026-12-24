@@ -65,7 +65,7 @@ export function CardGuards({ snapshot, today, note = null, place = "top" }: { sn
                   <span className="block truncate text-[15px] font-semibold text-ink">{card.name}</span>
                   <span className="block text-xs text-faint">
                     Due {formatShort(g.due)}
-                    {!full && <> · ~<Money cents={g.billCents} whole /></>}
+                    {!full && <> · <Money cents={g.billCents} whole /></>}
                   </span>
                 </span>
                 <StatusPill tone={!fits ? "bad" : tight ? "warn" : "good"}>{!fits ? "Over" : tight ? "Tight" : "Fits"}</StatusPill>

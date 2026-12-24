@@ -292,16 +292,16 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {/* The question, big: like Safe to spend on Today */}
       <section className="panel overflow-hidden" aria-labelledby="wi-q">
-        <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
+        <div className="p-4 sm:p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 id="wi-q" className="text-base font-bold text-ink">What if I spend</h2>
           </div>
           <label className="mt-1 flex items-baseline gap-1">
-            <span className="font-display text-4xl text-muted">$</span>
+            <span className="text-3xl font-bold text-muted">$</span>
             <input
               id="wi-amount"
               aria-label="How much"
-              className="w-full min-w-0 bg-transparent font-num text-6xl leading-none tracking-tight text-display tabular outline-none placeholder:text-faint"
+              className="w-full min-w-0 bg-transparent text-[40px] font-bold leading-none tracking-tight text-ink tabular outline-none placeholder:text-faint"
               inputMode="decimal"
               value={withCommas(amount)}
               placeholder="0"
@@ -378,7 +378,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
             <h2 id="wi-a" className="mt-1 font-display text-[26px] leading-[1.12] text-ink">{overB ? "Planned, but over budget." : answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
             {overB && <p className="mt-1 text-sm font-semibold text-warn">It puts {overB.category} {dollars(overB.cents)} over this month. Raise that budget or trim another to make room.</p>}
             {!note && (
-              <p className={`mt-1 text-sm ${lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>
+              <p className="mt-1 text-sm text-muted">
                 {whyOpen ? said.why : whyFirst}
                 {whyMore && <button type="button" onClick={() => setWhyOpen(!whyOpen)} aria-expanded={whyOpen} className="ml-1.5 font-semibold underline underline-offset-2">{whyOpen ? "Less" : "Why?"}</button>}
               </p>

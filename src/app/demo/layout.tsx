@@ -30,13 +30,13 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
             </p>
             <Link href="/login?mode=signup" className="btn btn-primary btn-sm shrink-0 !min-h-8 tap !px-3">Create yours</Link>
           </div>
-          <header className="pointer-events-none relative z-10 -mb-11 flex h-11 items-center justify-end gap-3 lg:pointer-events-auto lg:mb-4 lg:h-auto lg:flex-wrap lg:justify-between [&>*]:pointer-events-auto">
+          <header data-demo className="pointer-events-none relative z-10 -mb-11 flex h-11 items-center justify-end gap-3 lg:pointer-events-auto lg:mb-4 lg:h-auto lg:flex-wrap lg:justify-between [&>*]:pointer-events-auto">
             <Link href="/" className="hidden items-center lg:flex">
               <Logo />
             </Link>
             <div className="flex items-center gap-3">
               <span className="hidden text-sm text-muted sm:inline">{formatLong(todayInZone("America/New_York"))}</span>
-              <ThemeToggle />
+              <span className="max-lg:hidden"><ThemeToggle /></span>
             </div>
           </header>
           <div className="lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-6">

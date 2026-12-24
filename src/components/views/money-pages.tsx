@@ -130,7 +130,7 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
           <details className="group mt-6">
             <summary className="press panel flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
               <span>
-                <span id="patterns-title" className="block font-display text-[20px] leading-tight text-ink">More insights</span>
+                <span id="patterns-title" className="block text-[17px] font-semibold leading-tight text-ink">More insights</span>
                 <span className="block text-[13px] text-muted">Categories, profile, runway and more</span>
               </span>
               <svg aria-hidden viewBox="0 0 12 12" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>

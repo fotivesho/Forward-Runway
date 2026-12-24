@@ -417,9 +417,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                 {label ? <span className="line-clamp-2 text-[12px] text-muted break-words">{label}</span> : cardItems.length > 0 && <span className="line-clamp-2 text-[12px] text-muted break-words">{cardItems.map((it) => tidy(it.label)).join(", ")}</span>}
 
                 </span>
-                <span className={`w-16 text-right text-base leading-tight tabular ${l && !l.firm ? "font-normal text-muted" : "font-semibold text-display"}`}>
+                <span className={`w-16 text-right text-base leading-tight tabular ${l && !l.firm ? "font-semibold text-display opacity-60" : "font-semibold text-display"}`}>
                   {l ? <Money cents={l.cents + planTake} whole /> : "—"}
-                  {l && l.spent > 0 && <span className="block font-sans text-[12px] font-normal text-faint">left</span>}
                   {/* The day's number includes its plan's money; the caption says how much of it is the plan. */}
                   {l && planTake > 0 && <span className="block font-sans text-[12px] font-medium text-muted"><Money cents={planTake} whole /> plan</span>}
                 </span>
@@ -630,12 +629,12 @@ function DayLights({ rows, today, open, onPick }: { rows: ReturnType<typeof plan
           return (
             <li key={r.date} className={`flex shrink-0 flex-col items-center ${isToday ? "w-[60px]" : "w-11"}`}>
               <button type="button" onClick={() => onPick(r.date)} aria-pressed={on} aria-label={`${formatShort(r.date)}${r.limit ? `, ${dollars(r.limit.cents)}` : ""}${firm ? "" : ", first look"}${r.plans.length ? ", plan" : ""}`} className="flex w-full flex-col items-center">
-                <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${r.plans.length ? "bg-ink" : ""}`} />
-                <span aria-hidden className="mt-1 flex h-[72px] w-full items-end justify-center">
+                <span aria-hidden className="flex h-[82px] w-full flex-col items-center justify-end gap-1">
+                  {r.plans.length > 0 && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />}
                   <span className={`light block rounded-full ${isToday ? "w-11" : "w-6"}`} style={{ height: h, animationDelay: `${Math.min(i, 14) * 35}ms`, background: firm ? tone : "transparent", boxShadow: [firm ? "" : `inset 0 0 0 1.5px color-mix(in srgb, ${tone} 55%, transparent)`, on ? "0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-ink)" : ""].filter(Boolean).join(", ") || undefined }} />
                 </span>
               </button>
-              <span className={`mb-1.5 mt-1.5 text-[12px] leading-none ${isToday ? "font-bold text-brand" : "text-muted"}`}>{isToday ? "Today" : r.date.endsWith("-01") || i === 0 ? formatShort(r.date) : dayOfWeek(r.date) === 1 ? formatShort(r.date) : formatWeekday(r.date).slice(0, 1)}</span>
+              <span className={`mb-1.5 mt-1.5 text-[12px] leading-none ${isToday ? "font-bold text-brand" : "text-muted"}`}>{isToday ? "Today" : r.date.endsWith("-01") ? formatShort(r.date) : i < 7 ? formatWeekday(r.date) : formatWeekday(r.date).slice(0, 1)}</span>
             </li>
           );
         })}

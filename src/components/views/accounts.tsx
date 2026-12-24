@@ -223,7 +223,7 @@ export function AccountsView({
 
   return (
     <>
-      <PageHeader title="Accounts" action={<span className="flex items-center gap-2"><AddInModal label="+ Add" title="Add an account" icon="🏦"><AccountForm accounts={accounts} today={today} /></AddInModal><a href={(demo ? "/demo" : "/app") + "/settings"} aria-label="Settings" className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition hover:text-ink">⚙︎</a></span>} />
+      <PageHeader inline title="Accounts" action={<span className="flex items-center gap-2"><AddInModal label="+ Add" title="Add an account" icon="🏦"><AccountForm accounts={accounts} today={today} /></AddInModal><a href={(demo ? "/demo" : "/app") + "/settings"} aria-label="Settings" className="flex h-11 w-11 items-center justify-center rounded-full border border-line text-muted transition hover:text-ink">⚙︎</a></span>} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {!bank && !demo && bankSetupMissing && (
           <section className="rounded-3xl bg-warn/10 p-4 text-sm">
@@ -240,7 +240,7 @@ export function AccountsView({
           <h2 className="text-base font-bold text-ink">Net worth</h2>
           <p className={`mt-1 font-num text-6xl leading-none tracking-tight tabular ${assets - owed < 0 ? "text-danger" : "text-ink"}`}><CountUpMoney cents={assets - owed} whole sign={assets - owed < 0} /></p>
           <p className="mt-1 text-sm text-muted">
-            Everything you have minus what you owe · Have <Money cents={assets} whole className="font-semibold text-ink" /> · Owe <Money cents={owed} whole className="font-semibold text-ink" />
+            Have <Money cents={assets} whole className="font-semibold text-ink" /> · Owe <Money cents={owed} whole className="font-semibold text-ink" />
           </p>
           <UpdatedAgo snapshot={snapshot} className="mt-1" />
           <div className="mt-3 space-y-1.5">

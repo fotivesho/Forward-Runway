@@ -3,7 +3,7 @@
 import { paceLimit, type SpendToday } from "@/lib/view/spend-today";
 import { planNotes, type BudgetMonth } from "@/lib/view/budget-month";
 import { yesEyebrow } from "@/lib/view/afford-text";
-import { useContext, useMemo, useState, useTransition } from "react";
+import { useContext, useMemo, useState, useTransition, Fragment } from "react";
 import { useRouter } from "next/navigation";
 import { Check } from "lucide-react";
 import { planCategory } from "@/lib/view/estimate";
@@ -108,7 +108,7 @@ export function PlanCalendar({
   const periodOf = (d: ISODate) => periods.find((p) => d >= p.start && d <= p.end) ?? null;
   // After this pay period a day's limit is an estimate: "~", as Today shows it.
   const firmEnd = periodOf(today)?.end ?? today;
-  const about = (d: ISODate) => (d > firmEnd ? "~" : "");
+  const about = (_d: ISODate) => "";
   const marksOn = (d: ISODate) => marks.filter((k) => k.date === d);
 
   // Plans that cost nothing (meetings, "not spending") stay out of the way.
@@ -242,11 +242,9 @@ export function PlanCalendar({
             {selected ? "Add a plan and the amount above updates." : "Connect your calendars or add a plan."}
           </EmptyState>
         ) : (
-          <div className="space-y-4">
+          <ul className="list-group">
             {[...groups.entries()].map(([date, list]) => (
-              <section key={date} aria-label={formatLong(date)}>
-                {!selected && <h3 className="mb-2 px-1.5 text-[13px] font-semibold text-faint">{formatWeekday(date)} {formatShort(date)}{date === addDays(today, 1) ? " · tomorrow" : date === today ? " · today" : ""}</h3>}
-                <ul className="list-group">
+              <Fragment key={date}>
                   {list.map((v) =>
                     picking ? (
                       <li key={v.event.id}>
@@ -258,13 +256,12 @@ export function PlanCalendar({
                         </button>
                       </li>
                     ) : (
-                      <EventCard key={v.event.id} view={v} accounts={accounts} flat {...planNotes(budget, v.event.id)} />
+                      <EventCard key={v.event.id} view={v} accounts={accounts} flat dateLabel={selected ? undefined : date === today ? "Today" : date === addDays(today, 1) ? "Tomorrow" : `${formatWeekday(date)} ${formatShort(date)}`} {...planNotes(budget, v.event.id)} />
                     ),
                   )}
-                </ul>
-              </section>
+              </Fragment>
             ))}
-          </div>
+          </ul>
         )}
         {!selected && free.length > 0 && (
           <details className="mt-4 rounded-2xl bg-surface p-3 text-sm shadow-[var(--card-shadow)]">

@@ -10,7 +10,7 @@ import { formatCents } from "@/lib/money";
 
 /** "$459", "$1.4k": short enough to sit above a bar without wrapping. */
 const compact = (c: number, hide: boolean) =>
-  hide ? "•••" : c >= 100_000 ? "$" + (c / 100_000).toFixed(1).replace(/\.0$/, "") + "k" : "$" + Math.round(c / 100).toLocaleString("en-US");
+  hide ? "•••" : "$" + Math.round(c / 100).toLocaleString("en-US");
 
 /** Money in vs out by month or pay period: this period at a glance (so far, or expected with plans and budgets), then tap any period for what's behind it. */
 export function CashFlowCard({ data: d }: { data: FlowCardData }) {
@@ -64,7 +64,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
               return (
                 <>
                 <p className="flex items-baseline gap-2 leading-tight">
-                  <span className="font-display text-[28px] tabular-nums text-ink"><Money cents={n} whole sign /></span>
+                  <span className="text-[26px] font-bold tabular-nums text-ink"><Money cents={n} whole sign /></span>
                   <span className="text-[13px] text-muted">{n >= 0 ? "more in than out" : "spent more than earned"}</span>
                 </p>
                   {/* Ties this to the "after bills" number above: so far, pay that hasn't landed yet isn't counted. */}
@@ -133,7 +133,7 @@ function FlowList({ title, total, tone, groups, max }: { title: string; total: n
     <div className="mt-3">
       <p className="flex items-baseline justify-between text-[13px] font-semibold text-muted">
         <span>{title}</span>
-        <Money cents={tone === "in" ? total : -total} whole tone={tone} />
+        <Money cents={tone === "in" ? total : -total} whole tone={tone === "in" ? "in" : undefined} className={tone === "in" ? "" : "text-ink"} />
       </p>
       {groups.length === 0 ? (
         <p className="mt-1 text-[13px] text-faint">Nothing yet.</p>

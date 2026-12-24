@@ -138,14 +138,14 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
   const what = move.category === "Dining" ? "meals out" : move.category === "Coffee" ? "coffee runs" : `${move.category.toLowerCase()} buys`;
   return (
     <section aria-labelledby="move-title" className="panel overflow-hidden p-0">
-      <div className="bg-gradient-to-br from-brand/[0.12] via-transparent to-transparent p-4 sm:p-5">
+      <div className="p-4 sm:p-5">
         <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-brand"><Sparkles size={12} aria-hidden /> Your best move this month</p>
         <div className="mt-2 flex items-start gap-3">
           <Glyph name={move.category} size="lg" />
           <div className="min-w-0 flex-1">
             <h2 id="move-title" className="text-[17px] font-semibold leading-snug text-ink">Two fewer {what} a month</h2>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-              <span className="font-display text-[34px] leading-none text-ink"><Money cents={move.perYearCents} whole /></span>
+              <span className="text-[28px] font-bold leading-none tabular-nums text-ink"><Money cents={move.perYearCents} whole /></span>
               <span className="text-[13px] text-muted">a year, about <Money cents={move.perMonthCents} whole /> a month</span>
             </p>
           </div>

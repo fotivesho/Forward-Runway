@@ -67,7 +67,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
             <Glyph name={lead!.icon} size="md" />
             <div className="min-w-0 flex-1">
               <p className="font-serif text-xl font-bold leading-snug text-ink">{lead!.title}</p>
-              <p className={`mt-1 whitespace-nowrap font-display text-4xl leading-none tabular ${STAT[lead!.tone]}`}>{lead!.stat}</p>
+              <p className={`mt-1 whitespace-nowrap font-display text-4xl leading-none tabular ${STAT[lead!.tone]}`}>{lead!.stat.replace(/^~/, "")}</p>
             </div>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-muted">{lead!.detail}</p>
@@ -93,7 +93,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
               <button type="button" onClick={() => setOpen(n)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-surface-2/60">
                 <Glyph name={n.icon} size="sm" />
                 <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-ink">{n.title}</span>
-                <span className={`shrink-0 text-base font-semibold tabular ${STAT[n.tone]}`}>{n.stat}</span>
+                <span className={`shrink-0 text-base font-semibold tabular ${STAT[n.tone]}`}>{n.stat.replace(/^~/, "")}</span>
                 <span aria-hidden className="text-faint">›</span>
               </button>
             </li>
@@ -211,7 +211,7 @@ function CheckInCard({ c }: { c: CheckIn }) {
         <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand-strong">Weekly check-in</p>
         <span className="text-[12px] text-faint">{formatShort(c.from)} – {formatShort(c.to)}</span>
       </div>
-      <h3 id="checkin-title" className="mt-1 font-display text-[22px] leading-tight text-ink">{c.text.headline}</h3>
+      <h3 id="checkin-title" className="mt-1 text-[19px] font-semibold leading-snug text-ink">{c.text.headline}</h3>
       {/* Each day: what it expected (the pale bar) and what you spent (the solid one). */}
       <div className="mt-3 grid grid-cols-7 gap-1.5" role="img" aria-label={c.days.map((d) => `${formatWeekday(d.date)}: expected $${Math.round(d.expectedCents / 100)}, spent $${Math.round(d.actualCents / 100)}`).join("; ")}>
         {c.days.map((d) => (
@@ -262,7 +262,7 @@ function DigestCard({ n, base, smart, onOpen, onHide }: { n: Noticed; base: stri
       <button type="button" onClick={onOpen} className="mt-2 flex flex-1 flex-col text-left">
         <span className="flex items-center gap-3">
           <Glyph name={n.icon} size="md" />
-          <span className={`whitespace-nowrap font-display text-[28px] leading-none tabular ${STAT[n.tone]}`}>{n.stat}</span>
+          <span className={`whitespace-nowrap font-display text-[28px] leading-none tabular ${STAT[n.tone]}`}>{n.stat.replace(/^~/, "")}</span>
         </span>
         <span className="mt-3 block text-[16px] font-semibold leading-snug text-ink">{n.title}</span>
         <span className="mt-1 line-clamp-3 block text-[15px] leading-snug text-muted">{first}</span>
@@ -310,7 +310,7 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
     });
 
   return (
-    <Modal open onClose={onClose} icon={n.icon} title={n.title} subtitle={<span className={`text-base font-semibold tabular ${STAT[n.tone]}`}>{n.stat}</span>}>
+    <Modal open onClose={onClose} icon={n.icon} title={n.title} subtitle={<span className={`text-base font-semibold tabular ${STAT[n.tone]}`}>{n.stat.replace(/^~/, "")}</span>}>
       {txn ? (
         <MerchantDrill txnId={txn} onBack={() => setTxn(null)} />
       ) : (
@@ -366,13 +366,13 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
   const lead = items[0];
   if (!lead) return null;
   return (
-    <Link href={base + "/spend/trends"} className={`press flex items-center gap-3 rounded-3xl p-3 ${lead.tone === "warn" ? "bg-warn/10" : lead.tone === "good" ? "bg-brand/10" : "bg-surface"}`}>
+    <Link href={base + "/spend/trends"} className="panel press flex items-center gap-3 p-3">
       <Glyph name={lead.icon} size="sm" />
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
-        <span className="block text-sm font-semibold leading-snug text-ink">{lead.title}</span>
+        <span className="block truncate text-[15px] font-semibold leading-snug text-ink">{lead.title}</span>
+        <span className="block text-[12px] text-muted">Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
       </span>
-      <span className={`shrink-0 text-lg font-bold tabular ${STAT[lead.tone]}`}>{lead.stat}</span>
+      <span className="shrink-0 text-[15px] font-semibold tabular text-ink">{lead.stat.replace(/^~/, "").split(" ")[0]}</span>
       <span aria-hidden className="text-faint">›</span>
     </Link>
   );

@@ -47,7 +47,7 @@ export function HistoryChart({
               {sel.kind === "ahead" && <span className="ml-1.5 rounded-full bg-surface-3 px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-wide text-faint">expected</span>}
             </span>
             <span className="font-num text-lg leading-none text-display">
-              {sel.kind === "now" ? <><Money cents={sel.doneCents ?? 0} whole /> <span className="font-sans text-xs text-faint">so far · ~<Money cents={sel.cents} whole /> by month end</span></> : <><Money cents={sel.cents} whole={sel.cents >= 100_000} /></>}
+              {sel.kind === "now" ? <><Money cents={sel.doneCents ?? 0} whole /> <span className="font-sans text-xs text-faint">so far · <Money cents={sel.cents} whole /> by month end</span></> : <><Money cents={sel.cents} whole={sel.cents >= 100_000} /></>}
             </span>
           </>
         ) : (

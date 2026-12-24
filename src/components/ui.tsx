@@ -70,9 +70,9 @@ export function Notice({ tone = "info", title, children }: { tone?: "info" | "wa
 }
 
 /** A page title. `subtitle` is kept for screen readers only (titles carry no ⓘ); `note` shows as a small line under it. */
-export function PageHeader({ title, subtitle, note, action }: { title: string; subtitle?: React.ReactNode; note?: React.ReactNode; action?: React.ReactNode }) {
+export function PageHeader({ title, subtitle, note, action, inline = false }: { title: string; subtitle?: React.ReactNode; note?: React.ReactNode; action?: React.ReactNode; /** Keep the action on the title row on phones. */ inline?: boolean }) {
   return (
-    <header className="mb-4 flex min-h-11 flex-wrap items-end justify-between gap-3 max-lg:[&>*:nth-child(2)]:w-full">
+    <header className={`mb-4 flex min-h-11 flex-wrap items-end justify-between gap-3 ${inline ? "max-lg:[&>*:nth-child(2)]:mr-11 max-lg:[[data-demo]~*_&>*:nth-child(2)]:mr-0" : "max-lg:[&>*:nth-child(2)]:w-full"}`}>
       <div>
         <h1 data-title={title} className="font-display text-3xl leading-tight text-display">
           {title}
