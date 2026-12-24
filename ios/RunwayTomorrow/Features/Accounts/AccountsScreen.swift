@@ -541,6 +541,7 @@ struct AppSettingsSheet: View {
     @State private var minimum: Decimal = 500
     @State private var horizon = 30
     @State private var loaded = false
+    @AppStorage(AppLock.key) private var lockOn = false
     @State private var confirmingDelete = false
     @State private var deleting = false
     @State private var problem: String?
@@ -574,6 +575,25 @@ struct AppSettingsSheet: View {
                     Text("Off: past your spare cash, a purchase can still be a yes when your cushion above your minimum covers it. On: it needs savings or a change.")
                 }
                 .listRowBackground(Theme.surface)
+
+                if AppLock.available {
+                    Section {
+                        Toggle("Lock with \(AppLock.method)", isOn: Binding(
+                            get: { lockOn },
+                            set: { want in
+                                // Turning it on or off checks it's you first, so nobody else can switch it off.
+                                Task {
+                                    if await AppLock.check(reason: want ? "Turn on the lock" : "Turn off the lock") { lockOn = want }
+                                }
+                            }
+                        ))
+                    } header: {
+                        Text("Privacy")
+                    } footer: {
+                        Text("Runway opens locked and locks again when you leave it.")
+                    }
+                    .listRowBackground(Theme.surface)
+                }
 
                 Section {
                     ChoiceChips(choices: [

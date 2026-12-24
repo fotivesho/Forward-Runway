@@ -1,3 +1,4 @@
+import LocalAuthentication
 import SwiftData
 import SwiftUI
 import UIKit
@@ -59,6 +60,9 @@ struct RootView: View {
     @State private var asking = false
     @AppStorage(FirstRun.doneKey) private var setupDone = false
     @State private var settingUp = false
+    /// Face ID lock: on when you turn it on in Settings; the app opens locked and locks again when you leave it.
+    @AppStorage(AppLock.key) private var lockOn = false
+    @State private var locked = UserDefaults.standard.bool(forKey: AppLock.key) && AppLock.available
 
     var body: some View {
         TabView(selection: $tab) {
@@ -111,8 +115,17 @@ struct RootView: View {
             }
             await CloudSync.shared.sync(context)
         }
+        // Locked: nothing of yours shows until Face ID (or your passcode) says it's you.
+        .overlay {
+            if locked {
+                LockScreen { locked = false }
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: locked)
         // Signed in: back in the app, catch up with the website.
         .onChange(of: scenePhase) { _, phase in
+            if phase == .background, lockOn, AppLock.available { locked = true }
             if phase == .active { Task { await CloudSync.shared.sync(context) } }
         }
         // A change on the phone goes to your account a moment later.
@@ -130,6 +143,83 @@ struct RootView: View {
                 guard !Task.isCancelled else { return }
                 await CloudSync.shared.changed(context)
             }
+        }
+    }
+}
+
+/// Face ID lock. Uses the iPhone's own check (Face ID, Touch ID, or the passcode as a fallback); nothing is stored by the app.
+nonisolated enum AppLock {
+    static let key = "rt.lock"
+
+    /// The lock can be offered: the app has its Face ID permission line and the iPhone has a passcode set.
+    static var available: Bool {
+        guard Bundle.main.object(forInfoDictionaryKey: "NSFaceIDUsageDescription") != nil else { return false }
+        return LAContext().canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
+    }
+
+    /// "Face ID", "Touch ID" or "passcode", whichever this iPhone uses.
+    static var method: String {
+        let context = LAContext()
+        _ = context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
+        switch context.biometryType {
+        case .faceID: return "Face ID"
+        case .touchID: return "Touch ID"
+        default: return "passcode"
+        }
+    }
+
+    /// Asks the iPhone to check it's you. True when it is.
+    static func check(reason: String) async -> Bool {
+        await withCheckedContinuation { done in
+            let context = LAContext()
+            context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) { ok, _ in
+                done.resume(returning: ok)
+            }
+        }
+    }
+}
+
+/// What you see while the app is locked: the name, and one button.
+private struct LockScreen: View {
+    let unlocked: () -> Void
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var checking = false
+
+    var body: some View {
+        ZStack {
+            Theme.background.ignoresSafeArea()
+            VStack(spacing: 18) {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 30, weight: .bold))
+                    .foregroundStyle(Theme.onInk)
+                    .frame(width: 72, height: 72)
+                    .background(Theme.ink, in: .circle)
+                Text("Runway is locked")
+                    .scaledFont(28, weight: .heavy)
+                    .tracking(-0.8)
+                    .foregroundStyle(Theme.display)
+                Button { ask() } label: {
+                    Label("Unlock", systemImage: AppLock.method == "Face ID" ? "faceid" : AppLock.method == "Touch ID" ? "touchid" : "lock.open.fill")
+                        .frame(minWidth: 160)
+                }
+                .buttonStyle(BrandButtonStyle())
+                .disabled(checking)
+            }
+            .padding(32)
+        }
+        .onAppear { if scenePhase == .active { ask() } }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { ask() }
+        }
+    }
+
+    private func ask() {
+        guard !checking else { return }
+        checking = true
+        Task {
+            let ok = await AppLock.check(reason: "Unlock Runway Tomorrow")
+            checking = false
+            if ok { unlocked() }
         }
     }
 }
