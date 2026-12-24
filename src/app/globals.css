@@ -2,13 +2,13 @@
 
 /* Bright, bold theme: white on soft grey, near-black ink, one vivid green. Every text token passes WCAG AA (4.5:1) on every surface. */
 @theme {
-  --color-bg: #f5f5f7;
+  --color-bg: #f6f1e4;
   --color-surface: #ffffff;
   --color-dock: #ffffff;
-  --color-surface-2: #eeeef2;
+  --color-surface-2: #ece5d3;
   --color-seg: #ffffff; /* the selected option in a segmented control */
   --color-surface-3: #e3f6e9;
-  --color-line: #e4e4ea;
+  --color-line: #e6dcc6;
   --color-ink: #0f1210;
   --color-muted: #50555a;
   --color-faint: #666b70;
@@ -76,13 +76,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --color-bg: #0b0d0c;
-    --color-surface: #151816;
-    --color-dock: #1e2220;
-    --color-surface-2: #1e2220;
+    --color-bg: #0c110e;
+    --color-surface: #141b16;
+    --color-dock: #1c2620;
+    --color-surface-2: #1c2620;
     --color-surface-3: #1b3024;
-    --color-seg: #3a403c;
-    --color-line: #272c29;
+    --color-seg: #34423a;
+    --color-line: #26322b;
     --color-ink: #f5f5f2;
     --color-muted: #aab0ac;
     --color-faint: #989e9a;
@@ -104,13 +104,13 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #0b0d0c;
-  --color-surface: #151816;
-  --color-dock: #1e2220;
-  --color-surface-2: #1e2220;
+  --color-bg: #0c110e;
+  --color-surface: #141b16;
+  --color-dock: #1c2620;
+  --color-surface-2: #1c2620;
   --color-surface-3: #1b3024;
-  --color-seg: #3a403c;
-  --color-line: #272c29;
+  --color-seg: #34423a;
+  --color-line: #26322b;
   --color-ink: #f5f5f2;
   --color-muted: #aab0ac;
   --color-faint: #989e9a;
@@ -133,10 +133,10 @@
 /* The dark green hero card (Activity, Budget, Insights, Plan, Accounts): the same in light and dark mode.
  * Everything inside it, charts included, picks up these colours. */
 .hero-dark {
-  --color-surface: #0f1210;
-  --color-surface-2: #1c201d;
-  --color-surface-3: #1c201d;
-  --color-line: #2b302c;
+  --color-surface: #1f4531;
+  --color-surface-2: #2b5a41;
+  --color-surface-3: #2b5a41;
+  --color-line: #35664b;
   --color-ink: #ffffff;
   --color-muted: #b3b8b4;
   --color-faint: #a2a8a4;
@@ -152,7 +152,7 @@
   --color-danger: #ff8a7a;
   --color-info: #8fc0ee;
   --color-display: #ffffff;
-  background: #0f1210;
+  background: #1f4531;
   color: #ffffff;
   border-radius: 28px;
 }
@@ -325,7 +325,7 @@ button:not(:disabled):active, a:active, summary:active { transform: scale(0.98);
 
 /* The hero band always uses the logo's deep green, in light and dark mode. */
 .brand-band {
-  --band-bg: #0f1210;
+  --band-bg: #182d26;
   --band-ink: #ffffff;
   --band-muted: #b3b8b4;
   --band-accent: #63dc8e;
@@ -590,9 +590,9 @@ h1, h2, h3 { text-wrap: balance; }
   box-shadow: var(--card-shadow);
 }
 /* Dark mode: other screens' heroes are ordinary cards; Today's keeps a deeper green with a soft glow, so it still stands out. */
-:root[data-theme="dark"] .hero-dark { background: #1e2220; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+:root[data-theme="dark"] .hero-dark { background: #1f4531; box-shadow: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-dark { background: #1e2220; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+  :root:not([data-theme="light"]) .hero-dark { background: #1f4531; box-shadow: none; }
 }
 
 /* The lights: each day's capsule switches on from the baseline, left to right. */
@@ -682,7 +682,7 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
 :root[data-theme="dark"] { --color-bar-neutral: rgb(255 255 255 / 0.38); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bar-neutral: rgb(255 255 255 / 0.38); } }
 /* Dark: Today's top card is the one true-black block, edged, so it still stands apart from the cards. */
-:root[data-theme="dark"] .hero-dark { background: #000000; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); --color-surface: #000000; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-dark { background: #000000; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); --color-surface: #000000; } }
+:root[data-theme="dark"] .hero-dark { background: #1f4531; box-shadow: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-dark { background: #1f4531; box-shadow: none; } }
 /* Flat lists inside a card: dividers stop at the card's padding on both sides. */
 .list-flat { margin-inline: 0; }

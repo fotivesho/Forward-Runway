@@ -398,8 +398,8 @@ enum AutoRoute: Hashable { case group(String), look, all }
 /// One colour per group, the same in the hero bar, the flow and the rows.
 nonisolated enum AutoColor {
     // Only Today keeps the dark hero; these heroes are a light card in light mode and a deep green one in dark.
-    static let ink = Color(light: 0xFFFFFF, dark: 0x151816)
-    static let panel = Color(light: 0xEEEEF2, dark: 0x1E2220)
+    static let ink = Color(light: 0xFFFFFF, dark: 0x141B16)
+    static let panel = Color(light: 0xECE5D3, dark: 0x1C2620)
     static let cream = Color(light: 0x0F1210, dark: 0xF5F5F2)
     static let soft = Color(light: 0x50555A, dark: 0xAAB0AC)
     static let yours = Color(light: 0x0F7A3D, dark: 0x63DC8E)

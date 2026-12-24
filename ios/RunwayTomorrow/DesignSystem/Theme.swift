@@ -26,13 +26,13 @@ enum Theme {
     /// on the bright mint of dark mode, so it always reads.
     static let onBrand = Color(light: 0x06140B, dark: 0x06140B)
 
-    /// The page: soft grey in light mode, near-black in dark.
-    static let background = Color(light: 0xF5F5F7, dark: 0x0B0D0C)
+    /// The page: cream in light mode, a green-leaning near-black in dark.
+    static let background = Color(light: 0xF6F1E4, dark: 0x0C110E)
     /// Grouped content on the page.
-    static let surface = Color(light: 0xFFFFFF, dark: 0x151816)
+    static let surface = Color(light: 0xFFFFFF, dark: 0x141B16)
     /// Soft grey for pills, tracks and quiet buttons (web --color-surface-2).
-    static let surface2 = Color(light: 0xEEEEF2, dark: 0x1E2220)
-    static let hairline = Color(light: 0xE4E4EA, dark: 0x272C29)
+    static let surface2 = Color(light: 0xECE5D3, dark: 0x1C2620)
+    static let hairline = Color(light: 0xE6DCC6, dark: 0x26322B)
 
     static func tone(_ tone: RunwayTone) -> Color {
         switch tone {
@@ -77,8 +77,8 @@ extension UIColor {
 
 /// The dark green hero card (Activity, Budget, Insights, Plan, Accounts), the same in light and dark mode.
 enum HeroInk {
-    static let bg = Color(red: 0.059, green: 0.071, blue: 0.063)
-    static let line = Color(red: 0.169, green: 0.188, blue: 0.173)
+    static let bg = Color(red: 0.122, green: 0.271, blue: 0.192)
+    static let line = Color(red: 0.208, green: 0.400, blue: 0.294)
     static let cream = Color(red: 1, green: 1, blue: 1)
     static let soft = Color(red: 0.702, green: 0.722, blue: 0.706)
     static let mint = Color(red: 0.388, green: 0.863, blue: 0.557)
