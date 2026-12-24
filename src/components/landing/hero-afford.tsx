@@ -147,7 +147,7 @@ export function HeroAfford({
       <div className="relative px-5 pb-3 pt-4" style={{ background: "radial-gradient(120% 140% at 100% 0%,#2f6b47 0%,#1f4531 55%,#183a29 100%)", color: "#f1e9cf" }}>
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold opacity-80">Left today</span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-[#7fd39a]">Sample</span>
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-[#63dc8e]">Sample</span>
         </div>
         <div className="mt-1 flex items-end justify-between gap-3">
           <p className="font-num text-5xl leading-none sm:text-6xl">{formatCents(Math.round(safe / 100) * 100).replace(/\.00$/, "")}</p>
@@ -281,7 +281,7 @@ export function HeroAfford({
                 </div>
               )}
 
-              <Link href="/demo" className="flex min-h-11 items-center justify-center rounded-full bg-[#1f4531] px-5 text-sm font-semibold text-[#7fd39a] shadow-lg ring-4 ring-[#2e7346]/20 transition hover:bg-[#2e7346] hover:text-white">
+              <Link href="/demo" className="flex min-h-11 items-center justify-center rounded-full bg-[#1f4531] px-5 text-sm font-semibold text-[#63dc8e] shadow-lg ring-4 ring-[#2e7346]/20 transition hover:bg-[#2e7346] hover:text-white">
                 See your day in the demo →
               </Link>
             </div>

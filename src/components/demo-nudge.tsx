@@ -59,14 +59,14 @@ export function DemoNudge() {
   return (
     <aside
       aria-label="Create your own runway"
-      className="fade-up fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+9rem)] z-50 mx-auto flex max-w-xl items-center gap-3 rounded-2xl border border-white/10 bg-[#182d26] p-3 pl-4 text-[#f1f6ea] shadow-2xl lg:bottom-6"
+      className="fade-up fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+9rem)] z-50 mx-auto flex max-w-xl items-center gap-3 rounded-2xl border border-white/10 bg-[#0f1210] p-3 pl-4 text-[#ffffff] shadow-2xl lg:bottom-6"
     >
       <p className="min-w-0 flex-1 text-sm">
         <strong className="block">Imagine this with your numbers.</strong>
-        <span className="text-[#b9cbb4]">About five minutes to set up. Connect your bank or type it in.</span>
+        <span className="text-[#b3b8b4]">About five minutes to set up. Connect your bank or type it in.</span>
       </p>
-      <Link href="/login?mode=signup" className="btn btn-sm shrink-0 bg-[#7fd39a] text-[#182d26] hover:bg-white">Create yours</Link>
-      <button type="button" onClick={dismiss} className="btn btn-sm btn-ghost shrink-0 text-[#b9cbb4]" aria-label="Dismiss">✕</button>
+      <Link href="/login?mode=signup" className="btn btn-sm shrink-0 bg-[#63dc8e] text-[#0f1210] hover:bg-white">Create yours</Link>
+      <button type="button" onClick={dismiss} className="btn btn-sm btn-ghost shrink-0 text-[#b3b8b4]" aria-label="Dismiss">✕</button>
     </aside>
   );
 }

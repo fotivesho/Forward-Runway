@@ -18,7 +18,7 @@ struct SurfaceCard<Content: View>: View {
 
     var body: some View {
         VStack(spacing: 0) { content }
-            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
+            .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
     }
 }
 

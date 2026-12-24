@@ -9,14 +9,14 @@ export function UpdatesForm() {
   const [state, action, pending] = useActionState<UpdatesState, FormData>(joinUpdates, null);
   if (state?.ok) {
     return (
-      <p role="status" className="fade-up mx-auto flex max-w-md items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm text-[#7fd39a]">
+      <p role="status" className="fade-up mx-auto flex max-w-md items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm text-[#63dc8e]">
         <Check size={16} strokeWidth={2.6} aria-hidden /> {state.message}
       </p>
     );
   }
   return (
     <form action={action} className="mx-auto max-w-md" aria-label="Get updates">
-      <div className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] p-1 pl-5 backdrop-blur focus-within:border-[#7fd39a]/60">
+      <div className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.06] p-1 pl-5 backdrop-blur focus-within:border-[#63dc8e]/60">
         <label htmlFor="updates-email" className="sr-only">Email</label>
         <input
           id="updates-email"
@@ -25,14 +25,14 @@ export function UpdatesForm() {
           required
           autoComplete="email"
           placeholder="Not ready? Leave your email"
-          className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-[#f1f6ea] outline-none placeholder:text-[#b9cbb4]"
+          className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-[#ffffff] outline-none placeholder:text-[#b3b8b4]"
         />
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" className="hidden" />
-        <button type="submit" disabled={pending} aria-label="Send me updates" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7fd39a] text-[#182d26] transition hover:bg-white disabled:opacity-60">
+        <button type="submit" disabled={pending} aria-label="Send me updates" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#63dc8e] text-[#0f1210] transition hover:bg-white disabled:opacity-60">
           <ArrowRight size={18} strokeWidth={2.6} aria-hidden />
         </button>
       </div>
-      <p className={`mt-2 text-center text-xs ${state && !state.ok ? "text-[#ffb4a8]" : "text-[#b9cbb4]"}`} aria-live="polite">
+      <p className={`mt-2 text-center text-xs ${state && !state.ok ? "text-[#ffb4a8]" : "text-[#b3b8b4]"}`} aria-live="polite">
         {state && !state.ok ? state.message : "A note when something new lands. Nothing else, ever."}
       </p>
     </form>

@@ -7,7 +7,7 @@ import { Difference, Story } from "@/components/landing/story";
 import { Ask } from "@/components/landing/ask";
 import { UpdatesForm } from "@/components/landing/updates-form";
 import { RevealRoot } from "@/components/landing/motion";
-import { APP_NAME, APP_TAGLINE } from "@/lib/brand";
+import { APP_NAME } from "@/lib/brand";
 import { todayInZone } from "@/lib/dates";
 import { Glyph } from "@/components/icon";
 import { buildLanding } from "@/lib/view/landing";
@@ -15,8 +15,8 @@ import { buildLanding } from "@/lib/view/landing";
 export const dynamic = "force-dynamic";
 
 
-const PRIMARY = "btn bg-[#7fd39a] px-6 text-base text-[#182d26] hover:bg-white";
-const SECONDARY = "btn border border-white/25 px-6 text-base text-[#f1f6ea] hover:bg-white/10";
+const PRIMARY = "btn bg-[#63dc8e] px-6 text-base text-[#0f1210] hover:bg-white";
+const SECONDARY = "btn border border-white/25 px-6 text-base text-[#ffffff] hover:bg-white/10";
 
 export default async function Landing({ searchParams }: { searchParams: Promise<{ deleted?: string }> }) {
   const { deleted } = await searchParams;
@@ -34,21 +34,20 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
           <Logo size="lg" inverse />
           <nav aria-label="Site" className="flex items-center gap-2">
             <ThemeToggle inverse />
-            <Link href="/login" className="btn btn-sm border border-white/20 text-[#f1f6ea] hover:bg-white/10">Sign in</Link>
+            <Link href="/login" className="btn btn-sm border border-white/20 text-[#ffffff] hover:bg-white/10">Sign in</Link>
           </nav>
         </header>
         {deleted && (
-          <p role="status" className="mx-auto max-w-6xl px-4 text-sm text-[#7fd39a] sm:px-6">Your account and all of its data have been deleted.</p>
+          <p role="status" className="mx-auto max-w-6xl px-4 text-sm text-[#63dc8e] sm:px-6">Your account and all of its data have been deleted.</p>
         )}
         {/* Mobile order: headline, live card, buttons. Desktop: text + buttons left, card right. */}
         <main id="main" className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 px-4 pb-10 pt-4 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pb-24 lg:pt-12">
           <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
-            <p className="fade-up text-xs font-semibold uppercase tracking-[0.2em] text-[#7fd39a] sm:text-sm">{APP_TAGLINE}</p>
-            <h1 className="font-display font-classic fade-up mt-3 text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl" style={{ animationDelay: "120ms" }}>
-              Budgets look back. <span className="text-[#7fd39a]">Runway looks ahead.</span>
+            <h1 className="font-display font-classic fade-up text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-7xl" style={{ animationDelay: "120ms" }}>
+              Budgets look back. <span className="text-[#63dc8e]">Runway looks ahead.</span>
             </h1>
-            <p className="fade-up mt-4 max-w-xl text-base leading-relaxed text-[#b9cbb4] sm:mt-6 sm:text-xl" style={{ animationDelay: "240ms" }}>
-              {APP_NAME} turns the life you&apos;ve planned and the habits you haven&apos;t into a budget for the month ahead. Ask &ldquo;can I afford it?&rdquo; about anything, down to the restaurant, and know before you spend.
+            <p className="fade-up mt-4 max-w-xl text-[17px] leading-snug text-[#b3b8b4] sm:mt-6 sm:text-xl" style={{ animationDelay: "240ms" }}>
+              Ask &ldquo;can I afford it?&rdquo; about anything, and know before you spend.
             </p>
           </div>
           <div className="fade-up lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center" style={{ animationDelay: "200ms" }}>
@@ -59,8 +58,8 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
               <Link href="/demo" className={`${PRIMARY} justify-center px-3 sm:px-6`}>Try the demo →</Link>
               <Link href="/login?mode=signup" className={`${SECONDARY} justify-center px-3 sm:px-6`}>Sign up free</Link>
             </div>
-            <p className="mt-3 flex items-center gap-2 whitespace-nowrap text-xs text-[#b9cbb4] sm:text-sm">
-              <span className="rounded-full bg-[#7fd39a]/15 px-2 py-0.5 font-semibold text-[#7fd39a]">Free beta</span>
+            <p className="mt-3 flex items-center gap-2 whitespace-nowrap text-xs text-[#b3b8b4] sm:text-sm">
+              <span className="rounded-full bg-[#63dc8e]/15 px-2 py-0.5 font-semibold text-[#63dc8e]">Free beta</span>
               <span>Connect your bank, cards and calendar once.</span>
             </p>
           </div>
@@ -107,14 +106,14 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
       <section className="brand-band" aria-labelledby="cta-title">
         <div className="reveal mx-auto max-w-6xl px-4 py-16 text-center sm:px-6 sm:py-24">
           <h2 id="cta-title" className="font-display text-5xl leading-tight sm:text-6xl">Clear for takeoff.</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-[#b9cbb4]">Free while in beta. Connect once, and every morning you&apos;ll know what&apos;s safe to spend.</p>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-[#b3b8b4]">Free while in beta. Connect once, and every morning you&apos;ll know what&apos;s safe to spend.</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link href="/login?mode=signup" className={PRIMARY}>Create your runway →</Link>
             <Link href="/demo" className={SECONDARY}>See it with sample money</Link>
           </div>
           <div className="mt-10"><UpdatesForm /></div>
         </div>
-        <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-6 text-xs text-[#b9cbb4] sm:px-6">
+        <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 border-t border-white/10 px-4 py-6 text-xs text-[#b3b8b4] sm:px-6">
           <span>© {now.getFullYear()} {APP_NAME}. Examples on this page use made-up sample data.</span>
           <span className="flex gap-4">
             <Link href="/privacy" className="underline">Privacy</Link>

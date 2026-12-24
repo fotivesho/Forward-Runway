@@ -22,8 +22,8 @@ export function Ask() {
   return (
     <div className="card mx-auto max-w-2xl p-4 sm:p-6">
       <div className="flex min-h-[7.5rem] items-start gap-3" aria-live="polite">
-        <span aria-hidden className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#182d26]">
-          <svg width="20" height="20" viewBox="0 0 30 30"><path d="M7 25 V15 Q7 8 14 8 H24" stroke="#7fd39a" strokeWidth="4.5" fill="none" strokeLinecap="round" /><path d="M21 5 L26 8 L21 11" stroke="#7fd39a" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        <span aria-hidden className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0f1210]">
+          <svg width="20" height="20" viewBox="0 0 30 30"><path d="M7 25 V15 Q7 8 14 8 H24" stroke="#63dc8e" strokeWidth="4.5" fill="none" strokeLinecap="round" /><path d="M21 5 L26 8 L21 11" stroke="#63dc8e" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </span>
         <div key={i} className="fade-up min-w-0">
           <p className="ml-auto mb-2 w-fit rounded-2xl rounded-tr-md bg-brand px-3 py-1.5 text-sm font-semibold text-brand-ink">{item.q}</p>
