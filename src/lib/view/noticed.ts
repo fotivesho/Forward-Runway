@@ -488,3 +488,15 @@ export function noticedFrame(n: Pick<Noticed, "kind" | "category">): string {
 export function digest<T extends Noticed>(items: T[], max = 6): T[] {
   return items.slice(0, max);
 }
+
+/**
+ * One answer per category: where Insights already says how a category is running ("run high for 3 months,
+ * +$225/mo"), the habit list says the same thing in the same numbers instead of its own "creeping up".
+ */
+export function sameAsNoticed<T extends { id: string; title: string; stat: string; detail: string }>(items: T[], s: Snapshot, today: ISODate): T[] {
+  const told = noticed(s, today, 50).filter((n) => (n.kind === "hot" || n.kind === "creep") && n.category);
+  return items.map((it) => {
+    const n = it.id.startsWith("creep-") ? told.find((x) => x.category === it.id.slice(6)) : undefined;
+    return n ? { ...it, title: n.title, stat: n.stat, detail: n.detail } : it;
+  });
+}

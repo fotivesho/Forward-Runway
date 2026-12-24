@@ -138,7 +138,9 @@ export function findRecurring(
     // Two charges a month apart are only a bill when they are about the same amount (two dentist visits aren't).
     if (dates.length === 2 && Math.max(...amounts) > Math.min(...amounts) * 1.2) continue;
     // Everyday habits (dinner out every week, the weekly shop) are spending, not bills: your usual spending covers them.
-    if (list[0]!.direction === "out" && r.frequency !== "monthly" && list.filter((t) => t.category && HABITS.has(t.category)).length > list.length / 2) continue;
+    // Monthly ones too, unless it's three or more charges at nearly the same price (a membership filed under a habit category).
+    const habit = list[0]!.direction === "out" && list.filter((t) => t.category && HABITS.has(t.category)).length > list.length / 2;
+    if (habit && (r.frequency !== "monthly" || dates.length < 3 || Math.max(...amounts) > Math.min(...amounts) * 1.05)) continue;
     const last = dates[dates.length - 1]!;
     if (diffDays(last, today) > r.days * 1.6) continue; // stopped
     const amount = median(amounts);

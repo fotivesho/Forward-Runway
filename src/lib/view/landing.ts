@@ -14,6 +14,7 @@ import { toEngineInput } from "../data/snapshot";
 import { dayOfWeek, formatShort } from "../dates";
 import { buildDashboard, type DashboardModel } from "./dashboard";
 import { buildBudget, type BudgetPlan } from "./budget";
+import { sameAsNoticed } from "./noticed";
 import { everydayHabits, insights, type Habit, type Insight } from "./patterns";
 import { accuracy, biasByCategory, planResults, type Accuracy, type PlanResult } from "./actuals";
 import { exploreData, profileCategory, suggestAmounts, type ExploreData } from "./explore";
@@ -147,7 +148,7 @@ export function buildLanding(today: ISODate, nowIso: string): LandingData {
           : null,
       };
     })(),
-    insights: insights(snapshot, today).slice(0, 4),
+    insights: sameAsNoticed(insights(snapshot, today), snapshot, today).slice(0, 4),
     habits: everydayHabits(snapshot, today, 7).slice(0, 4),
     explore: exploreData(snapshot, today),
     results: planResults(snapshot, today),

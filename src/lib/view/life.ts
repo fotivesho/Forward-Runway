@@ -1,6 +1,7 @@
 import type { ISODate } from "../dates";
 import type { Snapshot } from "../data/snapshot";
 import type { buildDashboard } from "./dashboard";
+import { sameAsNoticed } from "./noticed";
 import { insights, lifeAhead, paceUntil, rhythm, spendModel } from "./patterns";
 
 /** Everything Patterns shows, from one dashboard build. */
@@ -14,7 +15,7 @@ export function lifeSummary(s: Snapshot, today: ISODate, m: ReturnType<typeof bu
   const pace = model ? paceUntil(model, today, periodEnd, spendingMoneyCents) : null;
   return {
     model,
-    insights: insights(s, today, model),
+    insights: sameAsNoticed(insights(s, today, model), s, today),
     ahead: lifeAhead(model, today, 30, m.forecast90.days, plans),
     week: model ? rhythm(model) : null,
     pace: pace && { usualCents: pace.usualCents, gapCents: pace.gapCents },
