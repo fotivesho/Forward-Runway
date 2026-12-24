@@ -772,6 +772,8 @@ public struct PlanResult: Codable, Sendable, Hashable {
     public var confirmed: Bool?
     /// actual − planned (negative = under plan).
     public var diffCents: Cents?
+    /// Priced automatically: its "planned" is a stand-in, so it teaches what plans cost, not how far off you run.
+    public var auto: Bool? = nil
 }
 
 /// A charge you could pair a plan with (actuals.ts PairOption).
@@ -849,7 +851,7 @@ public enum PlanResults {
             if let best { used.insert(best.id) }
             out.append(PlanResult(eventId: e.id, title: e.title, date: e.date, category: category, plannedCents: planned,
                                   actual: best.map { PlanResult.Actual(cents: $0.cents, description: $0.description, date: $0.date, txnId: $0.id) },
-                                  confirmed: check?.ok == true, diffCents: best.map { $0.cents - planned }))
+                                  confirmed: check?.ok == true, diffCents: best.map { $0.cents - planned }, auto: facts != nil ? true : nil))
         }
         return out.reversed()
     }
@@ -872,7 +874,7 @@ public enum PlanResults {
 
     public static func accuracy(_ results: [PlanResult]) -> [PlanAccuracy] {
         var by = Ordered<[PlanResult]>()
-        for r in results where r.actual != nil { by[r.category] = (by[r.category] ?? []) + [r] }
+        for r in results where r.actual != nil && r.auto != true { by[r.category] = (by[r.category] ?? []) + [r] }
         return by.pairs.map { category, rs in
             let ratios = rs.map { Double($0.actual!.cents) / Double($0.plannedCents) }.sorted()
             return PlanAccuracy(category: category, plans: rs.count,

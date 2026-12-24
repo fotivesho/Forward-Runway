@@ -73,7 +73,7 @@ export function CardGuards({ snapshot, today, note = null, place = "top" }: { sn
               </button>
               {full && (
               <div className="fade-up">
-              {g.closes && <p className="mt-2 text-xs text-faint">What you buy until {formatShort(g.closes)} goes on this bill.</p>}
+              {g.closes && <p className="mt-2 text-xs text-faint">This bill closes {formatShort(g.closes)}: card spending until then lands on it or the one before.</p>}
 
               <p className="mt-3 flex items-baseline gap-1.5">
                 <span className="font-num text-[28px] leading-none text-display">~<Money cents={g.billCents} whole /></span>

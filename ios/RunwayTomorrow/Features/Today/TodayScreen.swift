@@ -939,7 +939,7 @@ struct CardGuardCard: View {
     private func detail(_ it: Item, g: CardGuard, fits: Bool, tone: Color) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             if let closes = g.closes {
-                Text("What you buy until \(closes.short) goes on this bill.").font(.caption).foregroundStyle(.secondary)
+                Text("This bill closes \(closes.short): card spending until then lands on it or the one before.").font(.caption).foregroundStyle(.secondary)
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(Format.dollars(g.billCents))

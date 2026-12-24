@@ -234,9 +234,10 @@ public struct CardGuard: Codable, Sendable, Hashable {
 
     public static func of(_ bills: [CardBill], today: Day) -> CardGuard? {
         guard let open = bills.first(where: { $0.room.projected && ($0.closes == nil || $0.closes! >= today) }) else { return nil }
-        // The open bill, unless it fits and a later one in the forecast doesn't: then that one is the bill to know about.
-        let later = open.room.maxCents - open.room.billCents > -100
-            ? bills.first { $0.room.due != open.room.due && $0.room.projected && $0.room.due > open.room.due && $0.room.maxCents - $0.room.billCents <= -100 } : nil
+        // Each bill's room already looks ahead to your lowest day after it, so a shortfall caused later shows on
+        // every bill before it. The bill to name is the last one still that short: the one nearest the low day.
+        func gapOf(_ x: CardBill) -> Cents { x.room.maxCents - x.room.billCents }
+        let later = gapOf(open) <= -100 ? bills.last { $0.room.projected && $0.room.due > open.room.due && gapOf($0) <= gapOf(open) + 100 } : nil
         let b = later ?? open
         let daysLeft = b.closes.map { today.days(until: $0) + 1 }
         let gap = b.room.maxCents - b.room.billCents

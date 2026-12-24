@@ -235,7 +235,7 @@ public enum Patterns {
             caps: capOf.filter { $0.value.isFinite }.mapValues { Cents($0) },
             rare: rare.sorted(),
             capAll: { let c = usualCap(raw.map(\.amountCents)); return c.isFinite ? Cents(c) : nil }(),
-            season: seasonOf(input, today: today, rare: Set(rare))
+            season: { let capAll = usualCap(raw.map(\.amountCents)); return seasonOf(input, today: today, rare: Set(rare)) { capOf[$0] ?? capAll } }()
         )
     }
 
@@ -251,20 +251,27 @@ public enum Patterns {
 
     /// patterns.ts seasonOf: each calendar month's everyday spending per day against the average of the last
     /// twelve full months, moved halfway from average, within 0.75–1.5. Needs thirteen full months.
-    static func seasonOf(_ input: EngineInput, today: Day, rare: Set<String>) -> [Double]? {
+    static func seasonOf(_ input: EngineInput, today: Day, rare: Set<String>, cap: (String) -> Double) -> [Double]? {
         let first = today.startOfMonth
         let months = (0..<13).map { first.adding(months: -($0 + 1)).startOfMonth }
+        // The history has to reach back before the oldest of those months, or that month is only part of one.
+        if everyday(input, from: months[12].adding(days: -31), to: months[12].adding(days: -1)).isEmpty { return nil }
         let txns = everyday(input, from: months[12], to: first.adding(days: -1)).filter { !rare.contains($0.category ?? "Other") }
         var rate = months.map { mm -> Double in
             let end = mm.endOfMonth
-            let sum = txns.reduce(0) { $1.date >= mm && $1.date <= end ? $0 + $1.amountCents : $0 }
-            return Double(sum) / Double(mm.days(until: end) + 1)
+            // One unusually big purchase counts for no more than the top of its category's range.
+            let sum = txns.reduce(0.0) { $1.date >= mm && $1.date <= end ? $0 + min(Double($1.amountCents), cap($1.category ?? "Other")) : $0 }
+            return sum / Double(mm.days(until: end) + 1)
         }
         if rate.contains(where: { $0 <= 0 }) { return nil }
         // A steady rise or fall across the year isn't a season: take the drift out first; too much, no memory.
-        let drift = rate[0] / rate[12]
+        // A straight line through all thirteen months (in ratios) gives the drift.
+        let ys = rate.map { log($0) }
+        let my = ys.reduce(0, +) / 13
+        let slope = ys.enumerated().reduce(0.0) { $0 + Double($1.offset - 6) * ($1.element - my) } / 182
+        let drift = exp(-12 * slope)
         if drift < 0.5 || drift > 2 { return nil }
-        for k in 0..<12 { rate[k] = rate[k] * pow(drift, Double(k) / 12) }
+        for k in 0..<12 { rate[k] = rate[k] * exp(-slope * Double(k)) }
         let avg = rate.prefix(12).reduce(0, +) / 12
         var out = [Double](repeating: 1, count: 12)
         for k in 0..<12 {

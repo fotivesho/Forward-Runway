@@ -87,8 +87,10 @@ export interface CardGuard {
 export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
   const open = bills.find((x) => x.projected && (!x.closes || x.closes >= today));
   if (!open) return null;
-  // The open bill, unless it fits and a later one in the forecast doesn't: then that one is the bill to know about.
-  const later = open.maxCents - open.billCents > -100 ? bills.find((x) => x !== open && x.projected && x.due > open.due && x.maxCents - x.billCents <= -100) : undefined;
+  // Each bill's room already looks ahead to your lowest day after it, so a shortfall caused later shows on
+  // every bill before it. The bill to name is the last one still that short: the one nearest the low day.
+  const gapOf = (x: CardBill) => x.maxCents - x.billCents;
+  const later = gapOf(open) <= -100 ? bills.filter((x) => x.projected && x.due > open.due && gapOf(x) <= gapOf(open) + 100).pop() : undefined;
   const b = later ?? open;
   const daysLeft = b.closes ? diffDays(today, b.closes) + 1 : null;
   const gap = b.maxCents - b.billCents;

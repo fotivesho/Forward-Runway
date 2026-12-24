@@ -21,6 +21,8 @@ export interface PlanResult {
   confirmed?: boolean;
   /** actual − planned (negative = under plan). */
   diffCents: Cents | null;
+  /** Priced automatically: its "planned" is a stand-in, so it teaches what plans cost, not how far off you run. */
+  auto?: boolean;
 }
 
 export interface Accuracy {
@@ -87,6 +89,7 @@ export function planResults(s: Snapshot, today: ISODate, days = 60): PlanResult[
       actual: best && { cents: best.cents, description: best.description, date: best.date, txnId: best.id },
       confirmed: check?.ok === true,
       diffCents: best ? best.cents - planned : null,
+      ...(facts ? { auto: true } : {}),
     });
   }
   return out.reverse();
@@ -94,7 +97,7 @@ export function planResults(s: Snapshot, today: ISODate, days = 60): PlanResult[
 
 export function accuracy(results: PlanResult[]): Accuracy[] {
   const by = new Map<string, PlanResult[]>();
-  for (const r of results) if (r.actual) by.set(r.category, [...(by.get(r.category) ?? []), r]);
+  for (const r of results) if (r.actual && !r.auto) by.set(r.category, [...(by.get(r.category) ?? []), r]);
   return [...by.entries()]
     .map(([category, rs]) => {
       const ratios = rs.map((r) => r.actual!.cents / r.plannedCents).sort((a, b) => a - b);

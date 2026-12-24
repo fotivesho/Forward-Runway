@@ -212,7 +212,8 @@ function learnSpendModel(s: Snapshot, today: ISODate, windowDays: number): Spend
   const pdDays = all.filter(inWindow);
   const payday = pdDays.length >= PAYDAY_WINDOW ? shrink(mean(pdDays) / base, pdDays.length) : 1;
 
-  const season = seasonOf(s, today, rare);
+  const capAll = usualCap(raw.map((t) => t.amountCents));
+  const season = seasonOf(s, today, rare, (c) => capOf.get(c) ?? capAll);
   return {
     from,
     days,
@@ -246,21 +247,27 @@ function weightOf(m: SpendModel, d: ISODate): number {
  * Needs thirteen full months of history with spending in each; big rare costs stay out, and a steady
  * rise or fall across the year is taken out first.
  */
-function seasonOf(s: Snapshot, today: ISODate, rare: Set<string>): number[] | undefined {
+function seasonOf(s: Snapshot, today: ISODate, rare: Set<string>, cap: (category: string) => number): number[] | undefined {
   const first = startOfMonth(today);
   const months = Array.from({ length: 13 }, (_, k) => startOfMonth(addMonths(first, -(k + 1))));
+  // The history has to reach back before the oldest of those months, or that month is only part of one.
+  if (!everyday(s, addDays(months[12]!, -31), addDays(months[12]!, -1)).length) return undefined;
   const txns = everyday(s, months[12]!, addDays(first, -1)).filter((t) => !rare.has(t.category ?? "Other"));
+  // One unusually big purchase counts for no more than the top of its category's range, as in the daily rate.
   const rate = months.map((mm) => {
     const end = endOfMonth(mm);
-    return txns.reduce((t, x) => (x.date >= mm && x.date <= end ? t + x.amountCents : t), 0) / (diffDays(mm, end) + 1);
+    return txns.reduce((t, x) => (x.date >= mm && x.date <= end ? t + Math.min(x.amountCents, cap(x.category ?? "Other")) : t), 0) / (diffDays(mm, end) + 1);
   });
   if (rate.some((r) => r <= 0)) return undefined;
-  // Spending that grew or shrank over the year isn't a season: last month against the same month a year
-  // before gives the drift, and each older month is brought to today's level first. Too much drift (a
+  // Spending that grew or shrank over the year isn't a season: a straight line through all thirteen months
+  // (in ratios) gives the drift, and each older month is brought to today's level first. Too much drift (a
   // history that only fills in lately) and the year can't be compared at all.
-  const drift = rate[0]! / rate[12]!;
+  const ys = rate.map((r) => Math.log(r));
+  const my = ys.reduce((a, b) => a + b, 0) / 13;
+  const slope = ys.reduce((t, y, k) => t + (k - 6) * (y - my), 0) / 182; // Σ(k−6)² over 0…12
+  const drift = Math.exp(-12 * slope);
   if (drift < 0.5 || drift > 2) return undefined;
-  for (let k = 0; k < 12; k++) rate[k] = rate[k]! * Math.pow(drift, k / 12);
+  for (let k = 0; k < 12; k++) rate[k] = rate[k]! * Math.exp(-slope * k);
   const avg = rate.slice(0, 12).reduce((a, b) => a + b, 0) / 12;
   const out = new Array<number>(12).fill(1);
   for (let k = 0; k < 12; k++) {
