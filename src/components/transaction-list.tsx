@@ -874,18 +874,17 @@ function TxnDate({ txn, today }: { txn: OneTimeTransaction; today: ISODate }) {
     if (!r.ok) return setDate(before);
     router.refresh();
   };
-  const open = () => {
-    const el = input.current;
-    if (!el) return;
-    try { el.showPicker(); } catch { el.focus(); el.click(); }
-  };
+  // The real date field sits invisibly over the date, so a tap on it opens the phone's own date picker
+  // (iPhone Safari ignores a picker opened from a hidden, zero-size field). Desktop needs showPicker.
+  const open = () => { try { input.current?.showPicker(); } catch { /* the tap itself opens it */ } };
   return (
     <span className="relative inline-block">
-      <button type="button" onClick={open} aria-label={`Date: ${formatShort(date)}. Tap to change`} className={`underline decoration-dotted decoration-1 underline-offset-[3px] transition hover:text-ink ${busy ? "opacity-60" : ""}`}>
-        {formatShort(date)}
-      </button>
+      <span className="relative inline-block">
+        <span aria-hidden className={`underline decoration-dotted decoration-1 underline-offset-[3px] ${busy ? "opacity-60" : ""}`}>{formatShort(date)}</span>
+        <input ref={input} type="date" aria-label={`Date: ${formatShort(date)}. Tap to change`} value={date} min={addDays(posted, -14)} max={max} onClick={open} onChange={(e) => save(e.target.value)}
+          className="absolute -inset-x-1 -inset-y-2 h-[calc(100%+1rem)] w-[calc(100%+0.5rem)] cursor-pointer appearance-none text-[16px] opacity-0" />
+      </span>
       {date !== posted && <span className="text-faint"> (posted {formatShort(posted)})</span>}
-      <input ref={input} type="date" tabIndex={-1} aria-hidden value={date} min={addDays(posted, -14)} max={max} onChange={(e) => save(e.target.value)} className="pointer-events-none absolute left-0 top-full h-0 w-0 opacity-0" />
     </span>
   );
 }
