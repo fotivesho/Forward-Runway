@@ -327,6 +327,13 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   const visible = days.slice(0, span);
   // A new month starts its own budgets: say so where the limit steps on the 1st.
   const monthStep = visible.find((d, i) => i > 0 && d.date.endsWith("-01") && Math.abs((d.capCents - d.eventCents) - (visible[i - 1]!.capCents - visible[i - 1]!.eventCents)) >= 500);
+  // Late in a month whose budgets are nearly used, the days left are small. Say why once, so a $3 day
+  // doesn't read as a mistake: what the budgets have left for those days, beside what they usually take.
+  const rest = days.filter((d, i) => i > 0 && !d.estimate && d.date.slice(0, 7) === today.slice(0, 7));
+  const roomOf = (d: (typeof days)[number]) => Math.max(0, d.capCents - d.eventCents);
+  const usualOf = (d: (typeof days)[number]) => m.usualByDay?.[d.date] ?? 0;
+  const smallDays = rest.filter((d) => !d.lean && usualOf(d) >= 1_000 && roomOf(d) < usualOf(d) * 0.25);
+  const nearlyUsed = smallDays.length >= 2 ? { left: rest.reduce((t, d) => t + roomOf(d), 0), usual: rest.reduce((t, d) => t + usualOf(d), 0), days: rest.length } : null;
   const sel = days.find((d) => d.date === selected) ?? null;
   const fday = sel ? m.forecast90.days.find((d) => d.date === sel.date) : undefined;
   const planById = new Map(m.allEvents.map((v) => [v.event.id, v]));
@@ -390,6 +397,14 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           );
         })}
       </ol>
+      {nearlyUsed && (
+        <p className="mt-3 flex items-center gap-1.5">
+          <StatusPill tone="warn">Budgets nearly used</StatusPill>
+          <Info label="Budgets nearly used">
+            This month&apos;s budgets have about <b><Money cents={nearlyUsed.left} whole /></b> left for the next {nearlyUsed.days} days, where you&apos;d usually spend about <b><Money cents={nearlyUsed.usual} whole /></b>. That&apos;s why these days are small. Budgets start fresh on the 1st.
+          </Info>
+        </p>
+      )}
       {span > 7 && <p className="mt-1 flex justify-between text-[12px] text-faint"><span>Today</span><span>{formatShort(visible[visible.length - 1]!.date)}</span></p>}
       {past.length > 0 && (
         <div className="mt-3 flex items-center gap-2" aria-label="Your last days">

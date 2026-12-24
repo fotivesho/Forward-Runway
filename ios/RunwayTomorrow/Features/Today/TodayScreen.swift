@@ -30,6 +30,8 @@ struct TodayScreen: View {
     @State private var plans: [EventView] = []
     /// This pay period's days, then later days as estimates (the website's day-by-day strip).
     @State private var capDays: [DayLimits.CapDay] = []
+    /// Usual everyday spending by day (Plan's model), for "Budgets nearly used" under the days ahead.
+    @State private var usualByDay: [Day: Cents] = [:]
     @State private var lean: DayLimits.LeanWhy?
     /// Each card's open bill against the most your paychecks can pay (the website's CardGuards).
     @State private var guards: [CardGuardCard.Item] = []
@@ -123,7 +125,8 @@ struct TodayScreen: View {
                         DayCapsStrip(days: capDays.isEmpty ? plan.days.map { DayLimits.CapDay(cap: $0, estimate: false) } : capDays, today: today,
                                      selected: Binding(get: { pickedDay ?? today }, set: { pickedDay = $0 }),
                                      payday: plan.allowance.periods.dropFirst().first(where: \.startsWithIncome)?.start,
-                                     spareCents: max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents }))
+                                     spareCents: max(0, plan.poolCents - plan.days.reduce(0) { $0 + $1.eventCents }),
+                                     usualByDay: usualByDay)
                         if let run { StreakRow(past: {
                             // This week from Monday, the same days "Your week" counts (the last 7 early in the week, when that card is hidden).
                             let monday = today.adding(days: -((today.weekday + 6) % 7))
@@ -259,6 +262,7 @@ struct TodayScreen: View {
             plan = limits.plan
             plans = limits.events.filter { $0.duplicate == nil }
             capDays = days
+            usualByDay = limits.usualByDay ?? [:]
             lean = limits.lean
             spend = spendNow
             guards = cards
@@ -553,8 +557,22 @@ private struct DayCapsStrip: View {
     /// Next payday and the spare cash until then (the hero's number), for the line under the strip.
     var payday: Day? = nil
     var spareCents: Cents = 0
+    var usualByDay: [Day: Cents] = [:]
     @AppStorage("rt.capSpan") private var span = "7"
     @State private var showInfo = false
+    @State private var showNearlyUsed = false
+
+    /// dashboard.tsx nearlyUsed: late in a month whose budgets are nearly used, the days left are small. Say why
+    /// once: what the budgets have left for those days, beside what they usually take.
+    private var nearlyUsed: (left: Cents, usual: Cents, days: Int)? {
+        let month = today.iso.prefix(7)
+        let rest = days.dropFirst().filter { !$0.estimate && $0.cap.date.iso.prefix(7) == month }
+        let room: (DayLimits.CapDay) -> Cents = { max(0, $0.cap.capCents - $0.cap.eventCents) }
+        let usual: (DayLimits.CapDay) -> Cents = { usualByDay[$0.cap.date] ?? 0 }
+        let small = rest.filter { $0.cap.lean != true && usual($0) >= 1_000 && Double(room($0)) < Double(usual($0)) * 0.25 }
+        guard small.count >= 2 else { return nil }
+        return (rest.reduce(0) { $0 + room($1) }, rest.reduce(0) { $0 + usual($1) }, rest.count)
+    }
 
     /// Until payday: what the limits add up to (plans on top), beside the spare cash, as on the website.
     private var untilPayday: String? {
@@ -619,6 +637,24 @@ private struct DayCapsStrip: View {
             .scrollIndicators(.hidden)
             .onChange(of: span) {
                 if !shown.contains(where: { $0.cap.date == selected }) { selected = today }
+            }
+            if let n = nearlyUsed {
+                Button { showNearlyUsed = true } label: {
+                    HStack(spacing: 6) {
+                        Circle().fill(Theme.warnFill).frame(width: 6, height: 6)
+                        Text("Budgets nearly used").font(.caption.weight(.semibold)).foregroundStyle(Theme.warn)
+                        Image(systemName: "info.circle").font(.caption).foregroundStyle(Theme.warn)
+                    }
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Theme.warnFill.opacity(0.15), in: .capsule)
+                }
+                .buttonStyle(.plain)
+                .alert("Budgets nearly used", isPresented: $showNearlyUsed) {
+                    Button("OK", role: .cancel) {}
+                } message: {
+                    Text("This month's budgets have about \(Format.dollars(n.left)) left for the next \(n.days) days, where you'd usually spend about \(Format.dollars(n.usual)). That's why these days are small. Budgets start fresh on the 1st.")
+                }
             }
             if let step = monthStep {
                 Text("From \(step.short), limits follow \(step.date().formatted(.dateTime.month(.wide)))'s budgets.")
