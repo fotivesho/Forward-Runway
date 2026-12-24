@@ -76,7 +76,7 @@ struct BillsScreen: View {
                         ) { adding = true }
                         .disabled(accounts.isEmpty)
                     } else {
-                        AutopilotView(today: today, dupeCount: duplicates.count)
+                        AutopilotView(today: today, dupeCount: duplicates.count, add: accounts.isEmpty ? nil : Optional<() -> Void>({ adding = true }))
                         if !upcoming.isEmpty { oneOffSection }
                     }
                 }
@@ -264,10 +264,12 @@ struct BillsScreen: View {
                     .lineLimit(1)
             }
             Spacer(minLength: 8)
-            Text((isIncome ? "+" : "") + Format.dollars(r.amountCents) + (r.isEstimate ? "~" : ""))
+            Text((isIncome ? "+" : "") + Format.dollars(r.amountCents))
                 .font(.body.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(isIncome ? Theme.inflow : .primary)
+                // An estimate reads lighter, with no "~".
+                .opacity(r.isEstimate ? 0.6 : 1)
             Image(systemName: "chevron.right")
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(.tertiary)
@@ -430,7 +432,6 @@ func autoGroup(_ r: RecurringRule) -> String {
 }
 
 private let autoNames = ["home": "Housing", "bills": "Bills", "subs": "Subscriptions", "save": "Savings & debt", "in": "Money in", "moves": "Moves between accounts"]
-private let monthsLong = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 /// Two letters for a name: the first two words' initials ("YouTube TV" is YT), or a one-word name's first two.
 func monogramLetters(_ name: String) -> String {
@@ -539,23 +540,19 @@ struct AutoData {
     }
 }
 
-/// The hero: your pay as one bar, split into each group (solid = paid, stripes = still to come) and what's yours.
+/// The hero: the number, then your pay as one bar in a single green (solid = paid, stripes = still to come,
+/// pale = left for you), and its key (autopilot.tsx AutoHero).
 struct AutoHero: View {
     let a: Autopilot
     let mode: BudgetMonth.Mode
-    let monthName: String
-    /// Everyday budgets for the month, set beside what's left after bills (as on the website).
-    var budgetsCents: Cents? = nil
+
+    private static let pale = Theme.brand.opacity(0.18)
 
     var body: some View {
         let yours = max(0, a.yoursCents)
         let total = Double(max(1, a.outCents + yours))
+        let still = a.outCents - a.doneCents
         VStack(alignment: .leading, spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(monthName) pay \(Text(Format.dollars(a.payCents)).bold().foregroundStyle(AutoColor.cream))").foregroundStyle(AutoColor.soft)
-                Spacer()
-            }
-            .font(.footnote)
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(Format.dollars(a.outCents)).scaledFont(38, design: .serif).monospacedDigit()
                 Text(mode == .past ? "went out automatically" : "goes out automatically").font(.subheadline).foregroundStyle(AutoColor.soft)
@@ -568,76 +565,56 @@ struct AutoHero: View {
                         let gw = max(6, w * Double(g.cents) / total)
                         let paid = g.cents > 0 ? gw * Double(g.doneCents) / Double(g.cents) : 0
                         HStack(spacing: 0) {
-                            AutoColor.of(g.key.rawValue).frame(width: paid)
-                            Hatch(color: AutoColor.of(g.key.rawValue))
+                            Theme.brand.frame(width: paid)
+                            Hatch(color: Theme.brand)
                         }
                         .frame(width: gw)
                     }
-                    if yours > 0 { AutoColor.yours }
+                    if yours > 0 { Self.pale }
                 }
             }
             .frame(height: 34)
             .clipShape(.rect(cornerRadius: 9, style: .continuous))
             .accessibilityElement()
-            .accessibilityLabel(a.groups.map { "\($0.name) \(Format.dollars($0.cents))" }.joined(separator: ", ") + ", yours \(Format.dollars(yours))")
+            .accessibilityLabel(a.groups.map { "\($0.name) \(Format.dollars($0.cents))" }.joined(separator: ", ") + ", left for you \(Format.dollars(yours)). Solid is paid, striped is still to come.")
             if mode == .now {
-                HStack(spacing: 14) {
-                    legend(Text("Paid \(Text(Format.dollars(a.doneCents)).bold().foregroundStyle(AutoColor.cream))"), striped: false)
-                    legend(Text("Still to come \(Text(Format.dollars(a.outCents - a.doneCents)).bold().foregroundStyle(AutoColor.cream))"), striped: true)
+                // The full words where they fit on one line; the short ones on a narrow phone.
+                ViewThatFits(in: .horizontal) {
+                    key(toCome: "Still to come", yoursLabel: "Left for you", still: still, yours: yours)
+                    key(toCome: "To come", yoursLabel: "Yours", still: still, yours: yours)
                 }
                 .font(.caption).foregroundStyle(AutoColor.soft)
             }
-            VStack(spacing: 6) {
-                ForEach(a.groups) { g in
-                    HStack(spacing: 8) {
-                        swatch(AutoColor.of(g.key.rawValue))
-                        Text(g.name).foregroundStyle(Color(light: 0xD9DCCF, dark: 0xD9DCCF))
-                        Spacer()
-                        if mode != .past && g.cents > g.doneCents {
-                            Text("\(Format.dollars(g.cents - g.doneCents)) to come").font(.caption).foregroundStyle(Color(light: 0x8F9C8C, dark: 0x8F9C8C))
-                        }
-                        Text(Format.dollars(g.cents)).bold().monospacedDigit().frame(minWidth: 64, alignment: .trailing)
-                    }
+            if a.yoursCents < 0 || mode != .now {
+                Text("\(a.yoursCents < 0 ? "Short this month" : "Left for you") \(Text(Format.dollars(a.yoursCents)).bold().foregroundStyle(a.yoursCents < 0 ? Theme.warn : AutoColor.cream))")
                     .font(.footnote)
-                }
-                Divider().overlay(Color(light: 0x2B4A36, dark: 0x2B4A36))
-                HStack(spacing: 8) {
-                    swatch(AutoColor.yours)
-                    Text(a.yoursCents < 0 ? "Short this month" : "After bills & savings")
-                    Spacer()
-                    Text(Format.dollars(a.yoursCents)).monospacedDigit()
-                }
-                .font(.subheadline.weight(.bold)).foregroundStyle(AutoColor.yours)
-                // Beside it, the budgets that have to fit in it: the same gap Budget calls "over your pay".
-                if let b = budgetsCents, b > 0, abs(b - a.yoursCents) >= 500 {
-                    HStack(spacing: 4) {
-                        Text("Everyday with plans \(Format.dollars(b))")
-                        if b > a.yoursCents {
-                            Text("· \(Format.dollars((Cents((Double(b) / 100).rounded()) - Cents((Double(a.yoursCents) / 100).rounded())) * 100)) more than this").fontWeight(.semibold).foregroundStyle(Color(light: 0xF5C94F, dark: 0xF5C94F))
-                        } else {
-                            Text("· \(Format.dollars((Cents((Double(a.yoursCents) / 100).rounded()) - Cents((Double(b) / 100).rounded())) * 100)) not planned")
-                        }
-                    }
-                    .font(.caption)
                     .monospacedDigit()
-                    .foregroundStyle(Color(light: 0xB4BCAA, dark: 0xB4BCAA))
-                }
+                    .foregroundStyle(a.yoursCents < 0 ? Theme.warn : AutoColor.soft)
             }
-            .foregroundStyle(AutoColor.cream)
-            .padding(.top, 4)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)
         .background(AutoColor.ink, in: .rect(cornerRadius: 24, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
     }
 
-    private func swatch(_ c: Color) -> some View { RoundedRectangle(cornerRadius: 3).fill(c).frame(width: 10, height: 10) }
-    private func legend(_ t: Text, striped: Bool) -> some View {
+    /// The bar's key, in the bar's order, each with its swatch.
+    private func key(toCome: String, yoursLabel: String, still: Cents, yours: Cents) -> some View {
+        HStack(spacing: 12) {
+            legend("Paid", a.doneCents) { Theme.brand }
+            legend(toCome, still) { Hatch(color: Theme.brand) }
+            if yours > 0 { legend(yoursLabel, a.yoursCents) { Self.pale } }
+            Spacer(minLength: 0)
+        }
+    }
+
+    private func legend<S: View>(_ label: String, _ cents: Cents, @ViewBuilder swatch: () -> S) -> some View {
         HStack(spacing: 5) {
-            // Neutral cream: paid / to come aren't a category, so they don't borrow Housing's colour (as on the website).
-            Group { if striped { Hatch(color: AutoColor.cream) } else { AutoColor.cream } }
-                .frame(width: 10, height: 10).clipShape(.rect(cornerRadius: 2))
-            t
+            swatch().frame(width: 10, height: 10).clipShape(.rect(cornerRadius: 2))
+            Text("\(label) \(Text(Format.dollars(cents)).bold().foregroundStyle(AutoColor.cream))")
+                .monospacedDigit()
+                .lineLimit(1)
+                .fixedSize()
         }
     }
 }
@@ -659,7 +636,7 @@ struct AutoRow: View {
                 Text(name).font(.subheadline.weight(.bold)).foregroundStyle(.primary).lineLimit(1)
                 Text(sub).font(.footnote).foregroundStyle(.secondary).lineLimit(1)
                 if let share {
-                    GeometryReader { geo in Capsule().fill(AutoColor.of(key)).frame(width: max(8, geo.size.width * min(1, share))) }
+                    GeometryReader { geo in Capsule().fill(Theme.brand.opacity(0.35)).frame(width: max(8, geo.size.width * min(1, share))) }
                         .frame(height: 4).padding(.top, 4)
                 }
             }
@@ -670,8 +647,6 @@ struct AutoRow: View {
                     Text(badge).font(.caption2.weight(.bold)).foregroundStyle(Theme.warn)
                         .padding(.horizontal, 6).padding(.vertical, 2)
                         .background(Theme.warn.opacity(0.14), in: .rect(cornerRadius: 6))
-                } else if share != nil {
-                    Text("this month").font(.caption).foregroundStyle(.secondary)
                 }
             }
             if chevron { Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary) }
@@ -694,11 +669,11 @@ struct AutopilotView: View {
     @AppStorage(PlanStore.key) private var plansData = Data()
     @AppStorage("autopilot.lookDone") private var localDone = ""
     @Query(sort: \CategoryBudgetRecord.name) private var budgets: [CategoryBudgetRecord]
-    /// Everyday for the month exactly as Budget counts it (your budgets, with plans), set beside what's left.
-    @State private var everydayCents: Cents?
 
     let today: Day
     let dupeCount: Int
+    /// Opens "add something that repeats": the last row of the list's card.
+    var add: (() -> Void)? = nil
 
     private var input: EngineInput {
         EngineMapping.input(today: today, accounts: accounts, rules: ruleRows, transactions: transactions, statements: statements,
@@ -710,7 +685,7 @@ struct AutopilotView: View {
         let d = AutoData.make(input, today: today, month: today.startOfMonth, done: done)
         let a = d.auto
         VStack(alignment: .leading, spacing: 16) {
-            AutoHero(a: a, mode: d.month.mode, monthName: monthsLong[today.month - 1], budgetsCents: everydayCents)
+            AutoHero(a: a, mode: d.month.mode)
             let count = d.looks.count + dupeCount
             if count > 0 {
                 NavigationLink(value: AutoRoute.look) {
@@ -750,19 +725,33 @@ struct AutopilotView: View {
                         AutoRow(name: "Moves between accounts", key: "moves", sub: "\(moves.count) · card payments and transfers, not counted twice", cents: nil)
                     }
                     .buttonStyle(.plain)
+                    .overlay(alignment: .bottom) { if add != nil { Divider().overlay(Theme.hairline) } }
+                }
+                if let add {
+                    Button(action: add) {
+                        HStack(spacing: 12) {
+                            Image(systemName: "plus")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundStyle(Theme.brand)
+                                .frame(width: 38, height: 38)
+                                .background(Theme.brand.opacity(0.12), in: .rect(cornerRadius: 11, style: .continuous))
+                            Text("Add something that repeats")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(Theme.brand)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(.vertical, 10)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 4)
+            .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
             // In vs out, below what repeats (as on the website).
             InOutCard(input: input, own: Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last }))
                 .padding(.top, 8)
-        }
-        .task(id: BudgetPlansKey(input: input, plans: plansData)) {
-            let own = Dictionary(budgets.map { ($0.name, $0.monthlyCents) }, uniquingKeysWith: { _, last in last })
-            let plans = await BudgetPlansKey.plans(input, PlanStore.decode(plansData))
-            let input = input, today = today, prefs = CloudSync.budgetPrefs()
-            everydayCents = await Task.detached(priority: .userInitiated) {
-                Budget.month(input, month: today.startOfMonth, own: own, plans: plans, prefs: prefs).everyday.cents
-            }.value
         }
     }
 

@@ -75,6 +75,19 @@ struct PlanLine: View {
     var size: CGFloat = 38
     /// The plan tips its budget this month: "puts Entertainment $24 over" (advisor.tsx overNote).
     var over: Budget.Over? = nil
+    /// A row in the calendar's one card (advisor.tsx flat): the date and, unless it simply fits, the status
+    /// sit on one muted line under the title; the amount stands alone on the right.
+    var flat = false
+    /// "Today", "Tomorrow" or "Thu Dec 24" for a flat row; nil when the day is already said above the list.
+    var dateLabel: String? = nil
+
+    /// The status a flat row shows: nothing when it's the calm answer.
+    private var flatStatus: (text: String, tint: Color)? {
+        let overBudget = over != nil && !view.needsCost
+        let shown: String? = overBudget ? "Over budget" : view.status
+        guard let status = shown, status != "Fits" else { return nil }
+        return (status, overBudget ? Theme.warn : view.tint)
+    }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -91,9 +104,30 @@ struct PlanLine: View {
                 }
             VStack(alignment: .leading, spacing: 2) {
                 Text(view.event.title)
-                    .font(size < 34 ? Font.subheadline.weight(.semibold) : Font.body.weight(.semibold))
+                    .font(flat || size < 34 ? Font.subheadline.weight(.semibold) : Font.body.weight(.semibold))
                     .foregroundStyle(.primary)
                     .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                if flat {
+                    if let dateLabel {
+                        if let s = flatStatus {
+                            Text("\(dateLabel) · \(Text(s.text).fontWeight(.semibold).foregroundStyle(s.tint))")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        } else {
+                            Text(dateLabel)
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                    } else if let s = flatStatus {
+                        Text(s.text)
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(s.tint)
+                            .lineLimit(1)
+                    }
+                }
                 if showDate {
                     Text(Format.relative(view.event.date, from: today))
                         .font(.caption)
@@ -113,7 +147,7 @@ struct PlanLine: View {
                         .monospacedDigit()
                         .foregroundStyle(.primary)
                 }
-                if let status = view.status {
+                if !flat, let status = view.status {
                     // Over its budget: "Planned", never "Fits" beside the amber note (as on the website).
                     Text(over != nil && !view.needsCost ? "Over budget" : status)
                         .font(.caption.weight(.semibold))

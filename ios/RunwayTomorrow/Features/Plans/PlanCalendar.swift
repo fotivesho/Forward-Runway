@@ -203,7 +203,6 @@ struct PlanCalendarView: View {
         HStack(spacing: 10) {
             dot(Theme.brand, "Fits")
             dot(Theme.warn, "Heads-up")
-            dot(Theme.danger, "Not yet")
             dot(Color.secondary.opacity(0.6), "Add a price")
         }
         .font(.caption2)
@@ -266,6 +265,7 @@ struct PlanCalendarView: View {
         for v in shown {
             if let i = groups.firstIndex(where: { $0.0 == v.event.date }) { groups[i].1.append(v) } else { groups.append((v.event.date, [v])) }
         }
+        let rows: [EventView] = groups.flatMap { $0.1 }
         return VStack(alignment: .leading, spacing: 16) {
             if selected == nil && !shown.isEmpty {
                 HStack {
@@ -302,25 +302,18 @@ struct PlanCalendarView: View {
                 }
                 .buttonStyle(.plain)
             }
-            ForEach(groups, id: \.0) { group in
-                let date = group.0
-                let list = group.1
-                VStack(alignment: .leading, spacing: 8) {
-                    if selected == nil {
-                        Text(Format.weekdayDate(date) + (date == today ? " · today" : date == today.adding(days: 1) ? " · tomorrow" : ""))
-                            .font(.footnote.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 4)
-                    }
-                    SurfaceCard {
-                        ForEach(Array(list.enumerated()), id: \.element.id) { i, v in
-                            if i > 0 { RowDivider() }
-                            if picking {
-                                pickRow(v)
-                            } else {
-                                Button { open = v } label: { PlanLine(view: v, today: today, showDate: false).padding(14) }
-                                    .buttonStyle(.plain)
+            // Every plan as a row in one card, in date order; each row says its own date (plan-calendar.tsx).
+            if !rows.isEmpty {
+                SurfaceCard {
+                    ForEach(Array(rows.enumerated()), id: \.element.id) { i, v in
+                        if i > 0 { RowDivider() }
+                        if picking {
+                            pickRow(v)
+                        } else {
+                            Button { open = v } label: {
+                                PlanLine(view: v, today: today, showDate: false, flat: true, dateLabel: selected == nil ? dateLabel(v.event.date) : nil).padding(14)
                             }
+                            .buttonStyle(.plain)
                         }
                     }
                 }
@@ -340,6 +333,13 @@ struct PlanCalendarView: View {
                 .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
             }
         }
+    }
+
+    /// "Today", "Tomorrow", or "Thu Dec 24": no year.
+    private func dateLabel(_ d: Day) -> String {
+        if d == today { return "Today" }
+        if d == today.adding(days: 1) { return "Tomorrow" }
+        return d.date().formatted(.dateTime.weekday(.abbreviated)) + " " + Format.shortDate(d)
     }
 
     private func pickRow(_ v: EventView) -> some View {

@@ -56,7 +56,6 @@ struct BudgetView: View {
     @State private var spare: (cents: Cents, payday: Day)?
     /// The card bill and the month's budgets, as pills (the same ones as Plan).
     @State private var nudges: [BudgetPill] = []
-    @AppStorage("rt.tab") private var tab = "today"
 
     var body: some View {
         // Built once per render (it maps every transaction); the month itself is worked out off the main thread.
@@ -65,9 +64,17 @@ struct BudgetView: View {
         let prefs = CloudSync.budgetPrefs()
         let monthKey = BudgetMonthKey(input: input, start: shownStart, own: own, plans: monthPlans, prefs: prefs)
         VStack(alignment: .leading, spacing: 14) {
-            MonthBar(offset: $offset, forward: $forward, start: shownStart)
             Group {
-                if let m = computed, m.start == shownStart { monthBody(m) } else { BudgetLoading() }
+                if let m = computed, m.start == shownStart {
+                    monthBody(m)
+                } else {
+                    // The month switcher keeps its corner while the month loads.
+                    BudgetLoading()
+                        .overlay(alignment: .topTrailing) {
+                            MonthBar(offset: $offset, forward: $forward, start: shownStart, compact: true)
+                                .padding(.top, 12).padding(.trailing, 6)
+                        }
+                }
             }
             .id(offset)
             .transition(.push(from: forward ? .trailing : .leading))
@@ -115,31 +122,19 @@ struct BudgetView: View {
         }
     }
 
-    /// "You can spend today", as on the website: the lower of cash and budget, and opens Today.
-    private func todayRow(_ s: SpendToday) -> some View {
-        Button { tab = "today" } label: {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("Left today").font(.subheadline.weight(.semibold)).foregroundStyle(.primary)
-                }
-                Spacer()
-                Text(Format.dollars(s.cents)).scaledFont(18, design: .serif).monospacedDigit().foregroundStyle(Theme.brand)
-                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(Theme.brand)
-            }
-            .padding(.horizontal, 16).padding(.vertical, 12)
-            .background(Theme.brand.opacity(0.1), in: .rect(cornerRadius: 16, style: .continuous))
-        }
-        .buttonStyle(.plain)
-    }
-
     @ViewBuilder private func monthBody(_ m: BudgetMonth) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             Group {
                 if m.income.cents == 0 && m.mode != .past {
-                    StartWithPay { addingPay = true }
+                    // No card to hold it yet, so the month switcher keeps its own row here (as on the website).
+                    VStack(alignment: .leading, spacing: 14) {
+                        MonthBar(offset: $offset, forward: $forward, start: shownStart)
+                        StartWithPay { addingPay = true }
+                    }
                 } else {
                     VStack(spacing: 10) {
-                        BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil,
+                        BudgetHero(month: m, top: MonthBar(offset: $offset, forward: $forward, start: shownStart, compact: true),
+                                   groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil,
                                    bridge: m.mode == .now ? spare.map { "Plus \(Format.dollars($0.cents)) spare until payday (\(Format.shortDate($0.payday))). Today's limit uses the tighter of the two." } : nil) { drill = .income }
                         // The same nudges as Plan: the card bill against what cash can pay, and the month's budgets.
                         if m.mode == .now, !nudges.isEmpty { HStack { BudgetPillRow(pills: nudges); Spacer(minLength: 0) } }
@@ -289,6 +284,8 @@ private struct BudgetHero: View {
     /// The hero number grows with the reader's text size.
     @ScaledMetric(relativeTo: .largeTitle) var heroSize: CGFloat = 36
     let month: BudgetMonth
+    /// The month switcher, small, in the card's top-right corner (budget-screen.tsx MonthBar compact).
+    var top: MonthBar? = nil
     var groups: [Autopilot.Group] = []
     /// This month: how it's going and today's number (spend-today.ts).
     var verdict: SpendToday? = nil
@@ -331,11 +328,6 @@ private struct BudgetHero: View {
         let worst = month.everyday.categories.map { ($0.category, $0.spentCents - $0.budgetCents) }.filter { $0.1 > 50 }.max { $0.1 < $1.1 }
         let ahead = month.mode == .now && Double(month.everyday.spent) > Double(budgets) * month.pace + max(2500, Double(budgets) * 0.05)
         // One colour per meaning; the key lists them in the bar's order.
-        // This month, the headline is how it's going; what's not planned (or over your income) moves to the small line.
-        let freeWords = free > 0 ? "\(Format.dollars(freeW)) not planned" : "\(Format.dollars(-freeW)) more than your income"
-        let freeNote: Text = verdict.map({ $0.status != .none }) == true && !balanced && free > 0
-            ? Text(" · \(Text(freeWords).foregroundStyle(free > 0 ? AutoColor.yours : Self.over))")
-            : Text("")
         // One green family: bills deep sage, spent mint, left a mint tint; what's not planned is cream stripes.
         let billsColor = Self.sage
         let spentColor = AutoColor.yours
@@ -353,6 +345,8 @@ private struct BudgetHero: View {
                     Circle().fill(headColor).frame(width: 8, height: 8)
                     Text((pastPay ? "Bills and plans covered" : Self.title(v.status)).uppercased())
                         .font(.caption.weight(.bold)).tracking(1)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                     if bridge != nil {
                         Button { showBridge = true } label: {
                             Image(systemName: "info.circle").font(.footnote).foregroundStyle(.secondary)
@@ -369,12 +363,15 @@ private struct BudgetHero: View {
                     }
                 }
                 .foregroundStyle(headColor)
+                // Level with the month switcher in the corner, and clear of it.
+                .frame(minHeight: 32)
+                .padding(.trailing, top == nil ? 0 : 118)
                 // Calm first: what's left to spend; how far budgets run past pay is the small line under it (as on the website).
                 let overPay = pastPay && net >= 0
                 Text("\(Text(Format.dollars(abs(net))).font(.system(size: heroSize, design: .serif)).foregroundStyle(net < 0 ? Self.over : AutoColor.cream)) \(Text(net < 0 ? "over budget" : "left to spend").font(.system(size: heroSize * 16 / 44, design: .serif)).foregroundStyle(AutoColor.soft))")
                     .monospacedDigit()
                     .contentTransition(.numericText())
-                    .padding(.top, 6)
+                    .padding(.top, 10)
                 if overPay {
                     Text("\(Format.dollars(-freeW)) of budgets past your pay")
                         .font(.footnote)
@@ -398,10 +395,19 @@ private struct BudgetHero: View {
                         .font(.caption)
                         .foregroundStyle(AutoColor.soft)
                         .multilineTextAlignment(.leading)
+                } else if verdict.map({ $0.status != .none }) == true && !balanced && free > 0 {
+                    // One short line: on track with money still unplanned, that's the thing to say.
+                    Text("\(Format.dollars(freeW)) not planned yet")
+                        .font(.footnote.weight(.semibold))
+                        .monospacedDigit()
+                        .foregroundStyle(AutoColor.yours)
+                        .lineLimit(1)
                 } else {
-                    Text("\(Text("Income \(Format.dollars(income))").underline(color: AutoColor.soft.opacity(0.5))) · planned \(Format.dollars(wholeC(auto) + wholeC(budgets)))\(freeNote)")
-                        .font(.caption)
+                    Text("\(Text("\(Format.dollars(income)) in").underline(color: AutoColor.soft.opacity(0.5))) · \(Format.dollars(wholeC(auto) + wholeC(budgets))) planned")
+                        .font(.footnote)
+                        .monospacedDigit()
                         .foregroundStyle(AutoColor.soft)
+                        .lineLimit(1)
                 }
             }
             .buttonStyle(.plain)
@@ -492,9 +498,14 @@ private struct BudgetHero: View {
         }
         .foregroundStyle(AutoColor.cream)
         .padding(18)
+        // Without the status line, the headline starts under the month switcher.
+        .padding(.top, top != nil && verdict.map({ $0.status != .none }) != true ? 34 : 0)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(AutoColor.ink, in: .rect(cornerRadius: 24, style: .continuous))
         .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(Theme.hairline))
+        .overlay(alignment: .topTrailing) {
+            if let top { top.padding(.top, 12).padding(.trailing, 6) }
+        }
     }
 
     private static func title(_ s: SpendToday.Status) -> String {
@@ -750,9 +761,8 @@ private struct CategoryRow: View {
     var note: String? = nil
     let tap: () -> Void
 
-    /// Over only once plans happen (what's spent is still inside the budget): amber, as on the website.
-    private var planOver: Bool { category.freeCents < -50 && category.spentCents <= category.budgetCents }
-    private var overTint: Color { planOver ? Theme.warn : Theme.warn }
+    /// Over is amber, whether it's spent or only planned (as on the website).
+    private var overTint: Color { Theme.warn }
 
     var body: some View {
         Button(action: tap) {
@@ -1188,11 +1198,58 @@ struct MonthBar: View {
     @Binding var forward: Bool
     let start: Day
     var align: HorizontalAlignment = .center
+    /// Small, for a card's top-right corner: the month without its year, quiet chevrons.
+    var compact = false
 
     static let back = -12
     static let ahead = 3
 
     var body: some View {
+        if compact { small } else { full }
+    }
+
+    private var small: some View {
+        HStack(spacing: 0) {
+            if offset != 0 {
+                Button { step(-offset) } label: {
+                    Text("This month")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Theme.brand)
+                        .frame(minHeight: 44)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .padding(.trailing, 4)
+                .transition(.opacity)
+            }
+            smallArrow("chevron.left", by: -1, enabled: offset > Self.back, label: "Previous month")
+            Text(start.date().formatted(.dateTime.month(.wide)))
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(.primary)
+                .lineLimit(1)
+                .fixedSize()
+                .contentTransition(.numericText(countsDown: !forward))
+            smallArrow("chevron.right", by: 1, enabled: offset < Self.ahead, label: "Next month")
+        }
+        .animation(.snappy, value: offset)
+    }
+
+    /// A small chevron with a full 44pt hit area; it overlaps its neighbours a little so the row stays compact.
+    private func smallArrow(_ symbol: String, by: Int, enabled: Bool, label: String) -> some View {
+        Button { step(by) } label: {
+            Image(systemName: symbol)
+                .font(.system(size: 13, weight: .semibold))
+                .foregroundStyle(enabled ? Color.secondary : Color.secondary.opacity(0.3))
+                .frame(width: 44, height: 44)
+                .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .disabled(!enabled)
+        .padding(.horizontal, -7)
+        .accessibilityLabel(label)
+    }
+
+    private var full: some View {
         VStack(alignment: align, spacing: 4) {
             HStack(spacing: 8) {
                 arrow("chevron.left", by: -1, enabled: offset > Self.back, label: "Previous month")

@@ -16,6 +16,47 @@ enum NoticedStyle {
         }
     }
 
+    /// One shape for every value in a list (noticed-view.tsx shortStat): no "~", no "since March",
+    /// and "$138 less" as a signed amount.
+    static func shortStat(_ stat: String) -> String {
+        var t = plainStat(stat)
+        if let r = t.range(of: " since ") { t = String(t[..<r.lowerBound]) }
+        if t.hasSuffix(" less") { return "\u{2212}" + String(t.dropLast(5)) }
+        return t
+    }
+
+    /// The value without the "~" in front.
+    static func plainStat(_ stat: String) -> String {
+        stat.hasPrefix("~") ? String(stat.dropFirst()) : stat
+    }
+
+    /// "Haircut every ~3 mo" reads "Haircut, every 3 months"; no other "~" either (noticed-view.tsx tidyTitle).
+    static func tidyTitle(_ title: String) -> String {
+        var t = title
+        if let r = t.range(of: " every ~") {
+            let rest = t[r.upperBound...]
+            let digits = rest.prefix(while: { $0.isNumber })
+            let after = rest.dropFirst(digits.count)
+            if !digits.isEmpty, after.hasPrefix(" mo") {
+                let tail = after.dropFirst(3)
+                let wordEnds = tail.first.map { !$0.isLetter && !$0.isNumber } ?? true
+                if wordEnds { t = String(t[..<r.lowerBound]) + ", every \(digits) months" + String(tail) }
+            }
+        }
+        return t.replacingOccurrences(of: "~", with: "")
+    }
+
+    /// The small dot before a list value: green or amber for a signed amount, none otherwise (noticed-view.tsx DOT).
+    static func dot(_ n: Noticed) -> Color? {
+        let v = shortStat(n.stat)
+        guard v.hasPrefix("+") || v.hasPrefix("\u{2212}") || v.hasPrefix("-") else { return nil }
+        switch n.tone {
+        case "good": return Theme.brand
+        case "warn": return Theme.warn
+        default: return nil
+        }
+    }
+
     /// A category's own icon, or the web's names for the rest.
     static func glyph(_ n: Noticed) -> GlyphStyle {
         if let known = CategoryStyle.of(n.icon) { return known }
@@ -40,29 +81,24 @@ struct NoticedLine: View {
 
     var body: some View {
         if let lead = items.first {
-            let tint = NoticedStyle.tint(lead)
             Button(action: open) {
                 HStack(spacing: 12) {
                     Glyph(style: NoticedStyle.glyph(lead), size: 36)
                     VStack(alignment: .leading, spacing: 2) {
-                        Label(items.count > 1 ? "Noticed · \(items.count - 1) more" : "Noticed", systemImage: "lightbulb.fill")
-                            .font(.caption2.weight(.bold))
-                            .textCase(.uppercase)
-                            .tracking(0.5)
-                            .foregroundStyle(.secondary)
-                        Text(lead.title)
+                        Text(NoticedStyle.tidyTitle(lead.title))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(.primary)
-                            .lineLimit(2)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
+                            .lineLimit(1)
+                            .truncationMode(.tail)
+                        Text(items.count > 1 ? "Noticed · \(items.count - 1) more" : "Noticed")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
                     }
-                    .layoutPriority(1)
                     Spacer(minLength: 6)
-                    Text(lead.stat)
-                        .font(.system(.headline, design: .serif).weight(.bold))
+                    Text(NoticedStyle.shortStat(lead.stat))
+                        .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
-                        .foregroundStyle(tint)
+                        .foregroundStyle(.primary)
                         .lineLimit(1)
                         .fixedSize()
                     Image(systemName: "chevron.right")
@@ -70,8 +106,7 @@ struct NoticedLine: View {
                         .foregroundStyle(.tertiary)
                 }
                 .padding(14)
-                .background(lead.tone == "info" ? Theme.surface : tint.opacity(0.11), in: .rect(cornerRadius: 22, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(tint.opacity(lead.tone == "info" ? 0 : 0.22), lineWidth: 0.5))
+                .background(Theme.surface, in: .rect(cornerRadius: 22, style: .continuous))
             }
             .buttonStyle(.plain)
             .accessibilityHint("Opens everything noticed")
@@ -146,15 +181,20 @@ struct NoticedSection: View {
     private func row(_ n: Noticed) -> some View {
         HStack(spacing: 12) {
             Glyph(style: NoticedStyle.glyph(n), size: 34)
-            Text(n.title)
+            Text(NoticedStyle.tidyTitle(n.title))
                 .font(.subheadline.weight(.semibold))
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
+                .lineLimit(1)
+                .truncationMode(.tail)
             Spacer(minLength: 8)
-            Text(n.stat)
-                .font(.system(.body, design: .serif).weight(.bold))
-                .monospacedDigit()
-                .foregroundStyle(NoticedStyle.tint(n))
+            HStack(spacing: 6) {
+                if let dot = NoticedStyle.dot(n) { Circle().fill(dot).frame(width: 6, height: 6) }
+                Text(NoticedStyle.shortStat(n.stat))
+                    .font(.subheadline.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+            }
+            .fixedSize()
             Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
         }
         .padding(.horizontal, 16)
@@ -193,7 +233,7 @@ private struct LeadCard: View {
                         .font(.system(.title3, design: .serif).weight(.bold))
                         .foregroundStyle(Theme.display)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(n.stat)
+                    Text(NoticedStyle.plainStat(n.stat))
                         .scaledFont(46, weight: .bold, design: .serif)
                         .monospacedDigit()
                         .foregroundStyle(tint)
@@ -263,7 +303,7 @@ struct NoticedDetail: View {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 12) {
                         Glyph(style: NoticedStyle.glyph(n), size: 44)
-                        Text(n.stat)
+                        Text(NoticedStyle.plainStat(n.stat))
                             .scaledFont(44, weight: .bold, design: .serif)
                             .monospacedDigit()
                             .foregroundStyle(NoticedStyle.tint(n))
@@ -531,7 +571,7 @@ struct DigestSection: View {
                 }
                 HStack(spacing: 12) {
                     Glyph(style: NoticedStyle.glyph(n), size: 40)
-                    Text(n.stat).scaledFont(28, weight: .semibold).monospacedDigit()
+                    Text(NoticedStyle.plainStat(n.stat)).scaledFont(28, weight: .semibold).monospacedDigit()
                         .foregroundStyle(NoticedStyle.tint(n)).lineLimit(2).minimumScaleFactor(0.7)
                 }
                 Text(n.title).font(.headline).foregroundStyle(.primary).multilineTextAlignment(.leading)

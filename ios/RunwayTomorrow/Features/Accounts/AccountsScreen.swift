@@ -235,11 +235,13 @@ private struct NetWorthCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 6) {
-                Text("Net worth · all you have minus what you owe")
+                Text("Net worth")
                     .font(.footnote.weight(.semibold))
                     .textCase(.uppercase)
                     .tracking(0.6)
                     .foregroundStyle(HeroInk.soft)
+                    // About 10pt of air before the number (with the stack's own 6).
+                    .padding(.bottom, 4)
                 Text(net < 0 ? Format.signedDollars(net) : Format.dollars(net))
                     .scaledFont(52, weight: .bold, design: .serif)
                     .monospacedDigit()
@@ -382,7 +384,7 @@ private struct AccountRow: View {
     /// "Update balance" when it's old, or when it was updated.
     @ViewBuilder private var sub: some View {
         if kind == .creditCard, let room = line.room {
-            Text("Bill ~\(Format.dollars(room.billCents)) · \(Format.shortDate(room.due))")
+            Text("Bill \(Format.dollars(room.billCents)) · \(Format.shortDate(room.due))")
                 .foregroundStyle(.secondary)
         } else if let unpaid = line.unpaid {
             Text("Bill \(Format.dollars(unpaid.cents)) · \(Format.shortDate(unpaid.due))")

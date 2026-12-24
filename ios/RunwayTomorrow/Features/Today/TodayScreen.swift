@@ -880,7 +880,7 @@ struct CardGuardCard: View {
                     Glyph(style: CategoryStyle.card, size: 34)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(it.name).font(.subheadline.weight(.semibold)).foregroundStyle(.primary).lineLimit(1).minimumScaleFactor(0.85)
-                        Text("Due \(g.due.short)" + (full ? "" : " · ~" + Format.dollars(g.billCents))).font(.caption).monospacedDigit().foregroundStyle(.secondary)
+                        Text("Due \(g.due.short)" + (full ? "" : " · " + Format.dollars(g.billCents))).font(.caption).monospacedDigit().foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 6)
                     Image(systemName: !fits ? "exclamationmark.triangle.fill" : tight ? "minus.circle.fill" : "checkmark.circle.fill")
@@ -908,7 +908,7 @@ struct CardGuardCard: View {
                 Text("What you buy until \(closes.short) goes on this bill.").font(.caption).foregroundStyle(.secondary)
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("~" + Format.dollars(g.billCents))
+                Text(Format.dollars(g.billCents))
                     .scaledFont(30, weight: .bold, design: .serif)
                     .monospacedDigit()
                     .foregroundStyle(Theme.display)
@@ -919,7 +919,7 @@ struct CardGuardCard: View {
             bar(g, tone: tone)
             HStack(spacing: 14) {
                 legend(Circle().fill(tone), "\(Format.dollars(g.onCardCents)) on it")
-                legend(StripeFill(color: tone).clipShape(Circle()), "~\(Format.dollars(g.comingCents)) coming")
+                legend(StripeFill(color: tone).clipShape(Circle()), "\(Format.dollars(g.comingCents)) coming")
                 legend(Capsule().fill(Color.primary.opacity(0.7)).frame(width: 2), "most you can pay")
             }
             .font(.caption)
