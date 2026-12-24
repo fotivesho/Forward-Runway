@@ -50,17 +50,17 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
       </nav>
 
       {/* Phones: the four tabs, docked to the bottom edge. A tab's views sit under its page title. */}
-      <nav aria-label="Main" className="dock fixed inset-x-0 bottom-0 z-40 border-t border-line pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_-12px_rgba(0,0,0,0.35)] lg:hidden">
-        <ul className={`mx-auto grid max-w-md ${ask ? "grid-cols-5" : "grid-cols-4"} px-1 pb-1.5 pt-1.5`}>
+      <nav aria-label="Main" className="dock fixed inset-x-3 bottom-[calc(env(safe-area-inset-bottom)+0.5rem)] z-40 mx-auto max-w-md rounded-[28px] shadow-[0_0_0_1px_rgb(15_18_16/0.05),0_12px_32px_-12px_rgb(15_18_16/0.35)] lg:hidden">
+        <ul className={`mx-auto grid max-w-md ${ask ? "grid-cols-5" : "grid-cols-4"} px-1.5 py-1.5`}>
           {LINKS.filter((l) => MOBILE.includes(l.href)).map(({ href, label, Icon }) => {
             const on = active(href);
             return (
               <li key={href}>
                 <Link href={to(OPENS[href] ?? href)} aria-current={on ? "page" : undefined} className="group flex flex-col items-center gap-0.5 py-0.5">
-                  <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${on ? "bg-brand/20 text-brand" : "text-muted group-hover:text-ink"}`}>
+                  <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${on ? "bg-ink text-bg" : "text-muted group-hover:text-ink"}`}>
                     <Icon aria-hidden size={20} strokeWidth={on ? 2.3 : 1.9} />
                   </span>
-                  <span className={`text-[12px] leading-tight ${on ? "font-bold text-brand" : "font-medium text-muted"}`}>{label}</span>
+                  <span className={`text-[12px] leading-tight ${on ? "font-bold text-ink" : "font-medium text-muted"}`}>{label}</span>
                 </Link>
               </li>
             );

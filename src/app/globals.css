@@ -215,11 +215,11 @@ select.input {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 44px;
-  border-radius: 0.65rem;
-  padding: 0.55rem 1rem;
-  font-weight: 600;
-  font-size: 0.9375rem; /* 15px */
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 700;
+  font-size: 1rem;
   transition: background 120ms, border-color 120ms;
 }
 .btn-primary {
@@ -618,3 +618,6 @@ details[open] > .disclose::after { transform: rotate(225deg); margin-top: 0.15re
 
 /* A small caption beside a big number keeps normal spacing and weight. */
 .font-display .font-sans, .font-num .font-sans { letter-spacing: normal; font-weight: 500; }
+
+/* The landing headline keeps the classic serif; everything else is the bold sans. */
+.font-display.font-classic { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.012em; }

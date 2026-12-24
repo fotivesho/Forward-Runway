@@ -74,7 +74,7 @@ export function PageHeader({ title, subtitle, note, action, inline = false }: { 
   return (
     <header className={`mb-4 flex min-h-11 flex-wrap items-end justify-between gap-3 ${inline ? "max-lg:[&>*:nth-child(2)]:mr-11 max-lg:[[data-demo]~*_&>*:nth-child(2)]:mr-0" : "max-lg:[&>*:nth-child(2)]:w-full"}`}>
       <div>
-        <h1 data-title={title} className="font-display text-3xl leading-tight text-display">
+        <h1 data-title={title} className="font-display text-[40px] leading-[1.05] text-display">
           {title}
           {subtitle && <span className="sr-only">. {subtitle}</span>}
         </h1>

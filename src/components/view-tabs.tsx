@@ -13,7 +13,7 @@ export function ViewTabs({ label, items, root }: { label: string; items: Array<{
   const base = path.startsWith("/demo") ? "/demo" : "/app";
   return (
     <div className="sticky top-[calc(env(safe-area-inset-top)+2.5rem)] z-20 -mx-4 mb-4 bg-bg px-4 py-2 max-lg:before:absolute max-lg:before:inset-x-0 max-lg:before:bottom-full max-lg:before:h-16 max-lg:before:bg-bg sm:-mx-6 sm:px-6 lg:static lg:top-auto lg:mx-0 lg:bg-transparent lg:px-0 lg:py-0">
-      <nav aria-label={label} className="flex rounded-xl bg-surface-2 p-1 lg:max-w-[520px]">
+      <nav aria-label={label} className="flex rounded-full bg-surface-2 p-1 lg:max-w-[520px]">
         {items.map((t) => {
           const href = base + t.href;
           const on = t.href === root ? path === href : path.startsWith(href);
@@ -22,7 +22,7 @@ export function ViewTabs({ label, items, root }: { label: string; items: Array<{
               key={t.href}
               href={href}
               aria-current={on ? "page" : undefined}
-              className={`flex min-h-9 tap flex-1 items-center justify-center whitespace-nowrap rounded-lg px-2 text-[15px] font-semibold transition lg:min-h-10 ${on ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`}
+              className={`flex min-h-9 tap flex-1 items-center justify-center whitespace-nowrap rounded-full px-2 text-[15px] font-semibold transition lg:min-h-10 ${on ? "bg-ink text-bg" : "text-muted hover:text-ink"}`}
             >
               {t.label}
             </Link>

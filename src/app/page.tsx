@@ -44,7 +44,7 @@ export default async function Landing({ searchParams }: { searchParams: Promise<
         <main id="main" className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 px-4 pb-10 pt-4 sm:px-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:pb-24 lg:pt-12">
           <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
             <p className="fade-up text-xs font-semibold uppercase tracking-[0.2em] text-[#7fd39a] sm:text-sm">{APP_TAGLINE}</p>
-            <h1 className="font-display fade-up mt-3 text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl" style={{ animationDelay: "120ms" }}>
+            <h1 className="font-display font-classic fade-up mt-3 text-[2.6rem] leading-[1.04] sm:text-6xl lg:text-7xl" style={{ animationDelay: "120ms" }}>
               Budgets look back. <span className="text-[#7fd39a]">Runway looks ahead.</span>
             </h1>
             <p className="fade-up mt-4 max-w-xl text-base leading-relaxed text-[#b9cbb4] sm:mt-6 sm:text-xl" style={{ animationDelay: "240ms" }}>
