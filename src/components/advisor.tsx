@@ -20,7 +20,7 @@ import { StatusPill, Disclosure } from "./ui";
 import { LOOK, PlanImpact } from "./afford-result";
 import { yesEyebrow } from "@/lib/view/afford-text";
 import { Info } from "./info";
-import { Check, Pencil } from "lucide-react";
+import { CalendarDays, Check, CreditCard, Gift, Pencil, SkipForward, Trash2 } from "lucide-react";
 import { Modal } from "./modal";
 import { EstimateLine } from "./estimate-ui";
 import { estimatePlan, readTitle, type Estimate } from "@/lib/view/estimate";
@@ -513,12 +513,12 @@ function PlanMenu({ view, onOpen }: { view: EventView; onOpen: () => void }) {
         <button type="button" onClick={() => setMenu((m) => !m)} aria-haspopup="menu" aria-expanded={menu} aria-label={`More for ${event.title}`} className="flex h-9 w-9 items-center justify-center rounded-full text-lg leading-none text-muted transition hover:bg-surface-3 hover:text-ink">⋯</button>
         {menu && (
           <div role="menu" className="pop-in absolute right-0 top-full z-30 mt-1 w-56 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]">
-            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); onOpen(); }}>✎ Change amount</button>
-            <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("free")}>🏠 Costs nothing</button>
-            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); setMoving(true); }}>📅 Move date</button>
-            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); onOpen(); }}>💳 Pay with card or debit</button>
-            <button type="button" role="menuitem" disabled={busy} className={`${item} border-t border-line`} onClick={() => act("skip")}>⏭ Skip this plan</button>
-            <button type="button" role="menuitem" disabled={busy} className={`${item} text-danger`} onClick={() => act("delete")}>🗑 Delete</button>
+            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); onOpen(); }}><Pencil className="h-4 w-4 shrink-0 text-muted" aria-hidden />Change amount</button>
+            <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("free")}><Gift className="h-4 w-4 shrink-0 text-muted" aria-hidden />Costs nothing</button>
+            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); setMoving(true); }}><CalendarDays className="h-4 w-4 shrink-0 text-muted" aria-hidden />Move date</button>
+            <button type="button" role="menuitem" className={item} onClick={() => { setMenu(false); onOpen(); }}><CreditCard className="h-4 w-4 shrink-0 text-muted" aria-hidden />Pay with card or debit</button>
+            <button type="button" role="menuitem" disabled={busy} className={`${item} border-t border-line`} onClick={() => act("skip")}><SkipForward className="h-4 w-4 shrink-0 text-muted" aria-hidden />Skip this plan</button>
+            <button type="button" role="menuitem" disabled={busy} className={`${item} text-danger`} onClick={() => act("delete")}><Trash2 className="h-4 w-4 shrink-0" aria-hidden />Delete</button>
           </div>
         )}
       </div>

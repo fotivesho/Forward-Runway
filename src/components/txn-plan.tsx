@@ -68,20 +68,20 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
     setQuery("");
     start(async () => {
       setMine(p.eventId);
-      if (demo) return setNote(`Paired with ${p.title}. Demo: not saved.`);
+      if (demo) return setNote(`Matched with ${p.title}. Demo: not saved.`);
       const r = await checkPlan(p.eventId, true, txn.id);
       if (!r.ok) { setMine(undefined); return setNote("Couldn't save that. Try again."); }
-      setNote(chargeOf(p) ? `Paired with ${p.title}. Its old charge is unpaired.` : `Paired with ${p.title}.`);
+      setNote(chargeOf(p) ? `Matched with ${p.title}. Its old charge is no longer matched.` : `Matched with ${p.title}.`);
       router.refresh();
     });
   };
   const unpair = (p: TxnPlanItem) =>
     start(async () => {
       setMine(null);
-      if (demo) return setNote("Unpaired. Demo: not saved.");
+      if (demo) return setNote("No longer matched. Demo: not saved.");
       const r = await unmatchPlan(p.eventId, txn.id);
       if (!r.ok) { setMine(undefined); return setNote("Couldn't save that. Try again."); }
-      setNote(`Unpaired. ${p.title} will look for another charge.`);
+      setNote(`No longer matched. ${p.title} will look for another charge.`);
       router.refresh();
     });
 
@@ -107,14 +107,14 @@ export function TxnPlan({ txn }: { txn: OneTimeTransaction }) {
             <span className="flex items-center gap-1.5 truncate font-semibold text-ink"><Link2 className="h-3.5 w-3.5 shrink-0 text-brand" aria-hidden />{paired.title}</span>
             <span className="block text-[13px] text-muted">{formatShort(paired.date)} · planned <Money cents={paired.plannedCents} whole /> · spent <Money cents={txn.amountCents} whole /></span>
           </p>
-          <button type="button" disabled={busy} onClick={() => unpair(paired)} className="shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold text-muted transition hover:text-ink active:scale-95 disabled:opacity-50">Unpair</button>
+          <button type="button" disabled={busy} onClick={() => unpair(paired)} className="shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold text-muted transition hover:text-ink active:scale-95 disabled:opacity-50">Undo match</button>
         </div>
       ) : (
         <div className="flex items-center gap-2">
           <span className="flex shrink-0 items-center gap-1.5 text-[13px] text-muted"><Link2 className="h-3.5 w-3.5" aria-hidden />For a plan?</span>
           <div className="ml-auto flex min-w-0 items-center gap-1.5">
             {top && !open && (
-              <button type="button" disabled={busy} onClick={() => pair(top)} title={`Pair with ${top.title} (${formatShort(top.date)})`}
+              <button type="button" disabled={busy} onClick={() => pair(top)} title={`Match with ${top.title} (${formatShort(top.date)})`}
                 className="min-h-9 tap min-w-0 max-w-[12rem] truncate rounded-full bg-surface-2 px-3 text-[13px] font-semibold text-ink transition active:scale-95 disabled:opacity-50">
                 {top.title}
               </button>

@@ -227,8 +227,8 @@ export function AccountsView({
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {!bank && !demo && bankSetupMissing && (
           <section className="rounded-3xl bg-warn/10 p-4 text-sm">
-            <p className="font-semibold text-ink">Bank connections: settings missing <Info>Vercel → Settings → Environment Variables (Production), then redeploy.</Info></p>
-            <ul className="mt-1 list-disc pl-5 font-mono text-xs text-ink">{bankSetupMissing.map((m) => <li key={m}>{m}</li>)}</ul>
+            <p className="font-semibold text-ink">Connecting a bank isn&apos;t available right now.</p>
+            <p className="mt-1 text-muted">You can still add accounts by hand.</p>
           </section>
         )}
 

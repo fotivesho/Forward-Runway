@@ -426,7 +426,7 @@ struct TodayScreen: View {
         if a.status == .shortfall, let date = a.shortfallDate {
             return "\(Format.dollars(a.shortfallCents)) short on \(date.short)"
         }
-        if let lean { return "today · running lean until \(lean.until.short)" }
+        if let lean { return "today · tight until \(lean.until.short)" }
         if let spend, spend.by == .budget {
             let planned = spend.plannedTodayCents > 0 ? "includes \(Format.dollars(spend.plannedTodayCents)) planned · " : ""
             // The same pool "Can I afford it?" uses: this pay period's spending money, less plans already in it.
@@ -484,7 +484,7 @@ private struct StatusPill: View {
         } else if status == .ok, budget == .over {
             ("Over budget", "exclamationmark.circle.fill", Theme.warn)
         } else if status == .ok, budget == .hot {
-            ("Running hot", "flame.fill", Theme.warn)
+            ("Tight", "flame.fill", Theme.warn)
         } else {
             switch status {
             case .ok: ("On track", "checkmark.circle.fill", Theme.brand)

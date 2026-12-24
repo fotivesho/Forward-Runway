@@ -116,11 +116,11 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               ) : run.recentOf >= 5 && run.recentUnder < run.recentOf ? (
                 <button type="button" className="press" aria-haspopup="dialog" aria-label="See your last days" onClick={() => setStreakDay(run.results[run.results.length - 1]?.date ?? today)}><StatusPill tone={m.lean ? "warn" : "good"}>{run.recentUnder} of the last {run.recentOf}</StatusPill></button>
               ) : m.lean ? (
-                <StatusPill tone="warn">Lean</StatusPill>
+                <StatusPill tone="warn">Tight</StatusPill>
               ) : st.status === "over" ? (
                 <StatusPill tone="warn">Over budget</StatusPill>
               ) : st.status === "hot" ? (
-                <StatusPill tone="warn">Running hot</StatusPill>
+                <StatusPill tone="warn">Tight</StatusPill>
               ) : (
                 <StatusPill tone={allowance.status === "shortfall" ? "bad" : allowance.status === "tight" ? "warn" : "good"}>
                   {allowance.status === "shortfall" ? "Short" : allowance.status === "tight" ? "Tight" : "On track"}
@@ -132,7 +132,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             </p>
             {(m.lean || allowance.status === "shortfall" || (incomplete && m.coverage.status !== "none")) && <p className="mt-3 text-sm text-faint">
               {m.lean ? (
-                <>today · running lean until {formatShort(m.lean.until)}<Info label="Lean mode">Best to run lean until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries on your usual days, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, staying lean refills it sooner.</Info></>
+                <>today · tight until {formatShort(m.lean.until)}<Info label="Tight days">Best to keep it tight until <b>{formatShort(m.lean.until)}</b>.{m.lean.shortCents > 0 ? <> This pay period is short by <b><Money cents={m.lean.shortCents} whole /></b>.</> : null} Each day&apos;s limit is just what that day usually needs, from your history: groceries on your usual days, transit on workdays, nothing for dining out or shopping. Even if savings covers the gap, keeping it tight refills it sooner.</Info></>
               ) : allowance.status === "shortfall" ? (
                 <><Money cents={allowance.shortfallCents} whole /> short on {formatShort(allowance.shortfallDate!)}</>
               ) : null}
@@ -441,7 +441,7 @@ function LeanWhy({ lean, demo }: { lean: NonNullable<ReturnType<typeof buildDash
   return (
     <div className="mt-3 rounded-2xl bg-warn/[0.07] px-3.5 py-2.5 text-[13px] leading-snug text-muted">
       <p>
-        <span className="font-semibold text-ink">Why lean:</span> {tidyLabel(lean.cause.label)} (<Money cents={lean.cause.cents} whole className="font-semibold text-ink" />) on {formatShort(lean.cause.date)} takes almost all your cash.
+        <span className="font-semibold text-ink">Why tight:</span> {tidyLabel(lean.cause.label)} (<Money cents={lean.cause.cents} whole className="font-semibold text-ink" />) on {formatShort(lean.cause.date)} takes almost all your cash.
         {lean.moveCents > 0 && <> About <Money cents={lean.moveCents} whole className="font-semibold text-ink" /> more would bring back limits at your usual pace.</>}
       </p>
       {lean.moveCents > 0 && lean.from && !done && (
@@ -624,7 +624,7 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
               ) : (
                 <p className="text-xs text-muted">No savings free to use. Protected goals stay untouched.</p>
               )}
-              <p className="mt-1 text-[12px] text-faint">Plans the move by {formatShort(date)}; you make it in your bank. Lean mode then refills it faster.</p>
+              <p className="mt-1 text-[12px] text-faint">Plans the move by {formatShort(date)}; you make it in your bank. Tight limits then refill it faster.</p>
             </section>
             {plans.length > 0 && (
               <section>
@@ -645,7 +645,7 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
               <p className="text-xs text-muted">Cancel or pause a subscription, or move a bill&apos;s date past payday.</p>
               <Link href={base + "/spend#bills"} className="mt-1 inline-block text-xs font-semibold text-brand">See your bills →</Link>
             </section>
-            {m.lean && <p className="text-xs text-muted">Lean mode is already on: today&apos;s limit is just what the day needs.</p>}
+            {m.lean && <p className="text-xs text-muted">Today&apos;s limit is already just what the day needs.</p>}
           </div>
         </Modal>
       )}

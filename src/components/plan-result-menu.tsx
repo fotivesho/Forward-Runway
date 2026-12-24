@@ -32,16 +32,16 @@ export function PlanResultMenu({ eventId, txnId, title, confirmed, options = [],
       if (window.location.pathname.startsWith("/demo")) return setNote("Demo: not saved.");
       const r = what === "yes" ? await checkPlan(eventId, true, txnId) : await unmatchPlan(eventId, what === "not" ? txnId : null);
       if (!r.ok) return setNote("Couldn't save that. Try again.");
-      done(what === "yes" ? "Thanks: it learns from this one." : what === "not" ? "Unpaired. It'll look for the real charge." : "Got it: left out of how your plans went.");
+      done(what === "yes" ? "Thanks: it learns from this one." : what === "not" ? "No longer matched. It'll look for the real charge." : "Got it: left out of how your plans went.");
     });
   };
   const pick = (o: PairOption) => {
     setOpen(false);
     start(async () => {
-      if (window.location.pathname.startsWith("/demo")) return setNote(`Paired with ${o.description}. Demo: not saved.`);
+      if (window.location.pathname.startsWith("/demo")) return setNote(`Matched with ${o.description}. Demo: not saved.`);
       const r = await checkPlan(eventId, true, o.id);
       if (!r.ok) return setNote("Couldn't save that. Try again.");
-      done(`Paired with ${o.description}.`);
+      done(`Matched with ${o.description}.`);
     });
   };
   const item = "flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-sm transition hover:bg-surface-2 disabled:opacity-50";
@@ -76,7 +76,7 @@ export function PlanResultMenu({ eventId, txnId, title, confirmed, options = [],
             <>
               {!confirmed && <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("yes")}>✓ That&apos;s the charge</button>}
               <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => setPicking(true)}>⇄ Pick a different charge</button>
-              <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("not")}>↺ Unpair <span className="ml-auto text-[12px] text-faint">keeps looking</span></button>
+              <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("not")}>Undo match <span className="ml-auto text-[12px] text-faint">keeps looking</span></button>
               <button type="button" role="menuitem" disabled={busy} className={`${item} border-t border-line`} onClick={() => act("none")}>⊘ I didn&apos;t spend on it</button>
             </>
           )}

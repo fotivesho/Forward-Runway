@@ -190,9 +190,9 @@ struct TransactionDetail: View {
                                     .font(.caption).foregroundStyle(.secondary).monospacedDigit()
                             }
                             Spacer(minLength: 8)
-                            Button("Unpair") {
+                            Button("Undo match") {
                                 withAnimation(.smooth) { PlanStore.unmatchPlan(p.eventId, txnId: txn.id) }
-                                planNote = "Unpaired. \(p.title) will look for another charge."
+                                planNote = "No longer matched. \(p.title) will look for another charge."
                             }
                             .font(.footnote.weight(.semibold))
                             .foregroundStyle(.secondary)
@@ -211,7 +211,7 @@ struct TransactionDetail: View {
                                 }
                                 .buttonStyle(.plain)
                                 .foregroundStyle(Theme.display)
-                                .accessibilityLabel("Pair with \(top.title), \(Format.shortDate(top.date))")
+                                .accessibilityLabel("Match with \(top.title), \(Format.shortDate(top.date))")
                             }
                             Button { pickingPlan = true } label: {
                                 HStack(spacing: 3) {
@@ -246,7 +246,7 @@ struct TransactionDetail: View {
         confirmMove = nil
         pickingPlan = false
         withAnimation(.smooth) { PlanStore.checkPlan(p.eventId, txnId: txn.id) }
-        planNote = p.actual != nil ? "Paired with \(p.title). Its old charge is unpaired." : "Paired with \(p.title)."
+        planNote = p.actual != nil ? "Matched with \(p.title). Its old charge is no longer matched." : "Matched with \(p.title)."
     }
 
     // MARK: Repeats

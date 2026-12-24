@@ -66,7 +66,7 @@ export function ReasonRows({ reasons, className = "", compact = false, date, cap
     <div className={`space-y-1.5 ${className}`}>
       {lean && (
         <p className="flex items-center gap-2 text-xs text-muted">
-          <span className="rounded-full bg-warn/15 px-2 py-0.5 text-[12px] font-bold text-warn">Lean day</span>
+          <span className="rounded-full bg-warn/15 px-2 py-0.5 text-[12px] font-bold text-warn">Tight day</span>
           {rows.length ? "needs only" : "needs only · nothing routine today"}
         </p>
       )}

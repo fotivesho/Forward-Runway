@@ -511,7 +511,7 @@ private struct BudgetHero: View {
     private static func title(_ s: SpendToday.Status) -> String {
         switch s {
         case .onTrack: "Spending on track"
-        case .hot: "Spending running hot"
+        case .hot: "Spending is tight"
         case .over: "Over budget"
         case .tight: "Cash is tight"
         case .none: ""

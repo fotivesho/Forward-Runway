@@ -382,7 +382,7 @@ function PayBar({ chips, top, income, auto, budgets, spent, ahead = 0, overInRow
 /** How the month is going, in a word (the colours of the hero). */
 const VERDICT: Record<Exclude<SpendToday["status"], "none">, { title: React.ReactNode; color: string }> = {
   on_track: { title: "Spending on track", color: HERO.mintInk },
-  hot: { title: "Spending running hot", color: "var(--color-warn)" },
+  hot: { title: "Spending is tight", color: "var(--color-warn)" },
   over: { title: "Over budget", color: HERO.overInk },
   tight: { title: "Cash is tight", color: HERO.overInk },
 };

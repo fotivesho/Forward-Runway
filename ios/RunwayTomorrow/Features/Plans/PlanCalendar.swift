@@ -480,7 +480,7 @@ struct PlanResultsCard: View {
                         Button("That's the charge", systemImage: "checkmark") { withAnimation(.smooth) { PlanStore.checkPlan(r.eventId, txnId: txn) } }
                     }
                     pickMenu(r, current: txn)
-                    Button("Unpair · keeps looking", systemImage: "arrow.uturn.backward") {
+                    Button("Undo match · keeps looking", systemImage: "arrow.uturn.backward") {
                         withAnimation(.smooth) { PlanStore.unmatchPlan(r.eventId, txnId: txn) }
                     }
                     Divider()
@@ -525,13 +525,13 @@ struct PlanResultsCard: View {
                 Divider()
                 Button("I didn't spend on it", systemImage: "nosign") { withAnimation(.smooth) { PlanStore.unmatchPlan(r.eventId, txnId: nil) } }
             } label: {
-                Text("Pair ›")
+                Text("Match ›")
                     .font(.footnote.weight(.semibold))
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .background(Theme.brand.opacity(0.15), in: .capsule)
                     .foregroundStyle(Theme.brand)
             }
-            .accessibilityLabel("Pair \(r.title) with a charge")
+            .accessibilityLabel("Match \(r.title) with a charge")
         }
         .padding(14)
     }

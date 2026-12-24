@@ -56,7 +56,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
                   <span className="block text-sm font-semibold leading-snug text-ink">{r.title}</span>
                   <span className="block text-[12px] text-faint">{formatShort(r.date)} · planned <Money cents={r.plannedCents} whole /></span>
                 </span>
-                <PlanResultMenu eventId={r.eventId} txnId={null} title={r.title} confirmed={false} options={options[r.eventId]} label="Pair ›" />
+                <PlanResultMenu eventId={r.eventId} txnId={null} title={r.title} confirmed={false} options={options[r.eventId]} label="Match ›" />
               </li>
             ))}
           </ul>

@@ -637,7 +637,7 @@ struct ReasonRows: View {
         VStack(alignment: .leading, spacing: 8) {
             if lean {
                 HStack(spacing: 8) {
-                    Text("Lean day")
+                    Text("Tight day")
                         .font(.caption.weight(.bold))
                         .foregroundStyle(Theme.warn)
                         .padding(.horizontal, 8)

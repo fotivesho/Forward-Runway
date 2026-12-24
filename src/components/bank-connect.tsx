@@ -192,7 +192,7 @@ export function BankConnections({
 
       {mode === "production" && !redirectReady && (
         <p className="mt-3 rounded-lg border border-warn/50 bg-warn/5 px-3 py-2 text-sm text-warn">
-          Banks that sign you in on their own website (American Express, Chase, Capital One…) need the server setting PLAID_REDIRECT_URI = https://runwaytomorrow.com/app/accounts in Vercel, then a redeploy.
+          Banks that sign you in on their own website (American Express, Chase, Capital One…) can&apos;t be connected yet.
         </p>
       )}
       {note && (
