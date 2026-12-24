@@ -36,7 +36,7 @@ describe("the card bill, as a pill", () => {
     const pill = cardPill("Visa", over, null)!;
     expect(pill.tone).toBe("red");
     expect(pill.label).toBe("Card bill over · expect a transfer");
-    expect(pill.details).toEqual(["Visa bill about $2,000, due 1/12", "Cash can pay $1,800", "$200 would come from savings", "Or about $25 less a day until 12/30"]);
+    expect(pill.details).toEqual(["Visa bill about $2,000, due 1/12", "Cash can pay $1,800", "$200 more than cash can pay", "Or about $25 less a day until 12/30"]);
   });
   it("yellow when it only fits at your usual pace: spending your budgets in full would pass it", () => {
     // Budgets give twice the usual on the days left: the everyday $400 becomes $800.

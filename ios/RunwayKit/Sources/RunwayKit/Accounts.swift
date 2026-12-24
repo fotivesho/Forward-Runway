@@ -233,7 +233,11 @@ public struct CardGuard: Codable, Sendable, Hashable {
     public var savingsInCents: Cents
 
     public static func of(_ bills: [CardBill], today: Day) -> CardGuard? {
-        guard let b = bills.first(where: { $0.room.projected && ($0.closes == nil || $0.closes! >= today) }) else { return nil }
+        guard let open = bills.first(where: { $0.room.projected && ($0.closes == nil || $0.closes! >= today) }) else { return nil }
+        // The open bill, unless it fits and a later one in the forecast doesn't: then that one is the bill to know about.
+        let later = open.room.maxCents - open.room.billCents > -100
+            ? bills.first { $0.room.due != open.room.due && $0.room.projected && $0.room.due > open.room.due && $0.room.maxCents - $0.room.billCents <= -100 } : nil
+        let b = later ?? open
         let daysLeft = b.closes.map { today.days(until: $0) + 1 }
         let gap = b.room.maxCents - b.room.billCents
         return CardGuard(
@@ -275,7 +279,7 @@ public struct CardGuard: Codable, Sendable, Hashable {
         func usd(_ c: Cents) -> String { JS.usd(Double(c)) }
         func day(_ d: Day) -> String { "\(d.month)/\(d.dayOfMonth)" }
         if gapCents <= -100 {
-            var details = ["\(card) bill about \(usd(billCents)), due \(day(due))", "Cash can pay \(usd(maxCents))", "\(usd(-gapCents)) would come from savings"]
+            var details = ["\(card) bill about \(usd(billCents)), due \(day(due))", "Cash can pay \(usd(maxCents))", "\(usd(-gapCents)) more than cash can pay"]
             if let per = perDayCents, per != 0, let closes { details.append("Or about \(usd(per)) less a day until \(day(closes))") }
             return BudgetPill(tone: .red, label: "Card bill over · expect a transfer", details: details)
         }

@@ -520,7 +520,7 @@ private struct CardBillRow: View {
                 .transition(.opacity)
             }
             if !fits {
-                Text("The other \(Format.dollars(gap)) would come from savings by \(Format.shortDate(r.due.adding(days: -2))).")
+                Text("The other \(Format.dollars(gap)) is more than cash can pay: move it in by \(Format.shortDate(r.due.adding(days: -2))), or spend less before it closes.")
                     .font(.caption)
                     .foregroundStyle(Theme.warn)
                     .padding(.top, 2)

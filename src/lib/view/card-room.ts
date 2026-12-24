@@ -85,8 +85,11 @@ export interface CardGuard {
  * most you can pay. Under it, you're on track; over it, spending less until it closes keeps it payable.
  */
 export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
-  const b = bills.find((x) => x.projected && (!x.closes || x.closes >= today));
-  if (!b) return null;
+  const open = bills.find((x) => x.projected && (!x.closes || x.closes >= today));
+  if (!open) return null;
+  // The open bill, unless it fits and a later one in the forecast doesn't: then that one is the bill to know about.
+  const later = open.maxCents - open.billCents > -100 ? bills.find((x) => x !== open && x.projected && x.due > open.due && x.maxCents - x.billCents <= -100) : undefined;
+  const b = later ?? open;
   const daysLeft = b.closes ? diffDays(today, b.closes) + 1 : null;
   const gap = b.maxCents - b.billCents;
   return {
@@ -175,7 +178,7 @@ export function cardPill(card: string, g: CardGuard, atBudgetsCents: number | nu
       details: [
         `${card} bill about ${usd(g.billCents)}, due ${day(g.due)}`,
         `Cash can pay ${usd(g.maxCents)}`,
-        `${usd(-g.gapCents)} would come from savings`,
+        `${usd(-g.gapCents)} more than cash can pay`,
         ...(g.perDayCents && g.closes ? [`Or about ${usd(g.perDayCents)} less a day until ${day(g.closes)}`] : []),
       ],
     };

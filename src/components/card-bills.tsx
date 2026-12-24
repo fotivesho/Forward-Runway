@@ -137,7 +137,7 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                       <Line label="Most checking can cover" cents={r.maxCents} total />
                     </div>
                   )}
-                  {!fits && <p className="pt-1 text-xs text-warn">The other <Money cents={gap} whole /> would come from savings by {formatShort(addDays(r.due, -2))}.</p>}
+                  {!fits && <p className="pt-1 text-xs text-warn">The other <Money cents={gap} whole /> is more than cash can pay: move it in by {formatShort(addDays(r.due, -2))}, or spend less before it closes.</p>}
                 </div>
               )}
             </li>
