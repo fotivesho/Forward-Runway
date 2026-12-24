@@ -22,6 +22,8 @@ export { ruleFor } from "./series";
 import { ruleFor } from "./series";
 
 const NEVER = new Set(["Card payment", "Transfer"]);
+/** Places you shop at for different things each time: about once a month at very different amounts is shopping, not a bill. */
+const SHOPS = new Set(["Dining", "Coffee", "Groceries", "Shopping", "Entertainment"]);
 
 export function repeatsOf(txn: OneTimeTransaction, txns: OneTimeTransaction[], rules: RecurringRule[], today: ISODate, aliases?: MerchantAliases): Repeats {
   if (txn.category && NEVER.has(txn.category)) return { kind: "none" };
@@ -31,7 +33,9 @@ export function repeatsOf(txn: OneTimeTransaction, txns: OneTimeTransaction[], r
   const series = seriesOf(txn, txns, today, aliases);
   const latest = series.at(-1) ?? txn;
   // Regular, one charge at a time (a bill or subscription, weekly or slower): it repeats.
-  if (h && h.unit === "charge" && h.everyDays && h.everyDays >= 6 && h.nextDate) {
+  const amounts = (h?.items ?? []).map((i) => i.cents);
+  const shopping = !!txn.category && SHOPS.has(txn.category) && amounts.length >= 2 && Math.max(...amounts) > Math.min(...amounts) * 1.5;
+  if (h && h.unit === "charge" && h.everyDays && h.everyDays >= 6 && h.nextDate && !shopping) {
     const frequency: RepeatFrequency = h.everyDays <= 10 ? "weekly" : h.everyDays <= 20 ? "biweekly" : "monthly";
     const cents = h.usualCents;
     const varies = (h.items ?? []).some((i) => Math.abs(i.cents - cents) > cents * 0.1);

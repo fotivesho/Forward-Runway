@@ -40,6 +40,8 @@ public enum Repeats: Codable, Sendable, Hashable {
     }
 
     static let never: Set<String> = ["Card payment", "Transfer"]
+    /// Places you shop at for different things each time: about once a month at very different amounts is shopping, not a bill.
+    static let shops: Set<String> = ["Dining", "Coffee", "Groceries", "Shopping", "Entertainment"]
 
     /// repeats.ts repeatsOf.
     public static func of(_ txn: OneTimeTransaction, in txns: [OneTimeTransaction], rules: [RecurringRule], today: Day, aliases: [String: String] = [:]) -> Repeats {
@@ -48,7 +50,9 @@ public enum Repeats: Codable, Sendable, Hashable {
         let h = History.of(txn, in: txns, today: today, aliases: aliases)
         let latest = Series.of(txn, in: txns, today: today, aliases: aliases).last ?? txn
         func varies(_ cents: Cents) -> Bool { (h?.items ?? []).contains { Double(abs($0.cents - cents)) > Double(cents) * 0.1 } }
-        if let h, h.unit == .charge, let every = h.everyDays, every >= 6, let next = h.nextDate {
+        let amounts = (h?.items ?? []).map(\.cents)
+        let shopping = txn.category.map { shops.contains($0) } == true && amounts.count >= 2 && Double(amounts.max()!) > Double(amounts.min()!) * 1.5
+        if let h, h.unit == .charge, let every = h.everyDays, every >= 6, let next = h.nextDate, !shopping {
             let f: Frequency = every <= 10 ? .weekly : every <= 20 ? .biweekly : .monthly
             return .suggest(Offer(frequency: f, cents: h.usualCents, varies: varies(h.usualCents), next: next, accountId: latest.accountId, count: h.count, often: h.often))
         }

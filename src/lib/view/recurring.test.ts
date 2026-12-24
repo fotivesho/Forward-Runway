@@ -54,4 +54,30 @@ describe("finding what repeats", () => {
     const found = findRecurring(t, [rent], today, new Set(["out|spotify"]));
     expect(found).toEqual([]);
   });
+
+  it("a repeating item at a similar price doesn't hide another merchant", () => {
+    const t: OneTimeTransaction[] = [];
+    for (let m = -4; m <= 0; m++) t.push(tx(addMonths("2026-11-08", m), 1_549, "NETFLIX.COM 866-579-7172", "out", "Subscriptions"));
+    for (let m = -4; m <= 0; m++) t.push(tx(addMonths("2026-11-12", m), 1_599, "SPOTIFY USA", "out", "Subscriptions"));
+    const netflix: RecurringRule = { id: "n", name: "Netflix", kind: "subscription", amountCents: 1_549, accountId: "chk", schedule: { frequency: "monthly", startDate: "2026-01-08", dayOfMonth: 8 } };
+    expect(findRecurring(t, [netflix], today).map((x) => x.key)).toEqual(["out|spotify usa"]);
+    // A bill you named yourself still covers its charge by amount ("Rent" paid as a bank transfer).
+    const rentPaid: OneTimeTransaction[] = [];
+    for (let m = -4; m <= 0; m++) rentPaid.push(tx(addMonths("2026-11-01", m), 165_000, "ZELLE TO J SMITH", "out", "Housing"));
+    const rent: RecurringRule = { id: "r", name: "Rent", kind: "bill", amountCents: 165_000, accountId: "chk", schedule: { frequency: "monthly", startDate: "2026-01-01", dayOfMonth: 1 } };
+    expect(findRecurring(rentPaid, [rent], today)).toEqual([]);
+  });
+
+  it("two visits a month apart at different prices aren't a bill; two at the same price are", () => {
+    const dentist = [tx("2026-10-14", 18_000, "BRIGHT SMILE DENTAL", "out", "Health"), tx("2026-11-13", 4_500, "BRIGHT SMILE DENTAL", "out", "Health")];
+    expect(findRecurring(dentist, [], today)).toEqual([]);
+    const gym = [tx("2026-10-14", 4_500, "IRON GYM", "out", "Health"), tx("2026-11-14", 4_500, "IRON GYM", "out", "Health")];
+    expect(findRecurring(gym, [], today)).toHaveLength(1);
+  });
+
+  it("a weekly dinner out is a habit, not a bill", () => {
+    const t: OneTimeTransaction[] = [];
+    for (let w = 0; w < 8; w++) t.push(tx(addDays("2026-11-20", -7 * w), 4_400, "OSTERIA NOVE", "out", "Dining"));
+    expect(findRecurring(t, [], today)).toEqual([]);
+  });
 });

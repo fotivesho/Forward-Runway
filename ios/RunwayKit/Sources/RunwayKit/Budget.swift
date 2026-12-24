@@ -182,7 +182,8 @@ public enum Budget {
         if (!kt.isEmpty && kt == cleanName(rule.name)) || (kt.isEmpty && sameName(t.description, rule.name)) { return ratio >= 0.5 && ratio <= 2 }
         // Only part of the name ("Amazon" for your "Amazon Prime"): nearly the same amount, and the same category when the charge has one.
         if sameName(t.description, rule.name) {
-            return abs(ratio - 1) <= 0.15 && (t.category == nil || rule.category == nil || t.category == rule.category)
+            // With no category to go on, only a near-exact amount counts.
+            return abs(ratio - 1) <= (t.category != nil || rule.category == nil ? 0.15 : 0.05) && (t.category == nil || rule.category == nil || t.category == rule.category)
         }
         if t.accountId != rule.accountId { return false }
         if rule.kind == .income { return abs(ratio - 1) <= 0.03 }

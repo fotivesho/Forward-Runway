@@ -82,6 +82,9 @@ function rhythm(dates: ISODate[]): { frequency: Frequency; days: number; dayOfMo
   return null;
 }
 
+/** Categories you buy from many times a month: a steady rhythm there is a habit, not a bill. */
+const HABITS = new Set(["Dining", "Coffee", "Groceries", "Shopping", "Entertainment", "Transport", "Personal care"]);
+
 export function findRecurring(
   transactions: OneTimeTransaction[],
   rules: RecurringRule[],
@@ -111,7 +114,14 @@ export function findRecurring(
     }
   }
 
-  const known = rules.filter((r) => r.active !== false).map((r) => ({ name: merchantOf(r.name, aliases), amount: r.amountCents, income: r.kind === "income" }));
+  const known = rules.filter((r) => r.active !== false).map((r) => ({ name: merchantOf(r.name, aliases), amount: r.amountCents, income: r.kind === "income", claimed: false }));
+  // A repeating item whose own charges are in your history belongs to that merchant: its amount alone
+  // can't hide a different merchant at a similar price (a $15.49 Netflix item and a $15.99 Spotify charge).
+  const sameMerchant = (a: string, b: string) => !!a && !!b && (a.includes(b) || b.includes(a));
+  for (const key of merchants.keys()) {
+    const [dir, name] = key.split("|") as [string, string];
+    for (const k of known) if (k.income === (dir === "in") && sameMerchant(k.name, name)) k.claimed = true;
+  }
   const out: RecurringSuggestion[] = [];
   for (const [key, list] of groups) {
     if (dismissed.has(key)) continue;
@@ -125,6 +135,10 @@ export function findRecurring(
     if (!r) continue;
     const minSeen = r.frequency === "monthly" ? 2 : 3;
     if (dates.length < minSeen) continue;
+    // Two charges a month apart are only a bill when they are about the same amount (two dentist visits aren't).
+    if (dates.length === 2 && Math.max(...amounts) > Math.min(...amounts) * 1.2) continue;
+    // Everyday habits (dinner out every week, the weekly shop) are spending, not bills: your usual spending covers them.
+    if (list[0]!.direction === "out" && r.frequency !== "monthly" && list.filter((t) => t.category && HABITS.has(t.category)).length > list.length / 2) continue;
     const last = dates[dates.length - 1]!;
     if (diffDays(last, today) > r.days * 1.6) continue; // stopped
     const amount = median(amounts);
@@ -134,7 +148,7 @@ export function findRecurring(
     const name = key.split("|")[1]!;
     // When a merchant has two amounts side by side, a repeating item covers the one near its own amount.
     const near = (k: { amount: number }) => !split.has(key) || Math.abs(k.amount - amount) <= amount * 0.3;
-    if (known.some((k) => k.income === income && ((k.name && (k.name.includes(name) || name.includes(k.name)) && near(k)) || Math.abs(k.amount - amount) <= amount * 0.05))) continue;
+    if (known.some((k) => k.income === income && ((k.name && (k.name.includes(name) || name.includes(k.name)) && near(k)) || (!k.claimed && Math.abs(k.amount - amount) <= amount * 0.05)))) continue;
 
     let next: ISODate;
     if (r.frequency === "monthly") next = addMonths(last, 1);
