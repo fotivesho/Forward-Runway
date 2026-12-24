@@ -383,7 +383,7 @@ struct PlanBuilder: View {
             }
             .frame(width: 56)
             .padding(.vertical, 8)
-            .background(on ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 16, style: .continuous))
+            .background(on ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
     }
@@ -424,7 +424,7 @@ struct PlanBuilder: View {
                 .font(.caption.weight(.heavy))
                 .foregroundStyle(Theme.onBrand)
                 .frame(width: 20, height: 20)
-                .background(Theme.brand.gradient, in: .circle)
+                .background(Theme.brandFill, in: .circle)
             Text(text)
                 .font(.footnote.weight(.semibold))
                 .textCase(.uppercase)

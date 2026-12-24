@@ -447,7 +447,7 @@ private struct GoalRow: View {
                     .fixedSize(horizontal: false, vertical: true)
                 GeometryReader { geo in
                     Capsule()
-                        .fill(Theme.brand)
+                        .fill(Theme.brandFill)
                         .frame(width: max(4, geo.size.width * min(1, max(0, line.pct) / 100)))
                 }
                 .frame(height: 5)

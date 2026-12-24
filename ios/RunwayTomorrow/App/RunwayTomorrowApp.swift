@@ -227,7 +227,7 @@ struct AskSheet: View {
                                     .font(.subheadline)
                                     .foregroundStyle(Theme.onBrand)
                                     .padding(.horizontal, 12).padding(.vertical, 8)
-                                    .background(Theme.brand, in: .rect(cornerRadius: 16, style: .continuous))
+                                    .background(Theme.brandFill, in: .rect(cornerRadius: 16, style: .continuous))
                                     .frame(maxWidth: .infinity, alignment: .trailing)
                                 if let a = t.a {
                                     Text(a)

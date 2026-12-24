@@ -221,7 +221,7 @@ struct RuleDetail: View {
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 10)
-                .background(primary ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background.opacity(0.6)), in: .capsule)
+                .background(primary ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.background.opacity(0.6)), in: .capsule)
                 .foregroundStyle(primary ? Theme.onBrand : Theme.display)
         }
         .buttonStyle(.plain)

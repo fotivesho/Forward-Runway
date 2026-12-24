@@ -159,13 +159,12 @@ struct HorizonSwitch: View {
                     Text(h.label)
                         .font(.subheadline.weight(.semibold))
                         .monospacedDigit()
-                        .foregroundStyle(isOn ? Theme.onBrand : Color.secondary)
+                        .foregroundStyle(isOn ? Theme.onInk : Color.secondary)
                         .frame(maxWidth: .infinity, minHeight: 36)
                         .background {
                             if isOn {
                                 Capsule()
-                                    .fill(Theme.brand.gradient)
-                                    .shadow(color: Theme.brand.opacity(0.3), radius: 6, y: 2)
+                                    .fill(Theme.ink)
                                     .matchedGeometryEffect(id: "pill", in: pill)
                             }
                         }

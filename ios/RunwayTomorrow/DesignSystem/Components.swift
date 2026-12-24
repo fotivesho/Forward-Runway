@@ -90,7 +90,7 @@ struct ChoiceChips<Value: Hashable>: View {
                 .padding(.horizontal, 14)
                 .padding(.vertical, 9)
                 .foregroundStyle(isOn ? Theme.onBrand : Theme.display)
-                .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .capsule)
+                .background(isOn ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.background), in: .capsule)
                 .overlay(Capsule().strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
         }
         .buttonStyle(.plain)
@@ -251,13 +251,12 @@ struct PillSwitch<Value: Hashable>: View {
                 } label: {
                     Text(option.label)
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(isOn ? Theme.onBrand : Color.secondary)
+                        .foregroundStyle(isOn ? Theme.onInk : Color.secondary)
                         .frame(maxWidth: .infinity, minHeight: 36)
                         .background {
                             if isOn {
                                 Capsule()
-                                    .fill(Theme.brand.gradient)
-                                    .shadow(color: Theme.brand.opacity(0.3), radius: 6, y: 2)
+                                    .fill(Theme.ink)
                                     .matchedGeometryEffect(id: "pill", in: pill)
                             }
                         }
@@ -281,12 +280,11 @@ struct BrandButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .fontWeight(.semibold)
+            .fontWeight(.bold)
             .foregroundStyle(Theme.onBrand)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
-            .background(Theme.brand.gradient, in: .capsule)
-            .shadow(color: Theme.brand.opacity(isEnabled ? 0.3 : 0), radius: 8, y: 3)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 13)
+            .background(Theme.brandFill, in: .capsule)
             .opacity(isEnabled ? 1 : 0.4)
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .brightness(configuration.isPressed ? -0.05 : 0)

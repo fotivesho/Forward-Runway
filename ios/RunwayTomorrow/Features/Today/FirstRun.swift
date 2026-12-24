@@ -137,7 +137,7 @@ struct FirstRun: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 9)
                             .foregroundStyle(minimum == Decimal(d) ? Theme.onBrand : Theme.display)
-                            .background(minimum == Decimal(d) ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface.opacity(0.8)), in: .capsule)
+                            .background(minimum == Decimal(d) ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface.opacity(0.8)), in: .capsule)
                             .buttonStyle(.plain)
                     }
                 }
@@ -201,7 +201,7 @@ struct FirstRun: View {
         VStack(spacing: 26) {
             Image(systemName: "sunrise.fill")
                 .font(.system(size: 46))
-                .foregroundStyle(Theme.brand.gradient)
+                .foregroundStyle(Theme.brand)
                 .frame(width: 96, height: 96)
                 .glassEffect(.regular, in: .circle)
                 .padding(.top, 36)

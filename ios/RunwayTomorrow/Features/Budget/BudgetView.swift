@@ -212,7 +212,7 @@ struct BudgetView: View {
                 .foregroundStyle(editing ? Theme.onBrand : Theme.display)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 7)
-                .background(editing ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .capsule)
+                .background(editing ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.background), in: .capsule)
         }
         .buttonStyle(.plain)
     }
@@ -578,7 +578,7 @@ private struct MonthStack: View {
             let total = CGFloat(max(1, gone + still + free))
             let w: (Cents) -> CGFloat = { c in max(6, (geo.size.width - gaps) * CGFloat(c) / total) }
             HStack(spacing: 3) {
-                if gone > 0 { Capsule().fill(Theme.brand).frame(width: w(gone)) }
+                if gone > 0 { Capsule().fill(Theme.brandFill).frame(width: w(gone)) }
                 if still > 0 { StripedCapsule(tint: Theme.brand).frame(width: w(still)) }
                 if free > 0 {
                     Capsule().strokeBorder(Theme.brand.opacity(0.6), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
@@ -618,7 +618,7 @@ private struct FlowLegend: View {
 
     @ViewBuilder private func swatch(_ kind: Item.Kind) -> some View {
         switch kind {
-        case .solid: RoundedRectangle(cornerRadius: 3).fill(Theme.brand)
+        case .solid: RoundedRectangle(cornerRadius: 3).fill(Theme.brandFill)
         case .striped: StripedCapsule(tint: Theme.brand, corner: 3)
         case .dashed: RoundedRectangle(cornerRadius: 3).strokeBorder(Theme.brand.opacity(0.7), style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
         }
@@ -1633,7 +1633,7 @@ private struct DrillStage: View {
     private func key(solid: Bool, _ text: String) -> some View {
         HStack(spacing: 6) {
             Group {
-                if solid { RoundedRectangle(cornerRadius: 3).fill(Theme.brand) } else { StripedCapsule(tint: Theme.brand, corner: 3) }
+                if solid { RoundedRectangle(cornerRadius: 3).fill(Theme.brandFill) } else { StripedCapsule(tint: Theme.brand, corner: 3) }
             }
             .frame(width: 10, height: 10)
             Text(text)
@@ -1677,7 +1677,7 @@ private struct DoneBar: View {
             let total = CGFloat(max(1, done + still))
             let gap: CGFloat = done > 0 && still > 0 ? 3 : 0
             HStack(spacing: gap) {
-                if done > 0 { Capsule().fill(Theme.brand).frame(width: max(6, (geo.size.width - gap) * CGFloat(done) / total)) }
+                if done > 0 { Capsule().fill(Theme.brandFill).frame(width: max(6, (geo.size.width - gap) * CGFloat(done) / total)) }
                 if still > 0 { StripedCapsule(tint: Theme.brand) }
                 if done + still == 0 { Capsule().fill(Theme.hairline) }
             }
@@ -1741,7 +1741,7 @@ private struct MonthGrid: View {
             .foregroundStyle(done ? AnyShapeStyle(Theme.onBrand) : items.isEmpty ? (past ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.secondary)) : AnyShapeStyle(Theme.brand))
             .frame(width: 30, height: 30)
             .background {
-                if done { Circle().fill(Theme.brand) }
+                if done { Circle().fill(Theme.brandFill) }
                 else if !items.isEmpty { Circle().strokeBorder(Theme.brand, lineWidth: 2) }
             }
             .overlay {
@@ -1754,7 +1754,7 @@ private struct MonthGrid: View {
     private func legend(filled: Bool, _ text: String) -> some View {
         HStack(spacing: 6) {
             Group {
-                if filled { Circle().fill(Theme.brand) } else { Circle().strokeBorder(Theme.brand, lineWidth: 2) }
+                if filled { Circle().fill(Theme.brandFill) } else { Circle().strokeBorder(Theme.brand, lineWidth: 2) }
             }
             .frame(width: 11, height: 11)
             Text(text).font(.caption).foregroundStyle(.secondary)
@@ -1802,7 +1802,7 @@ private struct SaveTrend: View {
                                     if b.now && b.cents > b.done {
                                         Rectangle().fill(Theme.brand.opacity(0.35)).frame(height: 96 * CGFloat(b.cents - b.done) / top)
                                     }
-                                    Rectangle().fill(Theme.brand).frame(height: 96 * CGFloat(b.now ? b.done : b.cents) / top)
+                                    Rectangle().fill(Theme.brandFill).frame(height: 96 * CGFloat(b.now ? b.done : b.cents) / top)
                                 }
                                 .clipShape(.rect(cornerRadius: 8, style: .continuous))
                             }

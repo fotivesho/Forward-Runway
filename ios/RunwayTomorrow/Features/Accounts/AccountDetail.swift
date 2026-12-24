@@ -182,7 +182,7 @@ struct AccountDetail: View {
                         .foregroundStyle(Theme.onBrand)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 11)
-                        .background(Theme.brand.gradient, in: .capsule)
+                        .background(Theme.brandFill, in: .capsule)
                         .contentTransition(.symbolEffect(.replace))
                 }
                 .buttonStyle(.plain)

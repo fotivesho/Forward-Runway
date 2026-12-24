@@ -526,7 +526,7 @@ private struct PeriodCard: View {
                 ZStack(alignment: .leading) {
                     Capsule().fill(Theme.hairline)
                     Capsule()
-                        .fill(Theme.brand.gradient)
+                        .fill(Theme.brandFill)
                         .frame(width: max(10, geo.size.width * min(1, share)))
                 }
             }

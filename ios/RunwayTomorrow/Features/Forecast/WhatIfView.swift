@@ -470,7 +470,7 @@ private struct AddChangeSheet: View {
             }
             .frame(maxWidth: .infinity, minHeight: 64)
             .padding(.vertical, 6)
-            .background(on ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 16, style: .continuous))
+            .background(on ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 16, style: .continuous))
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(on ? .isSelected : [])
@@ -548,7 +548,7 @@ private struct AddChangeSheet: View {
                                     .foregroundStyle(on ? Theme.onBrand : Theme.display)
                                     .frame(width: 72)
                                     .padding(.vertical, 10)
-                                    .background(on ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 16, style: .continuous))
+                                    .background(on ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface), in: .rect(cornerRadius: 16, style: .continuous))
                                 }
                                 .buttonStyle(.plain)
                             }

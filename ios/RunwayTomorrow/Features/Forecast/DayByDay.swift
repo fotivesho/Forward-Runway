@@ -64,7 +64,7 @@ struct DayByDayCard: View {
                         withAnimation(.smooth) { DayRoomStore.set(s.weekday, mult: s.mult) }
                         roomDone = "\(s.dayName) get more room now. The other days give a little."
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(BrandButtonStyle())
                     Button("Keep it even") {
                         withAnimation(.smooth) { DayRoomStore.set(s.weekday, mult: 1) }
                         roomDone = "Kept even. We won't ask about \(s.dayName) again."
@@ -317,7 +317,7 @@ struct DayByDayCard: View {
                         .foregroundStyle(Theme.onBrand)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6)
-                        .background(Theme.brand.gradient, in: .capsule)
+                        .background(Theme.brandFill, in: .capsule)
                 }
                 .buttonStyle(.plain)
             }

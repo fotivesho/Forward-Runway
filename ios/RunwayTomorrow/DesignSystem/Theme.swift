@@ -5,19 +5,26 @@ import UIKit
 /// Colour only carries meaning: green is money in and "fine", red is short, amber is tight.
 enum Theme {
     static let brand = Color(light: 0x0F7A3D, dark: 0x63DC8E)
+    /// Fills (buttons, bars, lights, chart marks): the vivid green. `brand` stays the deeper green for words.
+    static let brandFill = Color(light: 0x4FD47F, dark: 0x63DC8E)
+    /// Amber as a fill (bars, dots); `warn` is for words.
+    static let warnFill = Color(light: 0xF5A623, dark: 0xFFB547)
+    /// The black pill on the chosen tab (white in dark mode), and the text on it.
+    static let ink = Color(light: 0x0F1210, dark: 0xF5F5F2)
+    static let onInk = Color(light: 0xFFFFFF, dark: 0x0B0D0C)
     static let brandStrong = Color(light: 0x0B6431, dark: 0x86E6A6)
     static let inflow = Color(light: 0x0F7A3D, dark: 0x63DC8E)
     static let outflow = Color(light: 0xA8502A, dark: 0xF0A37A)
     /// Money out in "In vs out": neutral, so it isn't read as a category (web --color-flow-out).
     static let flowOut = Color(light: 0x6D7176, dark: 0xA0A6A2)
-    static let warn = Color(light: 0x865D00, dark: 0xDCC08A)
+    static let warn = Color(light: 0x8A5300, dark: 0xFFB547)
     static let danger = Color(light: 0xB3261E, dark: 0xFF9A90)
     /// Savings and other money set aside (charts only; never a status).
     static let info = Color(light: 0x2F6690, dark: 0x8EC3EA)
     static let display = Color(light: 0x0F1210, dark: 0xFFFFFF)
     /// Text and symbols on a brand (or amber, red) fill: white on deep green in light mode, deep green-black
     /// on the bright mint of dark mode, so it always reads.
-    static let onBrand = Color(light: 0xFFFFFF, dark: 0x06140B)
+    static let onBrand = Color(light: 0x06140B, dark: 0x06140B)
 
     /// The page: soft grey in light mode, near-black in dark.
     static let background = Color(light: 0xF5F5F7, dark: 0x0B0D0C)

@@ -305,7 +305,7 @@ struct EstimateCard: View {
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 7)
                                 .foregroundStyle(on ? Theme.onBrand : Theme.display)
-                                .background(on ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .capsule)
+                                .background(on ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface), in: .capsule)
                         }
                         .buttonStyle(.plain)
                     }

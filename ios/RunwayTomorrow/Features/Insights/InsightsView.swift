@@ -249,7 +249,7 @@ private struct WeekCard: View {
 
     private var legend: some View {
         HStack(spacing: 10) {
-            Label { Text("needs") } icon: { RoundedRectangle(cornerRadius: 2).fill(Theme.brand).frame(width: 8, height: 8) }
+            Label { Text("needs") } icon: { RoundedRectangle(cornerRadius: 2).fill(Theme.brandFill).frame(width: 8, height: 8) }
             Label { Text("extras") } icon: { RoundedRectangle(cornerRadius: 2).fill(Self.gold).frame(width: 8, height: 8) }
         }
         .labelStyle(.titleAndIcon)
@@ -405,7 +405,7 @@ private struct FixedCostsCard: View {
             if fixed.incomeCents > 0 {
                 Divider()
                 HStack {
-                    Circle().fill(Theme.brand).frame(width: 9, height: 9)
+                    Circle().fill(Theme.brandFill).frame(width: 9, height: 9)
                     Text("Left for everything else").font(.subheadline).foregroundStyle(.secondary)
                     Spacer()
                     Text(Format.dollars(free))
@@ -690,7 +690,7 @@ private struct CashFlowCard: View {
                 GeometryReader { g in
                     HStack(alignment: .bottom, spacing: 2) {
                         UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4)
-                            .fill(Theme.inflow)
+                            .fill(Theme.brandFill)
                             .frame(height: g.size.height * CGFloat(max(0, s.inCents)) / top)
                         UnevenRoundedRectangle(topLeadingRadius: 4, topTrailingRadius: 4)
                             .fill(Theme.flowOut)
@@ -1341,7 +1341,7 @@ private struct RunwayCard: View {
             GeometryReader { geo in
                 ZStack(alignment: .leading) {
                     Capsule().fill(Theme.hairline)
-                    Capsule().fill(Theme.brand).frame(width: geo.size.width * frac)
+                    Capsule().fill(Theme.brandFill).frame(width: geo.size.width * frac)
                 }
             }
             .frame(height: 10)

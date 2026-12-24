@@ -185,7 +185,7 @@ struct ActivityList: View {
                         .font(.body.weight(.semibold))
                         .frame(width: 44, height: 44)
                         .foregroundStyle(moreFilters ? Theme.onBrand : Theme.display)
-                        .background(moreFilters ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .circle)
+                        .background(moreFilters ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface), in: .circle)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Filters")
@@ -337,7 +337,7 @@ struct ActivityList: View {
         .padding(.horizontal, 14)
         .padding(.vertical, 9)
         .foregroundStyle(on ? Theme.onBrand : Theme.display)
-        .background(on ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .capsule)
+        .background(on ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface), in: .capsule)
         .overlay(Capsule().strokeBorder(on ? Color.clear : Theme.hairline, lineWidth: 1))
     }
 
@@ -387,7 +387,7 @@ struct ActivityList: View {
             .padding(.horizontal, 13)
             .padding(.vertical, 8)
             .foregroundStyle(isOn ? Theme.onBrand : Theme.display)
-            .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface), in: .capsule)
+            .background(isOn ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface), in: .capsule)
             .overlay(Capsule().strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
         }
         .buttonStyle(.plain)
@@ -846,7 +846,7 @@ struct BulkTxnBar: View {
                     .foregroundStyle(Theme.onBrand)
                     .padding(.horizontal, 14)
                     .frame(height: 36)
-                    .background(Theme.brand.gradient, in: .capsule)
+                    .background(Theme.brandFill, in: .capsule)
             }
             .buttonStyle(.plain)
         }
@@ -1242,7 +1242,7 @@ struct TransferEditor: View {
                 .foregroundStyle(on ? Theme.onBrand : Theme.display)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                .background(on ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .capsule)
+                .background(on ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.background), in: .capsule)
         }
         .buttonStyle(.plain)
     }

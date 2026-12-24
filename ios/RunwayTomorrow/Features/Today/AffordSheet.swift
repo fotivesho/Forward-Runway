@@ -116,7 +116,7 @@ struct AffordSheet: View {
                                         .font(.headline)
                                         .foregroundStyle(Theme.onBrand)
                                         .frame(width: 36, height: 36)
-                                        .background(Theme.brand.gradient, in: .circle)
+                                        .background(Theme.brandFill, in: .circle)
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text("On credit · Fits").font(.headline).foregroundStyle(Theme.brand)
                                         Text("Put it on your \(card.name)\(card.due.map { " and it's paid in full with the \($0.short) bill" + (card.bill.map { " (~\(AffordText.dollars($0)))" } ?? "") } ?? "").")
@@ -154,7 +154,7 @@ struct AffordSheet: View {
                                         .font(.subheadline.weight(.semibold))
                                         .frame(maxWidth: .infinity)
                                 }
-                                .buttonStyle(.borderedProminent)
+                                .buttonStyle(BrandButtonStyle())
                                 .tint(Theme.brand)
                             }
                         }
@@ -345,7 +345,7 @@ struct AffordSheet: View {
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 9)
                             .foregroundStyle(isOn ? Theme.onBrand : Theme.display)
-                            .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.surface.opacity(0.8)), in: .capsule)
+                            .background(isOn ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.surface.opacity(0.8)), in: .capsule)
                             .overlay(Capsule().strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
                     }
                     .buttonStyle(.plain)
@@ -679,7 +679,7 @@ private struct SpendingMoneyMeter: View {
                 ZStack(alignment: .leading) {
                     Capsule().fill(Theme.hairline.opacity(0.7))
                     Capsule().fill(Theme.brand.opacity(0.3)).frame(width: room.before > 0 ? geo.size.width : 0)
-                    Capsule().fill(Theme.brand.gradient).frame(width: max(room.after > 0 ? 6 : 0, geo.size.width * share))
+                    Capsule().fill(Theme.brandFill).frame(width: max(room.after > 0 ? 6 : 0, geo.size.width * share))
                 }
             }
             .frame(height: 12)
@@ -836,7 +836,7 @@ private struct PayTile: View {
             .foregroundStyle(isOn ? Theme.onBrand : Theme.display)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(12)
-            .background(isOn ? AnyShapeStyle(Theme.brand.gradient) : AnyShapeStyle(Theme.background), in: .rect(cornerRadius: 18, style: .continuous))
+            .background(isOn ? AnyShapeStyle(Theme.brandFill) : AnyShapeStyle(Theme.background), in: .rect(cornerRadius: 18, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(isOn ? Color.clear : Theme.hairline, lineWidth: 1))
         }
         .buttonStyle(.plain)
@@ -878,7 +878,7 @@ private struct LowPointBars: View {
             }
             if floorCents > 0 {
                 HStack(spacing: 6) {
-                    Capsule().fill(Theme.warn).frame(width: 2, height: 10)
+                    Capsule().fill(Theme.warnFill).frame(width: 2, height: 10)
                     Text("Minimum \(Format.dollars(floorCents))")
                 }
                 .font(.caption2.weight(.medium))
@@ -902,7 +902,7 @@ private struct LowPointBars: View {
                         .frame(width: max(6, w * min(1, max(0, Double(cents)) / top)))
                     if floorCents > 0 {
                         Capsule()
-                            .fill(Theme.warn)
+                            .fill(Theme.warnFill)
                             .frame(width: 2, height: 16)
                             .offset(x: w * min(1, Double(floorCents) / top) - 1)
                     }
