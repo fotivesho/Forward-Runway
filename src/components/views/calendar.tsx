@@ -31,7 +31,7 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
   const ics = snapshot.calendarSources.some((s) => s.kind === "ics_url" && s.enabled);
   return (
     <>
-      <PageHeader title="Plan" subtitle="Your plans, priced. Tap a day or a plan." action={ics ? <SyncButton label="Sync all" /> : undefined} />
+      <PageHeader title="Plan" subtitle="Your plans, priced. Tap a day or a plan." action={ics ? <span className="max-lg:hidden"><SyncButton label="Sync all" /></span> : undefined} />
       <PlanTabs />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-4">

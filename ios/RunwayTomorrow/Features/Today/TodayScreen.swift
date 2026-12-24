@@ -319,7 +319,7 @@ struct TodayScreen: View {
                 StatusPill(status: a.status, run: run, budget: spend?.status)
             }
             // Cents show when today's spending had cents, so "left" plus "spent" adds up to today's limit.
-            Text((spend?.cents ?? plan.todayCap.capCents) % 100 == 0 ? Format.dollars(spend?.cents ?? plan.todayCap.capCents) : Format.exact(spend?.cents ?? plan.todayCap.capCents))
+            Text(Format.dollars(spend?.cents ?? plan.todayCap.capCents))
                 .scaledFont(76, weight: .bold, design: .serif)
                 .monospacedDigit()
                 .foregroundStyle(a.status == .shortfall ? HeroInk.over : HeroInk.cream)

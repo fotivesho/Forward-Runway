@@ -23,7 +23,6 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
           {net > 0 ? <>+<Money cents={net} whole /> over</> : <><Money cents={-net} whole /> under</>}
         </span>
       </div>
-      <p className="mt-0.5 text-[13px] text-muted">Each plan against the charge that matched it. New estimates learn from this.</p>
       <ul className="mt-2 divide-y divide-line/60">
         {matched.slice(0, limit).map((r) => {
           const d = r.diffCents!;
@@ -33,7 +32,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
               <Glyph name={r.category} size="sm" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold leading-snug text-ink">{r.title}</span>
-                <span className="block text-[12px] text-faint">{formatShort(r.date)} · {r.confirmed ? "✓ " : "matched "}{r.actual!.description}</span>
+                <span className="block text-[12px] text-faint">{formatShort(r.date)} · {r.confirmed ? "✓ " : ""}{r.actual!.description}</span>
               </span>
               <span className="text-right">
                 <Money cents={r.actual!.cents} whole className="block text-sm font-bold tabular text-ink" />

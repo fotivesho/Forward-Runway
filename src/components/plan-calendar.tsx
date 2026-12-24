@@ -10,7 +10,7 @@ import { planCategory } from "@/lib/view/estimate";
 import { CategoryMenu } from "./category-menu";
 import { Modal } from "./modal";
 import { DemoCtx } from "./form";
-import { addDays, addMonths, dayOfWeek, eachDay, endOfMonth, formatLong, formatShort, parts, startOfMonth, type ISODate } from "@/lib/dates";
+import { addDays, addMonths, dayOfWeek, eachDay, endOfMonth, formatLong, formatShort, formatWeekday, parts, startOfMonth, type ISODate } from "@/lib/dates";
 import type { Account } from "@/lib/engine";
 import type { EventView } from "@/lib/view/dashboard";
 import { bulkPlans } from "@/app/app/actions";
@@ -177,7 +177,6 @@ export function PlanCalendar({
         <ul className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted" aria-label="Calendar key">
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brand" />Fits</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warn" />Heads-up</li>
-          <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-danger" />Not yet</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-faint/60" />Add a price</li>
           <li className="flex items-center">
             <Info label="Calendar key">
@@ -195,7 +194,7 @@ export function PlanCalendar({
       <div className="mt-4">
         {selected && (
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <p className="font-semibold text-ink">{formatLong(selected)}</p>
+            <p className="font-semibold text-ink">{formatWeekday(selected)} {formatShort(selected)}</p>
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSelected(null)}>Show all plans</button>
           </div>
         )}
@@ -246,7 +245,7 @@ export function PlanCalendar({
           <div className="space-y-4">
             {[...groups.entries()].map(([date, list]) => (
               <section key={date} aria-label={formatLong(date)}>
-                {!selected && <h3 className="mb-2 px-1.5 text-[13px] font-semibold text-faint">{formatLong(date)}{date === addDays(today, 1) ? " · tomorrow" : date === today ? " · today" : ""}</h3>}
+                {!selected && <h3 className="mb-2 px-1.5 text-[13px] font-semibold text-faint">{formatWeekday(date)} {formatShort(date)}{date === addDays(today, 1) ? " · tomorrow" : date === today ? " · today" : ""}</h3>}
                 <ul className="list-group">
                   {list.map((v) =>
                     picking ? (

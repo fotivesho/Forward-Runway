@@ -70,20 +70,20 @@ struct InsightsView: View {
             if let cards {
                 // The short page: this month vs usual, what we noticed, and categories. The rest waits under More insights.
                 // This week first: a few cards worth knowing, ending on "You're caught up" (as on the website).
-                DigestSection(items: Noticed.digest(cards.noticed), today: today, checkIn: cards.checkIn)
+                // One headline first (this month), then a short week (as on the website).
                 if let m = cards.month, m.usualMonthCents > 0 { MonthPulseCard(m: m, why: cards.why) }
+                DigestSection(items: Noticed.digest(cards.noticed, max: 3), today: today, checkIn: cards.checkIn)
                 VStack(alignment: .leading, spacing: 12) {
                     SectionTitle(text: "Noticed")
                     NoticedSection(items: cards.noticed, today: today)
                 }
-                CategoriesCard(report: cards.report, items: cards.items, today: today, usual: cards.month?.usual ?? [])
                 // Five things up front; the rest of your patterns stay, one tap away (as on the website).
                 if let move = cards.profile?.move { BestMoveCard(move: move, note: smart?.move, month: today.startOfMonth.iso) }
                 Button { withAnimation(.snappy) { more.toggle() } } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("More insights").font(.system(.title3, design: .serif)).foregroundStyle(Theme.display)
-                            Text("Your profile, runway, week and fixed costs").font(.footnote).foregroundStyle(.secondary)
+                            Text("Categories, profile, runway and more").font(.footnote).foregroundStyle(.secondary)
                         }
                         Spacer()
                         Image(systemName: "chevron.down").font(.footnote.weight(.semibold)).foregroundStyle(.secondary)
@@ -96,6 +96,7 @@ struct InsightsView: View {
                 }
                 .buttonStyle(.plain)
                 if more {
+                    CategoriesCard(report: cards.report, items: cards.items, today: today, usual: cards.month?.usual ?? [])
                     if let p = cards.profile {
                         ProfileHeroCard(p: p, smart: smart)
                         if let parts = p.every100 { Every100Card(parts: parts) }

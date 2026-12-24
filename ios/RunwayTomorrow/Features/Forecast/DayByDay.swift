@@ -172,7 +172,7 @@ struct DayByDayCard: View {
                 HStack {
                     Text("Day")
                     Spacer()
-                    Text("Limit").frame(width: 70, alignment: .trailing)
+                    Text("Left").frame(width: 70, alignment: .trailing)
                     Text("In checking").frame(width: 96, alignment: .trailing)
                 }
                 .font(.caption.weight(.medium))
