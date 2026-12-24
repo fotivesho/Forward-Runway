@@ -47,9 +47,9 @@ export function AskWhatIfChart({ w }: { w: AskWhatIf }) {
     <figure className="w-full max-w-[92%] rounded-2xl rounded-bl-md border border-line bg-surface p-3">
       <figcaption className="flex items-start justify-between gap-2">
         <span className="text-[13px] font-semibold leading-snug text-ink">{w.title}</span>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold ${tone.cls}`}>{tone.label}</span>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-semibold ${tone.cls}`}>{tone.label}</span>
       </figcaption>
-      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[11px] text-muted tabular-nums" aria-live="polite">
+      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12px] text-muted tabular-nums" aria-live="polite">
         <span className="text-faint">{formatShort(dates[i]!)}{at == null ? " · lowest" : ""}</span>
         <span className="inline-flex items-center gap-1"><svg width="14" height="6" aria-hidden><line x1="0" y1="3" x2="14" y2="3" stroke="var(--color-faint)" strokeWidth="2" strokeDasharray="3 3" /></svg>{w.labels.now} <b className="font-semibold text-ink">{usd(now[i]!)}</b></span>
         <span className="inline-flex items-center gap-1"><svg width="14" height="6" aria-hidden><line x1="0" y1="3" x2="14" y2="3" stroke="var(--color-brand)" strokeWidth="2" /></svg>{w.labels.then} <b className="font-semibold text-ink">{usd(then[i]!)}</b></span>

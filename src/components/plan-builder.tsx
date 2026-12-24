@@ -181,7 +181,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
                   <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-surface-3" aria-hidden>
                     {seg.map((sg) => <span key={sg.k} className={sg.cls} style={{ width: `${(sg.c / total) * 100}%` }} />)}
                   </div>
-                  <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted">
+                  <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted">
                     {committed.pay > 0 && <li>Paycheck <Money cents={committed.pay} whole className="font-semibold text-ink" /></li>}
                     {/* Money left from before this paycheck, so the parts add up to what's here. */}
                     {(() => { const before = period.freeCents - (committed.pay - committed.bills - committed.savings - committed.plansCents); return committed.pay > 0 && before >= 1_000 ? <li>+ from before <Money cents={before} whole className="font-semibold text-ink" /></li> : null; })()}
@@ -203,7 +203,7 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
         <div className="mt-2 grid grid-cols-4 gap-1.5">
           {KINDS.map((k) => (
             <button key={k} type="button" onClick={() => setCat(k)} aria-pressed={cat === k}
-              className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-semibold transition ${cat === k ? "bg-ink text-bg shadow" : "bg-surface-2/70 text-muted hover:text-ink"}`}>
+              className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[12px] font-semibold transition ${cat === k ? "bg-ink text-bg shadow" : "bg-surface-2/70 text-muted hover:text-ink"}`}>
               <Glyph name={k === "Other" ? "plan" : k} size="sm" />
               <span className="w-full truncate text-center">{LABEL[k] ?? k}</span>
             </button>
@@ -255,9 +255,9 @@ export function PlanBuilder({ snapshot, today, nextPayday, events, calendarIncom
               return (
                 <button key={d} type="button" onClick={() => setDate(d)} aria-pressed={on}
                   className={`flex w-14 shrink-0 flex-col items-center rounded-2xl py-1.5 transition ${on ? "bg-brand text-brand-ink shadow" : "bg-surface-2/70 text-ink"}`}>
-                  <span className={`text-[11px] ${on ? "opacity-80" : "text-faint"}`}>{DOW_SHORT[dayOfWeek(d)]}</span>
+                  <span className={`text-[12px] ${on ? "opacity-80" : "text-faint"}`}>{DOW_SHORT[dayOfWeek(d)]}</span>
                   <span className="text-sm font-bold">{Number(d.slice(8))}</span>
-                  {safe != null && <span className={`text-[11px] ${on ? "opacity-80" : "text-faint"}`}>${Math.round(safe / 100).toLocaleString("en-US")}</span>}
+                  {safe != null && <span className={`text-[12px] ${on ? "opacity-80" : "text-faint"}`}>${Math.round(safe / 100).toLocaleString("en-US")}</span>}
                 </button>
               );
             })}

@@ -118,13 +118,12 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <TxnDrillProvider txns={snapshot.transactions} accounts={snapshot.accounts} today={today}>
           <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-            {/* This week first: a few cards worth knowing, ending on "You're caught up". Everything below stays as it was. */}
-            <DigestView items={digest(shown)} base={demo ? "/demo" : "/app"} smart={ai.on} checkIn={checkIn}
-              story={story && Number(today.slice(8, 10)) <= 7 ? <><p className="font-semibold">{story.headline}</p><p className="mt-1 text-muted">{story.story}</p></> : undefined} />
             <MonthPulse m={pulse} why={why} />
-            <UsualProvider usual={Object.fromEntries(pulse.usual.filter((u) => u.usualCents > 0).map((u) => [u.category, u.usualCents]))}><NoticedView items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} /></UsualProvider>
+            {/* This week first: a few cards worth knowing, ending on "You're caught up". Everything below stays as it was. */}
+            <DigestView items={digest(shown, 3)} base={demo ? "/demo" : "/app"} smart={ai.on} checkIn={checkIn}
+              story={story && Number(today.slice(8, 10)) <= 7 ? <><p className="font-semibold">{story.headline}</p><p className="mt-1 text-muted">{story.story}</p></> : undefined} />
+            <UsualProvider usual={Object.fromEntries(pulse.usual.filter((u) => u.usualCents > 0).map((u) => [u.category, u.usualCents]))}><NoticedView list items={shown} base={demo ? "/demo" : "/app"} smart={ai.on} /></UsualProvider>
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
-            <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />
           </div>
           {/* Five things up front; the rest of your patterns stay, one tap away. */}
           {profile.move && <div className="mt-6"><BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} /></div>}
@@ -132,12 +131,13 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
             <summary className="press panel flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
               <span>
                 <span id="patterns-title" className="block font-display text-[20px] leading-tight text-ink">More insights</span>
-                <span className="block text-[13px] text-muted">Your profile, runway, week and fixed costs</span>
+                <span className="block text-[13px] text-muted">Categories, profile, runway and more</span>
               </span>
               <svg aria-hidden viewBox="0 0 12 12" className="h-4 w-4 shrink-0 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
             </summary>
           <section aria-labelledby="patterns-title" className="mt-4">
             <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
+              <ReportsView chart={false} today={today} byMonth={byMonth} byPeriod={byPeriod} groupOf={Object.fromEntries([...names].map((c) => [c, groupOf(c, snapshot)]))} items={categoryItems(snapshot, today, from)} usual={pulse.usual} />
               <ProfileHero p={profile} name={trends?.profile} summary={trends?.summary} smart={ai.on} />
               {trendSource && !trendSaved && <SmartNoteLoader kind="trends" />}
               {(profile.every100 || profile.runway) && (

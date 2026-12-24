@@ -31,7 +31,7 @@ const RING = { good: "border-brand/40", warn: "border-warn/45", info: "border-li
  * there; the rest a tap away. Each opens with the bars and charges behind it, what to do about it,
  * and whether it was useful.
  */
-export function NoticedView({ items, base, smart = false }: { items: Noticed[]; base: string; smart?: boolean }) {
+export function NoticedView({ items, base, smart = false, list = false }: { items: Noticed[]; base: string; smart?: boolean; /** Every insight as a row, with no big lead card. */ list?: boolean }) {
   const [open, setOpen] = useState<Noticed | null>(null);
   // The chart's line is the category's usual month, the same "usually" as the category list.
   const leadUsual = useUsualMonth(items[0]?.category);
@@ -45,14 +45,15 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
           <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted">Nothing stands out right now. With a few weeks of spending, we point out habits that changed, what&apos;s run high for months and what you&apos;re doing well.</p>
         </div>
         <div className="panel p-4 opacity-55" aria-hidden>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-faint">Example</p>
+          <p className="text-[12px] font-semibold uppercase tracking-wide text-faint">Example</p>
           <p className="text-sm font-semibold text-ink">Transport down last month</p>
           <p className="font-num text-2xl text-brand">−$62</p>
         </div>
       </section>
     );
   }
-  const [lead, ...rest] = items;
+  const [lead, ...others] = items;
+  const rest = list ? items : others;
   return (
     <section aria-labelledby="noticed-title" className="space-y-3">
       <h2 id="noticed-title" className="flex items-center gap-1.5 text-base font-bold text-ink">
@@ -60,7 +61,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
         <Info label="Noticed">What stands out in your money right now, ranked by the dollars at stake. Tap one for the months and charges behind it and what you can do. Tell us if it was useful: the kinds you find useful come first next time.</Info>
       </h2>
 
-      <article className="panel overflow-hidden">
+      {!list && <article className="panel overflow-hidden">
         <button type="button" onClick={() => setOpen(lead!)} className={`block w-full bg-gradient-to-br ${WASH[lead!.tone]} to-transparent p-5 text-left`}>
           <div className="flex items-start gap-3">
             <Glyph name={lead!.icon} size="md" />
@@ -83,7 +84,7 @@ export function NoticedView({ items, base, smart = false }: { items: Noticed[]; 
           {lead!.actions.map((a) => <Link key={a.path} href={base + a.path} className="btn btn-secondary btn-sm">{a.label}</Link>)}
           <button type="button" onClick={() => setOpen(lead!)} className="btn btn-ghost btn-sm">The details</button>
         </div>
-      </article>
+      </article>}
 
       {rest.length > 0 && (
         <ul className="list-group">
@@ -130,7 +131,7 @@ export function DigestView({ items, base, story, smart = false, checkIn }: { ite
     return (
       <>
       <section aria-labelledby="digest-title" className="panel p-5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-strong">This week</p>
+        <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand-strong">This week</p>
         <h2 id="digest-title" className="mt-1 font-display text-[22px] leading-tight text-ink">Quiet week</h2>
         <p className="mt-1 text-[15px] text-muted">Nothing unusual. Your full picture is below.</p>
       </section>
@@ -142,7 +143,7 @@ export function DigestView({ items, base, story, smart = false, checkIn }: { ite
     <section aria-labelledby="digest-title" aria-roledescription="carousel">
       <div className="mb-2 flex items-center justify-between gap-2">
         <h2 id="digest-title" className="flex items-baseline gap-2 text-base font-bold text-ink">
-          This week <span className="text-[13px] font-medium text-muted">{count} {count === 1 ? "thing" : "things"} worth knowing</span>
+          This week
         </h2>
         <span className="hidden items-center gap-1 sm:flex">
           <button type="button" onClick={() => go(at - 1)} disabled={at <= 0} aria-label="Previous card" className="tap flex size-9 items-center justify-center rounded-full bg-surface-2 text-ink disabled:opacity-40"><ChevronLeft size={18} aria-hidden /></button>
@@ -155,7 +156,7 @@ export function DigestView({ items, base, story, smart = false, checkIn }: { ite
         {story && (
           <li className="w-[86%] shrink-0 snap-start sm:w-[calc((100%-24px)/3)]" aria-roledescription="slide" aria-label="Your month">
             <div className="panel flex h-full flex-col p-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-strong">Last month, in a few lines</p>
+              <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand-strong">Last month, in a few lines</p>
               <div className="mt-2 flex-1 text-[15px] leading-relaxed text-ink">{story}</div>
             </div>
           </li>
@@ -207,11 +208,10 @@ function CheckInCard({ c }: { c: CheckIn }) {
   return (
     <article className="panel flex h-full min-h-[220px] flex-col p-5" aria-labelledby="checkin-title">
       <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-brand-strong">Weekly check-in</p>
-        <span className="text-[11px] text-faint">{formatShort(c.from)} – {formatShort(c.to)}</span>
+        <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-brand-strong">Weekly check-in</p>
+        <span className="text-[12px] text-faint">{formatShort(c.from)} – {formatShort(c.to)}</span>
       </div>
       <h3 id="checkin-title" className="mt-1 font-display text-[22px] leading-tight text-ink">{c.text.headline}</h3>
-      <p className="mt-0.5 text-[13px] text-muted">The forecast expected <Money cents={c.expectedCents} whole /> of everyday spending. You spent <Money cents={c.actualCents} whole />.</p>
       {/* Each day: what it expected (the pale bar) and what you spent (the solid one). */}
       <div className="mt-3 grid grid-cols-7 gap-1.5" role="img" aria-label={c.days.map((d) => `${formatWeekday(d.date)}: expected $${Math.round(d.expectedCents / 100)}, spent $${Math.round(d.actualCents / 100)}`).join("; ")}>
         {c.days.map((d) => (
@@ -220,16 +220,15 @@ function CheckInCard({ c }: { c: CheckIn }) {
               <span className="w-1.5 rounded-t-[3px] bg-line" style={{ height: h(d.expectedCents) }} />
               <span className={`w-1.5 rounded-t-[3px] ${d.date === c.missDate ? "bg-warn" : "bg-brand"}`} style={{ height: h(d.actualCents) }} />
             </div>
-            <span className={`text-[11px] ${d.date === c.missDate ? "font-bold text-ink" : "text-faint"}`}>{formatWeekday(d.date).slice(0, 1)}</span>
+            <span className={`text-[12px] ${d.date === c.missDate ? "font-bold text-ink" : "text-faint"}`}>{formatWeekday(d.date).slice(0, 1)}</span>
           </div>
         ))}
       </div>
-      <p className="mt-1 flex items-center gap-3 text-[11px] text-muted" aria-hidden>
+      <p className="mt-1 flex items-center gap-3 text-[12px] text-muted" aria-hidden>
         <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm bg-line" />Expected</span>
         <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm bg-brand" />Spent</span>
       </p>
       {c.text.miss && <p className="mt-3 text-[15px] leading-snug text-ink">{c.text.miss}</p>}
-      {c.text.note && <p className="mt-1 text-[13px] leading-snug text-muted">{c.text.note}</p>}
     </article>
   );
 }
@@ -251,7 +250,7 @@ function DigestCard({ n, base, smart, onOpen, onHide }: { n: Noticed; base: stri
   return (
     <article className={`panel relative flex h-full min-h-[220px] flex-col overflow-hidden bg-gradient-to-br ${WASH[n.tone]} to-transparent p-5`}>
       <div className="flex items-start justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-muted">{noticedFrame(n)}</p>
+        <p className="text-[12px] font-bold uppercase tracking-[0.1em] text-muted">{noticedFrame(n)}</p>
         <button type="button" onClick={() => setMenu((m) => !m)} aria-expanded={menu} aria-label="More options" className="tap -mr-2 -mt-2 flex size-9 items-center justify-center rounded-full text-muted hover:bg-surface-2"><MoreHorizontal size={18} aria-hidden /></button>
         {menu && (
           <div role="menu" className="absolute right-3 top-11 z-10 w-48 overflow-hidden rounded-xl border border-line bg-surface shadow-lg">
@@ -327,7 +326,7 @@ function NoticedModal({ n, base, onClose }: { n: Noticed; base: string; onClose:
                     <button type="button" onClick={() => setTxn(t.id)} className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm transition hover:bg-surface-2/60">
                       <span className="min-w-0">
                         <span className="block truncate font-medium text-ink">{t.description}</span>
-                        <span className="block text-[11px] text-muted">{formatShort(t.date)} · {drill!.accountName(t.accountId)}</span>
+                        <span className="block text-[12px] text-muted">{formatShort(t.date)} · {drill!.accountName(t.accountId)}</span>
                       </span>
                       <span className="flex shrink-0 items-center gap-1.5"><Money cents={-t.amountCents} sign tone="auto" className="font-semibold" /><span aria-hidden className="text-faint">›</span></span>
                     </button>
@@ -370,7 +369,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
     <Link href={base + "/spend/trends"} className={`press flex items-center gap-3 rounded-3xl p-3 ${lead.tone === "warn" ? "bg-warn/10" : lead.tone === "good" ? "bg-brand/10" : "bg-surface"}`}>
       <Glyph name={lead.icon} size="sm" />
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
+        <span className="flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={11} aria-hidden /> Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
         <span className="block text-sm font-semibold leading-snug text-ink">{lead.title}</span>
       </span>
       <span className={`shrink-0 text-lg font-bold tabular ${STAT[lead.tone]}`}>{lead.stat}</span>

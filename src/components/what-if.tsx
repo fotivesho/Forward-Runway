@@ -151,7 +151,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
   const strict = ctx.input.strictYes === true;
   const payDiffers = !strict && payChecks.length > 1 && payChecks.some((o) => o.c.verdict !== payChecks[0]!.c.verdict);
   const fitsMark = (id: string | null) =>
-    payDiffers && payChecks.some((o) => o.id === id && fitsOutright(o.c)) ? <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide ${payWith === id ? "bg-white/20" : "bg-brand/15 text-brand"}`}>fits</span> : null;
+    payDiffers && payChecks.some((o) => o.id === id && fitsOutright(o.c)) ? <span className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[12px] font-bold uppercase tracking-wide ${payWith === id ? "bg-white/20" : "bg-brand/15 text-brand"}`}>fits</span> : null;
   const smaller = check && check.verdict !== "yes" ? [check.action, ...check.alternatives].find((x) => x.kind === "cheaper")?.apply?.capCents ?? null : null;
   // Waiting for a card's statement to close puts the purchase on the next bill, a month later.
   // Only offered when the close is known (it's on the check) and within a week.
@@ -374,8 +374,8 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
           {/* The answer sits straight on the card: no box inside the box. */}
           <div>
             {/* What this answer is about: the amount, the day, how you'd pay. */}
-            <p className="text-[13px] font-semibold text-muted">{dollars(cents ?? 0)} {date === today ? "today" : `on ${formatShort(date)}`}{payWith ? ` · on ${cardName(cards.find((c) => c.id === payWith)?.name ?? "card")}` : ""}</p>
-            <h2 id="wi-a" className={`mt-1 text-[22px] font-bold leading-tight ${overB ? "text-warn" : lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>{overB ? "Planned, but over budget." : answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
+            <p className={`text-[13px] font-semibold ${overB ? "text-warn" : lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>{dollars(cents ?? 0)} {date === today ? "today" : `on ${formatShort(date)}`}{payWith ? ` · on ${cardName(cards.find((c) => c.id === payWith)?.name ?? "card")}` : ""}</p>
+            <h2 id="wi-a" className="mt-1 font-display text-[26px] leading-[1.12] text-ink">{overB ? "Planned, but over budget." : answerLine(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined)}</h2>
             {overB && <p className="mt-1 text-sm font-semibold text-warn">It puts {overB.category} {dollars(overB.cents)} over this month. Raise that budget or trim another to make room.</p>}
             {!note && (
               <p className={`mt-1 text-sm ${lookOf(check, date === today && cents ? { amountCents: cents, leftTodayCents: m.spendToday.cents } : undefined).word}`}>
@@ -455,13 +455,13 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
                                 aria-pressed={date === t.date}
                                 className={`rounded-lg border px-1 py-1.5 text-center transition ${lookOf(t.c).panel} ${date === t.date ? "ring-2 ring-ink/40" : ""}`}
                               >
-                                <span className="block truncate text-[11px] text-muted">{t.label}</span>
-                                <span className="block text-[11px] font-semibold text-ink">{formatShort(t.date)}</span>
+                                <span className="block truncate text-[12px] text-muted">{t.label}</span>
+                                <span className="block text-[12px] font-semibold text-ink">{formatShort(t.date)}</span>
                                 {(() => {
                                   // Tight (close to your minimum, or little spare until payday) is amber with no ✓; over today is red.
                                   const eb = yesEyebrow(t.c);
                                   const tight = !!eb && eb !== "Fits from extra cash";
-                                  return <span className={`block text-[11px] font-bold ${overToday(t) ? "text-out" : tight ? "text-warn" : lookOf(t.c).word}`}>{overToday(t) || tight ? "" : `${lookOf(t.c).icon} `}{overToday(t) ? "Over limit" : shownVerdict(t.c) !== t.c.verdict ? "On limits" : eb ? (tight ? "Tight" : "Extra cash") : verdictWord(t.c)}</span>;
+                                  return <span className={`block text-[12px] font-bold ${overToday(t) ? "text-out" : tight ? "text-warn" : lookOf(t.c).word}`}>{overToday(t) || tight ? "" : `${lookOf(t.c).icon} `}{overToday(t) ? "Over limit" : shownVerdict(t.c) !== t.c.verdict ? "On limits" : eb ? (tight ? "Tight" : "Extra cash") : verdictWord(t.c)}</span>;
                                 })()}
                               </button>
                             ))}

@@ -41,7 +41,7 @@ export function UpdatedAgo({ snapshot, className = "" }: { snapshot: Snapshot; c
   const text = agoText(newest, now);
   if (!text) return null;
   return (
-    <span className={`inline-flex items-center gap-1.5 text-[11px] text-faint ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 text-[12px] text-faint ${className}`}>
       <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${stale ? "bg-out" : "bg-brand"}`} />
       Updated {text}
     </span>
@@ -55,7 +55,7 @@ export function AccountFresh({ iso, bank }: { iso: string | null | undefined; ba
   if (!text) return null;
   const stale = bank && now - Date.parse(iso!) > STALE_HOURS * 3_600_000;
   return (
-    <span className="inline-flex items-center gap-1 text-[11px] text-faint">
+    <span className="inline-flex items-center gap-1 text-[12px] text-faint">
       <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${stale ? "bg-out" : bank ? "bg-brand" : "bg-faint"}`} />
       {text}
     </span>

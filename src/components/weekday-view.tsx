@@ -32,7 +32,7 @@ export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[];
           Your week
           <Info label="Your week">A typical day for each weekday: the middle of your last 12 of that day (so one big day doesn&apos;t set it), counting everyday spending, not bills or plans. Green is needs (groceries, gas, transit…), gold is everything else. Card purchases count on the day you made them.</Info>
         </h2>
-        <span className="flex items-center gap-2.5 text-[11px] text-faint">
+        <span className="flex items-center gap-2.5 text-[12px] text-faint">
           <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm bg-brand" />needs</span>
           <span className="flex items-center gap-1"><i className="inline-block h-2 w-2 rounded-sm" style={{ background: GOLD }} />extras</span>
         </span>
@@ -45,14 +45,14 @@ export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[];
           return (
             <li key={d.wd}>
               <button type="button" aria-pressed={on} onClick={() => setSel(on ? null : d.wd)} className="flex w-full flex-col items-center">
-                <span className={`mb-1 text-[11px] tabular ${on ? "font-semibold text-ink" : "text-muted"}`}>{d.typical ? `$${Math.round(d.typical / 100)}` : "–"}</span>
+                <span className={`mb-1 text-[12px] tabular ${on ? "font-semibold text-ink" : "text-muted"}`}>{d.typical ? `$${Math.round(d.typical / 100)}` : "–"}</span>
                 <span className="flex h-24 w-full items-end justify-center">
                   <span className={`flex w-full max-w-[22px] flex-col-reverse overflow-hidden rounded-full transition ${on ? "opacity-100 ring-2 ring-ink/30 ring-offset-2 ring-offset-surface" : "opacity-80"}`} style={{ height: `${h}%`, background: "var(--color-surface-3)" }}>
                     <span className="block w-full bg-brand" style={{ height: `${d.needShare * 100}%` }} />
                     <span className="block w-full" style={{ height: `${(1 - d.needShare) * 100}%`, background: GOLD }} />
                   </span>
                 </span>
-                <span className={`mt-1.5 text-[11px] ${on ? "font-semibold text-ink" : "text-faint"}`}>{NAMES[d.wd]!.slice(0, 3)}</span>
+                <span className={`mt-1.5 text-[12px] ${on ? "font-semibold text-ink" : "text-faint"}`}>{NAMES[d.wd]!.slice(0, 3)}</span>
               </button>
             </li>
           );
@@ -80,7 +80,7 @@ export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[];
           </Link>
         </div>
       ) : (
-        <p className="mt-3 text-center text-[11px] text-faint">Tap a day to see what it usually goes on.</p>
+        <p className="mt-3 text-center text-[12px] text-faint">Tap a day to see what it usually goes on.</p>
       )}
     </section>
   );

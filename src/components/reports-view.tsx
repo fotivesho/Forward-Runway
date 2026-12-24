@@ -143,13 +143,13 @@ export function ReportsView({
                     aria-label={`${periodName(m)}: ${hide ? "hidden" : short(totals[i]!)}`}
                     className={`flex w-full flex-col items-center rounded-md transition ${selected ? "bg-surface-3" : ""}`}
                   >
-                    <span className={`mb-0.5 h-3.5 truncate text-[11px] tabular sm:text-[11px] ${dim ? "text-faint/50" : "text-muted"}`}>{hide || !totals[i] || (data.length > 8 && !selected) ? "" : short(totals[i]!)}</span>
+                    <span className={`mb-0.5 h-3.5 truncate text-[12px] tabular sm:text-[12px] ${dim ? "text-faint/50" : "text-muted"}`}>{hide || !totals[i] || (data.length > 8 && !selected) ? "" : short(totals[i]!)}</span>
                     <span className={`flex h-40 w-full max-w-9 flex-col overflow-hidden rounded-t transition ${m.current ? "opacity-70" : ""} ${dim ? "opacity-30" : ""}`}>
                       <span className="flex-1" />
                       {[...parts].reverse().map((x) => <span key={x.key} className={`shrink-0 ${x.cls}`} style={{ height: `${(x.cents / max) * 100}%` }} />)}
                     </span>
                   </button>
-                  <span className={`mt-1 h-5 w-full truncate text-center text-[11px] sm:text-[11px] ${selected || (m.current && !pick) ? "font-semibold text-ink" : "text-faint"}`}>
+                  <span className={`mt-1 h-5 w-full truncate text-center text-[12px] sm:text-[12px] ${selected || (m.current && !pick) ? "font-semibold text-ink" : "text-faint"}`}>
                     {by === "month" ? m.label : `${Number(m.month.slice(5, 7))}/${Number(m.month.slice(8))}`}
                   </span>
                 </li>
@@ -157,7 +157,7 @@ export function ReportsView({
             })}
           </ol>
         </div>
-        <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-muted">
+        <p className="mt-1 flex flex-wrap gap-x-3 text-[12px] text-muted">
           {focus === "all" && GROUPS.map((g) => <span key={g.id}><span className={`mr-1 inline-block h-2 w-2 rounded-full ${COLOR[g.id]}`} />{g.label}</span>)}
           <Info label="Reading the chart">Each bar is one {by === "month" ? "month" : "pay period"}, split into needs, wants and savings. Tap a bar to see that {by === "month" ? "month" : "pay period"}'s categories below. The dashed line is your average.</Info>
         </p>
@@ -260,7 +260,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
     <div className="space-y-4">
       <ul className={`grid gap-2 text-center ${prevBar == null ? "grid-cols-2" : "grid-cols-3"}`}>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
-          <span className="block text-[11px] text-faint">This {unit}</span>
+          <span className="block text-[12px] text-faint">This {unit}</span>
           <span className={`block font-num text-lg leading-tight ${overNow ? "text-warn" : "text-ink"}`}><Money cents={nowCents} whole /></span>
           {/* With your usual month known, the same "vs usual by today" the Insights row shows. */}
           {usualCents != null && now.current
@@ -269,14 +269,14 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
         </li>
         <li className="rounded-xl bg-surface-2/60 px-1 py-2">
           {/* Nothing before this month: new, not "average $0". */}
-          <span className="block text-[11px] text-faint">{usualCents != null ? "Usually" : avg > 0 ? "Average" : "History"}</span>
+          <span className="block text-[12px] text-faint">{usualCents != null ? "Usually" : avg > 0 ? "Average" : "History"}</span>
           <span className="block font-num text-lg leading-tight text-display">{usualCents != null || avg > 0 ? <Money cents={avg} whole /> : "New"}</span>
-          <span className="block text-[11px] text-faint">{usualCents != null || avg > 0 ? `for a whole ${unit}` : `this ${unit}`}</span>
+          <span className="block text-[12px] text-faint">{usualCents != null || avg > 0 ? `for a whole ${unit}` : `this ${unit}`}</span>
         </li>
         {prevBar != null && <li className="rounded-xl bg-surface-2/60 px-1 py-2">
-          <span className="block text-[11px] text-faint">Last {unit}</span>
+          <span className="block text-[12px] text-faint">Last {unit}</span>
           <span className="block font-num text-lg leading-tight text-display"><Money cents={prevBar.categories[cat] ?? 0} whole /></span>
-          <span className="block text-[11px] text-faint">{by === "month" ? prevBar.label : formatShort(prevBar.month)}</span>
+          <span className="block text-[12px] text-faint">{by === "month" ? prevBar.label : formatShort(prevBar.month)}</span>
         </li>}
       </ul>
 
@@ -297,14 +297,14 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
                   <span className="flex h-32 w-full items-end justify-center">
                     <span className={`w-full max-w-[22px] rounded-full transition ${m.current ? "opacity-60" : ""} ${dim ? "opacity-25" : ""}`} style={{ height: `${Math.max(v ? 4 : 0, (v / max) * 100)}%`, background: `linear-gradient(to top, color-mix(in srgb, var(${hot ? "--color-warn" : "--color-brand"}) 50%, transparent), var(${hot ? "--color-warn" : "--color-brand"}))`, boxShadow: on ? "0 0 12px -2px var(--color-brand)" : undefined }} />
                   </span>
-                  <span className={`mt-1 h-4 text-[11px] ${on ? "font-bold text-ink" : "text-faint"}`}>{by === "month" ? m.label : `${Number(m.month.slice(5, 7))}/${Number(m.month.slice(8))}`}</span>
+                  <span className={`mt-1 h-4 text-[12px] ${on ? "font-bold text-ink" : "text-faint"}`}>{by === "month" ? m.label : `${Number(m.month.slice(5, 7))}/${Number(m.month.slice(8))}`}</span>
                 </button>
               </li>
             );
           })}
         </ol>
         {(shown.some((m) => m.current) || shown.some((m) => avg > 0 && (m.categories[cat] ?? 0) > avg * 1.1)) && (
-          <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-muted">
+          <p className="mt-1 flex flex-wrap gap-x-3 text-[12px] text-muted">
             {shown.some((m) => m.current) && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-muted opacity-50" />Faded bar: {by === "month" ? "this month" : "this period"} so far (not finished)</span>}
             {shown.some((m) => avg > 0 && (m.categories[cat] ?? 0) > avg * 1.1) && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warn" />Over {usualCents != null ? "usual" : "avg"}</span>}
           </p>
@@ -332,7 +332,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
                 <>
                   <span className="min-w-0">
                     <span className="block truncate font-medium text-ink">{i.label}</span>
-                    <span className="block text-[11px] text-muted">{formatShort(i.date)} · {i.account}{i.repeating ? " · repeating" : ""}{i.pending ? " · pending" : ""}</span>
+                    <span className="block text-[12px] text-muted">{formatShort(i.date)} · {i.account}{i.repeating ? " · repeating" : ""}{i.pending ? " · pending" : ""}</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-1.5">
                     <Money cents={-i.cents} sign tone="auto" className="font-semibold" />
@@ -377,7 +377,7 @@ const monthYear = (key: string) => `${MONTH_NAMES[Number(key.slice(5, 7)) - 1]} 
 function VsUsual({ now, byNow, small, short, showBase }: { now: number; byNow: number; small?: boolean; /** In a list row: "+$72 vs usual", so the name keeps its room. */ short?: boolean; /** Say what "usual so far" is ("than the $319 usual by now"), so the numbers add up on screen. */ showBase?: boolean }) {
   // From the whole dollars shown, so "$528 vs $457" reads "+$71", not "+$72".
   const d = Math.round(now / 100) * 100 - Math.round(byNow / 100) * 100;
-  const size = small ? "text-[11px]" : "text-[13px]";
+  const size = small ? "text-[12px]" : "text-[13px]";
   if (Math.abs(d) < 2_500) return <span className={`block ${size} whitespace-nowrap text-faint`}>{short ? "≈ usual" : "about usual so far"}</span>;
   if (short) return <span className={`block ${size} whitespace-nowrap font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{d > 0 ? "+" : "−"}<Money cents={Math.abs(d)} whole /> vs usual</span>;
   // Against your usual by this day (not the budget), so it says "usual".
@@ -386,7 +386,7 @@ function VsUsual({ now, byNow, small, short, showBase }: { now: number; byNow: n
 
 /** How far from average: "+20%" in amber when higher, "−15%" in green when lower, "≈ avg" when close. */
 function VsAvg({ now, avg, small, frac = 1 }: { now: number; avg: number; small?: boolean; /** How far into the period (under 1 while it's still going). */ frac?: number }) {
-  const size = small ? "text-[11px]" : "text-[11px]";
+  const size = small ? "text-[12px]" : "text-[12px]";
   const v = vsAverage(now, avg, frac);
   if (!v) return avg <= 0 ? <span className={`block ${size} text-faint`} /> : null;
   return <span className={`block ${size} ${v.tone === "muted" ? (v.text === "new" ? "text-faint" : "text-muted") : `font-semibold ${TONE[v.tone]}`}`}>{v.text}</span>;

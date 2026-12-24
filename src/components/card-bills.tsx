@@ -111,7 +111,7 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                         return (
                           <>
                             <Line label={`Your plans on it${said ? ` (${said})` : ""}`} cents={r.parts.plansCents} sign />
-                            {split && <p className="text-[11px] leading-snug text-faint">A plan with no card picked counts only the part you usually put on this card. Pick a card on the plan to count all of it.</p>}
+                            {split && <p className="text-[12px] leading-snug text-faint">A plan with no card picked counts only the part you usually put on this card. Pick a card on the plan to count all of it.</p>}
                           </>
                         );
                       })()}

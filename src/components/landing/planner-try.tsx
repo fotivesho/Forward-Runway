@@ -38,7 +38,7 @@ export function PlannerTry({ periods, history, bias = {} }: { periods: Array<{ s
       <div className="bg-gradient-to-br from-surface-3 to-surface p-4" aria-live="polite">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-faint">
+            <p className="text-[12px] font-bold uppercase tracking-wide text-faint">
               Will likely cost
               <Info label="How we estimated">
                 {est.reasons.map((r) => <span key={r} className="block">• {r}</span>)}
@@ -51,15 +51,15 @@ export function PlannerTry({ periods, history, bias = {} }: { periods: Array<{ s
           <div className="text-right">
             {left >= 0 ? (
               <>
-                <p className="text-[11px] text-muted">Leaves</p>
+                <p className="text-[12px] text-muted">Leaves</p>
                 <p className="font-num text-2xl leading-none text-brand">{usd(left)}</p>
-                <p className="text-[11px] text-faint">~{usd(left / days)}/day</p>
+                <p className="text-[12px] text-faint">~{usd(left / days)}/day</p>
               </>
             ) : (
               <>
-                <p className="text-[11px] text-muted">Short by</p>
+                <p className="text-[12px] text-muted">Short by</p>
                 <p className="font-num text-2xl leading-none text-warn">{usd(-left)}</p>
-                <p className="text-[11px] text-faint">options in the app</p>
+                <p className="text-[12px] text-faint">options in the app</p>
               </>
             )}
           </div>
@@ -82,7 +82,7 @@ export function PlannerTry({ periods, history, bias = {} }: { periods: Array<{ s
         <div className="grid grid-cols-4 gap-1.5">
           {KINDS.map((k) => (
             <button key={k.id} type="button" onClick={() => { setKind(k); setPeople(k.people); setOpt(0); }} aria-pressed={kind.id === k.id}
-              className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[11px] font-semibold transition ${kind.id === k.id ? "bg-ink text-bg shadow" : "bg-surface-2/70 text-muted hover:text-ink"}`}>
+              className={`flex flex-col items-center gap-1 rounded-2xl px-1 py-2 text-[12px] font-semibold transition ${kind.id === k.id ? "bg-ink text-bg shadow" : "bg-surface-2/70 text-muted hover:text-ink"}`}>
               <Glyph name={k.icon} size="sm" />
               {k.label}
             </button>

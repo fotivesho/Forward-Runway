@@ -106,7 +106,7 @@ export function AmountBox({
       )}
       {choice != null && (
         <span className="pop-in absolute right-0 top-11 z-30 flex w-max flex-col gap-1 rounded-2xl border border-line bg-surface p-1.5 shadow-xl">
-          <span className="px-2 pt-0.5 text-[11px] text-faint">Change to <Money cents={choice} whole className="font-semibold text-ink" /></span>
+          <span className="px-2 pt-0.5 text-[12px] text-faint">Change to <Money cents={choice} whole className="font-semibold text-ink" /></span>
           <button type="button" onClick={() => save("month")} className="rounded-xl px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-surface-2">Just {month}</button>
           <button type="button" onClick={() => save("on")} className="rounded-xl px-3 py-2 text-left text-sm font-semibold text-ink hover:bg-surface-2">{month} on</button>
           <button type="button" onClick={() => setChoice(null)} className="rounded-xl px-3 py-1.5 text-left text-xs text-muted hover:bg-surface-2">Cancel</button>

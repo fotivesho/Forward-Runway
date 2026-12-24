@@ -287,7 +287,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
       {verdict && verdict.status !== "none" ? (
         <>
           {/* The month at a glance: spent against budget, and one word for how it's going. */}
-          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em]" style={{ color: head!.color }}>
+          <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em]" style={{ color: head!.color }}>
             <span aria-hidden className="size-2 rounded-full" style={{ background: head!.color }} />
             {head!.title}
             <span className="normal-case tracking-normal"><Info label="Left to spend">
@@ -302,13 +302,13 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
               <>
                 {/* Calm first: what's left to spend. How far budgets run past pay is the small line under it. */}
                 <span className="text-[40px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
-                <span className="text-[16px]" style={{ color: HERO.soft }}> left to spend</span>
+                <span className="font-sans text-[15px]" style={{ color: HERO.soft }}> left to spend</span>
                 <span className="mt-1.5 block font-sans text-[13px]" style={{ color: HERO.soft }}><Money cents={-freeW} whole /> of budgets past your pay</span>
               </>
             ) : (
               <>
                 <span className="text-[40px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
-                <span className="text-[16px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
+                <span className="font-sans text-[15px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
               </>
             )}
           </p>
@@ -368,7 +368,7 @@ function PayBar({ income, auto, budgets, spent, ahead = 0, overInRows = 0, worst
       </p>
       </details>
       {(note || save) && (
-        <div className="mt-3 flex items-center justify-between gap-3 border-t pt-3" style={{ borderColor: HERO.line }}>
+        <div className="mt-1 flex items-center justify-between gap-3">
           <p className="min-w-0 text-[13px] leading-snug" style={{ color: HERO.soft }}>{note}</p>
           {save}
         </div>
@@ -705,7 +705,7 @@ export function SaveTrend({ months }: { months: Array<{ label: string; cents: nu
       <div className="flex items-end justify-between gap-2 px-4 pb-3 pt-4">
         {months.map((m) => (
           <div key={m.label} className="flex flex-1 flex-col items-center gap-1.5">
-            <span className="text-[11px] tabular text-faint"><Money cents={m.cents} whole /></span>
+            <span className="text-[12px] tabular text-faint"><Money cents={m.cents} whole /></span>
             <div className="flex h-24 w-full max-w-9 flex-col justify-end overflow-hidden rounded-lg bg-surface-2">
               {m.now && m.cents > m.done && <div className="w-full bg-brand/35" style={{ height: `${((m.cents - m.done) / max) * 100}%` }} />}
               <div className="w-full bg-brand" style={{ height: `${((m.now ? m.done : m.cents) / max) * 100}%` }} />
@@ -906,7 +906,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-[15px] font-semibold text-ink">{r.category}<span className="ml-1.5 text-[13px] font-normal text-faint tabular">{pctOf(r.budgetCents, income)}</span></span>
                         <span className="block [&>span]:mt-1.5 [&>span]:h-[5px]">
-                          <TriBar spent={r.spentCents} planned={p} budget={r.budgetCents} color={isOver ? tone : catColor} pace={mode === "now" ? pace : undefined} />
+                          <TriBar spent={r.spentCents} planned={p} budget={r.budgetCents} color={isOver ? tone : "var(--color-brand)"} pace={mode === "now" ? pace : undefined} />
                         </span>
                       </span>
                       {!editing && (
@@ -1000,7 +1000,7 @@ export function DrillStage({ eyebrow, big, caption, done, total, free = 0, over 
   const seg = (c: number) => ({ flexGrow: c / scale, flexBasis: 0, minWidth: c > 0 ? 6 : 0 });
   return (
     <section className="stage overflow-hidden rounded-3xl p-5 pt-6 shadow-[0_1px_2px_rgba(20,40,28,0.06),0_12px_32px_-18px_rgba(20,40,28,0.35)] sm:p-7">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{eyebrow}</p>
+      <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-muted">{eyebrow}</p>
       <p className="font-display mt-2 text-[56px] leading-[0.95] text-display sm:text-[56px]"><Money cents={cents} whole /></p>
       <p className="mt-2.5 text-[13px] leading-snug text-muted">{caption}</p>
       <div className="mt-6 flex h-3 gap-[3px]" aria-hidden>
@@ -1057,7 +1057,7 @@ function MonthLine({ dots, start, end, today, past }: { dots: DayDot[]; start: I
           <span className="absolute -top-1 bottom-[-2px] w-0.5 -translate-x-1/2 rounded-full bg-ink/70" style={{ left: at(todayN) }} aria-hidden />
         )}
       </div>
-      <div className="relative mt-1 h-4 text-[11px] text-faint">
+      <div className="relative mt-1 h-4 text-[12px] text-faint">
         <span className="absolute left-0">{formatShort(start)}</span>
         {todayN != null && todayN > 4 && todayN < days - 4 && <span className="absolute -translate-x-1/2 font-semibold text-ink" style={{ left: at(todayN) }}>Today</span>}
         <span className="absolute right-0">{formatShort(end)}</span>

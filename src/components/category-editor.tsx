@@ -95,7 +95,7 @@ export function CategoryEditor({ name, others = [], onDone }: { name: string; ot
         </div>
       )}
       {err && <p className="text-xs text-warn" role="alert">{err}</p>}
-      <p className="text-[11px] text-faint">Renaming moves every transaction, repeating item, plan and budget with it, and new ones from your bank follow.</p>
+      <p className="text-[12px] text-faint">Renaming moves every transaction, repeating item, plan and budget with it, and new ones from your bank follow.</p>
     </div>
   );
 }

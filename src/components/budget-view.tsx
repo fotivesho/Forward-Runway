@@ -65,7 +65,7 @@ function LifeSplit({ life, plans }: { life: BudgetPlan["life"]; plans: string[] 
       <div className="mt-1.5 flex h-2 overflow-hidden rounded-full bg-surface-3" aria-hidden>
         {LIFE.map((l) => <span key={l.k} className={l.color} style={{ width: `${(life[l.k] / total) * 100}%` }} />)}
       </div>
-      <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-muted">
+      <ul className="mt-1.5 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-muted">
         {LIFE.filter((l) => life[l.k] > 0).map((l) => (
           <li key={l.k} className="flex items-center gap-1"><span className={`h-1.5 w-1.5 rounded-full ${l.color}`} />{l.label}<Money cents={life[l.k]} whole className="font-semibold text-ink" /></li>
         ))}
@@ -152,7 +152,7 @@ export function BudgetView({
                 <li key={g.id} className="rounded-xl bg-surface-2/60 p-2.5">
                   <p className="flex items-center gap-1.5 text-xs font-bold text-ink"><span className={`h-2 w-2 rounded-full ${GROUP_COLOR[g.id]}`} />{g.label}</p>
                   <p className="text-lg font-bold tabular text-ink"><Money cents={plan.groups[g.id].budgetCents} whole /></p>
-                  <p className="text-[11px] text-muted">{Math.round((plan.groups[g.id].budgetCents / Math.max(plan.incomeCents, 1)) * 100)}%</p>
+                  <p className="text-[12px] text-muted">{Math.round((plan.groups[g.id].budgetCents / Math.max(plan.incomeCents, 1)) * 100)}%</p>
                 </li>
               ))}
               <li className="rounded-xl bg-surface-2/60 p-2.5">
@@ -223,7 +223,7 @@ export function BudgetView({
                       <span className="flex items-baseline justify-between gap-2">
                         <span className="min-w-0 truncate text-sm font-medium text-ink">
                           <Glyph name={c.category} size="xs" /> {c.category} {c.basis === "yours" ? <Badge>Yours</Badge> : c.basis === "pattern" ? <Badge tone="info">Predicted</Badge> : c.basis === "set-aside" ? <Badge tone="warn">Set aside</Badge> : <Badge>Usual</Badge>}
-                          {c.planCents > 0 && <span className="ml-1 rounded-full bg-info/15 px-1.5 py-0.5 text-[11px] font-semibold text-info"><Glyph name="📅" size="xs" /> +<Money cents={c.planCents} whole /></span>}
+                          {c.planCents > 0 && <span className="ml-1 rounded-full bg-info/15 px-1.5 py-0.5 text-[12px] font-semibold text-info"><Glyph name="📅" size="xs" /> +<Money cents={c.planCents} whole /></span>}
                         </span>
                         {planning ? (
                           <span className="shrink-0 text-sm font-semibold tabular text-ink"><Money cents={c.budgetCents} whole /></span>
@@ -232,7 +232,7 @@ export function BudgetView({
                         )}
                       </span>
                       {!planning && <PaceBar spent={c.spentCents} budget={c.budgetCents} progress={plan.progress} />}
-                      <span className="mt-0.5 flex justify-between text-[11px] text-muted">
+                      <span className="mt-0.5 flex justify-between text-[12px] text-muted">
                         <span>{planning ? (c.planCents > 0 ? <>includes <Money cents={c.planCents} whole /> of plans</> : "") : status(c, plan.progress)}</span>
                         <span>{c.basis === "pattern" ? "expected" : c.basis === "set-aside" ? "per month" : "usual"} <Money cents={c.usualCents} whole /> ›</span>
                       </span>

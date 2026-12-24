@@ -41,12 +41,12 @@ export function PlanCategoryIcon({ view, large = false, className = "" }: { view
         className={`relative shrink-0 rounded-2xl transition active:scale-90 ${className}`}
       >
         <Glyph name={shown ?? "plan"} size={large ? "lg" : "md"} />
-        {!shown && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[11px] font-bold text-surface">?</span>}
+        {!shown && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[12px] font-bold text-surface">?</span>}
       </button>
       {open && (
         <Modal open onClose={() => setOpen(false)} icon={shown ?? "plan"} title={view.event.title} subtitle="Choose a category">
           <CategoryMenu hidePill open onOpenChange={() => {}} value={shown} direction="out" onPick={pick} />
-          {demo && <p className="mt-3 text-center text-[11px] text-faint">Demo: changes show here but aren&apos;t saved.</p>}
+          {demo && <p className="mt-3 text-center text-[12px] text-faint">Demo: changes show here but aren&apos;t saved.</p>}
         </Modal>
       )}
     </>

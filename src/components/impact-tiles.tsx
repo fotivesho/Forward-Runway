@@ -27,7 +27,7 @@ function Parts({ segs, label }: { segs: Seg[]; label: string }) {
 
 function Key({ items }: { items: Array<[string, string]> }) {
   return (
-    <p className="flex flex-wrap gap-3 text-[11px] text-faint" aria-hidden>
+    <p className="flex flex-wrap gap-3 text-[12px] text-faint" aria-hidden>
       {items.map(([bg, t]) => (
         <span key={t} className="flex items-center gap-1"><i className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: bg }} />{t}</span>
       ))}
@@ -186,7 +186,7 @@ function LowTile({ before, after, date, floor, own, moved = 0 }: { before: numbe
       <div className="relative mx-2 mb-1 mt-3 h-9" role="img" aria-label={`Lowest in 90 days from ${d(before)} to ${d(after)}, minimum ${d(floor)}`}>
         <div className="absolute inset-x-0 top-[13px] h-1.5 rounded-full" style={{ background: `linear-gradient(90deg, color-mix(in srgb, var(--color-danger) 30%, transparent) ${c}%, color-mix(in srgb, var(--color-brand) 25%, transparent) ${c}%)` }} />
         <div className="absolute top-[4px] h-6 border-l-2 border-dashed border-muted" style={{ left: `${c}%` }} />
-        <span className="absolute top-[26px] -translate-x-1/2 text-[11px] text-faint" style={{ left: `${c}%` }}>minimum</span>
+        <span className="absolute top-[26px] -translate-x-1/2 text-[12px] text-faint" style={{ left: `${c}%` }}>minimum</span>
         {drop > 0 && <div className="absolute top-[15px] h-0.5 bg-ink" style={{ left: `${x(after)}%`, width: `${x(before) - x(after)}%` }} />}
         <span className="absolute top-[8px] h-4 w-4 -translate-x-1/2 rounded-full border-2 border-faint bg-surface" style={{ left: `${x(before)}%` }} title={`Before: ${d(before)}`} />
         <span className="absolute top-[8px] h-4 w-4 -translate-x-1/2 rounded-full bg-ink" style={{ left: `${x(after)}%` }} title={`After: ${d(after)}`} />

@@ -31,9 +31,9 @@ function Bars({ items, selected, onSelect, height = 72, tone = "bg-brand" }: { i
         const Tag = onSelect ? "button" : "div";
         return (
           <Tag key={i.key} {...(onSelect ? { type: "button" as const, onClick: () => onSelect(i.key), "aria-pressed": on } : {})} className="flex min-w-0 flex-col items-center gap-1">
-            <span className={`text-[11px] tabular ${on ? "font-bold text-ink" : "text-faint"}`}>${Math.round(i.cents / 100).toLocaleString("en-US")}</span>
+            <span className={`text-[12px] tabular ${on ? "font-bold text-ink" : "text-faint"}`}>${Math.round(i.cents / 100).toLocaleString("en-US")}</span>
             <span className={`w-full rounded-md transition-all ${on ? tone : `${tone} opacity-35`}`} style={{ height: `${Math.max(4, (i.cents / max) * height)}px` }} />
-            <span className={`truncate text-[11px] ${on ? "font-bold text-ink" : "text-muted"}`}>{i.label}</span>
+            <span className={`truncate text-[12px] ${on ? "font-bold text-ink" : "text-muted"}`}>{i.label}</span>
           </Tag>
         );
       })}
@@ -44,9 +44,9 @@ function Bars({ items, selected, onSelect, height = 72, tone = "bg-brand" }: { i
 function Stat({ label, children, sub }: { label: string; children: React.ReactNode; sub?: React.ReactNode }) {
   return (
     <div className="min-w-0 rounded-2xl bg-surface-2/60 p-2.5">
-      <p className="truncate text-[11px] font-bold uppercase tracking-wide text-faint">{label}</p>
+      <p className="truncate text-[12px] font-bold uppercase tracking-wide text-faint">{label}</p>
       <p className="font-num truncate text-lg text-display">{children}</p>
-      {sub && <p className="truncate text-[11px] text-faint">{sub}</p>}
+      {sub && <p className="truncate text-[12px] text-faint">{sub}</p>}
     </div>
   );
 }
@@ -190,7 +190,7 @@ export function PatternExplorer({ data, compact = false }: { data: ExploreData; 
       {lens === "month" && (
         <div className="mt-4">
           <Bars items={months.map((m) => ({ key: m.month, label: m.current ? `${mon(m.month)}*` : mon(m.month), cents: m.cents }))} selected={month} onSelect={setMonth} />
-          <p className="mt-1 text-[11px] text-faint">* this month so far</p>
+          <p className="mt-1 text-[12px] text-faint">* this month so far</p>
           <div className="fade-up mt-3" key={month}>
             <p className="flex flex-wrap items-baseline gap-x-2">
               <Money cents={mp.totalCents} whole className="font-num text-3xl text-display" />
@@ -210,7 +210,7 @@ export function PatternExplorer({ data, compact = false }: { data: ExploreData; 
                     <span className="min-w-0 flex-1 truncate text-ink">{c.cat}</span>
                     <Money cents={c.cents} whole className="font-semibold tabular text-ink" />
                     {c.typicalCents > 0 && Math.abs(diff) > c.typicalCents * 0.15 && (
-                      <span className={`w-16 text-right text-[11px] font-semibold ${diff > 0 ? "text-warn" : "text-brand"}`}>{diff > 0 ? "↑" : "↓"}<Money cents={Math.abs(diff)} whole /></span>
+                      <span className={`w-16 text-right text-[12px] font-semibold ${diff > 0 ? "text-warn" : "text-brand"}`}>{diff > 0 ? "↑" : "↓"}<Money cents={Math.abs(diff)} whole /></span>
                     )}
                     {!(c.typicalCents > 0 && Math.abs(diff) > c.typicalCents * 0.15) && <span className="w-16" />}
                   </li>

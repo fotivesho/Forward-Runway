@@ -462,7 +462,7 @@ function CatAsk({ txn }: { txn: OneTimeTransaction }) {
             <button type="button" onClick={() => apply(ask, "all")} className="btn btn-primary btn-sm">All “{txn.description.length > 18 ? `${txn.description.slice(0, 17)}…` : txn.description}”{same > 1 ? ` (${same})` : ""}</button>
             <button type="button" onClick={cancel} className="btn btn-ghost btn-sm">Cancel</button>
           </div>
-          <p className="mt-1.5 text-[11px] text-faint">“All” also sets new ones from your bank.</p>
+          <p className="mt-1.5 text-[12px] text-faint">“All” also sets new ones from your bank.</p>
         </div>
       )}
       {note && <p className="text-xs text-muted" aria-live="polite">{note}</p>}
@@ -477,7 +477,7 @@ function CatIconButton({ txn }: { txn: OneTimeTransaction }) {
   return (
     <button type="button" data-cat-toggle onClick={() => setPickOpen(!pickOpen)} aria-haspopup="listbox" aria-expanded={pickOpen} aria-label={`Category: ${shown}. Tap to change`} className={`relative shrink-0 rounded-2xl transition active:scale-95 ${pickOpen ? "ring-2 ring-brand" : ""} ${pending ? "opacity-60" : ""}`}>
       <Glyph name={shown} size="lg" />
-      <span aria-hidden className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-line bg-surface text-[11px] text-muted">▾</span>
+      <span aria-hidden className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full border border-line bg-surface text-[12px] text-muted">▾</span>
     </button>
   );
 }
@@ -789,9 +789,9 @@ function Stat({ label, value, sub, small, tone }: { label: string; value: React.
   const color = tone === "over" ? "text-warn" : tone === "under" ? "text-brand" : "text-display";
   return (
     <li className="flex flex-col justify-center rounded-xl bg-surface-2/60 px-1 py-2">
-      <span className="block text-[11px] text-faint">{label}</span>
+      <span className="block text-[12px] text-faint">{label}</span>
       <span className={`block leading-tight ${small ? "text-sm font-bold text-ink" : `font-num text-lg ${color}`}`}>{value}</span>
-      {sub && <span className="block text-[11px] text-faint">{sub}</span>}
+      {sub && <span className="block text-[12px] text-faint">{sub}</span>}
     </li>
   );
 }
@@ -904,7 +904,7 @@ function TxnNote({ txn }: { txn: OneTimeTransaction }) {
   };
   return (
     <label className="block rounded-2xl border border-line bg-surface-2/40 px-3.5 py-2.5 transition focus-within:border-brand/60">
-      <span className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wide text-faint">
+      <span className="flex items-center justify-between text-[12px] font-semibold uppercase tracking-wide text-faint">
         Note
         <span className="font-normal normal-case tracking-normal">{state === "saving" ? "Saving…" : state === "saved" ? (demo ? "Demo: not saved" : "Saved") : ""}</span>
       </span>
@@ -1039,7 +1039,7 @@ function RowCategory({ txn, txns, categories, onClose, onChanged }: { txn: OneTi
               <span className={`absolute top-0.5 size-4 rounded-full bg-white shadow transition-all ${always ? "left-[18px]" : "left-0.5"}`} />
             </button>
           </div>
-        ) : demo ? <p className="border-t border-line px-3 py-2 text-[11px] text-faint">Demo: changes show here but aren&apos;t saved.</p> : null}
+        ) : demo ? <p className="border-t border-line px-3 py-2 text-[12px] text-faint">Demo: changes show here but aren&apos;t saved.</p> : null}
       />
       {err && <p className="mt-1 rounded-lg bg-surface px-2 py-1 text-xs text-danger" aria-live="polite">{err}</p>}
     </div>

@@ -189,7 +189,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   const eyebrow = shown ? yesEyebrow(shown) : null;
   // Its whole amount already set aside in your limits: "Fits · planned", like the plans whose check says so.
   const setAside = !!advice && advice.capCents > 0 && advice.capCents >= view.plannedCents;
-  const verdictLabel = overNote && !needs ? "Over budget" : shown ? eyebrow ?? (shown.verdict === "yes" && setAside ? "Fits · planned" : verdictWord(shown)) : "";
+  const verdictLabel = overNote && !needs ? "Over budget" : shown ? eyebrow ?? (shown.verdict === "yes" && setAside ? "Fits" : verdictWord(shown)) : "";
   // The estimate gets its own box only when it disagrees with what's planned; otherwise its range sits on the planned line.
   const estimateDiffers = !!smart && Math.abs(smart.cents - view.plannedCents) >= Math.max(500, view.plannedCents * 0.1);
   const badge = needs ? (
@@ -201,7 +201,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
   ) : duplicate ? (
     <StatusPill tone="neutral">Duplicate?</StatusPill>
   ) : null;
-  const tone = needs ? "text-info" : overNote || eyebrow ? "text-warn" : shown ? { yes: "text-brand", yes_with_plan: "text-warn", not_yet: "text-danger" }[shown.verdict] : "text-faint";
+  const tone = needs ? "text-brand" : overNote || eyebrow ? "text-warn" : shown ? { yes: "text-brand", yes_with_plan: "text-warn", not_yet: "text-danger" }[shown.verdict] : "text-faint";
   const Wrap = trigger ? "div" : "li";
   return (
     <Wrap className="list-none">
@@ -211,7 +211,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
           <Glyph name={planCategory(view) ?? "plan"} size="sm" />
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-sm font-semibold leading-snug text-ink break-words">{event.title}</span>
-            <span className="block text-[11px] text-faint">
+            <span className="block text-[12px] text-faint">
               {dateLabel ?? formatShort(event.date)} · <span className={`font-semibold ${overNote && !needs ? "text-warn" : tone}`}>{needs ? "Add a price" : overNote ? "Planned" : verdictLabel || "Plan"}</span>{overNote && !needs && <span className="text-warn"> · {overNote}</span>}
             </span>
           </span>
@@ -229,7 +229,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
       >
           <span className="relative shrink-0">
             <Glyph name={planCategory(view) ?? "plan"} size="md" />
-            {!planCategory(view) && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[11px] font-bold text-surface">?</span>}
+            {!planCategory(view) && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[12px] font-bold text-surface">?</span>}
           </span>
           <span className="min-w-0 flex-1">
             <span className="line-clamp-2 text-[16px] font-semibold leading-snug text-ink break-words">{event.title}</span>
@@ -298,7 +298,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                 </div>
               )}
               {(needs || (!check && advice?.suggestedDate)) && (
-                <p className="flex flex-wrap gap-1.5 text-[11px]">
+                <p className="flex flex-wrap gap-1.5 text-[12px]">
                   {!check && advice?.suggestedDate && <span className="rounded-full bg-info/15 px-2 py-0.5 text-info">Try after {formatShort(advice.suggestedDate)}</span>}
                 </p>
               )}
@@ -318,7 +318,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
                     ))}
                   </div>
                   {betterOther && (
-                    <button type="button" onClick={() => setCredit(!credit)} className={`rounded-full border px-2 py-0.5 text-[11px] font-medium ${LOOK[other!.verdict].badge}`}>
+                    <button type="button" onClick={() => setCredit(!credit)} className={`rounded-full border px-2 py-0.5 text-[12px] font-medium ${LOOK[other!.verdict].badge}`}>
                       {LOOK[other!.verdict].icon} {other!.verdict === "yes" ? "Fits" : "With a change"} on {credit ? "debit" : "credit"}
                     </button>
                   )}

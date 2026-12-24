@@ -113,7 +113,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
           </div>
           <p className="flex items-center justify-between gap-2 border-t border-line px-4 py-3 text-sm sm:px-5">
             <span className="text-muted">Ends {formatShort(f.endDate)} at</span>
-            <span><Money cents={end} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">after {paydays.length} payday{paydays.length === 1 ? "" : "s"} and {bills.length} bill{bills.length === 1 ? "" : "s"}</span></span>
+            <Money cents={end} whole className="font-semibold text-ink" />
           </p>
         </section>
 
@@ -224,7 +224,7 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
         <Glyph name="card" size="sm" />
         <span className="min-w-0 flex-1 text-sm">
           <span className="block font-semibold text-ink">
-            <Money cents={-expected} whole sign className="font-bold text-out" /> from cash on {formatShort(next.dueDate)}
+            <Money cents={-expected} whole sign className="font-bold text-ink" /> from cash on {formatShort(next.dueDate)}
           </span>
           {realOn(next.dueDate) != null && (
             <span className="block text-[12px] text-faint">
@@ -360,7 +360,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
   const fromAcct = pd.from;
   const rowOf = new Map(pd.rows.map((r) => [r.date, r]));
   const shortSet = new Set(pd.short);
-  const days = all ? f.days : f.days.filter((d) => shortSet.has(d.date));
+  const week = new Set(pd.short.slice(0, 7));
+  const days = all ? f.days : f.days.filter((d) => week.has(d.date) || (shortSet.has(d.date) && (lowDate ? d.date === lowDate : rowOf.get(d.date)?.low)));
   const room = roomSuggestion(snapshot, today, pd.rows);
   const roomy = Object.entries(dayRoom(snapshot)).filter(([, r]) => r > 1).map(([wd]) => Number(wd));
   // Lumpy categories (gifts, a big buy) aren't on any day: they're there when it comes up.
@@ -373,8 +374,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
         Day by day
         <Info label="Day by day">
           Each day&apos;s limit, the same as on Today. Tap a day for how that weekday usually goes.
-          <span className="mt-1.5 block">The lights: taller means more room that day. Solid is known; outlined (and a ~ in the list) is a first look until that pay period starts. A dot above is a plan.</span>
-          <span className="mt-1.5 block">In the list, a green dot is money in, a red dot a bill, a blue dot a plan{pd.rows.some((x) => x.tripLikely) ? ", and a bulb a likely shop" : ""}.{pd.rows.some((x) => x.lean) ? " \u201CNeeds only\u201D: bills, savings and plans use up that pay period\u2019s spare cash." : ""}</span>
+          <span className="mt-1.5 block">The lights: taller means more room that day. Solid is known; outlined (and lighter numbers in the list) is a first look until that pay period starts. A dot above is a plan.</span>
           <span className="mt-1.5 block">In checking is your balance at each day&apos;s end. Card spending leaves it when the bill is paid.</span>
           {aside.length > 0 && <span className="mt-1.5 block">Set aside this month, not in any day&apos;s limit: {aside.map((x, i) => <span key={x.category}>{i > 0 && " \u00B7 "}{x.category} <Money cents={x.cents} whole className="font-semibold" /></span>)}. It&apos;s there when it comes up.</span>}
         </Info>
@@ -388,9 +388,8 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       )}
       {room && <RoomCard s={room} />}
       {roomy.length > 0 && <RoomUndo days={roomy} />}
-      <BudgetPills days={m.budgetDays} today={today} snapshot={snapshot} usualByDay={m.usualByDay} className="mt-3 px-1" />
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[13px] font-medium text-faint">
-        <span>Day</span><span className="w-16 text-right">Limit</span><span className="w-20 text-right">In checking</span>
+        <span>Day</span><span className="w-16 text-right">Left</span><span className="w-20 text-right">In checking</span>
       </div>
       <ul className="mt-1 divide-y divide-line">
         {days.map((d) => {
@@ -412,24 +411,20 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                 <span className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-sm">
                   <span className={`font-semibold ${d.date === today ? "text-brand" : "text-ink"}`}>{d.date === today ? "Today" : formatWeekday(d.date)}</span>
                   <span className="text-xs text-faint">{formatShort(d.date)}</span>
-                  {plans.length > 0 && <span className="h-1.5 w-1.5 rounded-full bg-info" aria-label="plan" />}
-                  {r.hasIn && <span className="h-1.5 w-1.5 rounded-full bg-in" aria-label="money in" />}
-                  {r.hasOut && <span className="h-1.5 w-1.5 rounded-full bg-out" aria-label="bill" />}
-                  {r.tripLikely && <Lightbulb size={11} className="text-warn" aria-label="usual trip likely" />}
                   {r.lean && <span className="text-[12px] font-medium text-warn/80">needs only</span>}
                   {low && <span className="shrink-0 text-[12px] font-bold uppercase text-warn">Lowest</span>}
                 </span>
-                {label ? <span className="line-clamp-2 text-[12px] text-muted break-words">{label}</span> : cardItems.length > 0 && <span className="line-clamp-2 text-[12px] text-muted break-words">{cardItems.map((it) => tidy(it.label)).join(", ")} · on card</span>}
+                {label ? <span className="line-clamp-2 text-[12px] text-muted break-words">{label}</span> : cardItems.length > 0 && <span className="line-clamp-2 text-[12px] text-muted break-words">{cardItems.map((it) => tidy(it.label)).join(", ")}</span>}
 
                 </span>
-                <span className="w-16 text-right text-base font-semibold leading-tight tabular text-display">
-                  {l ? <>{l.firm ? "" : "~"}<Money cents={l.cents + planTake} whole={d.date !== today || (l.cents + planTake) % 100 === 0} /></> : "—"}
+                <span className={`w-16 text-right text-base leading-tight tabular ${l && !l.firm ? "font-normal text-muted" : "font-semibold text-display"}`}>
+                  {l ? <Money cents={l.cents + planTake} whole /> : "—"}
                   {l && l.spent > 0 && <span className="block font-sans text-[12px] font-normal text-faint">left</span>}
                   {/* The day's number includes its plan's money; the caption says how much of it is the plan. */}
-                  {l && planTake > 0 && <span className="block font-sans text-[12px] font-medium text-info"><Money cents={planTake} whole /> plan</span>}
+                  {l && planTake > 0 && <span className="block font-sans text-[12px] font-medium text-muted"><Money cents={planTake} whole /> plan</span>}
                 </span>
                 <span className="flex w-20 items-center justify-end gap-1 text-right text-xs tabular text-muted">
-                  {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} />{d.date === today && <span className="block text-[12px] text-faint">tonight</span>}</span>}
+                  {land != null && <span className="leading-tight"><Money cents={land} whole className={land < f.floorCents ? "text-warn" : ""} /></span>}
                   <ChevronDown size={12} className={`text-faint transition ${on ? "rotate-180" : ""}`} aria-hidden />
                 </span>
               </button>
@@ -529,7 +524,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
                               </span>
                             </span>
                             {card
-                              ? <span className="shrink-0 font-semibold text-out">~<Money cents={-(sheet ? sheet.cents : card.onCard + card.toCome)} sign whole /></span>
+                              ? <span className="shrink-0 font-semibold text-ink">~<Money cents={-(sheet ? sheet.cents : card.onCard + card.toCome)} sign whole /></span>
                               : <Money cents={it.cashEffectCents} sign tone="auto" whole={it.cashEffectCents % 100 === 0} className="shrink-0 font-semibold" />}
                           </li>
                         );
@@ -624,24 +619,27 @@ function DayLights({ rows, today, open, onPick }: { rows: ReturnType<typeof plan
   const tallest = Math.max(1, sorted[Math.floor((sorted.length - 1) * 0.9)] ?? 1);
   if (rows.length < 2) return null;
   return (
-    <div className="-mx-1 mt-3 overflow-x-auto px-1 pb-1" role="group" aria-label="The days ahead">
-      <ol className="flex h-[64px] items-end gap-[3px]">
+    <div className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 lg:-mx-5 lg:px-5" role="group" aria-label="The days ahead">
+      <ol className="flex w-max items-end gap-1 border-b border-line/70">
         {rows.map((r, i) => {
-          const h = 12 + Math.round(40 * Math.min(1, amount(r) / tallest));
+          const isToday = r.date === today;
+          const h = 24 + Math.round(48 * Math.min(1, amount(r) / tallest));
           const firm = r.limit?.firm ?? false;
           const tone = r.lean ? "var(--color-warn)" : "var(--color-brand)";
           const on = open === r.date;
           return (
-            <li key={r.date} className="flex h-full min-w-[7px] flex-1 flex-col items-center justify-end">
-              <button type="button" onClick={() => onPick(r.date)} aria-pressed={on} aria-label={`${formatShort(r.date)}${r.limit ? `, ${dollars(r.limit.cents)}` : ""}${firm ? "" : ", first look"}${r.plans.length ? ", plan" : ""}`} className="flex h-full w-full flex-col items-center justify-end gap-1">
-                <span aria-hidden className={`h-1 w-1 rounded-full ${r.plans.length ? "bg-ink" : ""}`} />
-                <span aria-hidden className="light block w-full max-w-[10px] rounded-full" style={{ height: h, animationDelay: `${Math.min(i, 40) * 12}ms`, background: firm ? tone : "transparent", boxShadow: `${firm ? "" : `inset 0 0 0 1.25px color-mix(in srgb, ${tone} 55%, transparent)`}${on ? `${firm ? "" : ", "}0 0 0 2px var(--color-ink)` : ""}` || undefined }} />
+            <li key={r.date} className={`flex shrink-0 flex-col items-center ${isToday ? "w-[60px]" : "w-11"}`}>
+              <button type="button" onClick={() => onPick(r.date)} aria-pressed={on} aria-label={`${formatShort(r.date)}${r.limit ? `, ${dollars(r.limit.cents)}` : ""}${firm ? "" : ", first look"}${r.plans.length ? ", plan" : ""}`} className="flex w-full flex-col items-center">
+                <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${r.plans.length ? "bg-ink" : ""}`} />
+                <span aria-hidden className="mt-1 flex h-[72px] w-full items-end justify-center">
+                  <span className={`light block rounded-full ${isToday ? "w-11" : "w-6"}`} style={{ height: h, animationDelay: `${Math.min(i, 14) * 35}ms`, background: firm ? tone : "transparent", boxShadow: [firm ? "" : `inset 0 0 0 1.5px color-mix(in srgb, ${tone} 55%, transparent)`, on ? "0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-ink)" : ""].filter(Boolean).join(", ") || undefined }} />
+                </span>
               </button>
+              <span className={`mb-1.5 mt-1.5 text-[12px] leading-none ${isToday ? "font-bold text-brand" : "text-muted"}`}>{isToday ? "Today" : r.date.endsWith("-01") || i === 0 ? formatShort(r.date) : dayOfWeek(r.date) === 1 ? formatShort(r.date) : formatWeekday(r.date).slice(0, 1)}</span>
             </li>
           );
         })}
       </ol>
-      <p className="mt-1 flex justify-between text-[13px] text-faint"><span>Today</span><span>{formatShort(rows[rows.length - 1]!.date)}</span></p>
     </div>
   );
 }

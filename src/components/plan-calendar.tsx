@@ -126,7 +126,7 @@ export function PlanCalendar({
           <p className="font-semibold text-ink">{MONTHS[m - 1]} {y}</p>
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setMonthIdx((i) => Math.min(months.length - 1, i + 1))} disabled={monthIdx >= months.length - 1} aria-label="Next month">›</button>
         </div>
-        <div className="grid grid-cols-7 gap-1 text-center text-[11px] text-faint" aria-hidden>
+        <div className="grid grid-cols-7 gap-1 text-center text-[12px] text-faint" aria-hidden>
           {WEEKDAYS.map((d, i) => <span key={i}>{d}</span>)}
         </div>
         <ol className="mt-1 grid grid-cols-7 gap-1" aria-label={`${MONTHS[m - 1]} ${y}`}>
@@ -155,7 +155,7 @@ export function PlanCalendar({
                 >
                   <span className={`tabular ${d === today ? "font-bold text-brand" : "text-ink"}`}>{Number(d.slice(8))}</span>
                   {!past && !outside && dayTotal(d) != null && (
-                    <span className={`text-[11px] leading-tight sm:text-[11px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`}>{about(d)}<Money cents={dayTotal(d)!} whole /></span>
+                    <span className={`text-[12px] leading-tight sm:text-[12px] ${plans.length ? "font-semibold text-ink" : "text-faint"}`}>{about(d)}<Money cents={dayTotal(d)!} whole /></span>
                   )}
                   {plans.length > 0 && (
                     <span className="mt-0.5 flex items-center gap-0.5">
@@ -164,17 +164,17 @@ export function PlanCalendar({
                       ))}
                     </span>
                   )}
-                  <span className="flex items-center gap-0.5 text-[11px] leading-none sm:text-[11px]">
-                    {payday && <span className="rounded bg-brand px-1 text-[11px] font-bold uppercase leading-[1.4] text-brand-ink sm:text-[11px]">Pay</span>}
-                    {bills > 0 && <span className="rounded bg-out px-1 text-[11px] font-bold uppercase leading-[1.4] text-surface sm:text-[11px]">Bill</span>}
-                    {moves && <span className="rounded bg-warn px-1 text-[11px] font-bold uppercase leading-[1.4] text-surface sm:text-[11px]">Save</span>}
+                  <span className="flex items-center gap-0.5 text-[12px] leading-none sm:text-[12px]">
+                    {payday && <span className="rounded bg-brand px-1 text-[12px] font-bold uppercase leading-[1.4] text-brand-ink sm:text-[12px]">Pay</span>}
+                    {bills > 0 && <span className="rounded bg-out px-1 text-[12px] font-bold uppercase leading-[1.4] text-surface sm:text-[12px]">Bill</span>}
+                    {moves && <span className="rounded bg-warn px-1 text-[12px] font-bold uppercase leading-[1.4] text-surface sm:text-[12px]">Save</span>}
                   </span>
                 </button>
               </li>
             );
           })}
         </ol>
-        <ul className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted" aria-label="Calendar key">
+        <ul className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-muted" aria-label="Calendar key">
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brand" />Fits</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-warn" />Heads-up</li>
           <li className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-danger" />Not yet</li>
@@ -183,9 +183,9 @@ export function PlanCalendar({
             <Info label="Calendar key">
               <span className="block">The small amount under each date is how much you can spend that day on everyday things and still cover every bill, savings transfer and plan.</span>
               <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                <span><span className="mr-1 rounded bg-brand px-1 text-[11px] font-bold uppercase text-brand-ink">Pay</span>Payday</span>
-                <span><span className="mr-1 rounded bg-out px-1 text-[11px] font-bold uppercase text-surface">Bill</span>Bill due</span>
-                <span><span className="mr-1 rounded bg-warn px-1 text-[11px] font-bold uppercase text-surface">Save</span>From savings</span>
+                <span><span className="mr-1 rounded bg-brand px-1 text-[12px] font-bold uppercase text-brand-ink">Pay</span>Payday</span>
+                <span><span className="mr-1 rounded bg-out px-1 text-[12px] font-bold uppercase text-surface">Bill</span>Bill due</span>
+                <span><span className="mr-1 rounded bg-warn px-1 text-[12px] font-bold uppercase text-surface">Save</span>From savings</span>
               </span>
             </Info>
           </li>

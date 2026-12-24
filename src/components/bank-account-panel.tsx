@@ -19,7 +19,7 @@ const Row = ({ label, children, sub }: { label: React.ReactNode; children: React
   <div className="flex items-baseline justify-between gap-3 py-1.5">
     <dt className="text-sm text-muted">
       {label}
-      {sub && <span className="block text-[11px] text-faint">{sub}</span>}
+      {sub && <span className="block text-[12px] text-faint">{sub}</span>}
     </dt>
     <dd className="text-right text-sm font-semibold tabular text-ink">{children}</dd>
   </div>
@@ -93,7 +93,7 @@ export function BankAccountPanel({
         <span className="h-full bg-warn" style={{ width: pct(leftOnStatement) }} />
         <span className="h-full bg-info/80" style={{ width: pct(since) }} />
       </div>
-      <p className="mt-1 flex flex-wrap gap-x-3 text-[11px] text-muted">
+      <p className="mt-1 flex flex-wrap gap-x-3 text-[12px] text-muted">
         <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warn align-middle" />Statement to pay</span>
         <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-info/80 align-middle" />Since statement</span>
         {available != null && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-surface-3 align-middle ring-1 ring-line" />Available credit</span>}

@@ -59,13 +59,13 @@ export function PlanResultMenu({ eventId, txnId, title, confirmed, options = [],
         <div role="menu" className="pop-in absolute right-0 top-full z-30 mt-1 w-72 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)]">
           {picking ? (
             <>
-              <p className="px-3.5 pb-1 pt-2.5 text-[11px] font-semibold uppercase tracking-wide text-faint">Which charge was {title}?</p>
+              <p className="px-3.5 pb-1 pt-2.5 text-[12px] font-semibold uppercase tracking-wide text-faint">Which charge was {title}?</p>
               {choices.length === 0 && <p className="px-3.5 pb-2.5 text-sm text-muted">No charges within 10 days of it yet.</p>}
               {choices.map((o) => (
                 <button key={o.id} type="button" role="menuitem" disabled={busy} className={item} onClick={() => pick(o)}>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-semibold text-ink">{o.description}</span>
-                    <span className="block text-[11px] text-faint">{formatShort(o.date)}</span>
+                    <span className="block text-[12px] text-faint">{formatShort(o.date)}</span>
                   </span>
                   <Money cents={o.cents} whole className="shrink-0 font-semibold tabular text-ink" />
                 </button>
@@ -76,13 +76,13 @@ export function PlanResultMenu({ eventId, txnId, title, confirmed, options = [],
             <>
               {!confirmed && <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("yes")}>✓ That&apos;s the charge</button>}
               <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => setPicking(true)}>⇄ Pick a different charge</button>
-              <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("not")}>↺ Unpair <span className="ml-auto text-[11px] text-faint">keeps looking</span></button>
+              <button type="button" role="menuitem" disabled={busy} className={item} onClick={() => act("not")}>↺ Unpair <span className="ml-auto text-[12px] text-faint">keeps looking</span></button>
               <button type="button" role="menuitem" disabled={busy} className={`${item} border-t border-line`} onClick={() => act("none")}>⊘ I didn&apos;t spend on it</button>
             </>
           )}
         </div>
       )}
-      {note && <p className="absolute right-0 top-full z-20 mt-1 w-52 rounded-xl bg-surface-2 px-2.5 py-1.5 text-[11px] text-muted shadow" aria-live="polite" onClick={() => setNote(null)}>{note}</p>}
+      {note && <p className="absolute right-0 top-full z-20 mt-1 w-52 rounded-xl bg-surface-2 px-2.5 py-1.5 text-[12px] text-muted shadow" aria-live="polite" onClick={() => setNote(null)}>{note}</p>}
     </div>
   );
 }

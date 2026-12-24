@@ -21,7 +21,7 @@ import { Modal } from "./modal";
 /** The small label every AI answer carries, so it's never mistaken for the app's own math. */
 export function SmartTag({ className = "" }: { className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-1 rounded-full bg-brand/12 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand ${className}`}>
+    <span className={`inline-flex items-center gap-1 rounded-full bg-brand/12 px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wide text-brand ${className}`}>
       <Sparkles size={11} aria-hidden /> Smart help
     </span>
   );
@@ -553,11 +553,11 @@ export function PlanMatchReview() {
                 <Glyph name="card" size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm text-ink">{m.description}</span>
-                  <span className="block text-[11px] text-faint">{formatShort(m.txnDate)}{m.why ? ` · ${m.why}` : ""}</span>
+                  <span className="block text-[12px] text-faint">{formatShort(m.txnDate)}{m.why ? ` · ${m.why}` : ""}</span>
                 </span>
                 <span className="text-right">
                   <span className="block text-sm font-bold tabular text-ink">{dollars(m.cents)}</span>
-                  <span className={`block text-[11px] font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{Math.abs(d) < 100 ? "on plan" : d > 0 ? `+${dollars(d)} over` : `${dollars(-d)} under`}</span>
+                  <span className={`block text-[12px] font-semibold ${d > 0 ? "text-warn" : "text-brand"}`}>{Math.abs(d) < 100 ? "on plan" : d > 0 ? `+${dollars(d)} over` : `${dollars(-d)} under`}</span>
                 </span>
               </div>
               <div className="mt-2 flex justify-end gap-2">
@@ -587,7 +587,7 @@ export function SmartTrends({ read, patterns = false }: { read: TrendsRead; patt
     <section className="panel overflow-hidden p-0" aria-labelledby="trends-read-title">
       <div className={`bg-gradient-to-br from-brand/[0.10] via-transparent to-transparent ${patterns ? "px-5 pb-1 pt-4" : "p-5"}`}>
         <div className="flex items-center justify-between gap-3">
-          <h2 id="trends-read-title" className={patterns ? "flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-brand" : "text-sm font-bold text-muted"}>
+          <h2 id="trends-read-title" className={patterns ? "flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-brand" : "text-sm font-bold text-muted"}>
             {patterns ? <><Sparkles size={12} aria-hidden /> Patterns I noticed</> : "Your trends, read"}
           </h2>
           {!patterns && <SmartTag />}
@@ -604,7 +604,7 @@ export function SmartTrends({ read, patterns = false }: { read: TrendsRead; patt
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="text-[15px] font-semibold leading-snug text-ink">{o.title}</span>
-                    {o.category && <span className="inline-flex items-center gap-1 text-[11px] text-faint"><Glyph name={o.category} size="xs" bare />{o.category}</span>}
+                    {o.category && <span className="inline-flex items-center gap-1 text-[12px] text-faint"><Glyph name={o.category} size="xs" bare />{o.category}</span>}
                   </span>
                   <span className="mt-0.5 block text-[13px] leading-snug text-muted">{o.detail}</span>
                 </span>
@@ -616,7 +616,7 @@ export function SmartTrends({ read, patterns = false }: { read: TrendsRead; patt
       )}
       {read.suggestions.length > 0 && (
         <div className="border-t border-line bg-surface-2/50 px-5 py-4">
-          <p className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={12} aria-hidden /> Ideas, if you like</p>
+          <p className="mb-2 flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-wide text-faint"><Lightbulb size={12} aria-hidden /> Ideas, if you like</p>
           <ul className="space-y-2.5">
             {read.suggestions.map((x, i) => (
               <li key={i} className="text-[13px] leading-snug">

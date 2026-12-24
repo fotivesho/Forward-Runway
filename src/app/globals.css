@@ -607,3 +607,9 @@ summary::-webkit-details-marker { display: none; }
 }
 details[open] > .disclose::after { transform: rotate(225deg); margin-top: 0.15rem; }
 @media (prefers-reduced-motion: reduce) { .disclose::after { transition: none; } }
+
+/* Colour rules (keep to these):
+   green  = fits, room, positive
+   amber  = over a budget, or look here
+   red    = below your minimum, or a destructive action; nothing else
+   hues   = a category's identity, in its icon tile only (bars stay green or amber) */

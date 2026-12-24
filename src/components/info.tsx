@@ -51,7 +51,7 @@ export function InfoBubble({ id, label, place, closing, onClose, children, bubbl
       style={{ top: place.top, bottom: place.bottom, maxHeight: place.maxHeight, overflowY: place.maxHeight ? "auto" : undefined, transformOrigin: `${place.originX}px ${place.top != null ? "0%" : "100%"}`, ["--info-dy" as string]: place.top != null ? "-6px" : "6px" }}
       className="info-bubble fixed inset-x-0 z-[70] mx-auto w-[min(320px,calc(100vw-40px))] max-h-[60vh] overflow-y-auto overscroll-contain rounded-3xl px-4 py-3 pr-10 text-left text-[13px] font-normal normal-case leading-relaxed tracking-normal"
     >
-      <span className="info-bubble-title mb-0.5 block text-[11px] font-semibold">{label}</span>
+      <span className="info-bubble-title mb-0.5 block text-[12px] font-semibold">{label}</span>
       <span className="block">{children}</span>
       <button type="button" onClick={onClose} aria-label="Close" className="info-bubble-x absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full transition">
         <X size={12} strokeWidth={2.2} aria-hidden />
@@ -143,7 +143,7 @@ export function Info({ children, label = "More info", className = "", color }: {
         className={`group/info relative -my-[14px] -mr-[14px] ml-[-10px] inline-flex h-11 w-11 cursor-pointer select-none items-center justify-center align-middle ${color ? "" : "text-faint"}`}
         style={color ? { color } : undefined}
       >
-        <span aria-hidden className={`info-dot inline-flex h-[16px] w-[16px] items-center justify-center rounded-full font-serif text-[11px] italic leading-none transition-[transform,opacity] duration-150 group-active/info:scale-90 ${place && !closing ? "opacity-100" : "opacity-75 group-hover/info:opacity-100"}`}>i</span>
+        <span aria-hidden className={`info-dot inline-flex h-[16px] w-[16px] items-center justify-center rounded-full font-serif text-[12px] italic leading-none transition-[transform,opacity] duration-150 group-active/info:scale-90 ${place && !closing ? "opacity-100" : "opacity-75 group-hover/info:opacity-100"}`}>i</span>
       </span>
       {place && (
         <InfoBubble bubbleRef={bubble} id={id} label={label} place={place} closing={closing} onClose={close} container={trigger.current?.closest("dialog[open]")}>

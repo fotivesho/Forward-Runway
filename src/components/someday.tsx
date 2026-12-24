@@ -127,7 +127,7 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
             )}
             <button type="button" onClick={() => remove(open)} className="py-2 text-sm text-muted">Remove</button>
           </div>
-          {demo && <p className="mt-2 text-center text-[11px] text-faint">Demo: changes aren&apos;t saved.</p>}
+          {demo && <p className="mt-2 text-center text-[12px] text-faint">Demo: changes aren&apos;t saved.</p>}
         </Modal>
       )}
     </section>

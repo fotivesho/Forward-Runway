@@ -26,10 +26,10 @@ export function DayStrip({ today, value, onChange, days = 90 }: { today: ISODate
         return (
           <button key={d} type="button" aria-pressed={on} aria-label={d} onClick={() => onChange(d)}
             className={`flex min-w-[46px] shrink-0 snap-start flex-col items-center rounded-2xl px-1.5 py-1.5 leading-tight transition active:scale-95 ${on ? "bg-brand text-brand-ink" : "bg-surface-2/80 text-ink"}`}>
-            <span className={`text-[11px] font-semibold uppercase ${on ? "" : "text-faint"}`}>{WD[dt.getDay()]}</span>
+            <span className={`text-[12px] font-semibold uppercase ${on ? "" : "text-faint"}`}>{WD[dt.getDay()]}</span>
             <span className="text-[15px] font-bold tabular-nums">{dt.getDate()}</span>
             {/* The month under the number on the first day shown and each 1st. */}
-            <span className={`text-[11px] font-semibold uppercase ${on ? "" : "text-faint"} ${first ? "" : "invisible"}`}>{MO[dt.getMonth()]}</span>
+            <span className={`text-[12px] font-semibold uppercase ${on ? "" : "text-faint"} ${first ? "" : "invisible"}`}>{MO[dt.getMonth()]}</span>
           </button>
         );
       })}

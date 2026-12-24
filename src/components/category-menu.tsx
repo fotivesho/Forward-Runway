@@ -93,7 +93,7 @@ export function CategoryMenu({
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="listbox"
-        className={`inline-flex items-center gap-1.5 rounded-full border font-semibold text-ink transition hover:border-brand/60 ${open ? "border-brand bg-brand/10" : "border-line"} ${size === "sm" ? "px-2 py-0.5 text-[11px]" : "min-h-9 tap px-3 text-sm"}`}
+        className={`inline-flex items-center gap-1.5 rounded-full border font-semibold text-ink transition hover:border-brand/60 ${open ? "border-brand bg-brand/10" : "border-line"} ${size === "sm" ? "px-2 py-0.5 text-[12px]" : "min-h-9 tap px-3 text-sm"}`}
       >
         <Glyph name={value ?? (direction === "in" ? "income" : "spend")} size="xs" bare /> {shown}
         <span aria-hidden className={`text-faint transition ${open ? "rotate-180" : ""}`}>▾</span>

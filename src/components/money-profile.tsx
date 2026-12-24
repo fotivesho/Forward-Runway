@@ -105,9 +105,9 @@ export function ProfileHero({ p, name, summary, smart }: { p: MoneyProfile; name
   return (
     <section aria-labelledby="profile-title" className="panel p-4 sm:p-5">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-faint">Your money profile</p>
+        <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-faint">Your money profile</p>
         {smart && name && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand/10 px-2 py-0.5 text-[12px] font-semibold uppercase tracking-wide text-brand">
             <Sparkles size={11} aria-hidden /> Smart help
           </span>
         )}
@@ -139,7 +139,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
   return (
     <section aria-labelledby="move-title" className="panel overflow-hidden p-0">
       <div className="bg-gradient-to-br from-brand/[0.12] via-transparent to-transparent p-4 sm:p-5">
-        <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.1em] text-brand"><Sparkles size={12} aria-hidden /> Your best move this month</p>
+        <p className="flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.1em] text-brand"><Sparkles size={12} aria-hidden /> Your best move this month</p>
         <div className="mt-2 flex items-start gap-3">
           <Glyph name={move.category} size="lg" />
           <div className="min-w-0 flex-1">
@@ -164,7 +164,6 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
             <X size={14} aria-hidden /> Not for me
           </button>
         </div>
-        <p className="mt-2.5 text-[11px] text-faint">Just an idea. Nothing in your budget changes unless you change it.</p>
       </div>
     </section>
   );
@@ -226,7 +225,7 @@ export function RunwayCard({ runway }: { runway: NonNullable<MoneyProfile["runwa
         <div className="relative h-2.5 rounded-full bg-line/80">
           <span className="absolute inset-y-0 left-0 rounded-full bg-brand" style={{ width: `${pct}%` }} />
         </div>
-        <div aria-hidden className="relative mt-1 h-4 text-[11px] text-faint">
+        <div aria-hidden className="relative mt-1 h-4 text-[12px] text-faint">
           {ticks.map((t) => (
             <span key={t} className="absolute -translate-x-1/2 whitespace-nowrap first:translate-x-0 last:-translate-x-full" style={{ left: `${(t / scale) * 100}%` }}>{t === 0 ? "0" : `${t} mo`}</span>
           ))}

@@ -60,7 +60,7 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
                   <span className={`flex h-8 w-12 items-center justify-center rounded-full transition ${on ? "bg-brand/20 text-brand" : "text-muted group-hover:text-ink"}`}>
                     <Icon aria-hidden size={20} strokeWidth={on ? 2.3 : 1.9} />
                   </span>
-                  <span className={`text-[11px] leading-tight ${on ? "font-bold text-brand" : "font-medium text-muted"}`}>{label}</span>
+                  <span className={`text-[12px] leading-tight ${on ? "font-bold text-brand" : "font-medium text-muted"}`}>{label}</span>
                 </Link>
               </li>
             );
@@ -71,7 +71,7 @@ export function AppNav({ base = "/app" }: { base?: "/app" | "/demo" }) {
                 <span className="flex h-8 w-12 items-center justify-center rounded-full text-muted transition group-hover:text-ink">
                   <Sparkles aria-hidden size={20} strokeWidth={1.9} />
                 </span>
-                <span className="text-[11px] font-medium leading-tight text-muted">Ask</span>
+                <span className="text-[12px] font-medium leading-tight text-muted">Ask</span>
               </button>
             </li>
           )}

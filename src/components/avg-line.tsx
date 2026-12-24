@@ -5,7 +5,7 @@
 export function AvgLine({ bottom, label, side = "right" }: { bottom: string; label: React.ReactNode; side?: "left" | "right" }) {
   return (
     <span className="pointer-events-none absolute inset-x-0 z-10 border-t border-dotted border-muted/70" style={{ bottom }} aria-hidden>
-      {label ? <span className={`absolute -top-[9px] ${side === "right" ? "right-0" : "left-0"} rounded bg-surface px-1 text-[11px] font-medium leading-4 tabular text-muted`}>{label}</span> : null}
+      {label ? <span className={`absolute -top-[9px] ${side === "right" ? "right-0" : "left-0"} rounded bg-surface px-1 text-[12px] font-medium leading-4 tabular text-muted`}>{label}</span> : null}
     </span>
   );
 }

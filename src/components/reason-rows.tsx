@@ -66,7 +66,7 @@ export function ReasonRows({ reasons, className = "", compact = false, date, cap
     <div className={`space-y-1.5 ${className}`}>
       {lean && (
         <p className="flex items-center gap-2 text-xs text-muted">
-          <span className="rounded-full bg-warn/15 px-2 py-0.5 text-[11px] font-bold text-warn">Lean day</span>
+          <span className="rounded-full bg-warn/15 px-2 py-0.5 text-[12px] font-bold text-warn">Lean day</span>
           {rows.length ? "needs only" : "needs only · nothing routine today"}
         </p>
       )}
@@ -86,7 +86,7 @@ export function ReasonRows({ reasons, className = "", compact = false, date, cap
               <span className="relative flex shrink-0 items-center gap-2">
                 {x.trip && date && !moved[x.cat] && (
                   <button type="button" onClick={() => setMenu(menu === x.cat ? null : x.cat)} aria-haspopup="menu" aria-expanded={menu === x.cat}
-                    className="rounded-full border border-line px-2 py-0.5 text-[11px] font-semibold text-muted transition hover:border-brand/50 hover:text-ink">
+                    className="rounded-full border border-line px-2 py-0.5 text-[12px] font-semibold text-muted transition hover:border-brand/50 hover:text-ink">
                     Not today ▾
                   </button>
                 )}
@@ -100,7 +100,7 @@ export function ReasonRows({ reasons, className = "", compact = false, date, cap
                     </label>
                     {x.every && (
                       <button type="button" role="menuitem" className={`${MENU_ITEM} border-t border-line`} onClick={() => later(x.cat, addDays(date as ISODate, x.every!), "gone")}>
-                        Skip this time <span className="ml-auto text-[11px] text-faint">next ~{formatShort(addDays(date as ISODate, x.every))}</span>
+                        Skip this time <span className="ml-auto text-[12px] text-faint">next ~{formatShort(addDays(date as ISODate, x.every))}</span>
                       </button>
                     )}
                   </span>

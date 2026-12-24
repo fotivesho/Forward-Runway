@@ -89,7 +89,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                         <>
                           <span className="flex justify-between gap-2"><span>Your cash allows today</span><Money cents={st.cashCents} whole /></span>
                           {/* Why it's more than spare cash ÷ days: it's shared by how you usually spend each day. */}
-                          <span className="-mt-0.5 block text-[11px] text-faint">Your <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /> spare cash, shared over the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday: more on days you usually spend more.</span>
+                          <span className="-mt-0.5 block text-[12px] text-faint">Your <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /> spare cash, shared over the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday: more on days you usually spend more.</span>
                           <span className="flex justify-between gap-2"><span>Your budgets allow today</span><Money cents={st.budgetCents} whole /></span>
                           <span className="flex justify-between gap-2 font-semibold text-ink"><span>Today&apos;s limit (the lower)</span><Money cents={st.cents} whole /></span>
                         </>
@@ -101,7 +101,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                         <span className="mt-1 flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
                         {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
                         <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
-                        <span className="mt-1 block text-[11px] text-faint">Spare cash is shared over the days to payday, with more on days you usually spend more. Most of what&apos;s in checking now is for bills before later paydays, so it&apos;s smaller than your balance.</span>
+                        <span className="mt-1 block text-[12px] text-faint">Spare cash is shared over the days to payday, with more on days you usually spend more. Most of what&apos;s in checking now is for bills before later paydays, so it&apos;s smaller than your balance.</span>
                       </details>
                     </span>
                   )}
@@ -112,9 +112,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                 </Info>
               </h2>
               {run.run >= 2 ? (
-                <StatusPill tone="good">✓ {run.run}-day streak</StatusPill>
+                <button type="button" className="press" aria-haspopup="dialog" aria-label={`${run.run}-day streak: see your days`} onClick={() => setStreakDay(run.results[run.results.length - 1]?.date ?? today)}><StatusPill tone="good">✓ {run.run}-day streak</StatusPill></button>
               ) : run.recentOf >= 5 && run.recentUnder < run.recentOf ? (
-                <StatusPill tone={m.lean ? "warn" : "good"}>{run.recentUnder} of the last {run.recentOf}</StatusPill>
+                <button type="button" className="press" aria-haspopup="dialog" aria-label="See your last days" onClick={() => setStreakDay(run.results[run.results.length - 1]?.date ?? today)}><StatusPill tone={m.lean ? "warn" : "good"}>{run.recentUnder} of the last {run.recentOf}</StatusPill></button>
               ) : m.lean ? (
                 <StatusPill tone="warn">Lean</StatusPill>
               ) : st.status === "over" ? (
@@ -128,7 +128,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               )}
             </div>
             <p className={`font-num mt-3 text-7xl leading-none tracking-tight ${m.lean ? "text-warn" : "text-display"}`}>
-              <CountUpMoney cents={st.cents} whole={st.cents % 100 === 0} />
+              <CountUpMoney cents={st.cents} whole />
             </p>
             {(m.lean || allowance.status === "shortfall" || (incomplete && m.coverage.status !== "none")) && <p className="mt-3 text-sm text-faint">
               {m.lean ? (
@@ -154,7 +154,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
             {guardNote && !note && (m.lean || allowance.shortfallDate) && <PlainWords text={guardNote} className="mt-3" />}
             {note && (
               <div className="mt-4 border-t border-line/70 pt-4">
-                <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your game plan</span>
+                <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your game plan</span>
                 <p className="text-[15px] leading-snug text-ink">{note}</p>
               </div>
             )}
@@ -173,7 +173,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         {dayOfWeek(today) === 0 && <WeekRecap snapshot={snapshot} today={today} m={m} win={recapWin} smart={weekNote} />}
       </div>
       <div className="flex flex-col gap-5">
-        <DailyCaps m={m} today={today} past={thisWeek(run.results, today)} best={run.best} onPickDay={setStreakDay} />
+        <DailyCaps m={m} today={today} past={run.run >= 2 || (run.recentOf >= 5 && run.recentUnder < run.recentOf) ? [] : thisWeek(run.results, today)} best={run.best} onPickDay={setStreakDay} />
         {/* Coming up: plans first (tap one for its answer), then bills and paydays. */}
         <Card
           id="plans"
@@ -181,7 +181,6 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           action={
             <span className="flex items-center gap-1">
               <AddPlanButton snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} className="tap rounded-full px-2 py-1 text-[15px] font-medium text-brand-strong hover:bg-brand/10" />
-              <Link href={base + "/plan"} className="tap rounded-full px-2 py-1 text-[15px] font-medium text-brand-strong hover:bg-brand/10">Plan →</Link>
             </span>
           }
         >
@@ -202,7 +201,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
         {(m.checkins.length > 0 || snapshot.accounts.some((a) => a.kind === "credit_card" && !a.archived)) && (
           <details className="group">
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-center gap-1.5 rounded-full border border-line bg-surface-2/60 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
-              More for today <span aria-hidden className="text-faint transition group-open:rotate-180">⌄</span>
+              More for today <svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 text-muted transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
             </summary>
             <div className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-4">
               {m.checkins.length > 0 && <PlanCheckins items={m.checkins} />}
@@ -245,7 +244,7 @@ function FoundRepeats({ items }: { items: ReturnType<typeof buildDashboard>["fou
                 <Glyph name={x.kind === "income" ? "income" : x.category} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium text-ink">{x.name}</span>
-                  <span className="block text-[11px] text-muted">{freq[x.frequency] ?? x.frequency} · next {formatShort(x.nextDate)} · seen {x.seen}×</span>
+                  <span className="block text-[12px] text-muted">{freq[x.frequency] ?? x.frequency} · next {formatShort(x.nextDate)} · seen {x.seen}×</span>
                 </span>
                 <Money cents={x.kind === "income" ? x.amountCents : -x.amountCents} sign tone="auto" whole={x.amountCents >= 10_000} className={`shrink-0 text-sm font-semibold ${checked ? "" : "opacity-40"}`} />
               </label>
@@ -348,7 +347,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           <div role="group" aria-label="How far ahead" className="flex rounded-full bg-surface-2 p-0.5">
             {([7, 30, 90] as const).map((n) => (
               <button key={n} type="button" onClick={() => setSpan(n)} aria-pressed={span === n}
-                className={`min-h-7 tap rounded-full px-2.5 text-[11px] font-bold transition ${span === n ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
+                className={`min-h-7 tap rounded-full px-2.5 text-[12px] font-bold transition ${span === n ? "bg-seg text-ink shadow-sm" : "text-muted hover:text-ink"}`}>
                 {n}d
               </button>
             ))}
@@ -377,12 +376,12 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
                 <span aria-hidden className="mt-1 flex h-[72px] w-full items-end justify-center">
                   <span className={`light relative block ${span === 7 ? (isToday ? "w-11" : "w-6") : "w-full"} overflow-hidden rounded-full transition-[box-shadow] ${on ? "ring-2 ring-ink ring-offset-2 ring-offset-surface" : ""}`}
                     style={{ height: h, animationDelay: `${Math.min(i, 30) * 28}ms`, ...(d.estimate ? { boxShadow: `inset 0 0 0 1.5px color-mix(in srgb, ${tone} 55%, transparent)` } : { background: isToday ? `color-mix(in srgb, ${tone} 22%, transparent)` : tone }) }}>
-                    {isToday && !d.estimate && <span className="absolute inset-x-0 bottom-0 rounded-full transition-[height] duration-500" style={{ height: `${full > 0 ? Math.round((limit / full) * 100) : 0}%`, background: tone }} />}
+                    {isToday && !d.estimate && <span className="absolute inset-x-0 bottom-0 transition-[height] duration-500" style={{ height: `${full > 0 ? Math.round((limit / full) * 100) : 0}%`, background: tone }} />}
                   </span>
                 </span>
                 {span === 7 && (
                   <>
-                    <span className={`mt-1.5 font-num text-[13px] leading-none ${d.estimate ? "text-muted" : "text-ink"}`}>{short}</span>
+                    <span className={`mt-1.5 text-[13px] font-semibold leading-none tabular-nums ${d.estimate ? "text-muted" : "text-ink"}`}>{short}</span>
                     <span className={`mt-1 text-[12px] leading-none ${isToday || payday ? "font-bold text-brand" : "text-faint"}`}>{isToday ? "Today" : payday ? "Pay" : WEEKDAY_SHORT[dayOfWeek(d.date)]}</span>
                   </>
                 )}
@@ -392,28 +391,28 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
         })}
       </ol>
       {span > 7 && <p className="mt-1 flex justify-between text-[12px] text-faint"><span>Today</span><span>{formatShort(visible[visible.length - 1]!.date)}</span></p>}
-      {(
+      {past.length > 0 && (
         <div className="mt-3 flex items-center gap-2" aria-label="Your last days">
-          <span className="text-[11px] text-faint">{/* The days the strip covers, so its ticks never read as days still to come. */}{past.length >= 3 ? `${formatShort(past[0]!.date)}–${past[0]!.date.slice(5, 7) === past[past.length - 1]!.date.slice(5, 7) ? Number(past[past.length - 1]!.date.slice(8)) : formatShort(past[past.length - 1]!.date)}` : "Streak"}</span>
+          <span className="text-[12px] text-faint">{/* The days the strip covers, so its ticks never read as days still to come. */}{past.length >= 3 ? `${formatShort(past[0]!.date)}–${past[0]!.date.slice(5, 7) === past[past.length - 1]!.date.slice(5, 7) ? Number(past[past.length - 1]!.date.slice(8)) : formatShort(past[past.length - 1]!.date)}` : "Streak"}</span>
           <ol className="flex flex-1 gap-1">
             {past.map((r) => (
               <li key={r.date} className="flex flex-1">
                 <button type="button" onClick={() => onPickDay(r.date)}
                   aria-label={`${formatShort(r.date)}: spent ${Math.round(r.spentCents / 100)} of ${Math.round(r.limitCents / 100)}`}
-                  className={`flex h-6 flex-1 items-center justify-center rounded-md text-[11px] font-bold transition ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>
+                  className={`flex h-6 flex-1 items-center justify-center rounded-md text-[12px] font-bold transition ${r.under ? (r.lean ? "bg-warn/20 text-warn" : "bg-brand/15 text-brand") : "bg-out/15 text-out"}`}>
                   {r.under ? "✓" : `+${Math.round((r.spentCents - r.limitCents) / 100)}`}
                 </button>
               </li>
             ))}
             {/* Until there's a week of days: today (it counts tomorrow), then the days still to come. */}
             {past.length < 7 && (
-              <li title="Today: it counts once the day is over" className="flex h-6 flex-1 items-center justify-center rounded-md border border-dashed border-brand/50 text-[11px] font-semibold text-brand">today</li>
+              <li title="Today: it counts once the day is over" className="flex h-6 flex-1 items-center justify-center rounded-md border border-dashed border-brand/50 text-[12px] font-semibold text-brand">today</li>
             )}
             {Array.from({ length: Math.max(0, 6 - past.length) }, (_, k) => (
               <li key={`e${k}`} aria-hidden className="h-6 flex-1 rounded-md bg-surface-2/70" />
             ))}
           </ol>
-          {best >= 5 && <span className="text-[11px] text-faint">best {best} days</span>}
+          {best >= 5 && <span className="text-[12px] text-faint">best {best} days</span>}
           <Info label="Your last days">A ✓ is a day you stayed under that morning&apos;s limit (gold: under on a needs-only day). Bills, plans already set aside and excluded charges don&apos;t count. A day over is spread across the next ones, and a single day never resets the count.</Info>
         </div>
       )}
@@ -527,7 +526,7 @@ function ComingUpList({ m, today, plans = [], accounts = [], base }: { m: Return
       <Glyph name={KIND_GLYPH[it.kind] ?? it.category ?? "bill"} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-semibold leading-snug text-ink">{it.label}</span>
-        <span className="block text-[11px] text-faint">{it.date === today ? "Today" : it.date === addDays(today, 1) ? "Tomorrow" : `${formatWeekday(it.date)} ${formatShort(it.date)}`}</span>
+        <span className="block text-[12px] text-faint">{it.date === today ? "Today" : it.date === addDays(today, 1) ? "Tomorrow" : `${formatWeekday(it.date)} ${formatShort(it.date)}`}</span>
       </span>
       <Money cents={amount(it)} whole sign tone={amount(it) > 0 ? "in" : undefined} className={`text-sm font-bold tabular ${amount(it) > 0 ? "" : "text-ink"}`} />
     </>
@@ -615,7 +614,7 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
                       <li key={a.id} className="flex items-center gap-3 px-3 py-2">
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-ink">{a.name}</span>
-                          <span className="block text-[11px] text-muted"><Money cents={a.balanceCents} whole /> there{a.partial ? " · covers part of it" : ""}</span>
+                          <span className="block text-[12px] text-muted"><Money cents={a.balanceCents} whole /> there{a.partial ? " · covers part of it" : ""}</span>
                         </span>
                         <button type="button" disabled={busy} onClick={() => move(a.id, amt)} className="btn btn-primary btn-sm">Move <Money cents={amt} whole /></button>
                       </li>
@@ -625,7 +624,7 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
               ) : (
                 <p className="text-xs text-muted">No savings free to use (protected goals are never touched).</p>
               )}
-              <p className="mt-1 text-[11px] text-faint">Plans the move by {formatShort(date)}; you make it in your bank. Lean mode then refills it faster.</p>
+              <p className="mt-1 text-[12px] text-faint">Plans the move by {formatShort(date)}; you make it in your bank. Lean mode then refills it faster.</p>
             </section>
             {plans.length > 0 && (
               <section>
@@ -633,7 +632,7 @@ function ShortfallFix({ snapshot, m, cents, date, why, base }: { snapshot: Snaps
                 <ul className="divide-y divide-line rounded-xl border border-line">
                   {plans.map((p) => (
                     <li key={p.id} className="flex items-center justify-between gap-2 px-3 py-2">
-                      <span className="min-w-0 truncate text-ink">{p.title} <span className="text-[11px] text-muted">· {formatShort(p.date)}</span></span>
+                      <span className="min-w-0 truncate text-ink">{p.title} <span className="text-[12px] text-muted">· {formatShort(p.date)}</span></span>
                       <Money cents={p.capCents} whole className="shrink-0 font-semibold" />
                     </li>
                   ))}
@@ -698,7 +697,7 @@ function WeekRecap({ snapshot, today, m, win, smart }: { snapshot: Snapshot; tod
       {w.limitCents > 0 && <p className="mt-2 text-center text-xs text-muted">Spent <Money cents={w.spentCents} whole /> of <Money cents={w.limitCents} whole />{kept > 0 && <> · <span className="text-brand"><Money cents={kept} whole /> kept</span></>}</p>}
       {smart && (
         <div className="mt-4 rounded-2xl bg-brand/[0.06] px-4 py-3">
-          <span className="mb-1 flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your check-in</span>
+          <span className="mb-1 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wide text-brand"><Sparkles size={12} aria-hidden /> Your check-in</span>
           <p className="font-display text-lg leading-snug text-ink">{smart.headline}</p>
           <p className="mt-1 text-[15px] leading-snug text-muted">{smart.note}</p>
         </div>

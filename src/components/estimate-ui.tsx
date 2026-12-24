@@ -34,7 +34,7 @@ export function EstimateLine({ e, selected, onPick }: { e: Estimate; selected?: 
           <span className="mt-1.5 block">{CONFIDENCE_LABEL[e.confidence]}. It&apos;s an estimate, not a quote: the more plans you finish, the closer it gets.</span>
         </Info>
       </p>
-      <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-faint">
+      <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-faint">
         <span className={`h-1.5 w-1.5 rounded-full ${CONF_DOT[e.confidence]}`} />
         {CONFIDENCE_LABEL[e.confidence]}{e.basedOn ? `: ${e.basedOn} past purchase${e.basedOn === 1 ? "" : "s"}` : ""}
       </p>

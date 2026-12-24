@@ -44,11 +44,8 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
   const still = a.outCents - a.doneCents;
   return (
     <section className="hero-soft p-4 sm:p-5" aria-label="Bills this month">
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-[13px] text-muted">{monthName} pay <Money cents={a.payCents} whole className="font-bold text-ink" /></p>
-      </div>
-      <p className="mt-0.5 font-display text-[40px] leading-tight">
-        <Money cents={a.outCents} whole /> <span className="text-[16px] text-muted">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
+      <p className="font-display text-[40px] leading-tight">
+        <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-muted">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>
       <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-lg">
         {a.groups.map((g) => (
@@ -65,33 +62,10 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
           <span><Swatch c="var(--color-muted)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
         </p>
       )}
-      <div className="mt-3 grid gap-1.5">
-        {a.groups.map((g) => (
-          <div key={g.key} className="flex items-center gap-2 text-[13px]">
-            <Swatch c={GROUP_COLOR[g.key]} />
-            <span className="flex-1 text-ink">{g.name}</span>
-            {mode !== "past" && g.cents > g.doneCents && <span className="text-[13px] text-muted"><Money cents={g.cents - g.doneCents} whole /> to come</span>}
-            <Money cents={g.cents} whole className="w-[64px] text-right font-bold" />
-          </div>
-        ))}
-        <div className="flex items-center gap-2 border-t border-line pt-2 text-[15px] font-bold text-brand">
-          <Swatch c={GROUP_COLOR.yours} />
-          <span className="flex-1">{a.yoursCents < 0 ? "Short this month" : "After bills & savings"}</span>
-          <Money cents={a.yoursCents} whole />
-        </div>
-        {/* Beside it, the budgets that have to fit in it: the same gap Budget calls "over your pay". */}
-        {budgetsCents != null && budgetsCents > 0 && Math.abs(budgetsCents - a.yoursCents) >= 500 && (
-          <p className="flex items-center gap-2 text-[13px] text-muted">
-            <span className="flex-1">
-              Everyday with plans <Money cents={budgetsCents} whole className="font-bold text-ink" />
-              {budgetsCents > a.yoursCents
-                ? <> · <span className="font-semibold text-warn"><Money cents={(Math.round(budgetsCents / 100) - Math.round(a.yoursCents / 100)) * 100} whole /> more than this</span></>
-                : <> · <span className="whitespace-nowrap"><Money cents={(Math.round(a.yoursCents / 100) - Math.round(budgetsCents / 100)) * 100} whole /> not planned</span></>}
-            </span>
-            {budgetHref && <Link href={budgetHref} className="press inline-flex items-center font-bold text-brand">Budget <ChevronRight size={14} aria-hidden /></Link>}
-          </p>
-        )}
-      </div>
+      <p className="mt-3 flex items-center gap-2 border-t border-line pt-3 text-[15px]">
+        <span className="flex-1 text-muted">{a.yoursCents < 0 ? "Short this month" : "After bills & savings"} <Money cents={a.yoursCents} whole className={`font-bold ${a.yoursCents < 0 ? "text-warn" : "text-ink"}`} /></span>
+        {budgetHref && <Link href={budgetHref} className="press inline-flex min-h-9 items-center font-bold text-brand">Budget <ChevronRight size={14} aria-hidden /></Link>}
+      </p>
     </section>
   );
 }
@@ -124,7 +98,6 @@ export function GroupRow({ href, name, color, sub, cents, share }: { href: strin
       </span>
       <span className="text-right">
         <Money cents={cents} whole className="block text-[15px] font-bold text-ink" />
-        <span className="block text-[13px] text-muted">this month</span>
       </span>
       <ChevronRight size={20} className="text-faint" aria-hidden />
     </Link>

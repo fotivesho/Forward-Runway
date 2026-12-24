@@ -59,7 +59,7 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
           </Info>
         </span>
         <span className="flex items-center gap-1">
-          {nav?.now && <a href={nav.now} className="mr-1 rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-brand">This month</a>}
+          {nav?.now && <a href={nav.now} className="mr-1 rounded-full bg-surface-2 px-2 py-0.5 text-[12px] font-semibold text-brand">This month</a>}
           {nav?.prev ? <a href={nav.prev} aria-label="Previous month" className="flex h-8 w-8 items-center justify-center rounded-full text-lg text-muted hover:bg-surface-2">‹</a> : <span className="w-8" />}
           {nav?.next ? <a href={nav.next} aria-label="Next month" className="flex h-8 w-8 items-center justify-center rounded-full text-lg text-muted hover:bg-surface-2">›</a> : <span className="w-8" />}
         </span>
@@ -76,9 +76,9 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
         {tiles.map((t) => (
           <li key={t.k} className={t.k === "net" ? "col-span-2 border-t border-line pt-2 sm:col-span-1 sm:border-0 sm:pt-0" : ""}>
             <button type="button" onClick={() => setOpen(t.k)} aria-haspopup="dialog" className="w-full min-w-0 rounded-xl px-1.5 py-1 text-left transition hover:bg-surface-2/60">
-              <span className="flex items-center gap-1 text-[11px] text-muted"><i className={`inline-block h-2 w-2 shrink-0 rounded-full ${dot[t.k]}`} />{t.label}</span>
+              <span className="flex items-center gap-1 text-[12px] text-muted"><i className={`inline-block h-2 w-2 shrink-0 rounded-full ${dot[t.k]}`} />{t.label}</span>
               <span className="block truncate text-[15px] font-bold tabular text-ink">{t.value}</span>
-              <span className="block truncate text-[11px] text-faint">
+              <span className="block truncate text-[12px] text-faint">
                 {t.k === "income" && usual ? <>usually <Money cents={usual.income} whole /></> : null}
                 {t.k === "fixed" ? (usual ? <>usually <Money cents={usual.bills} whole /></> : <><Money cents={paidBills} whole /> paid</>) : null}
                 {t.k === "save" ? (usual?.save != null ? <>usually <Money cents={usual.save} whole /></> : "this month") : null}
@@ -134,7 +134,7 @@ function Row({ i, sign = 1, children }: { i: FlowItem; sign?: 1 | -1; children?:
       <Glyph name={i.kind === "income" ? "income" : i.category ?? "spend"} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-medium text-ink">{i.label}</span>
-        <span className="block truncate text-[11px] text-muted">{formatShort(i.date)}{i.account ? ` · ${i.account}` : ""}{i.when === "coming" ? " · coming" : ""}</span>
+        <span className="block truncate text-[12px] text-muted">{formatShort(i.date)}{i.account ? ` · ${i.account}` : ""}{i.when === "coming" ? " · coming" : ""}</span>
         {children}
       </span>
       <Money cents={sign * i.cents} sign tone="auto" className={`shrink-0 text-sm font-semibold ${i.when === "coming" ? "opacity-60" : ""}`} />
@@ -182,7 +182,7 @@ function IncomeList({ items, onHide }: { items: FlowItem[]; onHide: (key: string
             <button type="button" onClick={() => choose(ask.i, ask.c, "all")} className="btn btn-primary btn-sm">All with this name</button>
             <button type="button" onClick={() => setAsk(null)} className="btn btn-ghost btn-sm">Cancel</button>
           </div>
-          <p className="mt-1.5 text-[11px] text-faint">&ldquo;All&rdquo; also sets new ones from your bank.</p>
+          <p className="mt-1.5 text-[12px] text-faint">&ldquo;All&rdquo; also sets new ones from your bank.</p>
         </div>
       )}
       {note && <p className="rounded-xl bg-surface-2/70 px-3 py-2 text-xs text-muted" aria-live="polite">{note}</p>}
@@ -331,16 +331,16 @@ function WhereItGoes({ income, out, today, expectedPerDayCents, calendarHref, li
           </div>
         </Modal>
       )}
-      <p className="mt-1 text-[11px] text-faint">
+      <p className="mt-1 text-[12px] text-faint">
         <Money cents={income} whole /> income − <Money cents={fixed} whole /> fixed &amp; plans = <Money cents={free} whole /> to live on
       </p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <div className="rounded-xl bg-surface-2/60 px-3 py-2">
-          <p className="text-[11px] text-faint">Today&apos;s limit</p>
+          <p className="text-[12px] text-faint">Today&apos;s limit</p>
           <p className={`font-num text-2xl leading-tight ${ok ? "text-display" : "text-warn"}`}><Money cents={perDay} whole /></p>
         </div>
         <div className="rounded-xl bg-surface-2/60 px-3 py-2">
-          <p className="text-[11px] text-faint">A usual day</p>
+          <p className="text-[12px] text-faint">A usual day</p>
           <p className="font-num text-2xl leading-tight text-muted"><Money cents={expectedPerDayCents} whole /></p>
         </div>
       </div>
@@ -405,7 +405,7 @@ function CategoryBudgets({ budgets, spent, planned, mode }: { budgets: Array<{ c
                       <span className={`absolute inset-y-0 left-0 rounded-full ${mode === "plan" ? "bg-info/70" : over ? "bg-danger/80" : "bg-brand"}`} style={{ width: `${pct}%` }} />
                       {tick != null && r.budget > 0 && <span className="absolute -top-0.5 bottom-[-2px] border-l border-ink/40" style={{ left: `${tick * 100}%` }} />}
                     </span>
-                    <span className="mt-1 block text-[11px] text-faint">
+                    <span className="mt-1 block text-[12px] text-faint">
                       {mode === "plan"
                         ? r.used > 0 ? <>includes <Money cents={r.used} whole /> planned · {r.list.length} {r.list.length === 1 ? "item" : "items"}</> : "nothing planned yet"
                         : over ? <span className="text-danger"><Money cents={r.used - r.budget} whole /> over</span> : <><Money cents={r.budget - r.used} whole /> left</>}
@@ -418,7 +418,7 @@ function CategoryBudgets({ budgets, spent, planned, mode }: { budgets: Array<{ c
           );
         })}
       </ul>
-      {mode === "plan" && <p className="text-[11px] text-faint">Set a category&apos;s budget under Everyday on this page.</p>}
+      {mode === "plan" && <p className="text-[12px] text-faint">Set a category&apos;s budget under Everyday on this page.</p>}
     </div>
   );
 }
@@ -467,7 +467,7 @@ function PlanLeft({ income, bills, save, plan }: { income: number; bills: FlowIt
               <Glyph name={x.c} size="sm" />
               <span className="min-w-0 flex-1">
                 <span className="block text-ink">{x.c}</span>
-                <span className="block text-[11px] text-faint">{x.inside > 0 ? <>usual, with <Money cents={x.inside} whole /> planned inside · {(() => { const names = [...new Set(x.list.map((i) => i.label.replace(/ \(planned\)$/, "")))]; return names.length === 1 ? `${names[0]} ×${x.list.length}` : names.slice(0, 2).join(", ") + (names.length > 2 ? "…" : ""); })()}</> : "your usual"}</span>
+                <span className="block text-[12px] text-faint">{x.inside > 0 ? <>usual, with <Money cents={x.inside} whole /> planned inside · {(() => { const names = [...new Set(x.list.map((i) => i.label.replace(/ \(planned\)$/, "")))]; return names.length === 1 ? `${names[0]} ×${x.list.length}` : names.slice(0, 2).join(", ") + (names.length > 2 ? "…" : ""); })()}</> : "your usual"}</span>
               </span>
               <Money cents={-x.cents} whole sign tone="auto" className="shrink-0 font-semibold" />
             </li>

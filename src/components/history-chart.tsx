@@ -29,9 +29,9 @@ export function HistoryChart({
   const max = Math.max(1, ...bars.map((b) => b.cents));
   const past = bars.filter((b) => b.kind === "past");
   const avg = usual && usual > 0 ? usual : past.length >= 2 ? past.reduce((t, b) => t + b.cents, 0) / past.length : 0;
-  const color = tone === "in" ? "var(--color-in)" : "var(--color-out)";
-  const grad = `linear-gradient(to top, color-mix(in srgb, ${color} 50%, transparent), ${color})`;
-  const glow = `0 0 12px -2px color-mix(in srgb, ${color} 70%, transparent)`;
+  const color = tone === "in" ? "var(--color-in)" : "var(--color-brand)";
+  const grad = color;
+  const glow = "none";
   const hatch = { backgroundImage: `repeating-linear-gradient(135deg, color-mix(in srgb, ${color} 28%, transparent) 0 3px, transparent 3px 7px)`, borderColor: color };
   const firstAhead = bars.findIndex((b) => b.kind === "ahead");
   const sel = bars.find((b) => b.key === selected) ?? null;
@@ -44,7 +44,7 @@ export function HistoryChart({
           <>
             <span className="text-muted">
               {sel.title}
-              {sel.kind === "ahead" && <span className="ml-1.5 rounded-full bg-surface-3 px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-faint">expected</span>}
+              {sel.kind === "ahead" && <span className="ml-1.5 rounded-full bg-surface-3 px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-wide text-faint">expected</span>}
             </span>
             <span className="font-num text-lg leading-none text-display">
               {sel.kind === "now" ? <><Money cents={sel.doneCents ?? 0} whole /> <span className="font-sans text-xs text-faint">so far · ~<Money cents={sel.cents} whole /> by month end</span></> : <><Money cents={sel.cents} whole={sel.cents >= 100_000} /></>}
@@ -74,7 +74,7 @@ export function HistoryChart({
             >
               {i === firstAhead && i > 0 && (
                 <span aria-hidden className="absolute -left-[0.55rem] top-0 h-full border-l border-dashed border-faint/60">
-                  <span className="absolute -top-4 -left-3.5 text-[11px] font-semibold uppercase tracking-wide text-faint">today</span>
+                  <span className="absolute -top-4 -left-3.5 text-[12px] font-semibold uppercase tracking-wide text-faint">today</span>
                 </span>
               )}
               {b.kind === "past" && (
@@ -96,10 +96,10 @@ export function HistoryChart({
       </div>
       <div className="mt-2 flex gap-1.5" aria-hidden>
         {bars.map((b, i) => (
-          <span key={b.key} className={`min-w-0 flex-1 whitespace-nowrap text-center text-[11px] tabular ${b.key === selected ? "font-bold text-ink" : "text-faint"} ${i === firstAhead && i > 0 ? "ml-2" : ""}`}>{b.label}</span>
+          <span key={b.key} className={`min-w-0 flex-1 whitespace-nowrap text-center text-[12px] tabular ${b.key === selected ? "font-bold text-ink" : "text-faint"} ${i === firstAhead && i > 0 ? "ml-2" : ""}`}>{b.label}</span>
         ))}
       </div>
-      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted" aria-label="Key">
+      <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-muted" aria-label="Key">
         <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-full" style={{ background: grad }} />{tone === "in" ? "Came in" : "Spent"}</li>
         {bars.some((b) => b.kind === "ahead" || (b.kind === "now" && b.cents > (b.doneCents ?? 0))) && <li className="flex items-center gap-1.5"><span aria-hidden className="h-2.5 w-2.5 rounded-full border border-dashed" style={hatch} />Expected</li>}
       </ul>

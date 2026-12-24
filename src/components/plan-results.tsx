@@ -33,11 +33,11 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
               <Glyph name={r.category} size="sm" />
               <span className="min-w-0 flex-1">
                 <span className="block text-sm font-semibold leading-snug text-ink">{r.title}</span>
-                <span className="block text-[11px] text-faint">{formatShort(r.date)} · {r.confirmed ? "✓ " : "matched "}{r.actual!.description}</span>
+                <span className="block text-[12px] text-faint">{formatShort(r.date)} · {r.confirmed ? "✓ " : "matched "}{r.actual!.description}</span>
               </span>
               <span className="text-right">
                 <Money cents={r.actual!.cents} whole className="block text-sm font-bold tabular text-ink" />
-                <span className={`block text-[11px] font-semibold ${close ? "text-brand" : d > 0 ? "text-warn" : "text-brand"}`}>
+                <span className={`block text-[12px] font-semibold ${close ? "text-brand" : d > 0 ? "text-warn" : "text-brand"}`}>
                   {close ? "on plan ✓" : d > 0 ? <>+<Money cents={d} whole /> over</> : <><Money cents={-d} whole /> under ✓</>}
                 </span>
               </span>
@@ -48,14 +48,14 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
       </ul>
       {waiting.length > 0 && (
         <div className="mt-2 border-t border-line/60 pt-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-faint">Waiting for a charge</p>
+          <p className="text-[12px] font-semibold uppercase tracking-wide text-faint">Waiting for a charge</p>
           <ul className="mt-1 divide-y divide-line/60">
             {waiting.map((r) => (
               <li key={r.eventId} className="flex items-center gap-3 py-2">
                 <Glyph name={r.category} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold leading-snug text-ink">{r.title}</span>
-                  <span className="block text-[11px] text-faint">{formatShort(r.date)} · planned <Money cents={r.plannedCents} whole /></span>
+                  <span className="block text-[12px] text-faint">{formatShort(r.date)} · planned <Money cents={r.plannedCents} whole /></span>
                 </span>
                 <PlanResultMenu eventId={r.eventId} txnId={null} title={r.title} confirmed={false} options={options[r.eventId]} label="Pair ›" />
               </li>

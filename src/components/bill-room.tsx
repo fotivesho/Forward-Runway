@@ -69,10 +69,10 @@ export function BillRoom({
   const color = room >= 0 ? p.good : borrowed ? p.warn : p.bad;
   return (
     <div className="min-w-0 flex-1 rounded-2xl p-3" style={{ background: p.box }}>
-      <p className="text-[11px] font-bold" style={{ color: p.ink }}>{label} · {formatShort(due)}</p>
+      <p className="text-[12px] font-bold" style={{ color: p.ink }}>{label} · {formatShort(due)}</p>
       <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
         <span className="font-num text-2xl leading-none" style={{ color }}>{room >= 0 ? usd(room) : borrowed ? usd(borrowed) : `−${usd(over)}`}</span>
-        <span className="text-[11px] font-semibold" style={{ color }}>
+        <span className="text-[12px] font-semibold" style={{ color }}>
           {room >= 0 ? "under max" : borrowed ? "from next pay" : "over max"}
           {borrowed > 0 && borrowNote && info?.("Where it comes from", borrowNote)}
         </span>
@@ -90,10 +90,10 @@ export function BillRoom({
         <span className="absolute -inset-y-1 w-0.5 rounded" style={{ left: pct(capCents), background: p.ink }} />
       </div>
       {/* Spelled out: the bill this purchase makes, against the most you can pay from cash. */}
-      <dl className="mt-2 space-y-1 text-[11px] leading-tight" style={{ color: p.muted }}>
+      <dl className="mt-2 space-y-1 text-[12px] leading-tight" style={{ color: p.muted }}>
         <div>
           <div className="flex justify-between gap-2"><dt>Bill</dt><dd className="shrink-0 font-semibold tabular" style={{ color: p.ink }}>{usd(withCents)}</dd></div>
-          {add > 0 && <p className="text-[11px] opacity-75">{usd(usualCents)} + {usd(add)} this</p>}
+          {add > 0 && <p className="text-[12px] opacity-75">{usd(usualCents)} + {usd(add)} this</p>}
         </div>
         <div className="flex justify-between gap-2">
           <dt className="min-w-0">Max from cash</dt>

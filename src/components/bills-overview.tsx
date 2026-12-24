@@ -72,7 +72,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
                 <Glyph name={b.category ?? (b.kind === "savings" ? "save" : b.kind === "debt" ? "Debt" : b.kind === "card" ? "card" : "bill")} size="sm" />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline justify-between gap-2 text-sm">
-                    <span className="truncate text-ink">{b.name}{b.note && <span className="text-[11px] text-faint"> · {b.note}</span>}</span>
+                    <span className="truncate text-ink">{b.name}{b.note && <span className="text-[12px] text-faint"> · {b.note}</span>}</span>
                     <span className="shrink-0 tabular"><Money cents={b.monthlyCents} whole className="font-semibold text-ink" /> <span className="text-xs text-faint">{pct(b.monthlyCents) === 0 && b.monthlyCents > 0 ? "<1" : pct(b.monthlyCents)}%</span></span>
                   </span>
                   <span className="mt-1 block h-1 rounded-full bg-surface-3"><span className="block h-1 rounded-full bg-out/80" style={{ width: `${Math.min(100, (b.monthlyCents / Math.max(1, sorted[0]!.monthlyCents)) * 100)}%` }} /></span>
@@ -80,7 +80,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
               </li>
             ))}
             {inside.length > 0 && (
-              <li className="text-[11px] text-faint">
+              <li className="text-[12px] text-faint">
                 Already inside your card bill: {inside.map((b) => b.name).join(", ")}
               </li>
             )}
@@ -106,7 +106,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
                     <Glyph name={i.category ?? "bill"} size="sm" />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm text-ink">{i.label}</span>
-                      <span className="block text-[11px] text-muted">{formatShort(i.date)}{i.when === "coming" ? " · coming" : ""}</span>
+                      <span className="block text-[12px] text-muted">{formatShort(i.date)}{i.when === "coming" ? " · coming" : ""}</span>
                     </span>
                     <Money cents={-i.cents} sign tone="auto" className={`shrink-0 text-sm font-semibold ${i.when === "coming" ? "opacity-60" : ""}`} />
                   </li>

@@ -98,7 +98,7 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
           {turns.map((t, i) => (
             <div key={i} className="space-y-2">
               <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-brand px-3 py-2 text-sm text-[var(--color-brand-ink)]">{t.q}</p>
-              {t.asked && <p className="text-[11px] text-faint">Answering: {t.asked}</p>}
+              {t.asked && <p className="text-[12px] text-faint">Answering: {t.asked}</p>}
               {t.a && <p className="w-fit max-w-[92%] whitespace-pre-line rounded-2xl rounded-bl-md bg-surface-2 px-3 py-2 text-sm leading-relaxed text-ink">{t.a}</p>}
               {t.whatIf && <AskWhatIfChart w={t.whatIf} />}
               {!t.a && !t.error && busy && i === turns.length - 1 && <div className="h-10 w-2/3 animate-pulse rounded-2xl bg-line/70" aria-label="Thinking" />}
@@ -120,8 +120,8 @@ export function AskFab({ demo = false, builtinOnly = false }: { demo?: boolean; 
             <ArrowUp size={18} aria-hidden />
           </button>
         </form>
-        {demo && <p className="mt-2 text-[11px] text-faint">The demo answers from its own numbers. In your own account you can ask anything.</p>}
-        <p className="mt-2 text-[11px] text-faint">Just answers and ideas. Nothing in your budget changes unless you change it.</p>
+        {demo && <p className="mt-2 text-[12px] text-faint">The demo answers from its own numbers. In your own account you can ask anything.</p>}
+        <p className="mt-2 text-[12px] text-faint">Just answers and ideas. Nothing in your budget changes unless you change it.</p>
       </Modal>
     </>
   );

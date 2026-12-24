@@ -27,7 +27,7 @@ export function Logo({ size = "md", inverse = false, tagline = false }: { size?:
         <span className={`font-display font-semibold tracking-tight ${ink} ${size === "lg" ? "text-[28px]" : "text-[22px]"}`}>
           runway<span className={dot}>.</span>
         </span>
-        {tagline && <span className={`mt-1 font-semibold uppercase tracking-[0.28em] ${sub} text-[11px]`}>tomorrow</span>}
+        {tagline && <span className={`mt-1 font-semibold uppercase tracking-[0.28em] ${sub} text-[12px]`}>tomorrow</span>}
       </span>
     </span>
   );

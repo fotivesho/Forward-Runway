@@ -53,15 +53,15 @@ export function Tile({
   const toneClass = { muted: "text-muted", good: "text-brand", warn: "font-semibold text-warn", bad: "font-semibold text-danger" }[tone];
   return (
     <div className={`rounded-xl bg-surface/80 px-2.5 py-1.5 ${compact ? "" : "sm:p-3"}`}>
-      <p className={`text-[11px] text-faint ${compact ? "" : "sm:text-xs"}`}>{label}</p>
+      <p className={`text-[12px] text-faint ${compact ? "" : "sm:text-xs"}`}>{label}</p>
       <p className="flex flex-wrap items-baseline gap-x-1">
         <span className={`font-bold tabular text-ink ${compact ? "text-xl" : "text-2xl sm:text-3xl"}`}>{value}</span>
-        {aside && <span className={`text-[11px] text-muted ${compact ? "" : "sm:text-xs"}`}>{aside}</span>}
+        {aside && <span className={`text-[12px] text-muted ${compact ? "" : "sm:text-xs"}`}>{aside}</span>}
       </p>
       <div className="relative mt-1 h-1.5 rounded-full bg-surface-3" aria-hidden>
         {children}
       </div>
-      <p className={`mt-0.5 text-[11px] ${compact ? "" : "sm:text-xs"} ${toneClass}`}>{status}</p>
+      <p className={`mt-0.5 text-[12px] ${compact ? "" : "sm:text-xs"} ${toneClass}`}>{status}</p>
     </div>
   );
 }
@@ -182,7 +182,7 @@ export function AffordTiles({
         })()}
       </div>
       {onCard && (
-        <p className={`mt-1.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[11px] text-muted ${compact ? "" : "sm:gap-x-3 sm:text-xs"}`}>
+        <p className={`mt-1.5 flex flex-wrap gap-x-2.5 gap-y-0.5 text-[12px] text-muted ${compact ? "" : "sm:gap-x-3 sm:text-xs"}`}>
           <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-faint/70 align-middle" />{dollars(result.card!.onCardCents)} on card</span>
           {result.card!.typicalCents > 0 && (
             <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-info/70 align-middle" />{dollars(result.card!.typicalCents)} expected</span>
@@ -386,7 +386,7 @@ export function PlanImpact({
           <div className="mt-3">
             <p className="mb-1.5 flex items-center justify-between text-sm font-bold text-ink">
               {more ? "Options" : "Best option"}
-              {more && preview && <span className="text-[11px] font-normal text-faint">{previewed ? <button type="button" className="underline" onClick={() => setTrying(null)}>Back to without</button> : "Tap one to see it"}</span>}
+              {more && preview && <span className="text-[12px] font-normal text-faint">{previewed ? <button type="button" className="underline" onClick={() => setTrying(null)}>Back to without</button> : "Tap one to see it"}</span>}
             </p>
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-1.5">
               {opts.map((x, i) => (
@@ -487,7 +487,7 @@ function ChosenBanner({ chosen, demo, card }: { chosen: { option: AffordCheck["a
     <div className={`mt-2 rounded-xl border p-3 ${chosen.decline ? "border-line bg-surface-2" : "border-brand/50 bg-brand/[0.08]"}`} role="status">
       <p className={`text-base font-bold ${chosen.decline ? "text-ink" : "text-brand"}`}>{chosen.decline ? "Plan skipped" : "✓ Plan set"}</p>
       <ul className="mt-1 space-y-0.5 text-sm text-ink">{lines.map((l) => <li key={l}>• {l}</li>)}</ul>
-      <p className="mt-1.5 text-[11px] text-muted">{demo ? "Demo preview: in your account this updates your forecast, caps and calendar." : "Your forecast, caps and calendar are updated."}</p>
+      <p className="mt-1.5 text-[12px] text-muted">{demo ? "Demo preview: in your account this updates your forecast, caps and calendar." : "Your forecast, caps and calendar are updated."}</p>
     </div>
   );
 }

@@ -71,8 +71,8 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
                   <span className="shrink-0 text-right">
                     <Money cents={cents} whole={cents % 100 === 0} className="block text-[15px] font-bold text-ink" />
                     {/* More than once this month: the month's total above, each one here, so it matches the item's own sheet. */}
-                    {r.amountCents > 0 && cents > r.amountCents && cents % r.amountCents === 0 && <span className="block text-[11px] text-muted"><Money cents={r.amountCents} whole={r.amountCents % 100 === 0} /> × {cents / r.amountCents}</span>}
-                    {badge && <span className={`mt-0.5 inline-block rounded-md px-1.5 py-px text-[11px] font-bold ${badge.tone === "warn" ? "bg-[#fbeedd] text-warn dark:bg-[#2e2418]" : "bg-surface-3 text-brand"}`}>{badge.text}</span>}
+                    {r.amountCents > 0 && cents > r.amountCents && cents % r.amountCents === 0 && <span className="block text-[12px] text-muted"><Money cents={r.amountCents} whole={r.amountCents % 100 === 0} /> × {cents / r.amountCents}</span>}
+                    {badge && <span className={`mt-0.5 inline-block rounded-md px-1.5 py-px text-[12px] font-bold ${badge.tone === "warn" ? "bg-[#fbeedd] text-warn dark:bg-[#2e2418]" : "bg-surface-3 text-brand"}`}>{badge.text}</span>}
                   </span>
                 </button>
               </li>
@@ -106,7 +106,7 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
                       {onCard && " · on card"}
                     </span>
                     )}
-                    {orphaned && <span className="block text-[11px] font-semibold text-warn">Its account is archived, so it isn&apos;t counted. Tap to choose another.</span>}
+                    {orphaned && <span className="block text-[12px] font-semibold text-warn">Its account is archived, so it isn&apos;t counted. Tap to choose another.</span>}
                   </span>
                   {edit && isIncome && <Money cents={cents} whole={cents % 100 === 0} className="shrink-0 text-[16px] font-semibold tabular text-ink" />}
                   {!edit && <Money cents={isIncome ? cents : -cents} sign tone={notThisMonth ? undefined : "auto"} whole={cents % 100 === 0} className={`shrink-0 text-sm font-semibold ${notThisMonth ? "text-faint" : ""}`} />}
@@ -137,12 +137,12 @@ export function RecurringTiles({ tiles, accounts, today, layout = "tiles", edit 
               >
                 <span className="flex items-center justify-between gap-1">
                   <Glyph name={ruleIcon(r)} size="md" />
-                  <span className="text-[11px] text-faint">{r.active === false ? "Paused" : next ? `Next ${formatShort(next)}` : ""}</span>
+                  <span className="text-[12px] text-faint">{r.active === false ? "Paused" : next ? `Next ${formatShort(next)}` : ""}</span>
                 </span>
                 <span className="truncate text-sm font-medium text-ink">{r.name}</span>
                 <Money cents={isIncome ? r.amountCents : -r.amountCents} sign tone="auto" className="text-lg font-bold" />
-                <span className="truncate text-[11px] text-muted">{describeSchedule(r.schedule)}</span>
-                {orphaned && <span className="mt-0.5 text-[11px] font-semibold text-warn"><Glyph name="⚠" size="xs" /> Its account is archived, so it isn't counted. Tap to choose another.</span>}
+                <span className="truncate text-[12px] text-muted">{describeSchedule(r.schedule)}</span>
+                {orphaned && <span className="mt-0.5 text-[12px] font-semibold text-warn"><Glyph name="⚠" size="xs" /> Its account is archived, so it isn't counted. Tap to choose another.</span>}
                 {(r.isEstimate || onCard) && (
                   <span className="mt-0.5 flex flex-wrap gap-1">
                     {r.isEstimate && <Badge tone="warn">Estimate</Badge>}
@@ -333,7 +333,7 @@ function RuleBody({ tile, onEditFrom, floor: shown }: { tile: RuleTile; onEditFr
             </li>
           ))}
           {past.length === 0 && (
-            <li className="px-3 py-2 text-[11px] text-faint">Expected · real {income ? "deposits" : "charges"} replace these as they arrive</li>
+            <li className="px-3 py-2 text-[12px] text-faint">Expected · real {income ? "deposits" : "charges"} replace these as they arrive</li>
           )}
         </ul>
       </div>

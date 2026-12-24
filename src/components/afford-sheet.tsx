@@ -81,7 +81,7 @@ export function AffordSheet({ snapshot, today, m, base }: { snapshot: Snapshot; 
   return (
     <>
       <button type="button" className="btn btn-primary" onClick={() => setOpen(true)}>Can I afford it?</button>
-      <Modal open={open} onClose={() => setOpen(false)} title="Can I afford it?" subtitle={input?.strictYes ? <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-semibold text-ink">Strict · spare cash only, leaving room for everyday</span> : undefined}>
+      <Modal open={open} onClose={() => setOpen(false)} title="Can I afford it?" subtitle={input?.strictYes ? <span className="inline-flex items-center gap-1 rounded-full bg-surface-2 px-2 py-0.5 text-[12px] font-semibold text-ink">Strict · spare cash only, leaving room for everyday</span> : undefined}>
         <div className="space-y-4">
           <label className="block text-center">
             <span className="text-xs font-semibold uppercase tracking-wide text-faint">How much?</span>

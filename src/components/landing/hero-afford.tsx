@@ -33,8 +33,8 @@ function Meter({ label, when, before, after, limit, sub, tone }: { label: string
   const scale = Math.max(1, before, after, limit ?? 0);
   return (
     <div className="min-w-0 rounded-2xl bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(31,69,49,0.06),0_8px_20px_-12px_rgba(31,69,49,0.25)]">
-      <p className="text-[11px] font-bold" style={{ color: C.body }}>{label}</p>
-      <p className="text-[11px]" style={{ color: C.muted }}>{when}</p>
+      <p className="text-[12px] font-bold" style={{ color: C.body }}>{label}</p>
+      <p className="text-[12px]" style={{ color: C.muted }}>{when}</p>
       <p className="mt-1 flex items-baseline gap-1.5">
         <span className="font-num text-xl" style={{ color: C.ink }}>{usd(after)}</span>
         {after !== before && <span className="text-xs line-through" style={{ color: C.muted }}>{usd(before)}</span>}
@@ -43,7 +43,7 @@ function Meter({ label, when, before, after, limit, sub, tone }: { label: string
         <div className="h-1.5 rounded-full" style={{ width: `${Math.max(2, Math.min(100, (Math.max(0, after) / scale) * 100))}%`, background: tone }} />
         {limit != null && <span className="absolute -inset-y-1 w-0.5 rounded" style={{ left: `${Math.min(100, (limit / scale) * 100)}%`, background: C.body }} />}
       </div>
-      <p className="mt-1 text-[11px] font-semibold leading-tight" style={{ color: tone }}>{sub}</p>
+      <p className="mt-1 text-[12px] font-semibold leading-tight" style={{ color: tone }}>{sub}</p>
     </div>
   );
 }
@@ -146,8 +146,8 @@ export function HeroAfford({
       {/* The number, on deep green */}
       <div className="relative px-5 pb-3 pt-4" style={{ background: "radial-gradient(120% 140% at 100% 0%,#2f6b47 0%,#1f4531 55%,#183a29 100%)", color: "#f1e9cf" }}>
         <div className="flex items-center justify-between">
-          <span className="text-xs font-semibold opacity-80">Today&apos;s limit</span>
-          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-semibold text-[#7fd39a]">Sample</span>
+          <span className="text-xs font-semibold opacity-80">Left today</span>
+          <span className="rounded-full bg-white/10 px-2 py-0.5 text-[12px] font-semibold text-[#7fd39a]">Sample</span>
         </div>
         <div className="mt-1 flex items-end justify-between gap-3">
           <p className="font-num text-5xl leading-none sm:text-6xl">{formatCents(Math.round(safe / 100) * 100).replace(/\.00$/, "")}</p>
@@ -158,7 +158,7 @@ export function HeroAfford({
             {after && shown && <path d={line(after)} fill="none" stroke={dot(shown.verdict)} strokeWidth="2.25" vectorEffect="non-scaling-stroke" />}
           </svg>
         </div>
-        {pick == null && <p className="mt-1.5 text-[11px] opacity-75">After every bill, card payment and plan until payday{hero.daysToPayday != null ? ` in ${hero.daysToPayday} days` : ""}.</p>}
+        {pick == null && <p className="mt-1.5 text-[12px] opacity-75">After every bill, card payment and plan until payday{hero.daysToPayday != null ? ` in ${hero.daysToPayday} days` : ""}.</p>}
       </div>
 
       <div className="space-y-2.5 p-4">
@@ -167,7 +167,7 @@ export function HeroAfford({
             <button key={o.label} type="button" onClick={() => reset(() => setPick(i))} aria-pressed={pick === i} className={`flex items-center justify-center gap-1.5 rounded-xl px-1 py-2 transition ${chip(pick === i)}`}>
               <Glyph name={o.icon} size="xs" />
               <span className="text-left leading-tight">
-                <span className="block text-[11px] font-semibold">{o.label}</span>
+                <span className="block text-[12px] font-semibold">{o.label}</span>
                 <span className="block text-sm font-bold tabular">{usd(o.cents)}</span>
               </span>
             </button>
@@ -197,7 +197,7 @@ export function HeroAfford({
                 <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-base font-bold">{VERDICT_ICON[shown.verdict]}</span>
                 <span className="min-w-0">
                   <span className="font-display block text-2xl leading-none">{tried ? (shown.verdict === "yes" ? "Then it fits." : "Closer.") : `${verdictWord(shown)}.`}</span>
-                  <span className="mt-0.5 block text-[11px] leading-snug opacity-90">{tried ? `With: ${short(tried.title)}` : why}</span>
+                  <span className="mt-0.5 block text-[12px] leading-snug opacity-90">{tried ? `With: ${short(tried.title)}` : why}</span>
                 </span>
               </div>
 
@@ -272,7 +272,7 @@ export function HeroAfford({
                   <p className="text-xs font-bold">Best day to buy{firstFit && firstFit.date !== date && base!.verdict !== "yes" && <span className="font-semibold" style={{ color: C.good }}> · fits on {formatShort(firstFit.date)}</span>}</p>
                   <div className="mt-1.5 grid gap-1" style={{ gridTemplateColumns: `repeat(${dayChecks.length}, minmax(0, 1fr))` }}>
                     {dayChecks.map((d) => (
-                      <button key={d.date} type="button" onClick={() => reset(() => setDate(d.date))} aria-pressed={date === d.date} className={`flex items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[11px] font-bold transition ${chip(date === d.date)}`}>
+                      <button key={d.date} type="button" onClick={() => reset(() => setDate(d.date))} aria-pressed={date === d.date} className={`flex items-center justify-center gap-1 rounded-lg px-1 py-1.5 text-[12px] font-bold transition ${chip(date === d.date)}`}>
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: dot(d.c.verdict) }} />
                         {d.label === "Today" ? "Today" : formatShort(d.date)}
                       </button>

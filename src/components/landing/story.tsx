@@ -31,17 +31,17 @@ export function Difference() {
         <div className="relative grid grid-cols-3">
           <div>
             <span className="block h-[17px] w-[17px] rounded-full border-[3px] border-line bg-bg" />
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-faint">Last month</p>
+            <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-faint">Last month</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-faint sm:text-base">What you spent. Where every other budget starts.</p>
           </div>
           <div className="flex flex-col items-center text-center">
             <span className="block h-[17px] w-[17px] rounded-full bg-brand ring-[6px] ring-brand/20" />
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">Today</p>
+            <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">Today</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-ink sm:text-base">What&apos;s safe to spend, right now.</p>
           </div>
           <div className="flex flex-col items-end text-right">
             <span className="block h-[17px] w-[17px] rounded-full border-[3px] border-brand bg-bg" />
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">The next 30 days</p>
+            <p className="mt-4 text-[12px] font-semibold uppercase tracking-[0.12em] sm:text-xs sm:tracking-[0.14em] text-brand">The next 30 days</p>
             <p className="mt-1 max-w-[12rem] text-[13px] leading-snug text-ink sm:text-base">Every bill, plan and habit, already counted.</p>
           </div>
         </div>
@@ -69,7 +69,7 @@ function Chapter({ n, title, body, flip, children }: { n: string; title: string;
 }
 
 const Label = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-faint">{children}</p>
+  <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-faint">{children}</p>
 );
 
 /**
@@ -105,7 +105,7 @@ export function Story({ d }: { d: LandingData }) {
             </span>
             <span className="text-right">
               <span className="block font-num text-lg leading-none text-ink">~$140</span>
-              <span className="mt-1 flex items-center justify-end gap-1 text-[11px] font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-brand" />Fits</span>
+              <span className="mt-1 flex items-center justify-end gap-1 text-[12px] font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-brand" />Fits</span>
             </span>
           </li>
           {priced.slice(0, 3).map((e) => (
@@ -117,7 +117,7 @@ export function Story({ d }: { d: LandingData }) {
               </span>
               <span className="text-right">
                 <span className="block font-num text-lg leading-none text-ink">~{usd(e.cents)}</span>
-                <span className={`mt-1 flex items-center justify-end gap-1 text-[11px] font-semibold ${VERDICT[e.verdict].cls}`}><span className={`h-1.5 w-1.5 rounded-full ${VERDICT[e.verdict].dot}`} />{VERDICT[e.verdict].label}</span>
+                <span className={`mt-1 flex items-center justify-end gap-1 text-[12px] font-semibold ${VERDICT[e.verdict].cls}`}><span className={`h-1.5 w-1.5 rounded-full ${VERDICT[e.verdict].dot}`} />{VERDICT[e.verdict].label}</span>
               </span>
             </li>
           ))}
@@ -190,7 +190,7 @@ export function Story({ d }: { d: LandingData }) {
           </span>
           <span className="text-right">
             <span className="block font-num text-lg leading-none text-ink">$684</span>
-            <span className="mt-1 block text-[11px] font-semibold text-brand">One-off ✓</span>
+            <span className="mt-1 block text-[12px] font-semibold text-brand">One-off ✓</span>
           </span>
         </div>
 
@@ -228,7 +228,7 @@ export function Story({ d }: { d: LandingData }) {
           </>
         }
       >
-        <Label>Today&apos;s limit</Label>
+        <Label>Left today</Label>
         <p className="mt-2 font-num text-7xl leading-none text-display sm:text-8xl">{usd(d.hero.safeTodayCents)}</p>
         <p className="mt-3 text-sm text-muted">Every bill, plan and savings move is already covered.</p>
         <div className="mt-7 flex h-2 overflow-hidden rounded-full bg-surface-3">
@@ -237,7 +237,7 @@ export function Story({ d }: { d: LandingData }) {
           <span className="bg-brand" style={{ width: `${(life.everydayCents / lifeTotal) * 100}%` }} />
           <span className="bg-warn" style={{ width: `${(life.setAsideCents / lifeTotal) * 100}%` }} />
         </div>
-        <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted">
+        <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted">
           <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-out" />Bills</span>
           <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-info" />Plans</span>
           <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-brand" />Everyday, predicted</span>

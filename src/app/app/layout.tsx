@@ -40,7 +40,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           </Link>
           <div className="flex items-center gap-0.5 text-sm">
             <span className="mr-2 hidden text-muted sm:inline">{formatLong(today)}</span>
-            <ThemeToggle saved={snapshot.profile.theme} persist />
+            <span className="max-lg:hidden"><ThemeToggle saved={snapshot.profile.theme} persist /></span>
             <form action={setHideAmounts}>
               <input type="hidden" name="hide" value={hide ? "false" : "true"} />
               <button aria-pressed={hide} aria-label={hide ? "Show amounts" : "Hide amounts"} title={hide ? "Show amounts" : "Hide amounts (for when someone is looking over your shoulder)"} className={iconBtn}>
