@@ -114,7 +114,7 @@ struct WeekRecapCard: View {
                         Text("Spent \(Format.dollars(week.spentCents)) of \(Format.dollars(week.limitCents))")
                             .foregroundStyle(.secondary)
                         if kept > 0 {
-                            Text("· \(Format.dollars(kept)) kept").foregroundStyle(Theme.brand)
+                            Text("· \(Format.dollars(kept)) under").foregroundStyle(Theme.brand)
                         }
                     }
                     .font(.caption)
@@ -195,7 +195,7 @@ struct StreakSheet: View {
             }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(Format.dollars(spent)).scaledFont(30, weight: .bold, design: .serif).monospacedDigit().foregroundStyle(Theme.display)
-                Text(day != nil ? "of \(Format.dollars(limit)) limit" : "spent · no limit written down that day")
+                Text(day != nil ? "of \(Format.dollars(limit)) limit" : "spent · no limit saved that day")
                     .font(.subheadline).foregroundStyle(.secondary)
             }
             // Each category's share, against that morning's limit (the line).
@@ -313,7 +313,7 @@ struct StreakSheet: View {
                     }
                 }
             }
-            Text("A ✓ is a day under that morning's limit (gold: under on a needs-only day). A number with no colour is a day with no limit written down.")
+            Text("A ✓ is a day under that morning's limit (gold: under on a needs-only day). A number with no color is a day with no limit saved.")
                 .font(.caption2).foregroundStyle(.tertiary)
         }
     }

@@ -39,7 +39,7 @@ struct CloudCard: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            Text("Sign in with your Runway Tomorrow account and this iPhone shows your money, kept in step with the website.")
+            Text("Sign in with your Runway Tomorrow account and this iPhone shows your money, in step with the website.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

@@ -24,7 +24,7 @@ import LinkKit
         message = nil
         defer { working = false; handler = nil }
         let start = await CloudSync.shared.bank(["action": "start"])
-        guard start.ok, let token = start.token else { return fail(start.message ?? "Couldn't start the bank connection.") }
+        guard start.ok, let token = start.token else { return fail(start.message ?? "Couldn't start the bank connection. Try again.") }
         let outcome: Outcome = await withCheckedContinuation { cont in
             let once = Once()
             var config = LinkTokenConfiguration(token: token) { success in
@@ -53,7 +53,7 @@ import LinkKit
         case .linked(let publicToken, let name):
             message = "Bringing in \(name)… this can take a minute."
             let done = await CloudSync.shared.bank(["action": "finish", "publicToken": publicToken, "institution": name])
-            guard done.ok else { return fail(done.message ?? "Couldn't connect the bank.") }
+            guard done.ok else { return fail(done.message ?? "Couldn't connect the bank. Try again.") }
             await CloudSync.shared.sync(context, force: true)
             withAnimation(.smooth) { message = done.message ?? "Connected." }
         }

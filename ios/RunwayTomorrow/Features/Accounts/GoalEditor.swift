@@ -194,7 +194,7 @@ struct GoalEditor: View {
                         Label("Protect this money", systemImage: "lock.fill")
                     }
                 } footer: {
-                    Text("When on, the app will never suggest using this money to pay for something else, even if you're short.")
+                    Text("When on, we never suggest spending this money, even if you're short.")
                 }
                 .listRowBackground(Theme.surface)
 

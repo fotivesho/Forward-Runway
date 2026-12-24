@@ -135,7 +135,7 @@ struct BudgetView: View {
                     VStack(spacing: 10) {
                         BudgetHero(month: m, top: MonthBar(offset: $offset, forward: $forward, start: shownStart, compact: true),
                                    groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil,
-                                   bridge: m.mode == .now ? spare.map { "Plus \(Format.dollars($0.cents)) spare until payday (\(Format.shortDate($0.payday))). Today's limit uses the tighter of the two." } : nil) { drill = .income }
+                                   bridge: m.mode == .now ? spare.map { "Plus \(Format.dollars($0.cents)) spare until payday (\(Format.shortDate($0.payday))). Today's limit uses the lower of the two." } : nil) { drill = .income }
                         // The same nudges as Plan: the card bill against what cash can pay, and the month's budgets.
                         if m.mode == .now, !nudges.isEmpty { HStack { BudgetPillRow(pills: nudges); Spacer(minLength: 0) } }
                     }
@@ -378,7 +378,7 @@ private struct BudgetHero: View {
                         .foregroundStyle(AutoColor.soft)
                 }
             } else if balanced {
-                Text("Every dollar has a job")
+                Text("All your pay is planned")
                     .scaledFont(28, design: .serif)
                     .foregroundStyle(AutoColor.yours)
             } else {

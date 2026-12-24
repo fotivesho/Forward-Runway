@@ -461,7 +461,7 @@ struct TodayScreen: View {
 
     /// An icon for each kind of note: money held back, money already spent, anything else.
     private static func noteStyle(_ note: String) -> GlyphStyle {
-        if note.contains("kept aside") { return GlyphStyle(symbol: "lock.shield.fill", tint: CategoryStyle.savings.tint) }
+        if note.contains("set aside") { return GlyphStyle(symbol: "lock.shield.fill", tint: CategoryStyle.savings.tint) }
         if note.contains("already spent") { return CategoryStyle.shopping }
         return GlyphStyle(symbol: "info", tint: Theme.brand)
     }
@@ -489,7 +489,7 @@ private struct StatusPill: View {
             switch status {
             case .ok: ("On track", "checkmark.circle.fill", Theme.brand)
             case .tight: ("Tight", "exclamationmark.circle.fill", Theme.warn)
-            case .shortfall: ("Shortfall", "xmark.octagon.fill", Theme.danger)
+            case .shortfall: ("Short", "xmark.octagon.fill", Theme.danger)
             }
         }
         Label(text, systemImage: symbol)

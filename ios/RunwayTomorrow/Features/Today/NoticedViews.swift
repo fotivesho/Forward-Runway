@@ -489,7 +489,7 @@ struct NoticedActions: View {
             guard let id = q.txnId, let t = transactions.first(where: { $0.id == id }) else { return }
             t.excluded = true
             try? context.save()
-            finish("Excluded from spending", days: 3650)
+            finish("Left out of spending", days: 3650)
         case "plan":
             guard let p = q.plan, let account = cashAccount else { return }
             // A planned one-off: it's in your forecast from now on.
