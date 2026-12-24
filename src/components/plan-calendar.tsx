@@ -238,7 +238,7 @@ export function PlanCalendar({
           </div>
         )}
         {shown.length === 0 ? (
-          <EmptyState icon="plan" title={selected ? "No plans that day" : "No plans yet"}>
+          <EmptyState icon="plan" title={selected ? "Nothing planned that day" : "Nothing planned yet"}>
             {selected ? "Add a plan and the amount above updates." : "Connect your calendars or add a plan."}
           </EmptyState>
         ) : (

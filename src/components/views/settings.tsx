@@ -151,7 +151,7 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
           </div>
         </Fold>
         </div>
-        {snapshot.accounts.length === 0 && <EmptyState title="Nothing set up yet" action={<a className="btn btn-primary" href={base + "/onboarding"}>Start setup</a>} />}
+        {snapshot.accounts.length === 0 && <EmptyState title="Let&apos;s get you set up" action={<a className="btn btn-primary" href={base + "/onboarding"}>Start setup</a>} />}
       </div>
     </>
   );

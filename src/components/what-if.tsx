@@ -696,7 +696,7 @@ function ScenarioBuilder({ snapshot, input, today }: { snapshot: Snapshot; input
 
       <h3 className="mt-5 text-sm font-bold text-ink">Saved scenarios</h3>
       {snapshot.scenarios.length === 0 ? (
-        <EmptyState title="No saved scenarios" />
+        <EmptyState title="No saved what-ifs yet" />
       ) : (
         <ul className="mt-2 space-y-2">
           {snapshot.scenarios.map((s) => (
