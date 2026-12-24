@@ -128,7 +128,7 @@ export function HeroAfford({
   const low = shown ? (shown.lowestUsual ?? shown.lowest) : null;
   const cushion = shown && low ? low.after.cents - shown.floorCents : 0;
   const bill = shown?.card && !shown.cash.beyondHorizon ? shown.card : null;
-  const VERDICT_BG = { yes: "#0f7a3d", yes_with_plan: "#8a5300", not_yet: "#b3261e" } as const;
+  const VERDICT_BG = { yes: "#4fd47f", yes_with_plan: "#8a5300", not_yet: "#b3261e" } as const;
   const VERDICT_ICON = { yes: "✓", yes_with_plan: "↺", not_yet: "✕" } as const;
   const dot = (v: AffordCheck["verdict"]) => (v === "yes" ? "#5fbf83" : v === "yes_with_plan" ? "#e0a92a" : "#e5584b");
   const chip = (on: boolean) => (on ? "bg-[#0f1210] text-white" : "bg-[#eeeef2]");
@@ -193,8 +193,8 @@ export function HeroAfford({
               )}
 
               {/* The answer, loud */}
-              <div className="flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-white shadow-lg transition-colors" style={{ background: VERDICT_BG[shown.verdict] }}>
-                <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 text-base font-bold">{VERDICT_ICON[shown.verdict]}</span>
+              <div className="flex items-center gap-3 rounded-[20px] px-3.5 py-2.5 transition-colors" style={{ background: VERDICT_BG[shown.verdict], color: shown.verdict === "yes" ? "#06140b" : "#ffffff" }}>
+                <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-black/10 text-base font-bold">{VERDICT_ICON[shown.verdict]}</span>
                 <span className="min-w-0">
                   <span className="font-display block text-2xl leading-none">{tried ? (shown.verdict === "yes" ? "Then it fits." : "Closer.") : `${verdictWord(shown)}.`}</span>
                   <span className="mt-0.5 block text-[12px] leading-snug opacity-90">{tried ? `With: ${short(tried.title)}` : why}</span>

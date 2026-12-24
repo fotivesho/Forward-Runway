@@ -236,7 +236,7 @@ export function BudgetHero({
 }
 
 /** The Budget hero sits on a light card (only Today keeps the dark hero); these follow light and dark mode. */
-const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand-fill)", mintInk: "var(--color-brand)", overInk: "var(--color-warn)", sage: "var(--color-muted)", over: "var(--color-warn-fill)" };
+const HERO = { bg: "var(--color-surface)", line: "var(--color-line)", cream: "var(--color-ink)", soft: "var(--color-muted)", mid: "var(--color-ink)", mint: "var(--color-brand-fill)", mintInk: "var(--color-brand)", overInk: "var(--color-warn)", sage: "var(--color-bar-neutral)", over: "var(--color-warn-fill)" };
 const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px, var(--color-surface-2) 3px 6px)`;
 
 /**

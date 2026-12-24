@@ -229,14 +229,14 @@ export function Story({ d }: { d: LandingData }) {
         <p className="mt-2 font-num text-7xl leading-none text-display sm:text-8xl">{usd(d.hero.safeTodayCents)}</p>
         <p className="mt-3 text-sm text-muted">Every bill, plan and savings move is already covered.</p>
         <div className="mt-7 flex h-2 overflow-hidden rounded-full bg-surface-3">
-          <span className="bg-out" style={{ width: `${(life.billsCents / lifeTotal) * 100}%` }} />
-          <span className="bg-info" style={{ width: `${(life.plansCents / lifeTotal) * 100}%` }} />
+          <span className="bg-ink" style={{ width: `${(life.billsCents / lifeTotal) * 100}%` }} />
+          <span className="bg-faint" style={{ width: `${(life.plansCents / lifeTotal) * 100}%` }} />
           <span className="bg-brand" style={{ width: `${(life.everydayCents / lifeTotal) * 100}%` }} />
           <span className="bg-warn" style={{ width: `${(life.setAsideCents / lifeTotal) * 100}%` }} />
         </div>
         <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-muted">
-          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-out" />Bills</span>
-          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-info" />Plans</span>
+          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-ink" />Bills</span>
+          <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-faint" />Plans</span>
           <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-brand" />Everyday, predicted</span>
           <span><span className="mr-1 inline-block h-1.5 w-1.5 rounded-full bg-warn" />Set aside</span>
         </p>

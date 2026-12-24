@@ -673,3 +673,16 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
 
 /* One segmented control: every small switch inside a card. */
 .seg-opt { min-height: 36px; padding: 0 0.85rem; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background 160ms, color 160ms; touch-action: manipulation; }
+
+/* Amber tints come from the bright amber, never the brown one. */
+.bg-warn\/10 { background-color: color-mix(in srgb, var(--color-warn-fill) 14%, transparent); }
+.bg-warn\/12, .bg-warn\/15 { background-color: color-mix(in srgb, var(--color-warn-fill) 18%, transparent); }
+/* Fixed-cost bars: present, never louder than the green. */
+:root { --color-bar-neutral: #50555a; }
+:root[data-theme="dark"] { --color-bar-neutral: rgb(255 255 255 / 0.38); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bar-neutral: rgb(255 255 255 / 0.38); } }
+/* Dark: Today's top card is the one true-black block, edged, so it still stands apart from the cards. */
+:root[data-theme="dark"] .hero-dark { background: #000000; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); --color-surface: #000000; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-dark { background: #000000; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); --color-surface: #000000; } }
+/* Flat lists inside a card: dividers stop at the card's padding on both sides. */
+.list-flat { margin-inline: 0; }

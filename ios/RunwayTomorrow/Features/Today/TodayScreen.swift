@@ -587,14 +587,14 @@ private struct DayCapsStrip: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                SectionTitle(text: "The days ahead")
+                SectionTitle(text: "Days ahead")
                 // How the days add up sits behind ⓘ, so Today leads with one number (as on the website).
                 Button { showInfo = true } label: {
                     Image(systemName: "info.circle").font(.footnote).foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("About the days ahead")
-                .alert("The days ahead", isPresented: $showInfo) {
+                .alert("Days ahead", isPresented: $showInfo) {
                     Button("OK", role: .cancel) {}
                 } message: {
                     Text("Each light is a day: the taller it is, the more room that day has. A solid light is known; an outlined one is an estimate until its pay period starts. A dot above means a plan sits on that day, with its money set aside on top." + (untilPayday.map { " " + $0 } ?? ""))

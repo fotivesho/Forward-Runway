@@ -60,7 +60,7 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
         <p className="mt-2 flex justify-between gap-x-2 whitespace-nowrap text-[12px] text-muted">
           <span><Swatch c="var(--color-brand-fill)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
           <span><Swatch c="var(--color-brand-fill)" striped /> To come <Money cents={still} whole className="font-bold text-ink" /></span>
-          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand-fill) 18%, transparent)" /> Yours <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
+          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand-fill) 30%, transparent)" /> Yours <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
         </p>
       )}
       {(a.yoursCents < 0 || mode !== "now") && (
@@ -95,7 +95,6 @@ export function GroupRow({ href, name, color, sub, cents, share }: { href: strin
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-bold text-ink">{name}</span>
         <span className="block truncate text-[13px] text-muted">{sub}</span>
-        <span aria-hidden className="mt-1.5 block h-1 rounded-full" style={{ width: `${Math.max(3, Math.min(100, share * 100))}%`, background: "color-mix(in srgb, var(--color-brand-fill) 35%, transparent)" }} />
       </span>
       <span className="text-right">
         <Money cents={cents} whole className="block text-[15px] font-bold text-ink" />
