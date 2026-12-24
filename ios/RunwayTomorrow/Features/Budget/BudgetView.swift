@@ -141,7 +141,6 @@ struct BudgetView: View {
                     VStack(spacing: 10) {
                         BudgetHero(month: m, groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil,
                                    bridge: m.mode == .now ? spare.map { "Plus \(Format.dollars($0.cents)) spare until payday (\(Format.shortDate($0.payday))). Today's limit uses the tighter of the two." } : nil) { drill = .income }
-                        if m.mode == .now, let spend { todayRow(spend) }
                         // The same nudges as Plan: the card bill against what cash can pay, and the month's budgets.
                         if m.mode == .now, !nudges.isEmpty { HStack { BudgetPillRow(pills: nudges); Spacer(minLength: 0) } }
                     }
@@ -783,7 +782,7 @@ private struct CategoryRow: View {
                             .font(.subheadline.weight(.bold))
                             .foregroundStyle(category.freeCents < -50 ? overTint : Color.primary)
                         // Left counts what's planned in it too: say so (as on the website).
-                        Text("of \(Format.dollars(category.budgetCents))" + (category.plannedCents > 0 && !(category.freeCents >= -50 && category.freeCents < 50) ? " · \(Format.dollars(category.plannedCents)) planned" : planOver ? ", after plans" : "")).font(.caption).foregroundStyle(.secondary)
+                        Text("of \(Format.dollars(category.budgetCents))" + (category.plannedCents > 0 && !(category.freeCents >= -50 && category.freeCents < 50) ? " · \(Format.dollars(category.plannedCents)) planned" : "")).font(.caption).foregroundStyle(.secondary)
                     }
                     .monospacedDigit()
                     .frame(minWidth: 80, alignment: .trailing)

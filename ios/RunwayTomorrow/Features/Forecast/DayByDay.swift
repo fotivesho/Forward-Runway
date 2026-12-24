@@ -248,10 +248,10 @@ struct DayByDayCard: View {
                 VStack(alignment: .trailing, spacing: 0) {
                     if let l = r.limit {
                         // The day's number includes its plan's money; the caption says how much of it is the plan.
-                        Text("\(l.firm ? "" : "~")\(r.date != today || shown(r) % 100 == 0 ? Format.dollars(shown(r)) : Format.exact(shown(r)))")
-                            .font(.system(.body, design: .serif).weight(.semibold))
+                        Text(Format.dollars(shown(r)))
+                            .font(.body.weight(.semibold))
                             .monospacedDigit()
-                            .foregroundStyle(Theme.display)
+                            .foregroundStyle(Theme.display.opacity(l.firm ? 1 : 0.6))
                         if l.spent > 0 { Text("left").font(.caption2).foregroundStyle(.tertiary) }
                         if planTake(r) > 0 { Text("\(Format.dollars(planTake(r))) plan").font(.caption2.weight(.medium)).foregroundStyle(Theme.info) }
                     } else {

@@ -59,11 +59,8 @@ struct PlanCalendarView: View {
     private var spending: [EventView] { views.filter { !$0.isFree } }
     private func plansOn(_ d: Day) -> [EventView] { views.filter { $0.event.date == d } }
     private func planCaps(_ d: Day) -> Cents { plansOn(d).reduce(0) { $0 + ($1.advice?.capCents ?? 0) } }
-    /// After this pay period a day's limit is an estimate: "~", as Today shows it.
-    private func about(_ d: Day) -> String {
-        let end = state.limits.payPeriods.first { $0.start <= today && today <= $0.end }?.end ?? today
-        return d > end ? "~" : ""
-    }
+    /// After this pay period a day's limit is an estimate; no mark on it (as on the website).
+    private func about(_ d: Day) -> String { "" }
 
     private func dayTotal(_ d: Day) -> Cents? {
         state.limits.baselineByDay[d.iso].map { max(0, SpendToday.paceLimit(state.spend, today: today, date: d, base: $0, event: planCaps(d)) - planCaps(d)) }
