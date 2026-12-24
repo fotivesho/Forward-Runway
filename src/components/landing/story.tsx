@@ -116,7 +116,7 @@ export function Story({ d }: { d: LandingData }) {
                 <span className="mt-0.5 block text-xs text-faint">{formatShort(e.date)}</span>
               </span>
               <span className="text-right">
-                <span className="block font-num text-lg leading-none text-ink">~{usd(e.cents)}</span>
+                <span className="block font-num text-lg leading-none text-ink">{usd(e.cents)}</span>
                 <span className={`mt-1 flex items-center justify-end gap-1 text-[12px] font-semibold ${VERDICT[e.verdict].cls}`}><span className={`h-1.5 w-1.5 rounded-full ${VERDICT[e.verdict].dot}`} />{VERDICT[e.verdict].label}</span>
               </span>
             </li>
@@ -203,7 +203,7 @@ export function Story({ d }: { d: LandingData }) {
                   <Glyph name={h.category} size="xs" />
                   <span className="flex-1 text-sm text-ink">{h.category}</span>
                   <span className="text-xs text-faint">{h.perWeek < 1 ? "now and then" : `${Math.round(h.perWeek)}× a week`}</span>
-                  <span className="w-14 text-right font-num text-[15px] text-ink">~{usd(h.expectedCents)}</span>
+                  <span className="w-14 text-right font-num text-[15px] text-ink">{usd(h.expectedCents)}</span>
                 </li>
               ))}
             </ul>

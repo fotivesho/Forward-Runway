@@ -12,7 +12,7 @@ export function ViewTabs({ label, items, root }: { label: string; items: Array<{
   const path = usePathname() ?? "";
   const base = path.startsWith("/demo") ? "/demo" : "/app";
   return (
-    <div className="sticky top-[calc(env(safe-area-inset-top)+2.6rem)] z-20 -mx-4 mb-4 bg-bg/[0.97] px-4 py-2 backdrop-blur-md sm:-mx-6 sm:px-6 lg:static lg:top-auto lg:mx-0 lg:bg-transparent lg:px-0 lg:py-0 lg:backdrop-blur-none">
+    <div className="sticky top-[calc(env(safe-area-inset-top)+2.6rem)] z-20 -mx-4 mb-4 bg-bg px-4 py-2 sm:-mx-6 sm:px-6 lg:static lg:top-auto lg:mx-0 lg:bg-transparent lg:px-0 lg:py-0">
       <nav aria-label={label} className="flex rounded-xl bg-surface-2 p-1 lg:max-w-[520px]">
         {items.map((t) => {
           const href = base + t.href;

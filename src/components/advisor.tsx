@@ -232,7 +232,7 @@ export function EventCard({ view, compact = false, dateLabel, trigger, flat = fa
             {!planCategory(view) && <span aria-hidden className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-info text-[12px] font-bold text-surface">?</span>}
           </span>
           <span className="min-w-0 flex-1">
-            <span className={`${flat ? "block truncate text-[15px]" : "line-clamp-2 text-[16px] break-words"} font-semibold leading-snug text-ink`}>{event.title}</span>
+            <span className={`${flat ? "line-clamp-2 text-[15px] break-words" : "line-clamp-2 text-[16px] break-words"} font-semibold leading-snug text-ink`}>{event.title}</span>
             {/* The status sits under the name (as in Coming up on Today), so the name gets the room. */}
             {flat && dateLabel ? (
               <span className="block truncate text-[13px] text-muted">{dateLabel}{!needs && saved && !advice?.userDecided && verdictLabel && verdictLabel !== "Fits" && <> · <span className={`font-semibold ${tone}`}>{verdictLabel}</span></>}</span>

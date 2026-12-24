@@ -44,7 +44,7 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
   const still = a.outCents - a.doneCents;
   return (
     <section className="hero-soft p-4 sm:p-5" aria-label="Bills this month">
-      <p className="font-display text-[40px] leading-tight">
+      <p className="font-display text-[44px] leading-tight">
         <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-muted">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>
       <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-[34px] gap-[2px] overflow-hidden rounded-lg">
@@ -60,12 +60,13 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
         <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[13px] text-muted">
           <span><Swatch c="var(--color-brand)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
           <span><Swatch c="var(--color-brand)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
+          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand) 18%, transparent)" /> Left for you <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
         </p>
       )}
-      <p className="mt-3 flex items-center gap-2 border-t border-line pt-3 text-[15px]">
-        <span className="flex-1 text-muted">{a.yoursCents < 0 ? "Short this month" : "After bills & savings"} <Money cents={a.yoursCents} whole className={`font-bold ${a.yoursCents < 0 ? "text-warn" : "text-ink"}`} /></span>
-        {budgetHref && <Link href={budgetHref} className="press inline-flex min-h-9 items-center font-bold text-brand">Budget <ChevronRight size={14} aria-hidden /></Link>}
-      </p>
+      {(a.yoursCents < 0 || mode !== "now") && (
+        <p className="mt-2 text-[13px] text-muted">{a.yoursCents < 0 ? "Short this month" : "Left for you"} <Money cents={a.yoursCents} whole className={`font-bold ${a.yoursCents < 0 ? "text-warn" : "text-ink"}`} /></p>
+      )}
+      {budgetHref && <Link href={budgetHref} className="press mt-1 inline-flex min-h-9 items-center text-[15px] font-semibold text-brand">Budget <ChevronRight size={14} aria-hidden /></Link>}
     </section>
   );
 }
@@ -94,7 +95,7 @@ export function GroupRow({ href, name, color, sub, cents, share }: { href: strin
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-bold text-ink">{name}</span>
         <span className="block truncate text-[13px] text-muted">{sub}</span>
-        <span aria-hidden className="mt-1.5 block h-1 rounded-full" style={{ width: `${Math.max(3, Math.min(100, share * 100))}%`, background: color }} />
+        <span aria-hidden className="mt-1.5 block h-1 rounded-full" style={{ width: `${Math.max(3, Math.min(100, share * 100))}%`, background: "color-mix(in srgb, var(--color-brand) 35%, transparent)" }} />
       </span>
       <span className="text-right">
         <Money cents={cents} whole className="block text-[15px] font-bold text-ink" />

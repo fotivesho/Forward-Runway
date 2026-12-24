@@ -45,7 +45,7 @@ export function PlannerTry({ periods, history, bias = {} }: { periods: Array<{ s
                 <span className="mt-1.5 block">With your own data it uses what you really spend, even at specific places, and gets closer with every plan you finish.</span>
               </Info>
             </p>
-            <p className="font-num text-4xl leading-none text-display">~{usd(amount)}</p>
+            <p className="font-num text-4xl leading-none text-display">{usd(amount)}</p>
             <p className="mt-1 text-xs text-muted">usually {usd(est.low)}–{usd(est.high)}</p>
           </div>
           <div className="text-right">
@@ -53,7 +53,7 @@ export function PlannerTry({ periods, history, bias = {} }: { periods: Array<{ s
               <>
                 <p className="text-[12px] text-muted">Leaves</p>
                 <p className="font-num text-2xl leading-none text-brand">{usd(left)}</p>
-                <p className="text-[12px] text-faint">~{usd(left / days)}/day</p>
+                <p className="text-[12px] text-faint">{usd(left / days)}/day</p>
               </>
             ) : (
               <>

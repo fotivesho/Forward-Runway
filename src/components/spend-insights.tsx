@@ -112,7 +112,6 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
       <div className="mt-4 rounded-2xl bg-surface-2/60 p-3.5">
         <p className="flex flex-wrap items-baseline justify-between gap-2">
           <span className="font-semibold text-ink">{b.label}{b.current && <span className="font-normal text-muted"> · {view === "expected" && details[idx]!.expected ? "expected" : "so far"}</span>}</span>
-          <span className={`text-lg font-bold tabular-nums ${net >= 0 ? "text-in" : "text-ink"}`}><Money cents={net} whole sign /></span>
         </p>
         <FlowList title="Money in" total={side.inCents} tone="in" groups={side.ins} max={maxIn} />
         <FlowList title="Money out" total={side.outCents} tone="out" groups={outs} max={maxOut} />

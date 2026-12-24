@@ -299,7 +299,7 @@ function PayBar({ top, income, auto, budgets, spent, ahead = 0, overInRows = 0, 
               <span className="mt-1.5 block">The small tick on each bar is where an even pace would have you today. Fill past it and you&apos;re spending ahead.</span>
             </Info></span>
           </p>
-          <p className="mt-1.5 font-display leading-none tabular">
+          <p className="mt-3 font-display leading-none tabular">
             {/* Left to spend counts down to zero; past it, how far over (in red). Planned past your pay leads, so the headline and the number agree. */}
             {overPay ? (
               <>

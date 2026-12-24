@@ -111,7 +111,7 @@ export function AutopilotView(p: AutoProps) {
       {a.count > 0 && (
         <div>
           <ListHead title={`${a.count} repeating`} searchHref={`${here}?part=all`} />
-          <div className="mt-1">
+          <div className="panel mt-2 px-4 py-1">
             {bm.income.lines.length > 0 && <GroupRow href={`${here}?part=in`} name="Money in" color={GROUP_COLOR.in} sub={incomeSub(bm.income.lines)} cents={a.payCents} share={1} />}
             {a.groups.map((g) => <GroupRow key={g.key} href={`${here}?part=${g.key}`} name={g.name} color={GROUP_COLOR[g.key]} sub={sub(g.items)} cents={g.cents} share={g.cents / pay} />)}
             {moves.length > 0 && (
@@ -124,10 +124,11 @@ export function AutopilotView(p: AutoProps) {
                 <ChevronRight size={20} className="text-faint" aria-hidden />
               </Link>
             )}
+            {p.hasAccounts && <div className="-mx-4 border-t border-line"><AddButton row what="rule" accounts={accounts} today={today} label="Add something that repeats" /></div>}
           </div>
         </div>
       )}
-      {p.hasAccounts && <AddButton soft what="rule" accounts={accounts} today={today} label="Add something that repeats" />}
+      {p.hasAccounts && a.count === 0 && <AddButton soft what="rule" accounts={accounts} today={today} label="Add something that repeats" />}
       <FoundRow suggestions={p.suggestions} accounts={accounts} today={today} />
       {/* In vs out, below what repeats: pay coming in against everything going out, by month or pay period. */}
       {p.flow && <CashFlowCard data={p.flow} />}

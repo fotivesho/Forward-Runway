@@ -23,6 +23,13 @@ import { DraftButton } from "./smart-help";
 import { useSmart } from "./smart-ctx";
 
 const STAT = { good: "text-brand", warn: "text-warn", info: "text-display" } as const;
+const DOT = { good: "bg-brand", warn: "bg-warn", info: "" } as const;
+/** One shape for every value in a list: a signed amount, with "/mo" or "/yr" at most. */
+const shortStat = (stat: string) => {
+  const t = stat.replace(/^~/, "").replace(/ since .*$/, "");
+  return t.endsWith(" less") ? "−" + t.slice(0, -5) : t;
+};
+const tidyTitle = (t: string) => t.replace(/ every ~(\d+) mo\b/, ", every $1 months").replace(/~/g, "");
 const WASH = { good: "from-brand/15", warn: "from-warn/15", info: "from-info/12" } as const;
 const RING = { good: "border-brand/40", warn: "border-warn/45", info: "border-line" } as const;
 
@@ -92,8 +99,8 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
             <li key={n.id}>
               <button type="button" onClick={() => setOpen(n)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-surface-2/60">
                 <Glyph name={n.icon} size="sm" />
-                <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-ink">{n.title}</span>
-                <span className={`shrink-0 text-base font-semibold tabular ${STAT[n.tone]}`}>{n.stat.replace(/^~/, "")}</span>
+                <span className="min-w-0 flex-1 truncate text-sm font-semibold leading-snug text-ink">{tidyTitle(n.title)}</span>
+                <span className="flex shrink-0 items-center gap-1.5 text-[15px] font-semibold tabular text-ink">{DOT[n.tone] && <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${DOT[n.tone]}`} />}{shortStat(n.stat)}</span>
                 <span aria-hidden className="text-faint">›</span>
               </button>
             </li>
@@ -372,7 +379,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
         <span className="block truncate text-[15px] font-semibold leading-snug text-ink">{lead.title}</span>
         <span className="block text-[12px] text-muted">Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
       </span>
-      <span className="shrink-0 text-[15px] font-semibold tabular text-ink">{lead.stat.replace(/^~/, "").split(" ")[0]}</span>
+      <span className="shrink-0 text-[15px] font-semibold tabular text-ink">{shortStat(lead.stat)}</span>
       <span aria-hidden className="text-faint">›</span>
     </Link>
   );

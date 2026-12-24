@@ -366,7 +366,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           const h = 24 + Math.round(48 * Math.min(1, full / tallest));
           const payday = !!m.nextPayday && d.date === m.nextPayday;
           const tone = d.lean ? "var(--color-warn)" : "var(--color-brand)";
-          const short = limit >= 100_000 ? `$${(limit / 100_000).toFixed(1)}k` : `$${Math.round(limit / 100)}`;
+          const short = `$${Math.round(limit / 100).toLocaleString("en-US")}`;
           return (
             <li key={d.date} className={span === 7 ? (isToday ? "flex-[1.5]" : "flex-1") : "w-3 shrink-0"}>
               <button type="button" onClick={() => setSelected(on ? null : d.date)} aria-pressed={on}
