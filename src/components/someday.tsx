@@ -79,14 +79,14 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
   return (
     <section aria-label="Someday" className="mt-6">
       <p className="list-label">Someday</p>
-      <ul className="list-group">
+      <ul className="list-group list-flat">
         {sorted.map((it) => (
           <li key={it.id}>
             <button type="button" onClick={() => setOpen(it)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
               <Glyph name={it.category ?? "plan"} size="md" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[16px] font-semibold text-ink">{it.title}</span>
-                <span className={`block text-[13px] ${fits[it.id] ? "text-brand" : "text-faint"}`}>{when(fits[it.id], it.id)}{slows[it.id] && <span className="text-warn"> · slows {slows[it.id]}</span>}</span>
+                {slows[it.id] ? <span className="block text-[13px] text-warn">{fits[it.id] && fits[it.id] !== ctx?.today ? `${when(fits[it.id], it.id)} · ` : ""}Slows {slows[it.id]}</span> : <span className={`block text-[13px] ${fits[it.id] ? "text-muted" : "text-faint"}`}>{when(fits[it.id], it.id)}</span>}
               </span>
               <Money cents={it.cents} whole className="shrink-0 text-[16px] font-semibold tabular text-ink" />
             </button>

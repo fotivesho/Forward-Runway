@@ -148,7 +148,7 @@ function SaveTheRest({ cents, month, accounts }: { cents: number; month: string;
 
 /** Budget's hero: whether every dollar has a job, one ring, and today's limit. */
 export function BudgetHero({
-  month,
+  chips, month,
   nav,
   income,
   bills,
@@ -174,7 +174,7 @@ export function BudgetHero({
   /** The category furthest past its budget, named in the headline. */
   worstOver?: { name: string; cents: number } | null;
   /** One quiet line tying "left to spend" (the month's budgets) to Today's spare cash (until payday). */
-  bridge?: React.ReactNode;
+  chips?: React.ReactNode; bridge?: React.ReactNode;
   /** What categories went past their own budget (spent plus plans): it comes out of what's left, so the rows below add up to the hero. */
   overInRows?: number;
   /** How the month is going, and today's number (cash ceiling, budget pace): the month you're in. */
@@ -228,7 +228,7 @@ export function BudgetHero({
   }
   return (
     <section aria-label="This month">
-      <PayBar top={<MonthBar compact label={month} nav={nav} />} bridge={bridge} income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} worstOver={worstOver} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
+      <PayBar chips={chips} top={<MonthBar compact label={month} nav={nav} />} bridge={bridge} income={income} auto={b + sv} budgets={ev} spent={spent} ahead={plannedAhead} overInRows={overInRows} worstOver={worstOver} pace={pace} groups={groups} mode={mode} note={verdict && verdict.status !== "none" ? null : note} verdict={verdict}
         save={left > 0 && !balanced && mode !== "past" && monthStart ? <SaveTheRest cents={(Math.round(income / 100) - Math.round((b + sv) / 100) - Math.round(ev / 100)) * 100} month={monthStart} accounts={savings} /> : null}
         incomeHref={incomeRow?.href} />
     </section>
@@ -244,8 +244,8 @@ const heroStripes = (c: string) => `repeating-linear-gradient(135deg, ${c} 0 3px
  * as you spend, a mint tick where you should be today), then what's not planned yet (mint stripes).
  * When plans add up to more than pay, the part past the pay line turns red.
  */
-function PayBar({ top, income, auto, budgets, spent, ahead = 0, overInRows = 0, worstOver = null, pace, groups, mode, note, save, incomeHref, verdict, bridge }: {
-  top?: React.ReactNode; bridge?: React.ReactNode; worstOver?: { name: string; cents: number } | null;
+function PayBar({ chips, top, income, auto, budgets, spent, ahead = 0, overInRows = 0, worstOver = null, pace, groups, mode, note, save, incomeHref, verdict, bridge }: {
+  top?: React.ReactNode; chips?: React.ReactNode; bridge?: React.ReactNode; worstOver?: { name: string; cents: number } | null;
   income: number; auto: number; budgets: number; spent: number; ahead?: number; overInRows?: number; pace?: number; groups: Array<{ key: AutoGroupKey; cents: number }>;
   mode: "now" | "past" | "plan"; note?: React.ReactNode; save?: React.ReactNode; incomeHref?: string; verdict?: SpendToday | null;
 }) {
@@ -304,13 +304,13 @@ function PayBar({ top, income, auto, budgets, spent, ahead = 0, overInRows = 0, 
             {overPay ? (
               <>
                 {/* Calm first: what's left to spend. How far budgets run past pay is the small line under it. */}
-                <span className="text-[40px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
+                <span className="text-[44px]" style={{ color: HERO.cream }}><Money cents={net} whole /></span>
                 <span className="font-sans text-[15px]" style={{ color: HERO.soft }}> left to spend</span>
                 <span className="mt-1.5 block font-sans text-[13px]" style={{ color: HERO.soft }}><Money cents={-freeW} whole /> of budgets past your pay</span>
               </>
             ) : (
               <>
-                <span className="text-[40px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
+                <span className="text-[44px]" style={{ color: net < 0 ? HERO.over : HERO.cream }}><Money cents={Math.abs(net)} whole /></span>
                 <span className="font-sans text-[15px]" style={{ color: HERO.soft }}> {net < 0 ? "over budget" : "left to spend"}</span>
               </>
             )}
@@ -375,6 +375,7 @@ function PayBar({ top, income, auto, budgets, spent, ahead = 0, overInRows = 0, 
       </p>
       </details>
       {note && <p className="mt-1 text-[13px] leading-snug" style={{ color: HERO.soft }}>{note}</p>}
+      {chips && <div className="mt-2 empty:hidden">{chips}</div>}
     </div>
   );
 }

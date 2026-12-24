@@ -613,3 +613,6 @@ details[open] > .disclose::after { transform: rotate(225deg); margin-top: 0.15re
    amber  = over a budget, or look here
    red    = below your minimum, or a destructive action; nothing else
    hues   = a category's identity, in its icon tile only (bars stay green or amber) */
+
+/* A list that sits inside a card: the card is the surface, the list adds none. */
+.list-flat { background: transparent; box-shadow: none; margin-inline: -1rem; }

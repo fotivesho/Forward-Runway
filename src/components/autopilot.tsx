@@ -57,10 +57,10 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
         {yours > 0 && <span style={{ flex: yours / total, background: "color-mix(in srgb, var(--color-brand) 18%, transparent)" }} />}
       </div>
       {mode === "now" && (
-        <p className="mt-1.5 flex flex-wrap gap-x-3.5 text-[13px] text-muted">
+        <p className="mt-2 flex justify-between gap-x-2 whitespace-nowrap text-[12px] text-muted">
           <span><Swatch c="var(--color-brand)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
-          <span><Swatch c="var(--color-brand)" striped /> Still to come <Money cents={still} whole className="font-bold text-ink" /></span>
-          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand) 18%, transparent)" /> Left for you <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
+          <span><Swatch c="var(--color-brand)" striped /> To come <Money cents={still} whole className="font-bold text-ink" /></span>
+          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand) 18%, transparent)" /> Yours <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
         </p>
       )}
       {(a.yoursCents < 0 || mode !== "now") && (

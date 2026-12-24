@@ -32,7 +32,7 @@ export function ScrollTitle() {
     return () => io.disconnect();
   }, [path]);
   return (
-    <div aria-hidden className={`fixed inset-x-0 top-0 z-30 border-b border-line/60 bg-bg/[0.97] pt-[env(safe-area-inset-top)] backdrop-blur-md transition-all duration-200 lg:hidden ${title ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"}`}>
+    <div aria-hidden className={`fixed inset-x-0 top-0 z-30 bg-bg pt-[env(safe-area-inset-top)] transition-all duration-200 lg:hidden ${title ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"}`}>
       <p className="py-2.5 text-center text-sm font-semibold text-ink">{title}</p>
     </div>
   );

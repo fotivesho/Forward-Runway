@@ -242,7 +242,7 @@ export function PlanCalendar({
             {selected ? "Add a plan and the amount above updates." : "Connect your calendars or add a plan."}
           </EmptyState>
         ) : (
-          <ul className="list-group">
+          <ul className="list-group list-flat">
             {[...groups.entries()].map(([date, list]) => (
               <Fragment key={date}>
                   {list.map((v) =>
@@ -264,7 +264,7 @@ export function PlanCalendar({
           </ul>
         )}
         {!selected && free.length > 0 && (
-          <details className="mt-4 rounded-2xl bg-surface p-3 text-sm shadow-[var(--card-shadow)]">
+          <details className="mt-2 border-t border-line pt-3 text-sm">
             <summary className="disclose cursor-pointer font-medium text-muted">{free.length} event{free.length === 1 ? "" : "s"} that cost nothing</summary>
             <ul className="mt-2 space-y-2">
               {free.map((v) => <EventCard key={v.event.id} view={v} accounts={accounts} {...planNotes(budget, v.event.id)} />)}
