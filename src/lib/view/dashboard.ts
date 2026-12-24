@@ -235,7 +235,8 @@ export function buildEventViews(s: Snapshot, today: ISODate, from: ISODate, to: 
         // From your history or typical amounts: use the smart estimate (the right meal, the people).
         if (estimate.source === "your_history" || estimate.source === "typical" || estimate.source === "unknown") {
           const sm = smartFor(event, estimate.category);
-          if (sm) estimate = { cents: sm.e.cents, source: sm.e.basedOn ? "your_history" : "typical", category: sm.f.category, basis: sm.e.reasons[0] ?? estimate.basis, needsInput: false, fromPlace: !!sm.e.fromPlace };
+          // A typical amount for this very occasion (a wedding, a flight) beats the typical amount for its whole category.
+          if (sm) estimate = { cents: sm.e.basedOn || estimate.source !== "typical" ? sm.e.cents : Math.max(sm.e.cents, estimate.cents), source: sm.e.basedOn ? "your_history" : "typical", category: sm.f.category, basis: sm.e.reasons[0] ?? estimate.basis, needsInput: false, fromPlace: !!sm.e.fromPlace };
         } else if (estimate.source === "smart_guess") {
           // Your own visits to this place, or your past plans with this person or place, beat a guess about it.
           const sm = smartFor(event, estimate.category);

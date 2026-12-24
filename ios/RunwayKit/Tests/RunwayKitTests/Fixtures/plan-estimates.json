@@ -4496,54 +4496,24 @@
    "normalized": "birthday dinner maya",
    "facts": {
     "category": "Dining",
-    "people": 1,
+    "people": 2,
     "place": null,
     "nights": null,
     "meal": "dinner",
     "known": true
    },
    "estimate": {
-    "cents": 4500,
-    "low": 3500,
-    "high": 5000,
+    "cents": 8500,
+    "low": 7000,
+    "high": 10000,
     "perPersonCents": 4266,
-    "people": 1,
-    "confidence": "high",
-    "reasons": [
-     "Your last 88 dining purchases were usually about $43",
-     "Evened out 3 unusually big amounts so they don't skew this",
-     "Tax and tip are already in your past totals"
-    ],
-    "basedOn": 88,
-    "fromPlace": false,
-    "fromPlans": false,
-    "options": [
-     {
-      "label": "Usual",
-      "cents": 4500
-     },
-     {
-      "label": "Nicer",
-      "cents": 6500
-     },
-     {
-      "label": "Treat",
-      "cents": 9000
-     }
-    ]
-   },
-   "biased": {
-    "cents": 5000,
-    "low": 4000,
-    "high": 5500,
-    "perPersonCents": 4778,
-    "people": 1,
+    "people": 2,
     "confidence": "high",
     "reasons": [
      "Your last 88 dining purchases were usually about $43",
      "Evened out 3 unusually big amounts so they don't skew this",
      "Tax and tip are already in your past totals",
-     "Your dining plans usually end up 12% over the estimate, so this is adjusted up"
+     "2 people, so about $43 a person × 2"
     ],
     "basedOn": 88,
     "fromPlace": false,
@@ -4551,28 +4521,61 @@
     "options": [
      {
       "label": "Usual",
-      "cents": 5000
+      "cents": 8500
      },
      {
       "label": "Nicer",
-      "cents": 7000
+      "cents": 12000
      },
      {
       "label": "Treat",
-      "cents": 10000
+      "cents": 17000
+     }
+    ]
+   },
+   "biased": {
+    "cents": 9500,
+    "low": 8000,
+    "high": 11500,
+    "perPersonCents": 4778,
+    "people": 2,
+    "confidence": "high",
+    "reasons": [
+     "Your last 88 dining purchases were usually about $43",
+     "Evened out 3 unusually big amounts so they don't skew this",
+     "Tax and tip are already in your past totals",
+     "Your dining plans usually end up 12% over the estimate, so this is adjusted up",
+     "2 people, so about $48 a person × 2"
+    ],
+    "basedOn": 88,
+    "fromPlace": false,
+    "fromPlans": false,
+    "options": [
+     {
+      "label": "Usual",
+      "cents": 9500
+     },
+     {
+      "label": "Nicer",
+      "cents": 13500
+     },
+     {
+      "label": "Treat",
+      "cents": 19000
      }
     ]
    },
    "starter": {
-    "cents": 6000,
-    "low": 3500,
-    "high": 10500,
+    "cents": 11500,
+    "low": 7000,
+    "high": 20500,
     "perPersonCents": 5760,
-    "people": 1,
+    "people": 2,
     "confidence": "starter",
     "reasons": [
      "No dining history yet, so this starts from typical amounts",
-     "Tax and tip included"
+     "Tax and tip included",
+     "2 people, so about $58 a person × 2"
     ],
     "basedOn": 0,
     "fromPlace": false,
@@ -4580,15 +4583,15 @@
     "options": [
      {
       "label": "Usual",
-      "cents": 6000
+      "cents": 11500
      },
      {
       "label": "Nicer",
-      "cents": 10500
+      "cents": 20500
      },
      {
       "label": "Treat",
-      "cents": 16000
+      "cents": 31000
      }
     ]
    },
@@ -10692,14 +10695,14 @@
      "id": "00000000-0000-4000-e000-000000000007",
      "category": null,
      "estimate": {
-      "cents": 30000,
+      "cents": 35000,
       "source": "typical",
       "category": "Travel",
       "basis": "No travel history yet, so this starts from typical amounts",
       "needsInput": false,
       "fromPlace": false
      },
-     "plannedCents": 30000,
+     "plannedCents": 35000,
      "duplicate": null,
      "sourceName": "Personal"
     },
@@ -10707,14 +10710,14 @@
      "id": "00000000-0000-4000-e000-000000000009",
      "category": null,
      "estimate": {
-      "cents": 4500,
+      "cents": 9000,
       "source": "your_history",
       "category": "Dining",
       "basis": "Your last 88 dining purchases were usually about $43",
       "needsInput": false,
       "fromPlace": false
      },
-     "plannedCents": 4500,
+     "plannedCents": 9000,
      "duplicate": null,
      "sourceName": "Shared with Jordan"
     },
@@ -10722,14 +10725,14 @@
      "id": "00000000-0000-4000-e000-000000000010",
      "category": null,
      "estimate": {
-      "cents": 30000,
+      "cents": 35000,
       "source": "typical",
       "category": "Travel",
       "basis": "No travel history yet, so this starts from typical amounts",
       "needsInput": false,
       "fromPlace": false
      },
-     "plannedCents": 30000,
+     "plannedCents": 35000,
      "duplicate": null,
      "sourceName": "Personal"
     }
@@ -15977,14 +15980,14 @@
      "id": "00000000-0000-4000-e000-000000000007",
      "category": null,
      "estimate": {
-      "cents": 30000,
+      "cents": 35000,
       "source": "typical",
       "category": "Travel",
       "basis": "No travel history yet, so this starts from typical amounts",
       "needsInput": false,
       "fromPlace": false
      },
-     "plannedCents": 30000,
+     "plannedCents": 35000,
      "duplicate": null,
      "sourceName": "Personal"
     },
@@ -15992,14 +15995,14 @@
      "id": "00000000-0000-4000-e000-000000000009",
      "category": null,
      "estimate": {
-      "cents": 5000,
+      "cents": 10000,
       "source": "your_history",
       "category": "Dining",
       "basis": "Your last 93 dining purchases were usually about $44",
       "needsInput": false,
       "fromPlace": false
      },
-     "plannedCents": 5000,
+     "plannedCents": 10000,
      "duplicate": null,
      "sourceName": "Shared with Jordan"
     },
@@ -16007,14 +16010,14 @@
      "id": "00000000-0000-4000-e000-000000000010",
      "category": null,
      "estimate": {
-      "cents": 30000,
+      "cents": 35000,
       "source": "typical",
       "category": "Travel",
       "basis": "No travel history yet, so this starts from typical amounts",
       "needsInput": false,
       "fromPlace": false
      },
-     "plannedCents": 30000,
+     "plannedCents": 35000,
      "duplicate": null,
      "sourceName": "Personal"
     }

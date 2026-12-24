@@ -559,6 +559,10 @@ public enum SmartEstimate {
         ("\\b(oil change|tires?|car|mechanic|service)\\b", "Car"),
     ]
 
+    /// "for Maya", "for mom": for a person (not "for 4", "for the house", "for work").
+    static let forSomeone = "\\bfor (?!the |a |an |my |our |me |us |work |home |fun |now |sure |real |free |sale |rent |\\d)[a-z]+ "
+    static let occasion = "\\b(birthday|anniversary|date night|valentine)"
+
     /// "Dinner with Sam and Priya at Lucia's" → Dining, 3 people, at "lucia s".
     public static func readTitle(_ title: String, fallbackCategory: String? = nil) -> PlanFacts {
         let raw = title.lowercased()
@@ -579,6 +583,9 @@ public enum SmartEstimate {
             let names = RX.split("\\band\\b|,", w).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
             let group = RX.test("\\b(friends|family|team|everyone|crew|guys|girls)\\b", w)
             people = group ? 4 : 1 + max(1, names.count)
+        } else if (category == "Dining" || category == "Coffee") && (RX.test(forSomeone, t) || RX.test(occasion, t)) {
+            // "Birthday dinner for Maya", "Anniversary dinner": you and at least one more.
+            people = 2
         }
         let place = RX.match("\\bat ([a-z0-9 ]{2,30}?)(?: on | with | for |$)", t)?[1].map { $0.trimmingCharacters(in: .whitespaces) }
         let n = RX.match("\\b(\\d)\\s?nights?\\b", t)?[1].flatMap { Int($0) } ?? 0
@@ -682,7 +689,8 @@ public enum SmartEstimate {
         let n = Double(scales && !whole ? people : 1)
         if scales && !whole && people > 1 { reasons.append("\(people) people, so about $\(ForecastEngine.jsRound(per / 100)) a person × \(people)") }
         if f.category == "Travel", let nights = f.nights, nights != 0 { reasons.append("\(nights) night\(nights == 1 ? "" : "s") away") }
-        let travelMult = f.category == "Travel" && (f.nights ?? 0) != 0 ? max(1, Double(f.nights!) / 2) : 1
+        // The usual amount is a two-night trip: one night is less, more nights are more.
+        let travelMult = f.category == "Travel" && (f.nights ?? 0) != 0 ? (f.nights! == 1 ? 0.6 : max(1, Double(f.nights!) / 2)) : 1
         let cents = round5(per * n * travelMult)
         let lo = round5(max(low, per * 0.6) * n * travelMult)
         let hi = round5(min(max(high, per * 1.2), per * 1.8) * n * travelMult)
@@ -1037,7 +1045,8 @@ public enum EventViews {
                 // From your history or typical amounts: use the smart estimate (the right meal, the people).
                 if estimate.source == .yourHistory || estimate.source == .typical || estimate.source == .unknown {
                     if let sm = smart(event, estimate.category) {
-                        estimate = CostEstimate(cents: sm.e.cents, source: sm.e.basedOn != 0 ? .yourHistory : .typical, category: sm.f.category,
+                        // A typical amount for this very occasion (a wedding, a flight) beats the typical amount for its whole category.
+                        estimate = CostEstimate(cents: sm.e.basedOn != 0 || estimate.source != .typical ? sm.e.cents : max(sm.e.cents, estimate.cents), source: sm.e.basedOn != 0 ? .yourHistory : .typical, category: sm.f.category,
                                                 basis: sm.e.reasons.first ?? estimate.basis, needsInput: false, fromPlace: sm.e.fromPlace ?? false)
                     }
                 } else if estimate.source == .smartGuess {

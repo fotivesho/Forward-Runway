@@ -3887,19 +3887,19 @@
    {
     "id": "00000000-0000-4000-e000-000000000007",
     "date": "2027-02-01",
-    "cents": 30000,
+    "cents": 35000,
     "paymentAccountId": null
    },
    {
     "id": "00000000-0000-4000-e000-000000000009",
     "date": "2027-02-05",
-    "cents": 4500,
+    "cents": 9000,
     "paymentAccountId": null
    },
    {
     "id": "00000000-0000-4000-e000-000000000010",
     "date": "2027-02-08",
-    "cents": 30000,
+    "cents": 35000,
     "paymentAccountId": null
    }
   ],
@@ -4005,13 +4005,13 @@
    "out": {
     "extraCents": 50000,
     "low": {
-     "cents": -19075,
+     "cents": -33575,
      "date": "2027-03-16"
     },
     "fits": false,
     "floorCents": 50000,
     "perDayCents": 1645,
-    "mostCents": 26000
+    "mostCents": 22000
    }
   },
   {
@@ -4019,13 +4019,13 @@
    "out": {
     "extraCents": 96100,
     "low": {
-     "cents": -157375,
+     "cents": -171875,
      "date": "2027-03-16"
     },
     "fits": false,
     "floorCents": 50000,
     "perDayCents": 3162,
-    "mostCents": 26000
+    "mostCents": 22000
    }
   },
   {
@@ -4033,13 +4033,13 @@
    "out": {
     "extraCents": 156100,
     "low": {
-     "cents": -337375,
+     "cents": -351875,
      "date": "2027-03-16"
     },
     "fits": false,
     "floorCents": 50000,
     "perDayCents": 5135,
-    "mostCents": 26000
+    "mostCents": 22000
    }
   },
   {

@@ -69,6 +69,9 @@ const TYPICAL: Record<string, [number, number, number]> = {
   Coffee: [5, 7, 12],
   Other: [25, 60, 150],
 };
+/** "for Maya", "for mom": for a person (not "for 4", "for the house", "for work"). */
+const FOR_SOMEONE = /\bfor (?!the |a |an |my |our |me |us |work |home |fun |now |sure |real |free |sale |rent |\d)[a-z]+ /;
+const OCCASION = /\b(birthday|anniversary|date night|valentine)/;
 /** One-off occasions: your everyday charges in the category say nothing about what one costs. */
 const EVENT_KINDS = new Set(["Entertainment", "Celebrations", "Travel", "Gifts"]);
 /** Per person, the cost scales with people; for these it doesn't (it's one purchase). */
@@ -211,6 +214,9 @@ export function readTitle(title: string, fallbackCategory?: string | null): Plan
     const names = withPart[1]!.split(/\band\b|,/).map((x) => x.trim()).filter(Boolean);
     const group = /\b(friends|family|team|everyone|crew|guys|girls)\b/.test(withPart[1]!);
     people = group ? 4 : 1 + Math.max(1, names.length);
+  } else if ((category === "Dining" || category === "Coffee") && (FOR_SOMEONE.test(t) || OCCASION.test(t))) {
+    // "Birthday dinner for Maya", "Anniversary dinner": you and at least one more.
+    people = 2;
   }
   const place = t.match(/\bat ([a-z0-9 ]{2,30}?)(?: on | with | for |$)/)?.[1]?.trim() ?? null;
   const nights = Number(t.match(/\b(\d)\s?nights?\b/)?.[1] ?? 0) || (/\bweekend\b/.test(t) && category === "Travel" ? 2 : null);
@@ -310,7 +316,8 @@ export function estimatePlan(f: PlanFacts, x: ExploreData | null, bias = 1, lear
   const n = scales && !whole ? people : 1;
   if (scales && !whole && people > 1) reasons.push(`${people} people, so about $${Math.round(per / 100)} a person × ${people}`);
   if (f.category === "Travel" && f.nights) reasons.push(`${f.nights} night${f.nights === 1 ? "" : "s"} away`);
-  const travelMult = f.category === "Travel" && f.nights ? Math.max(1, f.nights / 2) : 1;
+  // The usual amount is a two-night trip: one night is less, more nights are more.
+  const travelMult = f.category === "Travel" && f.nights ? (f.nights === 1 ? 0.6 : Math.max(1, f.nights / 2)) : 1;
   const cents = round5(per * n * travelMult);
   const lo = round5(Math.max(low, per * 0.6) * n * travelMult);
   const hi = round5(Math.min(Math.max(high, per * 1.2), per * 1.8) * n * travelMult);

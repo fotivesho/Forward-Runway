@@ -3887,19 +3887,19 @@
    {
     "id": "00000000-0000-4000-e000-000000000007",
     "date": "2027-02-01",
-    "cents": 30000,
+    "cents": 35000,
     "paymentAccountId": null
    },
    {
     "id": "00000000-0000-4000-e000-000000000009",
     "date": "2027-02-05",
-    "cents": 4500,
+    "cents": 9000,
     "paymentAccountId": null
    },
    {
     "id": "00000000-0000-4000-e000-000000000010",
     "date": "2027-02-08",
-    "cents": 30000,
+    "cents": 35000,
     "paymentAccountId": null
    }
   ],
@@ -4044,10 +4044,10 @@
    "out": {
     "goalId": "00000000-0000-4000-c000-000000000001",
     "name": "Wedding",
-    "beforeCents": 26000,
-    "afterCents": 25000
+    "beforeCents": 22000,
+    "afterCents": 20000
    },
-   "text": "Slows your Wedding goal: you could add up to $260 more a month to it now, $250 after this."
+   "text": "Slows your Wedding goal: you could add up to $220 more a month to it now, $200 after this."
   },
   {
    "amount": 5000,
@@ -4055,10 +4055,10 @@
    "out": {
     "goalId": "00000000-0000-4000-c000-000000000001",
     "name": "Wedding",
-    "beforeCents": 26000,
-    "afterCents": 25000
+    "beforeCents": 22000,
+    "afterCents": 20000
    },
-   "text": "Slows your Wedding goal: you could add up to $260 more a month to it now, $250 after this."
+   "text": "Slows your Wedding goal: you could add up to $220 more a month to it now, $200 after this."
   },
   {
    "amount": 60000,
@@ -4066,10 +4066,10 @@
    "out": {
     "goalId": "00000000-0000-4000-c000-000000000001",
     "name": "Wedding",
-    "beforeCents": 26000,
-    "afterCents": 6000
+    "beforeCents": 22000,
+    "afterCents": 2000
    },
-   "text": "Slows your Wedding goal: you could add up to $260 more a month to it now, $60 after this."
+   "text": "Slows your Wedding goal: you could add up to $220 more a month to it now, $20 after this."
   },
   {
    "amount": 60000,
@@ -4077,10 +4077,10 @@
    "out": {
     "goalId": "00000000-0000-4000-c000-000000000001",
     "name": "Wedding",
-    "beforeCents": 26000,
-    "afterCents": 6000
+    "beforeCents": 22000,
+    "afterCents": 2000
    },
-   "text": "Slows your Wedding goal: you could add up to $260 more a month to it now, $60 after this."
+   "text": "Slows your Wedding goal: you could add up to $220 more a month to it now, $20 after this."
   },
   {
    "amount": 120000,
@@ -4088,10 +4088,10 @@
    "out": {
     "goalId": "00000000-0000-4000-c000-000000000001",
     "name": "Wedding",
-    "beforeCents": 26000,
+    "beforeCents": 22000,
     "afterCents": 0
    },
-   "text": "Slows your Wedding goal: you could add up to $260 more a month to it now, nothing after this."
+   "text": "Slows your Wedding goal: you could add up to $220 more a month to it now, nothing after this."
   },
   {
    "amount": 120000,
@@ -4099,10 +4099,10 @@
    "out": {
     "goalId": "00000000-0000-4000-c000-000000000001",
     "name": "Wedding",
-    "beforeCents": 26000,
+    "beforeCents": 22000,
     "afterCents": 0
    },
-   "text": "Slows your Wedding goal: you could add up to $260 more a month to it now, nothing after this."
+   "text": "Slows your Wedding goal: you could add up to $220 more a month to it now, nothing after this."
   },
   {
    "amount": 250000,
@@ -4110,10 +4110,10 @@
    "out": {
     "goalId": "00000000-0000-4000-c000-000000000001",
     "name": "Wedding",
-    "beforeCents": 26000,
+    "beforeCents": 22000,
     "afterCents": 0
    },
-   "text": "Slows your Wedding goal: you could add up to $260 more a month to it now, nothing after this."
+   "text": "Slows your Wedding goal: you could add up to $220 more a month to it now, nothing after this."
   },
   {
    "amount": 250000,
@@ -4121,10 +4121,10 @@
    "out": {
     "goalId": "00000000-0000-4000-c000-000000000001",
     "name": "Wedding",
-    "beforeCents": 26000,
+    "beforeCents": 22000,
     "afterCents": 0
    },
-   "text": "Slows your Wedding goal: you could add up to $260 more a month to it now, nothing after this."
+   "text": "Slows your Wedding goal: you could add up to $220 more a month to it now, nothing after this."
   }
  ]
 }
