@@ -174,14 +174,30 @@ export function cardPill(card: string, g: CardGuard, atBudgetsCents: number | nu
   const usd = (c: number) => `$${Math.round(c / 100).toLocaleString("en-US")}`;
   const day = (d: ISODate) => `${Number(d.slice(5, 7))}/${Number(d.slice(8))}`;
   if (g.gapCents <= -100) {
+    const over = -g.gapCents;
+    // Short by more than the whole bill: cash itself runs short around then, and no card habit fixes that.
+    if (over > g.billCents) {
+      return {
+        tone: "red",
+        label: "Card bill over · expect a transfer",
+        details: [
+          `${card} bill about ${usd(g.billCents)}, due ${day(g.due)}`,
+          "Cash can't cover it",
+          `Cash runs about ${usd(over - g.billCents)} short around then even without this bill`,
+        ],
+      };
+    }
+    // "Less a day" only when everyday spending on this bill could really give that much.
+    const everyday = g.billLines[3]?.cents ?? 0;
+    const perDay = g.perDayCents && g.closes && g.daysLeft && g.perDayCents * g.daysLeft <= everyday ? g.perDayCents : null;
     return {
       tone: "red",
       label: "Card bill over · expect a transfer",
       details: [
         `${card} bill about ${usd(g.billCents)}, due ${day(g.due)}`,
-        `Cash can pay ${usd(g.maxCents)}`,
-        `${usd(-g.gapCents)} more than cash can pay`,
-        ...(g.perDayCents && g.closes ? [`Or about ${usd(g.perDayCents)} less a day until ${day(g.closes)}`] : []),
+        `Cash can pay ${usd(Math.max(0, g.maxCents))}`,
+        `${usd(over)} more than cash can pay`,
+        ...(perDay ? [`Or about ${usd(perDay)} less a day until ${day(g.closes!)}`] : []),
       ],
     };
   }

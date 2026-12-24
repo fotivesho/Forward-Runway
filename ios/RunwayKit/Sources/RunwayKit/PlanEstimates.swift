@@ -879,7 +879,7 @@ public enum PlanResults {
             let ratios = rs.map { Double($0.actual!.cents) / Double($0.plannedCents) }.sorted()
             return PlanAccuracy(category: category, plans: rs.count,
                                 withinPct: rs.reduce(0.0) { $0 + Double(abs($1.diffCents!)) / Double($1.plannedCents) } / Double(rs.count),
-                                bias: ratios[ratios.count / 2])
+                                bias: ratios.count % 2 == 1 ? ratios[ratios.count / 2] : (ratios[ratios.count / 2 - 1] + ratios[ratios.count / 2]) / 2)
         }.stableSorted { $0.plans > $1.plans }
     }
 

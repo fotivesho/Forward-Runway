@@ -105,7 +105,7 @@ export function accuracy(results: PlanResult[]): Accuracy[] {
         category,
         plans: rs.length,
         withinPct: rs.reduce((a, r) => a + Math.abs(r.diffCents!) / r.plannedCents, 0) / rs.length,
-        bias: ratios[Math.floor(ratios.length / 2)]!,
+        bias: ratios.length % 2 ? ratios[(ratios.length - 1) / 2]! : (ratios[ratios.length / 2 - 1]! + ratios[ratios.length / 2]!) / 2,
       };
     })
     .sort((a, b) => b.plans - a.plans);

@@ -257,12 +257,20 @@ public enum Patterns {
         // The history has to reach back before the oldest of those months, or that month is only part of one.
         if everyday(input, from: months[12].adding(days: -31), to: months[12].adding(days: -1)).isEmpty { return nil }
         let txns = everyday(input, from: months[12], to: first.adding(days: -1)).filter { !rare.contains($0.category ?? "Other") }
-        var rate = months.map { mm -> Double in
-            let end = mm.endOfMonth
-            // One unusually big purchase counts for no more than the top of its category's range.
-            let sum = txns.reduce(0.0) { $1.date >= mm && $1.date <= end ? $0 + min(Double($1.amountCents), cap($1.category ?? "Other")) : $0 }
-            return sum / Double(mm.days(until: end) + 1)
+        // One unusually big purchase counts for no more than the top of its category's range, and a category
+        // for no more than twice its own middle month (a week away in March isn't a season you repeat).
+        var byCat: [String: [Double]] = [:]
+        for x in txns {
+            guard let k = months.firstIndex(where: { x.date >= $0 && x.date <= $0.endOfMonth }) else { continue }
+            let c = x.category ?? "Other"
+            byCat[c, default: [Double](repeating: 0, count: 13)][k] += min(Double(x.amountCents), cap(c))
         }
+        var sums = [Double](repeating: 0, count: 13)
+        for arr in byCat.values {
+            let top = arr.sorted()[6] * 2
+            for k in 0..<13 { sums[k] += min(arr[k], top) }
+        }
+        var rate = months.enumerated().map { k, mm in sums[k] / Double(mm.days(until: mm.endOfMonth) + 1) }
         if rate.contains(where: { $0 <= 0 }) { return nil }
         // A steady rise or fall across the year isn't a season: take the drift out first; too much, no memory.
         // A straight line through all thirteen months (in ratios) gives the drift.

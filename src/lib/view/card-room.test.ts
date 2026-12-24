@@ -38,6 +38,14 @@ describe("the card bill, as a pill", () => {
     expect(pill.label).toBe("Card bill over · expect a transfer");
     expect(pill.details).toEqual(["Visa bill about $2,000, due 1/12", "Cash can pay $1,800", "$200 more than cash can pay", "Or about $25 less a day until 12/30"]);
   });
+  it("never prints impossible numbers: no negative 'can pay', no 'less a day' beyond what everyday spending gives", () => {
+    // Short by more than the whole bill: cash itself runs short, said plainly.
+    const deep = cardPill("Visa", g({ billCents: 176_100, maxCents: -138_400, gapCents: -314_500, perDayCents: 5_300 }), null)!;
+    expect(deep.details).toEqual(["Visa bill about $1,761, due 1/12", "Cash can't cover it", "Cash runs about $1,384 short around then even without this bill"]);
+    // Short by more than the everyday spending left on the bill: no per-day advice.
+    const big = cardPill("Visa", g({ billCents: 200_000, gapCents: -150_000, maxCents: 50_000, perDayCents: 18_750 }), null)!;
+    expect(big.details).toEqual(["Visa bill about $2,000, due 1/12", "Cash can pay $500", "$1,500 more than cash can pay"]);
+  });
   it("yellow when it only fits at your usual pace: spending your budgets in full would pass it", () => {
     // Budgets give twice the usual on the days left: the everyday $400 becomes $800.
     const at = billAtBudgets(g(), "2026-12-23", days(10_000), usual)!;

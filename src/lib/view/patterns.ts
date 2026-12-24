@@ -254,10 +254,23 @@ function seasonOf(s: Snapshot, today: ISODate, rare: Set<string>, cap: (category
   if (!everyday(s, addDays(months[12]!, -31), addDays(months[12]!, -1)).length) return undefined;
   const txns = everyday(s, months[12]!, addDays(first, -1)).filter((t) => !rare.has(t.category ?? "Other"));
   // One unusually big purchase counts for no more than the top of its category's range, as in the daily rate.
-  const rate = months.map((mm) => {
-    const end = endOfMonth(mm);
-    return txns.reduce((t, x) => (x.date >= mm && x.date <= end ? t + Math.min(x.amountCents, cap(x.category ?? "Other")) : t), 0) / (diffDays(mm, end) + 1);
-  });
+  // And a category counts for no more than twice its own middle month: a week away in March (or anything
+  // bought in one month only) isn't a season you repeat. Thirteen totals per category, oldest month last.
+  const byCat = new Map<string, number[]>();
+  for (const x of txns) {
+    const k = months.findIndex((mm) => x.date >= mm && x.date <= endOfMonth(mm));
+    if (k < 0) continue;
+    const c = x.category ?? "Other";
+    const arr = byCat.get(c) ?? new Array<number>(13).fill(0);
+    arr[k]! += Math.min(x.amountCents, cap(c));
+    byCat.set(c, arr);
+  }
+  const sums = new Array<number>(13).fill(0);
+  for (const arr of byCat.values()) {
+    const top = [...arr].sort((a, b) => a - b)[6]! * 2;
+    arr.forEach((v, k) => (sums[k]! += Math.min(v, top)));
+  }
+  const rate = months.map((mm, k) => sums[k]! / (diffDays(mm, endOfMonth(mm)) + 1));
   if (rate.some((r) => r <= 0)) return undefined;
   // Spending that grew or shrank over the year isn't a season: a straight line through all thirteen months
   // (in ratios) gives the drift, and each older month is brought to today's level first. Too much drift (a
