@@ -81,10 +81,11 @@ public struct AccountLine: Codable, Sendable, Hashable, Identifiable {
     public static func all(_ input: EngineInput) -> [AccountLine] {
         let today = input.today
         let goalAccounts = Set(input.goals.compactMap(\.accountId).filter { !$0.isEmpty })
+        let usual = CardRoom.usualDays(input)
         return input.accounts.filter { $0.archived != true && !goalAccounts.contains($0.id) }.map { a in
             let owedSide = a.kind == .creditCard || a.kind == .loan
             let latest = input.statements.filter { $0.accountId == a.id }.stableSorted { $0.closingDate > $1.closingDate }.first
-            let room = a.kind == .creditCard ? CardRoom.forCard(input, accountId: a.id).first : nil
+            let room = a.kind == .creditCard ? CardRoom.forCard(input, accountId: a.id, usualByDay: usual).first : nil
             // A loan's next payment: the repeating payment that goes to it (or is named for it).
             let loanRule = a.kind == .loan
                 ? input.rules.first { $0.active != false && $0.kind == .loanPayment && ($0.toAccountId == a.id || $0.accountId == a.id) }
@@ -155,7 +156,7 @@ public struct CardBill: Codable, Sendable, Hashable, Identifiable {
     public static func all(_ input: EngineInput, accountId: String) -> [CardBill] {
         let today = input.today
         let f = ForecastEngine.build(input, horizonDays: 90)
-        let rooms = CardRoom.forCard(input, accountId: accountId, forecast: f)
+        let rooms = CardRoom.forCard(input, accountId: accountId, forecast: f, usualByDay: CardRoom.usualDays(input))
         let proj = f.cards.first { $0.accountId == accountId }
         let stmts = proj?.statements ?? []
         // What's already on the card for the statement that hasn't closed yet.

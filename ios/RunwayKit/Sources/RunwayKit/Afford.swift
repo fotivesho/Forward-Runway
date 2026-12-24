@@ -146,13 +146,20 @@ public struct CardRoomResult: Codable, Sendable, Hashable {
 }
 
 public enum CardRoom {
+    /// view/card-room.ts usualDays: usual everyday spending by day for the 90 days ahead; nil without enough history.
+    public static func usualDays(_ input: EngineInput) -> [Day: Cents]? {
+        Patterns.spendModel(input, today: input.today).map { Patterns.predict($0, start: input.today, end: input.today.adding(days: 90)).byDay }
+    }
+
     /// The one "max card bill": cash, plus paychecks before the due date, minus every other bill, card payment
     /// and plan before then, usual everyday spending until then, what's still needed until the next payday,
     /// and your minimum.
-    public static func forCard(_ input: EngineInput, accountId: String, forecast: Forecast? = nil) -> [CardRoomResult] {
+    public static func forCard(_ input: EngineInput, accountId: String, forecast: Forecast? = nil, usualByDay: [Day: Cents]? = nil) -> [CardRoomResult] {
         let f = forecast ?? ForecastEngine.build(input, horizonDays: 90)
         guard let card = f.cards.first(where: { $0.accountId == accountId }) else { return [] }
-        let cash = EverydayCash.compute(input, f, perDay: EverydayCash.perDay(input))
+        // Usual everyday spending by day: the one model Plan and "Can I afford it?" use when there is one (it leaves
+        // out categories that already repeat as bills); else the plain weekday average.
+        let cash = EverydayCash.compute(input, f, perDay: usualByDay.map { m in { m[$0] ?? 0 } } ?? EverydayCash.perDay(input))
         let real = f.days.enumerated().map { i, d in d.closingCents - cash.cumulative[i] }
         var out: [CardRoomResult] = []
         let statements = card.statements.filter { $0.dueDate >= input.today && $0.payDate <= f.endDate && $0.autoPaymentCents > 0 }.prefix(3)
@@ -443,7 +450,7 @@ public enum Afford {
         let floorShort = max(0, floor - withPurchase.lowest.cents - floorShortBefore)
         let onCard = card != nil && !cash.beyondHorizon
         if onCard, let payAcct {
-            let r = CardRoom.forCard(input, accountId: payAcct.id, forecast: base).first { $0.due == card!.due }
+            let r = CardRoom.forCard(input, accountId: payAcct.id, forecast: base, usualByDay: ctx.usualByDay).first { $0.due == card!.due }
             if let r {
                 // The bill as Accounts shows it, so "becomes $X" is that bill plus this purchase.
                 card!.usualCents = r.billCents

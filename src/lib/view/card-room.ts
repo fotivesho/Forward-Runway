@@ -2,12 +2,19 @@ import { addDays, diffDays, type ISODate } from "../dates";
 import { buildForecast, cardRoomFor, checkAffordability, type AffordContext, type CardRoomResult } from "../engine";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { budgetPill, type BudgetDays, type BudgetPill } from "./category-days";
+import { predict, spendModel } from "./patterns";
 
 export type CardRoom = CardRoomResult;
 
+/** Usual everyday spending by day for the 90 days ahead (Plan's model); undefined without enough history. */
+export function usualDays(s: Snapshot, today: ISODate): Record<ISODate, number> | undefined {
+  const m = spendModel(s, today);
+  return m ? predict(m, today, addDays(today, 90)).byDay : undefined;
+}
+
 /** The max card bill for this card's next bills: the one calculation What if uses too. */
 export function cardRoom(s: Snapshot, today: ISODate, accountId: string): CardRoom[] {
-  return cardRoomFor(toEngineInput(s, today), accountId);
+  return cardRoomFor(toEngineInput(s, today), accountId, undefined, usualDays(s, today));
 }
 
 export interface CardBill extends CardRoomResult {

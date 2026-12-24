@@ -4261,18 +4261,18 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -18378
+       "cents": -14798
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -25341
+       "cents": -21404
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 377031,
+     "maxCents": 384548,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -4345,18 +4345,18 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -18378
+        "cents": -14798
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -25341
+        "cents": -21404
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 377031,
+      "maxCents": 384548,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -4369,7 +4369,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 144089,
+      "billCents": 124457,
       "projected": true,
       "lines": [
        {
@@ -4390,22 +4390,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -68045
+        "cents": -51520
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -30947
+        "cents": -19029
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 464758,
+      "maxCents": 493201,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 79589
+       "everydayCents": 59957
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -4414,7 +4414,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 207547,
+      "billCents": 173405,
       "projected": true,
       "lines": [
        {
@@ -4435,7 +4435,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -200034
+        "cents": -150852
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -4446,11 +4446,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 528216,
+      "maxCents": 577398,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 144049
+       "everydayCents": 109907
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -4462,12 +4462,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 106089,
-     "billCents": 144089,
-     "maxCents": 464758,
-     "gapCents": 320669,
+     "comingCents": 86457,
+     "billCents": 124457,
+     "maxCents": 493201,
+     "gapCents": 368744,
      "daysLeft": 16,
-     "perDayCents": 20041,
+     "perDayCents": 23046,
      "billLines": [
       {
        "label": "On the card now",
@@ -4483,7 +4483,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 79589
+       "cents": 59957
       }
      ],
      "maxLines": [
@@ -4505,11 +4505,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -68045
+       "cents": -51520
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -30947
+       "cents": -19029
       },
       {
        "label": "Your minimum",
@@ -4519,23 +4519,23 @@
      "savingsInCents": 0
     },
     "pills": {
-     "atBudgets": 207760,
+     "atBudgets": 172423,
      "asIs": null,
      "budgets": {
       "tone": "yellow",
       "label": "Budgets run past your card bill",
       "details": [
-       "Spend your budgets in full and the Visa Rewards bill is about $4,698, due 1/15",
-       "Cash can pay $4,648",
-       "At your usual pace it's about $1,441, which fits"
+       "Spend your budgets in full and the Visa Rewards bill is about $4,982, due 1/15",
+       "Cash can pay $4,932",
+       "At your usual pace it's about $1,245, which fits"
       ]
      },
      "over": {
       "tone": "red",
       "label": "Card bill over · expect a transfer",
       "details": [
-       "Visa Rewards bill about $4,771, due 1/15",
-       "Cash can pay $4,648",
+       "Visa Rewards bill about $5,055, due 1/15",
+       "Cash can pay $4,932",
        "$123 would come from savings",
        "Or about $8 less a day until 12/20"
       ]
@@ -4544,9 +4544,9 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 38000,
-      "comingCents": 106089,
-      "billCents": 477103,
-      "maxCents": 464758,
+      "comingCents": 86457,
+      "billCents": 505546,
+      "maxCents": 493201,
       "gapCents": -12345,
       "daysLeft": 16,
       "perDayCents": 771,
@@ -4565,7 +4565,7 @@
        },
        {
         "label": "Everyday spending at your usual pace, to 12/20",
-        "cents": 79589
+        "cents": 59957
        }
       ],
       "maxLines": [
@@ -4587,11 +4587,11 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -68045
+        "cents": -51520
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -30947
+        "cents": -19029
        },
        {
         "label": "Your minimum",
@@ -4609,9 +4609,9 @@
      ]
     ],
     "withCushion": [
-     291000,
-     320700,
-     320700
+     298500,
+     368700,
+     404000
     ]
    }
   ]
@@ -8869,7 +8869,7 @@
     "usedPct": 15.5,
     "room": {
      "due": "2027-01-15",
-     "billCents": 129851,
+     "billCents": 128875,
      "projected": true,
      "lines": [
       {
@@ -8890,22 +8890,22 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -42719
+       "cents": -33348
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -49972
+       "cents": -19773
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 383059,
+     "maxCents": 422629,
      "parts": {
       "scheduledCents": 124000,
       "plansCents": 0,
-      "everydayCents": 5851
+      "everydayCents": 4875
      },
      "savingsInCents": 0
     },
@@ -8950,7 +8950,7 @@
     "bills": [
      {
       "due": "2027-01-15",
-      "billCents": 129851,
+      "billCents": 128875,
       "projected": true,
       "lines": [
        {
@@ -8971,22 +8971,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -42719
+        "cents": -33348
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -49972
+        "cents": -19773
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 383059,
+      "maxCents": 422629,
       "parts": {
        "scheduledCents": 124000,
        "plansCents": 0,
-       "everydayCents": 5851
+       "everydayCents": 4875
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -8995,7 +8995,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 207599,
+      "billCents": 172606,
       "projected": true,
       "lines": [
        {
@@ -9016,22 +9016,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -101112
+        "cents": -77646
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -18831
+        "cents": -1057
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 460807,
+      "maxCents": 502047,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 144101
+       "everydayCents": 109108
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -9040,7 +9040,7 @@
      },
      {
       "due": "2027-03-15",
-      "billCents": 200906,
+      "billCents": 170870,
       "projected": true,
       "lines": [
        {
@@ -9061,22 +9061,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -289650
+        "cents": -220825
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -2488
+        "cents": -1692
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 454114,
+      "maxCents": 523735,
       "parts": {
        "scheduledCents": 53498,
        "plansCents": 0,
-       "everydayCents": 147408
+       "everydayCents": 117372
       },
       "savingsInCents": 0,
       "closes": "2027-02-20",
@@ -9088,12 +9088,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 124000,
-     "comingCents": 5851,
-     "billCents": 129851,
-     "maxCents": 383059,
-     "gapCents": 253208,
+     "comingCents": 4875,
+     "billCents": 128875,
+     "maxCents": 422629,
+     "gapCents": 293754,
      "daysLeft": 1,
-     "perDayCents": 253208,
+     "perDayCents": 293754,
      "billLines": [
       {
        "label": "On the card now",
@@ -9109,7 +9109,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 5851
+       "cents": 4875
       }
      ],
      "maxLines": [
@@ -9131,11 +9131,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -42719
+       "cents": -33348
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -49972
+       "cents": -19773
       },
       {
        "label": "Your minimum",
@@ -9145,23 +9145,23 @@
      "savingsInCents": 0
     },
     "pills": {
-     "atBudgets": 134532,
+     "atBudgets": 132775,
      "asIs": null,
      "budgets": {
       "tone": "yellow",
       "label": "Budgets run past your card bill",
       "details": [
-       "Spend your budgets in full and the Visa Rewards bill is about $3,881, due 1/15",
-       "Cash can pay $3,831",
-       "At your usual pace it's about $1,299, which fits"
+       "Spend your budgets in full and the Visa Rewards bill is about $4,276, due 1/15",
+       "Cash can pay $4,226",
+       "At your usual pace it's about $1,289, which fits"
       ]
      },
      "over": {
       "tone": "red",
       "label": "Card bill over · expect a transfer",
       "details": [
-       "Visa Rewards bill about $3,954, due 1/15",
-       "Cash can pay $3,831",
+       "Visa Rewards bill about $4,350, due 1/15",
+       "Cash can pay $4,226",
        "$123 would come from savings",
        "Or about $123 less a day until 12/20"
       ]
@@ -9170,9 +9170,9 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 124000,
-      "comingCents": 5851,
-      "billCents": 395404,
-      "maxCents": 383059,
+      "comingCents": 4875,
+      "billCents": 434974,
+      "maxCents": 422629,
       "gapCents": -12345,
       "daysLeft": 1,
       "perDayCents": 12345,
@@ -9191,7 +9191,7 @@
        },
        {
         "label": "Everyday spending at your usual pace, to 12/20",
-        "cents": 5851
+        "cents": 4875
        }
       ],
       "maxLines": [
@@ -9213,11 +9213,11 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -42719
+        "cents": -33348
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -49972
+        "cents": -19773
        },
        {
         "label": "Your minimum",
@@ -9235,9 +9235,9 @@
      ]
     ],
     "withCushion": [
-     253200,
-     253200,
-     253200
+     293800,
+     329400,
+     352900
     ]
    }
   ]
@@ -13504,7 +13504,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -29719
+       "cents": -22333
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -13515,7 +13515,7 @@
        "cents": -50000
       }
      ],
-     "maxCents": 196031,
+     "maxCents": 203417,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -13588,7 +13588,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -29719
+        "cents": -22333
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -13599,7 +13599,7 @@
         "cents": -50000
        }
       ],
-      "maxCents": 196031,
+      "maxCents": 203417,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -13612,7 +13612,7 @@
      },
      {
       "due": "2027-04-15",
-      "billCents": 192561,
+      "billCents": 168733,
       "projected": true,
       "lines": [
        {
@@ -13633,22 +13633,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -79385
+        "cents": -61603
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -56156
+        "cents": -26527
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 483209,
+      "maxCents": 530620,
       "parts": {
        "scheduledCents": 79699,
        "plansCents": 0,
-       "everydayCents": 112862
+       "everydayCents": 89034
       },
       "savingsInCents": 0,
       "closes": "2027-03-20",
@@ -13657,7 +13657,7 @@
      },
      {
       "due": "2027-05-15",
-      "billCents": 207414,
+      "billCents": 171936,
       "projected": true,
       "lines": [
        {
@@ -13678,22 +13678,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -244648
+        "cents": -190236
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -25341
+        "cents": -21460
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 498062,
+      "maxCents": 556355,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 143916
+       "everydayCents": 108438
       },
       "savingsInCents": 0,
       "closes": "2027-04-20",
@@ -13705,12 +13705,12 @@
      "due": "2027-04-15",
      "closes": "2027-03-20",
      "onCardCents": 38000,
-     "comingCents": 154561,
-     "billCents": 192561,
-     "maxCents": 483209,
-     "gapCents": 290648,
+     "comingCents": 130733,
+     "billCents": 168733,
+     "maxCents": 530620,
+     "gapCents": 361887,
      "daysLeft": 23,
-     "perDayCents": 12636,
+     "perDayCents": 15734,
      "billLines": [
       {
        "label": "On the card now",
@@ -13726,7 +13726,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 03/20",
-       "cents": 112862
+       "cents": 89034
       }
      ],
      "maxLines": [
@@ -13748,11 +13748,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -79385
+       "cents": -61603
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -56156
+       "cents": -26527
       },
       {
        "label": "Your minimum",
@@ -13762,23 +13762,23 @@
      "savingsInCents": 0
     },
     "pills": {
-     "atBudgets": 282851,
+     "atBudgets": 239960,
      "asIs": null,
      "budgets": {
       "tone": "yellow",
       "label": "Budgets run past your card bill",
       "details": [
-       "Spend your budgets in full and the Visa Rewards bill is about $4,882, due 4/15",
-       "Cash can pay $4,832",
-       "At your usual pace it's about $1,926, which fits"
+       "Spend your budgets in full and the Visa Rewards bill is about $5,356, due 4/15",
+       "Cash can pay $5,306",
+       "At your usual pace it's about $1,687, which fits"
       ]
      },
      "over": {
       "tone": "red",
       "label": "Card bill over · expect a transfer",
       "details": [
-       "Visa Rewards bill about $4,956, due 4/15",
-       "Cash can pay $4,832",
+       "Visa Rewards bill about $5,430, due 4/15",
+       "Cash can pay $5,306",
        "$123 would come from savings",
        "Or about $5 less a day until 3/20"
       ]
@@ -13787,9 +13787,9 @@
       "due": "2027-04-15",
       "closes": "2027-03-20",
       "onCardCents": 38000,
-      "comingCents": 154561,
-      "billCents": 495554,
-      "maxCents": 483209,
+      "comingCents": 130733,
+      "billCents": 542965,
+      "maxCents": 530620,
       "gapCents": -12345,
       "daysLeft": 23,
       "perDayCents": 536,
@@ -13808,7 +13808,7 @@
        },
        {
         "label": "Everyday spending at your usual pace, to 03/20",
-        "cents": 112862
+        "cents": 89034
        }
       ],
       "maxLines": [
@@ -13830,11 +13830,11 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -79385
+        "cents": -61603
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -56156
+        "cents": -26527
        },
        {
         "label": "Your minimum",
@@ -13852,9 +13852,9 @@
      ]
     ],
     "withCushion": [
-     110000,
-     290600,
-     290600
+     117400,
+     361900,
+     384400
     ]
    }
   ]
@@ -18121,18 +18121,18 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -18378
+       "cents": -14798
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -25341
+       "cents": -21404
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 123031,
+     "maxCents": 130548,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -18205,18 +18205,18 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -18378
+        "cents": -14798
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -25341
+        "cents": -21404
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 123031,
+      "maxCents": 130548,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -18229,7 +18229,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 144089,
+      "billCents": 124457,
       "projected": true,
       "lines": [
        {
@@ -18250,22 +18250,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -68045
+        "cents": -51520
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -30947
+        "cents": -19029
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 210758,
+      "maxCents": 239201,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 79589
+       "everydayCents": 59957
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -18274,7 +18274,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 207547,
+      "billCents": 173405,
       "projected": true,
       "lines": [
        {
@@ -18295,7 +18295,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -200034
+        "cents": -150852
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -18306,11 +18306,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 274216,
+      "maxCents": 323398,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 144049
+       "everydayCents": 109907
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -18322,12 +18322,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 106089,
-     "billCents": 144089,
-     "maxCents": 210758,
-     "gapCents": 66669,
+     "comingCents": 86457,
+     "billCents": 124457,
+     "maxCents": 239201,
+     "gapCents": 114744,
      "daysLeft": 16,
-     "perDayCents": 4166,
+     "perDayCents": 7171,
      "billLines": [
       {
        "label": "On the card now",
@@ -18343,7 +18343,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 79589
+       "cents": 59957
       }
      ],
      "maxLines": [
@@ -18365,11 +18365,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -68045
+       "cents": -51520
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -30947
+       "cents": -19029
       },
       {
        "label": "Your minimum",
@@ -18379,23 +18379,23 @@
      "savingsInCents": 0
     },
     "pills": {
-     "atBudgets": 207760,
+     "atBudgets": 172423,
      "asIs": null,
      "budgets": {
       "tone": "yellow",
       "label": "Budgets run past your card bill",
       "details": [
-       "Spend your budgets in full and the Visa Rewards bill is about $2,158, due 1/15",
-       "Cash can pay $2,108",
-       "At your usual pace it's about $1,441, which fits"
+       "Spend your budgets in full and the Visa Rewards bill is about $2,442, due 1/15",
+       "Cash can pay $2,392",
+       "At your usual pace it's about $1,245, which fits"
       ]
      },
      "over": {
       "tone": "red",
       "label": "Card bill over · expect a transfer",
       "details": [
-       "Visa Rewards bill about $2,231, due 1/15",
-       "Cash can pay $2,108",
+       "Visa Rewards bill about $2,515, due 1/15",
+       "Cash can pay $2,392",
        "$123 would come from savings",
        "Or about $8 less a day until 12/20"
       ]
@@ -18404,9 +18404,9 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 38000,
-      "comingCents": 106089,
-      "billCents": 223103,
-      "maxCents": 210758,
+      "comingCents": 86457,
+      "billCents": 251546,
+      "maxCents": 239201,
       "gapCents": -12345,
       "daysLeft": 16,
       "perDayCents": 771,
@@ -18425,7 +18425,7 @@
        },
        {
         "label": "Everyday spending at your usual pace, to 12/20",
-        "cents": 79589
+        "cents": 59957
        }
       ],
       "maxLines": [
@@ -18447,11 +18447,11 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -68045
+        "cents": -51520
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -30947
+        "cents": -19029
        },
        {
         "label": "Your minimum",
@@ -18469,9 +18469,9 @@
      ]
     ],
     "withCushion": [
-     37000,
-     66700,
-     66700
+     44500,
+     114700,
+     150000
     ]
    }
   ]
@@ -22749,18 +22749,18 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -18378
+       "cents": -14798
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -25341
+       "cents": -21404
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 377031,
+     "maxCents": 384548,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -22843,18 +22843,18 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -18378
+        "cents": -14798
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -25341
+        "cents": -21404
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 377031,
+      "maxCents": 384548,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -22867,7 +22867,7 @@
      },
      {
       "due": "2027-01-15",
-      "billCents": 144089,
+      "billCents": 124457,
       "projected": true,
       "lines": [
        {
@@ -22888,22 +22888,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -68045
+        "cents": -51520
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -30947
+        "cents": -19029
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 464758,
+      "maxCents": 493201,
       "parts": {
        "scheduledCents": 64500,
        "plansCents": 0,
-       "everydayCents": 79589
+       "everydayCents": 59957
       },
       "savingsInCents": 0,
       "closes": "2026-12-20",
@@ -22912,7 +22912,7 @@
      },
      {
       "due": "2027-02-15",
-      "billCents": 207547,
+      "billCents": 173405,
       "projected": true,
       "lines": [
        {
@@ -22933,7 +22933,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -200034
+        "cents": -150852
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -22944,11 +22944,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 528216,
+      "maxCents": 577398,
       "parts": {
        "scheduledCents": 63498,
        "plansCents": 0,
-       "everydayCents": 144049
+       "everydayCents": 109907
       },
       "savingsInCents": 0,
       "closes": "2027-01-20",
@@ -22960,12 +22960,12 @@
      "due": "2027-01-15",
      "closes": "2026-12-20",
      "onCardCents": 38000,
-     "comingCents": 106089,
-     "billCents": 144089,
-     "maxCents": 464758,
-     "gapCents": 320669,
+     "comingCents": 86457,
+     "billCents": 124457,
+     "maxCents": 493201,
+     "gapCents": 368744,
      "daysLeft": 16,
-     "perDayCents": 20041,
+     "perDayCents": 23046,
      "billLines": [
       {
        "label": "On the card now",
@@ -22981,7 +22981,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 12/20",
-       "cents": 79589
+       "cents": 59957
       }
      ],
      "maxLines": [
@@ -23003,11 +23003,11 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -68045
+       "cents": -51520
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -30947
+       "cents": -19029
       },
       {
        "label": "Your minimum",
@@ -23017,23 +23017,23 @@
      "savingsInCents": 0
     },
     "pills": {
-     "atBudgets": 207760,
+     "atBudgets": 172423,
      "asIs": null,
      "budgets": {
       "tone": "yellow",
       "label": "Budgets run past your card bill",
       "details": [
-       "Spend your budgets in full and the Visa Rewards bill is about $4,698, due 1/15",
-       "Cash can pay $4,648",
-       "At your usual pace it's about $1,441, which fits"
+       "Spend your budgets in full and the Visa Rewards bill is about $4,982, due 1/15",
+       "Cash can pay $4,932",
+       "At your usual pace it's about $1,245, which fits"
       ]
      },
      "over": {
       "tone": "red",
       "label": "Card bill over · expect a transfer",
       "details": [
-       "Visa Rewards bill about $4,771, due 1/15",
-       "Cash can pay $4,648",
+       "Visa Rewards bill about $5,055, due 1/15",
+       "Cash can pay $4,932",
        "$123 would come from savings",
        "Or about $8 less a day until 12/20"
       ]
@@ -23042,9 +23042,9 @@
       "due": "2027-01-15",
       "closes": "2026-12-20",
       "onCardCents": 38000,
-      "comingCents": 106089,
-      "billCents": 477103,
-      "maxCents": 464758,
+      "comingCents": 86457,
+      "billCents": 505546,
+      "maxCents": 493201,
       "gapCents": -12345,
       "daysLeft": 16,
       "perDayCents": 771,
@@ -23063,7 +23063,7 @@
        },
        {
         "label": "Everyday spending at your usual pace, to 12/20",
-        "cents": 79589
+        "cents": 59957
        }
       ],
       "maxLines": [
@@ -23085,11 +23085,11 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -68045
+        "cents": -51520
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -30947
+        "cents": -19029
        },
        {
         "label": "Your minimum",
@@ -23107,9 +23107,9 @@
      ]
     ],
     "withCushion": [
-     291000,
-     320700,
-     320700
+     298500,
+     368700,
+     404000
     ]
    }
   ]
@@ -27387,18 +27387,18 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -22682
+       "cents": -17266
       },
       {
        "label": "Kept for your lowest day ahead",
-       "cents": -21037
+       "cents": -19067
       },
       {
        "label": "Your minimum",
        "cents": -50000
       }
      ],
-     "maxCents": 377031,
+     "maxCents": 384417,
      "parts": {
       "scheduledCents": 86000,
       "plansCents": 0,
@@ -27481,18 +27481,18 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -22682
+        "cents": -17266
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -21037
+        "cents": -19067
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 377031,
+      "maxCents": 384417,
       "parts": {
        "scheduledCents": 86000,
        "plansCents": 0,
@@ -27505,7 +27505,7 @@
      },
      {
       "due": "2027-08-15",
-      "billCents": 169577,
+      "billCents": 148378,
       "projected": true,
       "lines": [
        {
@@ -27526,7 +27526,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -75082
+        "cents": -56865
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -27537,11 +27537,11 @@
         "cents": -50000
        }
       ],
-      "maxCents": 488668,
+      "maxCents": 506885,
       "parts": {
        "scheduledCents": 78500,
        "plansCents": 0,
-       "everydayCents": 91077
+       "everydayCents": 69878
       },
       "savingsInCents": 0,
       "closes": "2027-07-20",
@@ -27550,7 +27550,7 @@
      },
      {
       "due": "2027-09-15",
-      "billCents": 200391,
+      "billCents": 168513,
       "projected": true,
       "lines": [
        {
@@ -27571,22 +27571,22 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -214109
+        "cents": -164434
        },
        {
         "label": "Kept for your lowest day ahead",
-        "cents": -34095
+        "cents": -28106
        },
        {
         "label": "Your minimum",
         "cents": -50000
        }
       ],
-      "maxCents": 716046,
+      "maxCents": 771710,
       "parts": {
        "scheduledCents": 53498,
        "plansCents": 0,
-       "everydayCents": 146893
+       "everydayCents": 115015
       },
       "savingsInCents": 0,
       "closes": "2027-08-20",
@@ -27598,12 +27598,12 @@
      "due": "2027-08-15",
      "closes": "2027-07-20",
      "onCardCents": 38000,
-     "comingCents": 131577,
-     "billCents": 169577,
-     "maxCents": 488668,
-     "gapCents": 319091,
+     "comingCents": 110378,
+     "billCents": 148378,
+     "maxCents": 506885,
+     "gapCents": 358507,
      "daysLeft": 19,
-     "perDayCents": 16794,
+     "perDayCents": 18868,
      "billLines": [
       {
        "label": "On the card now",
@@ -27619,7 +27619,7 @@
       },
       {
        "label": "Everyday spending at your usual pace, to 07/20",
-       "cents": 91077
+       "cents": 69878
       }
      ],
      "maxLines": [
@@ -27641,7 +27641,7 @@
       },
       {
        "label": "Everyday until then",
-       "cents": -75082
+       "cents": -56865
       },
       {
        "label": "Kept for your lowest day ahead",
@@ -27655,23 +27655,23 @@
      "savingsInCents": 0
     },
     "pills": {
-     "atBudgets": 242439,
+     "atBudgets": 204280,
      "asIs": null,
      "budgets": {
       "tone": "yellow",
       "label": "Budgets run past your card bill",
       "details": [
-       "Spend your budgets in full and the Visa Rewards bill is about $4,937, due 8/15",
-       "Cash can pay $4,887",
-       "At your usual pace it's about $1,696, which fits"
+       "Spend your budgets in full and the Visa Rewards bill is about $5,119, due 8/15",
+       "Cash can pay $5,069",
+       "At your usual pace it's about $1,484, which fits"
       ]
      },
      "over": {
       "tone": "red",
       "label": "Card bill over · expect a transfer",
       "details": [
-       "Visa Rewards bill about $5,010, due 8/15",
-       "Cash can pay $4,887",
+       "Visa Rewards bill about $5,192, due 8/15",
+       "Cash can pay $5,069",
        "$123 would come from savings",
        "Or about $6 less a day until 7/20"
       ]
@@ -27680,9 +27680,9 @@
       "due": "2027-08-15",
       "closes": "2027-07-20",
       "onCardCents": 38000,
-      "comingCents": 131577,
-      "billCents": 501013,
-      "maxCents": 488668,
+      "comingCents": 110378,
+      "billCents": 519230,
+      "maxCents": 506885,
       "gapCents": -12345,
       "daysLeft": 19,
       "perDayCents": 649,
@@ -27701,7 +27701,7 @@
        },
        {
         "label": "Everyday spending at your usual pace, to 07/20",
-        "cents": 91077
+        "cents": 69878
        }
       ],
       "maxLines": [
@@ -27723,7 +27723,7 @@
        },
        {
         "label": "Everyday until then",
-        "cents": -75082
+        "cents": -56865
        },
        {
         "label": "Kept for your lowest day ahead",
@@ -27745,9 +27745,9 @@
      ]
     ],
     "withCushion": [
-     291000,
-     319100,
-     515700
+     298400,
+     358500,
+     603200
     ]
    }
   ]

@@ -203,7 +203,7 @@ export function checkAffordability(ctx: AffordContext, req: AffordRequest): Affo
   // minus every other bill, plan and usual everyday spending until it's due, what's still needed
   // until the next payday, and your minimum. It never assumes the expected bill fits.
   if (card && !cash.beyondHorizon) {
-    const r = cardRoomFor(input, payAcct!.id, base).find((x) => x.due === card!.due);
+    const r = cardRoomFor(input, payAcct!.id, base, ctx.usualByDay).find((x) => x.due === card!.due);
     if (r) {
       // The bill as Accounts shows it (scheduled charges, plans and usual spending on the card), so
       // "becomes $X" is that bill plus this purchase.

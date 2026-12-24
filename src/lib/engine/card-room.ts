@@ -25,11 +25,13 @@ export interface CardRoomResult {
  * spending you usually do until then, what you'll still need afterwards until the next payday, and
  * your minimum. It never assumes the expected bill fits: if money is already short, max is lower.
  */
-export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast = buildForecast(input, 90)): CardRoomResult[] {
+export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast = buildForecast(input, 90), usualByDay?: Record<ISODate, Cents>): CardRoomResult[] {
   const card = f.cards.find((c) => c.accountId === accountId);
   if (!card) return [];
   const base = spendingBaseline(input);
-  const everydayOn = (d: ISODate) => (base.reliable ? base.byWeekday[dayOfWeek(d)]! : base.avgDailyCents);
+  // Usual everyday spending by day: the one model Plan and "Can I afford it?" use when there is one (it leaves out
+  // categories that already repeat as bills, so they are not counted twice); else the plain weekday average.
+  const everydayOn = (d: ISODate) => (usualByDay ? usualByDay[d] ?? 0 : base.reliable ? base.byWeekday[dayOfWeek(d)]! : base.avgDailyCents);
   // When everyday spending leaves cash: debit the same day, card purchases on their statement's due date.
   const cash = everydayCash(input, f, everydayOn);
   const real = f.days.map((d, i) => d.closingCents - cash.cumulative[i]!);

@@ -3,6 +3,7 @@
  * and one short line per account and goal (a card's next bill against what fits, a loan's next payment,
  * a goal's pace). Pure, shared by the website and the iPhone.
  */
+import { usualDays } from "./card-room";
 import { addDays, diffDays, type ISODate } from "../dates";
 import type { Cents } from "../money";
 import type { Account, SavingsGoal as Goal } from "../engine/types";
@@ -75,13 +76,14 @@ export interface AccountLine {
 /** One line per active account that doesn't hold a goal (those show once, as the goal). */
 export function accountLines(s: Snapshot, today: ISODate): AccountLine[] {
   const input = toEngineInput(s, today);
+  const usual = usualDays(s, today);
   const goalAccounts = new Set(s.goals.map((g) => g.accountId).filter(Boolean));
   return s.accounts
     .filter((a) => !a.archived && !goalAccounts.has(a.id))
     .map((a) => {
       const owedSide = a.kind === "credit_card" || a.kind === "loan";
       const latest = s.statements.filter((st) => st.accountId === a.id).sort((x, y) => (x.closingDate < y.closingDate ? 1 : x.closingDate > y.closingDate ? -1 : 0))[0];
-      const room = a.kind === "credit_card" ? cardRoomFor(input, a.id)[0] ?? null : null;
+      const room = a.kind === "credit_card" ? cardRoomFor(input, a.id, undefined, usual)[0] ?? null : null;
       // A loan's next payment: the repeating payment that goes to it (or is named for it).
       const loanRule = a.kind === "loan" ? s.rules.find((r) => r.active !== false && r.kind === "loan_payment" && (r.toAccountId === a.id || r.accountId === a.id)) ?? s.rules.find((r) => r.active !== false && r.kind === "loan_payment") : undefined;
       const loanOcc = loanRule ? ruleOccurrences(loanRule, s.overrides, today, addDays(today, 62)).find((o) => o.date >= today) : undefined;
