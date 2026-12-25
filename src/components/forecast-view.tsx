@@ -111,7 +111,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
               />
             </div>
           </div>
-          <p className="flex items-center justify-between gap-2 border-t border-line px-4 py-3 text-sm sm:px-5">
+          <p className="flex items-center justify-between gap-2 border-t border-line px-5 py-3 text-sm">
             <span className="text-muted">Ends {formatShort(f.endDate)} at</span>
             <Money cents={end} whole className="font-semibold text-ink" />
           </p>
@@ -391,7 +391,6 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[13px] font-medium text-faint">
         <span>Day</span><span className="w-16 text-right">Left</span><span className="w-20 text-right">In checking</span>
       </div>
-      {days.some((d) => { const l = rowOf.get(d.date)?.limit; return !!l && !l.firm; }) && <p className="mt-1 px-1 text-[12px] text-faint">Lighter amounts are a first look, firm once that pay lands.</p>}
       <ul className="mt-1 divide-y divide-line">
         {days.map((d) => {
           const r = rowOf.get(d.date)!;
@@ -541,6 +540,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
           );
         })}
       </ul>
+      {days.some((d) => { const l = rowOf.get(d.date)?.limit; return !!l && !l.firm; }) && <p className="mt-2 px-1 text-[12px] text-faint">Lighter amounts are a first look, firm once that pay lands.</p>}
       {f.days.length > 14 && (
         <button type="button" onClick={() => setAll((x) => !x)} className="mt-2 min-h-11 text-[15px] font-semibold text-brand">{all ? "Show fewer" : `Show all ${f.days.length} days`}</button>
       )}

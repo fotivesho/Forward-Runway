@@ -126,8 +126,8 @@ export async function TrendsPage({ snapshot, today, nowIso, demo = false }: View
             {ai.on && !smartSaved && found.length > 0 && <SmartInsightsLoader />}
           </div>
           {/* Five things up front; the rest of your patterns stay, one tap away. */}
-          {profile.move && <div className="mt-6"><BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} /></div>}
-          <details className="group mt-6">
+          {profile.move && <div><BestMove move={profile.move} note={trends?.move} month={today.slice(0, 7)} smart={ai.on} /></div>}
+          <details className="group">
             <summary className="press panel flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
               <span>
                 <span id="patterns-title" className="block text-[17px] font-semibold leading-tight text-ink">More insights</span>

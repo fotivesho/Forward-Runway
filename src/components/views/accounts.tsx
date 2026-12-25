@@ -275,7 +275,7 @@ export function AccountsView({
             const { cents: low, date: lowDate } = worth.lowAhead;
             const under = low < snapshot.settings.cashFloorCents;
             return (
-              <Link href={`${demo ? "/demo" : "/app"}/plan`} className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-sm transition hover:bg-surface-2/50 sm:px-5">
+              <Link href={`${demo ? "/demo" : "/app"}/plan`} className="flex items-center justify-between gap-3 border-t border-line px-5 py-3 text-sm transition hover:bg-surface-2/50 sm:px-5">
                 <span className="text-muted">Lowest in 90 days <Money cents={low} whole className={`font-semibold ${under ? "text-warn" : "text-ink"}`} /> <span className="text-faint">· {formatShort(lowDate)}</span></span>
                 <span className="text-[15px] font-semibold text-brand">Plan ›</span>
               </Link>
