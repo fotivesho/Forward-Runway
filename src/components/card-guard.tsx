@@ -44,7 +44,7 @@ export function CardGuards({ snapshot, today, note = null, place = "top" }: { sn
     setShown(s);
   };
   return (
-    <section aria-labelledby="card-guard-title" className="card p-4 sm:p-5">
+    <section aria-labelledby="card-guard-title" className="card p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 id="card-guard-title" className="text-sm font-bold text-muted">{guards.length === 1 ? "Next card bill" : "Next card bills"}</h2>
       </div>

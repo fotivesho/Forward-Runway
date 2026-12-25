@@ -126,7 +126,7 @@ export function BudgetView({
         </p>
       )}
       {/* Where the month's income goes. */}
-      {!compact && <section className="panel p-4 sm:p-5" aria-labelledby="split-title">
+      {!compact && <section className="panel p-5" aria-labelledby="split-title">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="split-title" className="text-[20px] font-bold tracking-tight text-ink">
             {monthName}'s plan
@@ -197,7 +197,7 @@ export function BudgetView({
           const cats = g.cats;
           const group = { spentCents: cats.reduce((t, c) => t + c.spentCents, 0), budgetCents: g.budgetCents };
           return (
-          <details key={g.id} open={g.open} className="panel group p-4 sm:p-5">
+          <details key={g.id} open={g.open} className="panel group p-5">
             <summary className="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <span className="flex items-baseline justify-between gap-2">
                 <span className="text-base font-semibold text-ink">

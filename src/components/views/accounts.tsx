@@ -237,7 +237,7 @@ export function AccountsView({
 
         {/* The whole picture: what you have vs what you owe */}
         <section className="hero-soft overflow-hidden" aria-label="Net worth">
-          <div className="p-4 sm:p-5">
+          <div className="p-5">
           <h2 className="text-[20px] font-bold tracking-tight text-ink">Net worth</h2>
           <p className={`mt-2.5 font-display text-[44px] leading-none tabular ${assets - owed < 0 ? "text-danger" : "text-ink"}`}><CountUpMoney cents={assets - owed} whole sign={assets - owed < 0} /></p>
           <p className="mt-1 text-sm text-muted">

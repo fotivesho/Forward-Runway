@@ -85,7 +85,7 @@ export function AiVoicePicker({ initial }: { initial: AiVoice }) {
 /** When it's available but off: one quiet card pointing to the switch. */
 export function SmartInvite({ base }: { base: string }) {
   return (
-    <Link href={`${base}/settings#smart-help`} className="panel flex items-center gap-3 p-4 transition hover:border-brand/40">
+    <Link href={`${base}/settings#smart-help`} className="panel flex items-center gap-3 p-5 transition hover:border-brand/40">
       <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand/12 text-brand"><Sparkles size={18} aria-hidden /></span>
       <span className="min-w-0">
         <span className="block text-sm font-semibold text-ink">Get your month explained</span>
@@ -177,7 +177,7 @@ export function AskMoney({ starters = STARTERS }: { starters?: string[] } = {}) 
     return () => window.removeEventListener("runway:ask", on);
   }, []);
   return (
-    <section id="ask" aria-labelledby="ask-title" className="panel scroll-mt-20 p-4 sm:p-5">
+    <section id="ask" aria-labelledby="ask-title" className="panel scroll-mt-20 p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 id="ask-title" className="text-[20px] font-bold tracking-tight text-ink">Ask about your money</h2>
         <SmartTag />
@@ -374,7 +374,7 @@ export function OneOffReview({ smart, initial, confirmed, demo = false }: {
   return (
     <section className="space-y-3" aria-label="Trips and one-offs">
       {open.length > 0 && (
-        <div className="panel p-4">
+        <div className="panel p-5">
           <div className="mb-1 flex items-center justify-between gap-3">
             <p className="text-[15px] font-semibold text-ink">Not your usual?</p>
             <SmartTag />
@@ -484,7 +484,7 @@ export function CategoryFixReview({ smart, initial }: { smart: boolean; initial:
   const open = fixes ?? [];
   if (!open.length && !note) return null;
   return (
-    <section className="panel p-4" aria-label="Better categories">
+    <section className="panel p-5" aria-label="Better categories">
       <div className="mb-1 flex items-center justify-between gap-3">
         <p className="text-[15px] font-semibold text-ink">{open.length ? `${open.length === 1 ? "One place looks" : `${open.length} places look`} misfiled` : "Categories"}</p>
         <SmartTag />
@@ -537,7 +537,7 @@ export function PlanMatchReview() {
   const open = items ?? [];
   if (!open.length && !note) return null;
   return (
-    <section className="panel p-4" aria-label="Smart matches">
+    <section className="panel p-5" aria-label="Smart matches">
       <div className="mb-1 flex items-center justify-between gap-3">
         <p className="text-[15px] font-semibold text-ink">{open.length ? `Was it this charge?` : "Plans"}</p>
         <SmartTag />

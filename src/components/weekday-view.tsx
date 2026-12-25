@@ -26,7 +26,7 @@ export function WeekdayView({ txns, today, base }: { txns: OneTimeTransaction[];
   const big = days.reduce((b, d) => (d.typical > b.typical ? d : b), days[0]!);
   const pick = sel == null ? null : days.find((d) => d.wd === sel)!;
   return (
-    <section className="panel p-4 sm:p-5" aria-labelledby="week-shape">
+    <section className="panel p-5" aria-labelledby="week-shape">
       <div className="flex items-center justify-between gap-2">
         <h2 id="week-shape" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
           Your week

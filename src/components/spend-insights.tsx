@@ -41,7 +41,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
   const maxIn = Math.max(1, ...side.ins.map((g) => g.cents));
   const pick = (i: number) => { setSel(i); setAllOut(false); };
   return (
-    <section className="panel p-4 sm:p-5" aria-labelledby="flow-title">
+    <section className="panel p-5" aria-labelledby="flow-title">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="flow-title" className="text-[20px] font-bold tracking-tight text-ink">In vs out</h2>
         {d.periods && (
@@ -92,7 +92,8 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
               <button type="button" onClick={() => pick(i)} aria-pressed={active}
                 aria-label={`${x.label}: ${hide ? "hidden" : `${formatCents(s.inCents)} in, ${formatCents(s.outCents)} out`}`}
                 className={`flex h-full flex-col items-center justify-end rounded-xl px-0.5 pb-1 pt-1 transition ${active ? "bg-surface-3" : "hover:bg-surface-2"}`}>
-                <span className={`mb-1 whitespace-nowrap text-[12px] font-semibold tabular sm:text-xs ${n >= 0 ? "text-in" : "text-ink"}`}>{n >= 0 ? "+" : "−"}{compact(Math.abs(n), hide)}</span>
+                {/* On a phone only the chosen month is labelled, so neighbours never run together. */}
+                <span className={`mb-1 whitespace-nowrap text-[12px] font-semibold tabular sm:text-xs ${active ? "" : "max-sm:invisible"} ${n >= 0 ? "text-in" : "text-ink"}`}>{n >= 0 ? "+" : "−"}{compact(Math.abs(n), hide)}</span>
                 <span className="flex w-full flex-1 items-end justify-center gap-0.5">
                   <span className={`w-1/2 max-w-4 rounded-t bg-in ${ahead ? "bar-ahead" : ""}`} style={{ height: `${(s.inCents / max) * 100}%` }} />
                   <span className={`w-1/2 max-w-4 rounded-t bg-flow-out ${ahead ? "bar-ahead" : ""}`} style={{ height: `${(s.outCents / max) * 100}%` }} />

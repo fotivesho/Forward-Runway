@@ -176,7 +176,7 @@ export function BankConnections({
   const run = (fn: () => Promise<BankResult>) => start(async () => setNote(await fn()));
 
   return (
-    <section className="panel p-4 sm:p-5" aria-labelledby="bank-title">
+    <section className="panel p-5" aria-labelledby="bank-title">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 id="bank-title" className="text-[20px] font-bold tracking-tight text-ink">

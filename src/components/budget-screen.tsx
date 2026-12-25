@@ -284,7 +284,7 @@ function PayBar({ chips, top, income, auto, budgets, spent, ahead = 0, overInRow
   const someOver = mode !== "plan" && (overInRows ?? 0) >= 100;
   const head = verdict && verdict.status !== "none" ? (verdict.status === "on_track" && pastPay ? { title: "Bills and plans covered", color: HERO.mintInk } : verdict.status === "on_track" && someOver ? { title: "On track", color: HERO.mintInk } : VERDICT[verdict.status]) : null;
   return (
-    <div className={`hero-soft relative p-4 sm:p-5 ${top && !(verdict && verdict.status !== "none") ? "pt-12" : ""}`}>
+    <div className={`hero-soft relative p-5 ${top && !(verdict && verdict.status !== "none") ? "pt-12" : ""}`}>
       {top && <div className="absolute right-2 top-2">{top}</div>}
       {/* The one answer. This month: how it's going. Another month: does your pay cover it? */}
       {verdict && verdict.status !== "none" ? (

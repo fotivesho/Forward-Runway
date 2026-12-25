@@ -51,7 +51,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
           <p className="text-base font-semibold text-ink">Insights show up here</p>
           <p className="mx-auto mt-1.5 max-w-xs text-sm text-muted">Nothing stands out right now. With a few weeks of spending, we point out habits that changed, what&apos;s run high for months and what you&apos;re doing well.</p>
         </div>
-        <div className="panel p-4 opacity-55" aria-hidden>
+        <div className="panel p-5 opacity-55" aria-hidden>
           <p className="text-[12px] font-semibold text-faint">Example</p>
           <p className="text-sm font-semibold text-ink">Transport down last month</p>
           <p className="font-num text-2xl text-brand">−$62</p>

@@ -32,7 +32,7 @@ export function BillsOverview({ incomeCents, bills, months, byMonth }: { incomeC
   const seg = (on: boolean) => `min-h-8 tap whitespace-nowrap rounded-full px-3 text-xs font-semibold transition ${on ? "bg-surface-3 text-ink" : "text-muted hover:text-ink"}`;
 
   return (
-    <section className="panel p-4 sm:p-5" aria-labelledby="fixed-title">
+    <section className="panel p-5" aria-labelledby="fixed-title">
       <div className="flex flex-col gap-2">
         <h2 id="fixed-title" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
           Bills &amp; savings, by share

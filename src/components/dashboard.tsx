@@ -227,9 +227,9 @@ function FoundRepeats({ items }: { items: ReturnType<typeof buildDashboard>["fou
       const r = await addFoundRepeats(keys);
       setMsg(keys.length ? `Added ${r.added}. They're counted ahead in your limits and forecast now.` : "Okay. You'll still find suggestions under Money → Bills.");
     });
-  if (msg) return <p className="panel p-4 text-sm text-brand" aria-live="polite">{msg}</p>;
+  if (msg) return <p className="panel p-5 text-sm text-brand" aria-live="polite">{msg}</p>;
   return (
-    <section className="panel p-4" aria-labelledby="found-repeats">
+    <section className="panel p-5" aria-labelledby="found-repeats">
       <h2 id="found-repeats" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
         We found what repeats
         <Info label="What repeats">From your bank history: paychecks, rent, bills and subscriptions that come on a rhythm. Add them and they&apos;re counted ahead of time, so your daily limit already makes room for them. Untick anything that doesn&apos;t repeat.</Info>
@@ -274,7 +274,7 @@ function PlanCheckins({ items }: { items: ReturnType<typeof buildDashboard>["che
       setDone((d) => ({ ...d, [r.eventId]: ok === true ? "Thanks. Your next estimate will be closer." : ok === false ? "Got it. We'll look for the real charge." : "Got it. Nothing spent." }));
     });
   return (
-    <section className="panel p-4" aria-labelledby="checkin-title">
+    <section className="panel p-5" aria-labelledby="checkin-title">
       <h2 id="checkin-title" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
         Did we match these right?
         <Info label="Did we match these right?">After a plan, we match it to the charge that looks like it. Confirm, and your next estimate for plans like this gets closer.</Info>
@@ -347,7 +347,7 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
   const plansSum = toPay.reduce((t, d) => t + whole(d.eventCents), 0);
   const spare = Math.max(0, m.plan.poolCents - m.plan.days.reduce((t, d) => t + d.eventCents, 0));
   return (
-    <section className="panel p-4 sm:p-5" aria-labelledby="caps-title">
+    <section className="panel p-5" aria-labelledby="caps-title">
       <div className="mb-3 flex items-center justify-between gap-2">
         <h2 id="caps-title" className="text-[20px] font-bold whitespace-nowrap tracking-tight text-ink">Days ahead<Info label="Days ahead">Each light is a day: the taller it is, the more room that day has. A solid light is known; an outlined one is an estimate until its pay period starts. A dot above means a plan sits on that day, with its money set aside on top. {toPay.length > 1 && <>Until payday these add up to <Money cents={limitsSum} whole /> of your <Money cents={spare} whole /> spare cash{plansSum > 0 ? <>, with <Money cents={plansSum} whole /> for plans on top</> : null}. </>}Each limit is a sensible most to spend that day, not counting plans. It starts from what&apos;s left after bills and savings and follows your habits: busier weekdays and payday get more, quiet days less, and a regular trip (like groceries, when it&apos;s been a while) gets room on its likely day (small spark). Spend less one day and the rest rolls into the days ahead. Under each day, a blue dot is a plan and a gold dot a tight day (a smaller limit). Faded days come after payday and settle closer to the day.</Info></h2>
         {days.length > 7 && (

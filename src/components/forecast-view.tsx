@@ -56,7 +56,7 @@ export function ForecastView({ snapshot, today }: { snapshot: Snapshot; today: I
       <PlanTabs />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         <section className="hero-soft overflow-hidden" aria-labelledby="fc-title">
-          <div className="p-4 sm:p-5">
+          <div className="p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 id="fc-title" className="text-sm font-bold text-muted">
                 Lowest in {horizon} days
@@ -186,7 +186,7 @@ export function CardBillForecast({ card, snapshot, today, realOn }: { card: Retu
   const path = (pts: Array<number | null>) => pts.map((c, i) => (c == null ? "" : `${pts.slice(0, i).some((v) => v != null) ? "L" : "M"}${x(i).toFixed(1)},${y(c).toFixed(1)}`)).join("");
   const name = card.name.split(" ")[0];
   return (
-    <section className="panel p-4 sm:p-5" aria-labelledby={`bill-${card.accountId}`}>
+    <section className="panel p-5" aria-labelledby={`bill-${card.accountId}`}>
       <div className="flex items-baseline justify-between gap-2">
         <h2 id={`bill-${card.accountId}`} className="text-[20px] font-bold tracking-tight text-ink">
           {name} next bill
@@ -367,7 +367,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
   // Lumpy categories (gifts, a big buy) aren't on any day: they're there when it comes up.
   const aside = (m.budgetDays?.reserves ?? []).filter((x) => x.month === `${today.slice(0, 7)}-01` && x.cents >= 500);
   return (
-    <section className="panel p-4 lg:p-5" aria-labelledby="days-title">
+    <section className="panel p-5" aria-labelledby="days-title">
       <div>
       <div className="flex items-center justify-between gap-2">
       <h2 id="days-title" className="flex items-center text-[20px] font-bold tracking-tight text-ink">
@@ -618,7 +618,7 @@ function DayLights({ rows, today, open, onPick }: { rows: ReturnType<typeof plan
   const tallest = Math.max(1, sorted[Math.floor((sorted.length - 1) * 0.9)] ?? 1);
   if (rows.length < 2) return null;
   return (
-    <div className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 lg:-mx-5 lg:px-5" style={{ maskImage: "linear-gradient(to right, #000 calc(100% - 36px), transparent)", WebkitMaskImage: "linear-gradient(to right, #000 calc(100% - 36px), transparent)" }} role="group" aria-label="The days ahead">
+    <div className="-mx-5 mt-3 overflow-x-auto px-5 pb-1" style={{ maskImage: "linear-gradient(to right, #000 calc(100% - 36px), transparent)", WebkitMaskImage: "linear-gradient(to right, #000 calc(100% - 36px), transparent)" }} role="group" aria-label="The days ahead">
       <ol className="flex w-max items-end gap-1 border-b border-line/70">
         {rows.map((r, i) => {
           const isToday = r.date === today;

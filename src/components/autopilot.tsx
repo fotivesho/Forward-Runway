@@ -43,7 +43,7 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
   const total = Math.max(1, a.outCents + yours);
   const still = a.outCents - a.doneCents;
   return (
-    <section className="hero-soft p-4 sm:p-5" aria-label="Bills this month">
+    <section className="hero-soft p-5" aria-label="Bills this month">
       <p className="font-display text-[44px] leading-tight">
         <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-muted">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>

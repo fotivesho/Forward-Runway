@@ -292,7 +292,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       {/* The question, big: like Safe to spend on Today */}
       <section className="panel overflow-hidden" aria-labelledby="wi-q">
-        <div className="p-4 sm:p-5">
+        <div className="p-5">
           <div className="flex items-center justify-between gap-2">
             <h2 id="wi-q" className="text-[20px] font-bold tracking-tight text-ink">What if I spend</h2>
           </div>
@@ -370,7 +370,7 @@ export function WhatIf({ snapshot, today, nowIso, demo = false }: { snapshot: Sn
 
       {/* The answer: the verdict, why in one line, the cheapest fix as one tap, then short lines that open the detail */}
       {check && (
-        <section className="panel p-4 sm:p-5" aria-live="polite" aria-labelledby="wi-a">
+        <section className="panel p-5" aria-live="polite" aria-labelledby="wi-a">
           {/* The answer sits straight on the card: no box inside the box. */}
           <div>
             {/* What this answer is about: the amount, the day, how you'd pay. */}

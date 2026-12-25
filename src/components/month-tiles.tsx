@@ -50,7 +50,7 @@ export function MonthTiles({ month, items, today, expectedPerDayCents, calendarH
   const total = Math.max(income, bills + saved + everyday, 1);
   const paidBills = sum(billItems.filter((i) => i.when === "done"));
   return (
-    <section aria-labelledby="month-title" className="card p-4 sm:p-5">
+    <section aria-labelledby="month-title" className="card p-5">
       <h2 id="month-title" className="flex items-center justify-between gap-2">
         <span className="flex items-center text-[15px] font-semibold text-ink">
           {month}
@@ -301,7 +301,7 @@ function WhereItGoes({ income, out, today, expectedPerDayCents, calendarHref, li
   const gap = Math.abs(perDay - expectedPerDayCents);
   const open = parts.find((p) => p.k === drill);
   return (
-    <div className="card mt-3 p-4">
+    <div className="card mt-3 p-5">
       <p className="flex items-center text-sm font-bold text-ink">
         Where it goes
         <Info label="Where it goes">

@@ -74,7 +74,7 @@ export function PatternsView({
       {/* Until payday, at your usual pace */}
       {pace && !onlyNoticed && (
         <section className="panel overflow-hidden" aria-labelledby="pace-title">
-          <div className="bg-gradient-to-br from-surface-3 to-surface p-4 sm:p-5">
+          <div className="bg-gradient-to-br from-surface-3 to-surface p-5">
             <div className="flex items-center justify-between gap-2">
               <h2 id="pace-title" className="text-[20px] font-bold tracking-tight text-ink">
                 Usual spend to {formatShort(periodEnd)}
@@ -111,7 +111,7 @@ export function PatternsView({
       {explore && !onlyNoticed && <PatternExplorer data={explore} />}
 
       {/* The next 30 days */}
-      {!hideAhead && !onlyNoticed && <section className="panel p-4" aria-labelledby="ahead-title">
+      {!hideAhead && !onlyNoticed && <section className="panel p-5" aria-labelledby="ahead-title">
         <div className="flex items-baseline justify-between gap-2">
           <h2 id="ahead-title" className="text-[20px] font-bold tracking-tight text-ink">
             Next 30 days <Info label="Next 30 days">Everything you&apos;re likely to spend in the next month, in two kinds. <strong className="font-semibold">Scheduled:</strong> bills and plans on your calendar, things we know about. <strong className="font-semibold">Predicted:</strong> everyday spending nobody puts on a calendar (groceries, gas, coffee), estimated from your habits, plus big costs that tend to come around now. Your budget is built from both.</Info>

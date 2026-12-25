@@ -103,7 +103,7 @@ export function ProfileHero({ p, name, summary, smart }: { p: MoneyProfile; name
   const cut = title.indexOf(",");
   const [first, second] = cut > 0 ? [title.slice(0, cut + 1), title.slice(cut + 1).trim()] : [title, ""];
   return (
-    <section aria-labelledby="profile-title" className="panel p-4 sm:p-5">
+    <section aria-labelledby="profile-title" className="panel p-5">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[12px] font-bold text-faint">Your money profile</p>
         {smart && name && (
@@ -138,7 +138,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
   const what = move.category === "Dining" ? "meals out" : move.category === "Coffee" ? "coffee runs" : `${move.category.toLowerCase()} buys`;
   return (
     <section aria-labelledby="move-title" className="panel overflow-hidden p-0">
-      <div className="p-4 sm:p-5">
+      <div className="p-5">
         <p className="flex items-center gap-1.5 text-[12px] font-bold text-brand"><Sparkles size={12} aria-hidden /> Your best move this month</p>
         <div className="mt-2 flex items-start gap-3">
           <Glyph name={move.category} size="lg" />
@@ -183,7 +183,7 @@ export function Every100({ parts }: { parts: NonNullable<MoneyProfile["every100"
   const dots = parts.flatMap((p) => Array.from({ length: p.share }, () => p.key));
   const shown = parts.filter((p) => p.share > 0);
   return (
-    <section aria-labelledby="e100-title" className="panel p-4 sm:p-5">
+    <section aria-labelledby="e100-title" className="panel p-5">
       <h2 id="e100-title" className="text-[20px] font-bold tracking-tight text-ink">Every $100 you&rsquo;re paid</h2>
       <p className="text-[13px] text-muted">This month, where each dollar is headed</p>
       <div className="mt-3 grid grid-cols-[minmax(0,180px)_minmax(0,1fr)] items-center gap-4 sm:gap-6">
@@ -210,7 +210,7 @@ export function RunwayCard({ runway }: { runway: NonNullable<MoneyProfile["runwa
   const pct = Math.min(100, (runway.months / scale) * 100);
   const ticks = Array.from({ length: scale / 3 + 1 }, (_, i) => i * 3);
   return (
-    <section aria-labelledby="runway-title" className="panel p-4 sm:p-5">
+    <section aria-labelledby="runway-title" className="panel p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 id="runway-title" className="text-[20px] font-bold tracking-tight text-ink">Emergency runway</h2>
