@@ -618,7 +618,7 @@ function DayLights({ rows, today, open, onPick }: { rows: ReturnType<typeof plan
   const tallest = Math.max(1, sorted[Math.floor((sorted.length - 1) * 0.9)] ?? 1);
   if (rows.length < 2) return null;
   return (
-    <div className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 lg:-mx-5 lg:px-5" role="group" aria-label="The days ahead">
+    <div className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 lg:-mx-5 lg:px-5" style={{ maskImage: "linear-gradient(to right, #000 calc(100% - 36px), transparent)", WebkitMaskImage: "linear-gradient(to right, #000 calc(100% - 36px), transparent)" }} role="group" aria-label="The days ahead">
       <ol className="flex w-max items-end gap-1 border-b border-line/70">
         {rows.map((r, i) => {
           const isToday = r.date === today;

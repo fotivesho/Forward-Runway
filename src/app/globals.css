@@ -694,7 +694,7 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
 :root[data-theme="dark"] .hero-dark { background: #1f4531; box-shadow: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-dark { background: #1f4531; box-shadow: none; } }
 /* Flat lists inside a card: dividers stop at the card's padding on both sides. */
-.list-flat { margin-inline: 0; }
+.list-flat { margin-inline: -1rem; }
 
 /* Chosen pills: the logo's deep green in light mode, cream in dark. */
 .bg-ink { background-color: var(--color-pill); }
