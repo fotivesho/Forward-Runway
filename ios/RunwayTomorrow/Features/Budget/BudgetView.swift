@@ -145,14 +145,14 @@ struct BudgetView: View {
             if offset == 0, let h = smart?.headline { SmartHelpNote(text: h) }
             if !m.bills.lines.isEmpty {
                 FoldingSection(title: "Fixed costs", share: share(m.bills.cents, m), cents: m.bills.cents, open: $billsOpen) {
-                    TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.flowOut, solidPlanned: true)
+                    TriBar(spent: m.bills.done, planned: max(0, m.bills.cents - m.bills.done), budget: m.bills.cents, tint: Theme.barNeutral, solidPlanned: true)
                 } content: {
                     lines(m.bills.lines, m, .bills)
                 }
             }
             if !m.save.lines.isEmpty {
                 FoldingSection(title: "Savings & debt", share: share(m.save.cents, m), cents: m.save.cents, open: $saveOpen) {
-                    TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.flowOut, solidPlanned: true)
+                    TriBar(spent: m.save.done, planned: max(0, m.save.cents - m.save.done), budget: m.save.cents, tint: Theme.barNeutral, solidPlanned: true)
                 } content: {
                     lines(m.save.lines, m, .save)
                 }

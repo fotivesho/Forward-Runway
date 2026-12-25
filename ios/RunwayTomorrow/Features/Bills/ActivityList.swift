@@ -426,20 +426,27 @@ struct ActivityList: View {
 
     private func daySection(_ day: Day, _ list: [TransactionRecord]) -> some View {
         let dayOut = list.filter(isOut).reduce(0) { $0 + $1.amountCents }
-        return VStack(alignment: .leading, spacing: 2) {
+        return VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text(day == today ? "Today" : day == today.adding(days: -1) ? "Yesterday" : day.date().formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day()))
                 Spacer()
-                if dayOut > 0 { Text("\u{2212}" + Format.exact(dayOut)).monospacedDigit() }
+                // A day's total only says something when there's more than one charge to add up.
+                if dayOut > 0, list.filter(isOut).count > 1 { Text("\u{2212}" + Format.exact(dayOut)).monospacedDigit() }
             }
             .font(.caption.weight(.bold))
             .kerning(0.5)
             .foregroundStyle(.secondary)
-            .padding(.horizontal, 2)
-            ForEach(list) { t in
-                row(t)
-                Divider().overlay(Theme.hairline)
+            .padding(.horizontal, 6)
+            // Each day in its own white card, like every other list.
+            VStack(spacing: 0) {
+                ForEach(list) { t in
+                    row(t)
+                    if t.id != list.last?.id { Divider().overlay(Theme.hairline) }
+                }
             }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 2)
+            .background(Theme.surface, in: .rect(cornerRadius: 24, style: .continuous))
         }
     }
 

@@ -244,11 +244,13 @@ export function AccountsView({
             Have <Money cents={assets} whole className="font-semibold text-ink" /> · Owe <Money cents={owed} whole className="font-semibold text-ink" />
           </p>
           <UpdatedAgo snapshot={snapshot} className="mt-1" />
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-3 grid grid-cols-[auto_1fr] items-center gap-x-2.5 gap-y-1.5">
+            <span className="text-[13px] text-muted" aria-hidden>Have</span>
             <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
               <span className="bg-brand" style={{ width: `${(cash / scale) * 100}%` }} />
               <span className="bg-grp-save" style={{ width: `${(saved / scale) * 100}%` }} />
             </div>
+            <span className="text-[13px] text-muted" aria-hidden>Owe</span>
             <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-surface-3" aria-hidden>
               <span className="bg-grp-bills" style={{ width: `${(cardsOwed / scale) * 100}%` }} />
               <span className="bg-grp-home" style={{ width: `${(loans / scale) * 100}%` }} />

@@ -18,7 +18,9 @@ enum Theme {
     static let inflow = Color(light: 0x0F743A, dark: 0x63DC8E)
     static let outflow = Color(light: 0xA24C28, dark: 0xF0A37A)
     /// Money out in "In vs out": neutral, so it isn't read as a category (web --color-flow-out).
-    static let flowOut = Color(light: 0x6D7176, dark: 0xA0A6A2)
+    static let flowOut = Color(light: 0xA89C84, dark: 0xA8A08C)
+    /// Fixed-cost bars: present, never louder than the green.
+    static let barNeutral = Color(light: 0x84998E, dark: 0x61645C)
     static let warn = Color(light: 0x8A5300, dark: 0xFFB547)
     static let danger = Color(light: 0xB3261E, dark: 0xFF9A90)
     /// Savings and other money set aside (charts only; never a status).

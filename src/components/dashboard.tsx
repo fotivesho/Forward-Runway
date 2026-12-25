@@ -180,7 +180,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
           title="Coming up"
           action={
             <span className="flex items-center gap-1">
-              <AddPlanButton snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} className="tap rounded-full px-2 py-1 text-[15px] font-medium text-brand-strong hover:bg-brand/10" />
+              <AddPlanButton snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} className="press inline-flex h-9 items-center rounded-full bg-surface-2 px-3.5 text-[14px] font-semibold text-ink" />
             </span>
           }
         >
