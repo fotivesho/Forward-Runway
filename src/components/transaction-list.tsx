@@ -272,7 +272,7 @@ export function TransactionList({
                 {/* A day's total only says something when there's more than one charge to add up. */}
                 {dayOut > 0 && list.filter((t) => t.direction === "out").length > 1 && <Money cents={-dayOut} sign className="tabular" />}
               </h3>
-              <ul className="list-group divide-y divide-line/70 px-3" style={{ borderRadius: 20 }}>
+              <ul className="list-group divide-y divide-line/70 px-[18px]" style={{ borderRadius: 20 }}>
                 {list.map((t) => picking ? (
                   <li key={t.id}>
                     <button type="button" onClick={() => toggleChosen(t.id)} aria-pressed={chosen.has(t.id)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">

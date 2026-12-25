@@ -44,7 +44,7 @@ export function CalendarView({ snapshot, today, nowIso, demo = false }: ViewProp
           {aiState(snapshot, demo).on && <GuessCosts count={plansToPrice(m.allEvents, today, plansTried(snapshot, today)).length} />}
           <Card
             title="Your plans"
-            action={<AddPlanButton openFromUrl snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} />}
+            action={<AddPlanButton className="press inline-flex h-9 items-center rounded-full bg-surface-2 px-3.5 text-[14px] font-semibold text-ink" openFromUrl snapshot={snapshot} today={today} nextPayday={m.nextPayday} events={m.planned} calendarIncomplete={m.coverage.incomplete} />}
           >
             <PlanProvider value={{ snapshot, today, nextPayday: m.nextPayday, events: m.planned, calendarIncomplete: m.coverage.incomplete, usualByDay: m.usualByDay }}>
               <PlanCalendar views={m.allEvents} marks={marks} baseline={m.baselineByDay} periods={m.payPeriods} today={today} end={m.forecast90.endDate} accounts={snapshot.accounts} typical={typicalDays(snapshot, today, m.forecast90.endDate)} st={m.spendToday} budget={m.budgetMonth} />

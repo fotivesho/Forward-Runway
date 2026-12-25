@@ -685,8 +685,8 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
 .bg-bar-soft { background-color: var(--color-bar-soft); }
 /* The empty part of a budget bar: seen in both modes. */
 .bar-track { background-color: var(--color-surface-2); }
-:root[data-theme="dark"] .bar-track { background-color: #2a352f; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar-track { background-color: #2a352f; } }
+:root[data-theme="dark"] .bar-track { background-color: #34423a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar-track { background-color: #34423a; } }
 /* Dark: a quiet button still needs an edge against its card. */
 :root[data-theme="dark"] .btn-secondary { background: rgb(246 241 228 / 0.12); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-secondary { background: rgb(246 241 228 / 0.12); } }

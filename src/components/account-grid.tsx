@@ -31,7 +31,7 @@ export function AccountGrid({ tiles }: { tiles: AccountTile[] }) {
       <ul className="list-group">
         {tiles.map((t) => (
           <li key={t.id}>
-            <button type="button" onClick={() => setOpen(t.id)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+            <button type="button" onClick={() => setOpen(t.id)} className="press flex w-full items-center gap-3 px-5 py-3 text-left">
               <Glyph name={t.icon} size="md" />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[16px] font-semibold text-ink">{t.name}</span>
@@ -64,7 +64,7 @@ export function AddInModal({ label, title, icon, children, quiet = false }: { la
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={quiet ? "press tap inline-flex min-h-11 items-center" : "press min-h-11 rounded-full bg-brand/15 px-4 text-sm font-semibold text-brand-strong"} onClick={() => setOpen(true)}>{quiet ? <span className="inline-flex h-9 items-center rounded-full bg-surface-2 px-3.5 text-[14px] font-semibold text-ink">{label}</span> : label}</button>
+      <button type="button" className={quiet ? "press tap inline-flex min-h-11 items-center" : "press min-h-11 rounded-full bg-brand/15 px-5 text-sm font-semibold text-brand-strong"} onClick={() => setOpen(true)}>{quiet ? <span className="inline-flex h-9 items-center rounded-full bg-surface-2 px-3.5 text-[14px] font-semibold text-ink">{label}</span> : label}</button>
       <Modal open={open} onClose={() => setOpen(false)} icon={icon} title={title}>
         {children}
       </Modal>

@@ -113,7 +113,7 @@ function SaveTheRest({ cents, month, accounts }: { cents: number; month: string;
     });
   return (
     <>
-      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-sm font-bold text-brand-ink">
+      <button type="button" onClick={() => { setAmount(Math.round(cents / 100)); setMsg(null); setOpen(true); }} className="press inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-5 py-2 text-sm font-bold text-brand-ink">
         <PiggyBank size={16} aria-hidden /> Save it
       </button>
       <Modal open={open} onClose={() => setOpen(false)} title="Save what's left" subtitle={`Instead of leaving it for everyday spending, set it aside at the end of ${monthName}.`}>
@@ -123,7 +123,7 @@ function SaveTheRest({ cents, month, accounts }: { cents: number; month: string;
           <div className="space-y-4">
             <label className="block">
               <span className="text-sm font-semibold text-ink">How much</span>
-              <span className="mt-1 flex items-center rounded-2xl border border-line bg-field px-4 py-3 focus-within:border-brand">
+              <span className="mt-1 flex items-center rounded-2xl border border-line bg-field px-5 py-3 focus-within:border-brand">
                 <span className="font-num text-2xl text-muted">$</span>
                 <input inputMode="numeric" value={amount || ""} onChange={(e) => setAmount(Math.max(0, Number(e.target.value.replace(/[^\d]/g, "")) || 0))} className="w-full bg-transparent font-num text-2xl text-ink outline-none" aria-label="Amount to save" />
               </span>
@@ -416,7 +416,7 @@ export function SummaryRow({ href, icon, name, sub, cents, shift, done, pace }: 
   const total = cents + (shift ? moved : 0);
   const over = done != null && done > total + 50;
   return (
-    <Link href={href} className="press flex items-center gap-3 px-4 py-3">
+    <Link href={href} className="press flex items-center gap-3 px-5 py-3">
       <Glyph name={icon} size="md" />
       <span className="min-w-0 flex-1">
         <span className="block text-[16px] font-semibold text-ink">{name}</span>
@@ -448,7 +448,7 @@ export function FoundRow({ suggestions, accounts, today }: { suggestions: Recurr
   return (
     <div id="found" className="scroll-mt-20">
     <ListGroup label="Looks like it repeats">
-      <button type="button" onClick={() => setOpen(true)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+      <button type="button" onClick={() => setOpen(true)} className="press flex w-full items-center gap-3 px-5 py-3 text-left">
         <Glyph name={s.category ?? "bill"} size="md" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[16px] font-semibold text-ink">{s.name}</span>
@@ -507,7 +507,7 @@ export function DrillHero({ cents, caption, of, section }: { cents: number; capt
 /** A row that opens a form: a + tile and a few words. */
 export function AddRow({ label, onClick }: { label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
+    <button type="button" onClick={onClick} className="press flex w-full items-center gap-3 px-5 py-3 text-left">
       <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand/15 text-brand"><Plus size={18} strokeWidth={2.4} aria-hidden /></span>
       <span className="text-[15px] font-semibold text-brand">{label}</span>
     </button>
@@ -558,7 +558,7 @@ export function EverydayRows({
           if (r.category === ONE_OFFS) return <OneOffRow key={r.category} cents={r.spentCents} />;
           const { free, isOver, hot, tone } = statusOf(r, mode, pace);
           return (
-            <div key={r.category} className="flex items-center gap-3 px-4 py-3.5">
+            <div key={r.category} className="flex items-center gap-3 px-5 py-3.5">
               <button type="button" onClick={() => setOpenCat(r.category)} className="press flex min-w-0 flex-1 items-center gap-3 text-left">
                 <Glyph name={r.category} size="md" />
                 <span className="min-w-0 flex-1">
@@ -616,7 +616,7 @@ export function CategorySheet({ r: open, onClose, monthKey, monthName, mode, his
         {open.planned.length > 0 && (
           <ListGroup label="Planned inside it" hint={`Total ${"$" + Math.round(open.planned.reduce((t, p) => t + p.cents, 0) / 100).toLocaleString("en-US")}`}>
             {repeatGroups(open.planned).map((g) => (
-              <div key={g.ruleId} className="flex items-center gap-3 px-4 py-3">
+              <div key={g.ruleId} className="flex items-center gap-3 px-5 py-3">
                 <Glyph name={open.category} size="md" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[16px] font-semibold text-ink">{g.label}</span>
@@ -626,7 +626,7 @@ export function CategorySheet({ r: open, onClose, monthKey, monthName, mode, his
               </div>
             ))}
             {open.planned.filter((p) => !p.ruleId).map((p) => (
-              <PlanEditRow key={(p.id ?? p.label) + p.date} view={p.id ? plans[p.id] : undefined} className="flex items-center gap-3 px-4 py-3">
+              <PlanEditRow key={(p.id ?? p.label) + p.date} view={p.id ? plans[p.id] : undefined} className="flex items-center gap-3 px-5 py-3">
                 <Glyph name={open.category} size="md" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-[16px] font-semibold text-ink">{p.label}</span>
@@ -705,7 +705,7 @@ export function SaveTrend({ months }: { months: Array<{ label: string; cents: nu
   const avg = past.length ? past.reduce((t, m) => t + m.cents, 0) / past.length : 0;
   return (
     <ListGroup label="By month" hint={avg ? `Average ${"$" + Math.round(avg / 100).toLocaleString("en-US")}` : undefined}>
-      <div className="flex items-end justify-between gap-2 px-4 pb-3 pt-4">
+      <div className="flex items-end justify-between gap-2 px-5 pb-3 pt-4">
         {months.map((m) => (
           <div key={m.label} className="flex flex-1 flex-col items-center gap-1.5">
             <span className="text-[12px] tabular text-faint"><Money cents={m.cents} whole /></span>
@@ -805,7 +805,7 @@ function useOpen(initial: Record<string, boolean>) {
 /** A section's header: name and share of income, the total, one thin bar; tap to open or close. */
 function SectionHead({ name, pct, cents, open, onToggle, bar, action }: { name: string; pct: string; cents: number; open: boolean; onToggle: () => void; bar: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="flex items-center gap-2 px-4 py-3.5">
+    <div className="flex items-center gap-2 px-5 py-3.5">
       <button type="button" onClick={onToggle} aria-expanded={open} className="press flex min-w-0 flex-1 items-center gap-3 text-left">
         <ChevronRight size={16} className={`shrink-0 text-faint transition-transform duration-200 ${open ? "rotate-90" : ""}`} aria-hidden />
         <span className="min-w-0 flex-1">
@@ -874,7 +874,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
             {open[f.key] && (
               <div className="border-t border-line/60 py-1">
                 {f.items.map((i) => (
-                  <Link key={i.key} href={f.href} className="press flex items-center gap-3 px-4 py-2.5">
+                  <Link key={i.key} href={f.href} className="press flex items-center gap-3 px-5 py-2.5">
                     <Glyph name={i.icon} size="sm" />
                     <span className="min-w-0 flex-1 truncate text-[15px] text-ink">{i.label}<span className="ml-1.5 text-[13px] text-faint tabular">{pctOf(i.cents, income)}</span></span>
                     <span className={`shrink-0 text-[13px] ${i.done ? "text-brand" : "text-faint"}`}>{i.done ? "✓ Paid" : i.date ? formatShort(i.date) : ""}</span>
@@ -894,7 +894,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
           {open.everyday && (
             <div className="border-t border-line/60 py-1">
               {/* Edit sits inside the list, so the section's amount lines up with the two above it. */}
-              <div className="flex justify-end px-4 pb-1 pt-2">
+              <div className="flex justify-end px-5 pb-1 pt-2">
                 <button type="button" onClick={() => setEditing((e) => !e)} className={`press shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-semibold ${editing ? "bg-brand text-brand-ink" : "bg-surface-2 text-ink"}`}>
                   {editing ? "Done" : "Edit budgets"}
                 </button>
@@ -905,7 +905,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
                 const { free, isOver, planOver, tone } = statusOf(r, mode, pace);
                 const catColor = styleFor(r.category)?.[1] ?? "var(--color-brand-fill)";
                 return (
-                  <div key={r.category} className="flex items-center gap-3 px-4 py-2.5">
+                  <div key={r.category} className="flex items-center gap-3 px-5 py-2.5">
                     <button type="button" onClick={() => setOpenCat(r.category)} className="press flex min-w-0 flex-1 items-center gap-3 text-left">
                       <Glyph name={r.category} size="md" />
                       <span className="min-w-0 flex-1">
@@ -944,7 +944,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
 /** The month's one-offs, as a quiet row of their own: nothing to set, nothing "over". */
 function OneOffRow({ cents }: { cents: number }) {
   return (
-    <div className="flex items-center gap-3 px-4 py-3">
+    <div className="flex items-center gap-3 px-5 py-3">
       <Glyph name="Other" size="md" />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-[15px] font-semibold text-ink">One-offs</span>

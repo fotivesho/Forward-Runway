@@ -578,7 +578,7 @@ function RoomCard({ s }: { s: RoomSuggestion }) {
         <Info label={`More room on ${day}`}>Your last 6 {day} came to about <Money cents={s.typical} whole />, but get <Money cents={s.limit} whole />. Taking a little from the other days keeps the same total and the same budgets.</Info>
       </p>
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" disabled={busy} onClick={() => answer(s.mult, `${day} get more room now. The other days give a little.`)} className="btn btn-primary btn-sm">More room on {day}</button>
+        <button type="button" disabled={busy} onClick={() => answer(s.mult, `${day} get more room now. The other days give a little.`)} className="btn btn-primary btn-sm">More room</button>
         <button type="button" disabled={busy} onClick={() => answer(1, `Staying even. We won't ask about ${day} again.`)} className="btn btn-secondary btn-sm">Keep it even</button>
       </div>
     </div>

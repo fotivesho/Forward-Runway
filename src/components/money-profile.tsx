@@ -41,7 +41,7 @@ export function MonthPulse({ m, why = [] }: { m: ActivityMonth; why?: WhyMoved[]
   // The gap from the two rounded numbers below it, so "$39 less" is exactly $1,074 − $1,035.
   const gapShown = Math.round(usualNow / 100) * 100 - Math.round(m.spentCents / 100) * 100;
   return (
-    <section aria-labelledby="pulse-title" className="hero-soft px-4 pb-4 pt-4 sm:px-6 sm:pt-5">
+    <section aria-labelledby="pulse-title" className="hero-soft px-5 pb-5 pt-5 sm:px-6">
       <p className="flex items-center text-[13px] font-semibold" style={{ color: HERO.soft }}>This month so far<Info label="This month so far">Everyday spending only. Bills and savings aren&rsquo;t counted. Tap a category for why it moved.</Info></p>
       <h2 id="pulse-title" className="mt-1.5 font-display text-[28px] leading-[1.08] sm:text-[40px]">
         {even ? "Right on your usual pace" : <><span style={{ color: gap > 0 ? HERO.mint : HERO.over }}>{usd(gapShown)} {gap > 0 ? "less" : "more"}</span> than usual</>}

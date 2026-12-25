@@ -41,7 +41,7 @@ export function ActivityHero({ m, today }: { m: ActivityMonth; today: ISODate })
   // The line takes today's colour: coral when you're more than $25 over a normal month by now, green otherwise.
   const tone = m.usualMonthCents > 0 && m.vsUsualCents <= -2500 ? "var(--color-danger)" : "var(--color-brand-fill)";
   return (
-    <section className="hero-soft mb-4 px-4 pb-3 pt-3.5 text-ink sm:px-5" aria-label={`Spending in ${month}`}>
+    <section className="hero-soft mb-4 px-5 pb-4 pt-5 text-ink" aria-label={`Spending in ${month}`}>
       <div className="flex items-baseline justify-between gap-2">
         <p className="text-[13px] text-muted">Everyday spending in {month}</p>
         {m.usualMonthCents > 0 && (

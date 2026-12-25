@@ -97,7 +97,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
         <ul className="list-group">
           {rest.map((n) => (
             <li key={n.id}>
-              <button type="button" onClick={() => setOpen(n)} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition hover:bg-surface-2/60">
+              <button type="button" onClick={() => setOpen(n)} className="flex w-full items-center gap-3 px-5 py-3 text-left transition hover:bg-surface-2/60">
                 <Glyph name={n.icon} size="sm" />
                 <span className="line-clamp-2 min-w-0 flex-1 text-[15px] font-semibold leading-snug text-ink">{tidyTitle(n.title)}</span>
                 <span className="flex shrink-0 items-center gap-1.5 text-[15px] font-semibold tabular text-ink">{DOT[n.tone] && /^[+−-]/.test(shortStat(n.stat)) && <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${DOT[n.tone]}`} />}{shortStat(n.stat)}</span>
@@ -373,7 +373,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
   const lead = items[0];
   if (!lead) return null;
   return (
-    <Link href={base + "/spend/trends"} className="panel press flex items-center gap-3 p-3">
+    <Link href={base + "/spend/trends"} className="panel press flex items-center gap-3 px-5 py-4">
       <Glyph name={lead.icon} size="sm" />
       <span className="min-w-0 flex-1">
         <span className="line-clamp-2 text-[15px] font-semibold leading-snug text-ink">{lead.title}</span>
