@@ -102,7 +102,7 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                     <>
                       <Line label={r.onCard > 0 ? "On the card now" : "On it so far"} cents={r.onCard} />
                       {/* What's still to come, in its parts: a big plan on the card is named as a plan, not hidden in "usual". */}
-                      {r.parts.scheduledCents - r.onCard > 0 && <Line label="Card bills & subscriptions still to post" cents={r.parts.scheduledCents - r.onCard} sign />}
+                      {r.parts.scheduledCents - r.onCard > 0 && <Line label="Bills & subscriptions still to post" cents={r.parts.scheduledCents - r.onCard} sign />}
                       {r.parts.plansCents > 0 && (() => {
                         const names = plansOnBill(snapshot, today, accountId, r);
                         const said = names.length > 2 ? `${names.slice(0, 2).join(", ")} + ${names.length - 2} more` : names.join(", ");
@@ -110,7 +110,7 @@ export function CardBills({ snapshot, today, accountId, inSheet = false }: { sna
                         const split = snapshot.calendarEvents.some((e) => names.includes(e.title) && !e.paymentAccountId && !e.cancelled);
                         return (
                           <>
-                            <Line label={`Your plans on it${said ? ` (${said})` : ""}`} cents={r.parts.plansCents} sign />
+                            <Line label={`Plans on this bill${said ? ` (${said})` : ""}`} cents={r.parts.plansCents} sign />
                             {split && <p className="text-[12px] leading-snug text-faint">A plan with no card picked counts only the part you usually put on this card. Pick a card on the plan to count all of it.</p>}
                           </>
                         );

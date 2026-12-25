@@ -1,4 +1,4 @@
-import { addDays, diffDays, type ISODate } from "../dates";
+import { addDays, diffDays, formatShort, type ISODate } from "../dates";
 import { buildForecast, cardRoomFor, checkAffordability, type AffordContext, type CardRoomResult } from "../engine";
 import { toEngineInput, type Snapshot } from "../data/snapshot";
 import { budgetPill, type BudgetDays, type BudgetPill } from "./category-days";
@@ -106,9 +106,9 @@ export function cardGuard(bills: CardBill[], today: ISODate): CardGuard | null {
     perDayCents: daysLeft ? Math.floor(Math.abs(gap) / daysLeft) : null,
     billLines: [
       { label: "On the card now", cents: b.onCard },
-      { label: "Card bills & subscriptions still to post", cents: Math.max(0, b.parts.scheduledCents - b.onCard) },
-      { label: "Your plans on it", cents: b.parts.plansCents },
-      { label: b.closes ? `Everyday spending at your usual pace, to ${b.closes.slice(5).replace("-", "/")}` : "Everyday spending at your usual pace", cents: b.parts.everydayCents },
+      { label: "Bills & subscriptions still to post", cents: Math.max(0, b.parts.scheduledCents - b.onCard) },
+      { label: "Plans on this bill", cents: b.parts.plansCents },
+      { label: b.closes ? `Everyday spending until ${formatShort(b.closes)}` : "Everyday spending", cents: b.parts.everydayCents },
     ],
     maxLines: b.lines.map((l) => ({ label: l.label, cents: l.cents })),
     savingsInCents: b.savingsInCents,

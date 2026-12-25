@@ -74,11 +74,11 @@ export function cardRoomFor(input: EngineInput, accountId: string, f: Forecast =
     const lines = [
       { label: "Cash now", cents: f.startingCashCents },
       { label: `Paychecks by ${formatShort(st.dueDate)}`, cents: paydays },
-      ...(savingsIn > 0 ? [{ label: "Moving in from savings", cents: savingsIn }] : []),
+      ...(savingsIn > 0 ? [{ label: "From savings", cents: savingsIn }] : []),
       { label: "Bills & card payments before then", cents: -bills },
       { label: "Plans before then", cents: -plansBy },
       { label: "Everyday until then", cents: -Math.round(usual) },
-      { label: "Kept for your lowest day ahead", cents: -Math.round(stillNeeded) },
+      { label: "Held for lowest day ahead", cents: -Math.round(stillNeeded) },
       { label: "Your minimum", cents: -f.floorCents },
     ];
     out.push({

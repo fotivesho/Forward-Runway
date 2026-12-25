@@ -196,11 +196,11 @@ public enum CardRoom {
             let lines = [
                 CardRoomLine(label: "Cash now", cents: f.startingCashCents),
                 CardRoomLine(label: "Paychecks by \(md)", cents: paydays),
-            ] + (savingsIn > 0 ? [CardRoomLine(label: "Moving in from savings", cents: savingsIn)] : []) + [
+            ] + (savingsIn > 0 ? [CardRoomLine(label: "From savings", cents: savingsIn)] : []) + [
                 CardRoomLine(label: "Bills & card payments before then", cents: -bills),
                 CardRoomLine(label: "Plans before then", cents: -plansBy),
                 CardRoomLine(label: "Everyday until then", cents: -usual),
-                CardRoomLine(label: "Kept for your lowest day ahead", cents: -stillNeeded),
+                CardRoomLine(label: "Held for lowest day ahead", cents: -stillNeeded),
                 CardRoomLine(label: "Your minimum", cents: -f.floorCents),
             ]
             out.append(CardRoomResult(due: st.dueDate, billCents: bill, projected: st.isProjected, lines: lines, maxCents: lines.reduce(0) { $0 + $1.cents },

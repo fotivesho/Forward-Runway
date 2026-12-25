@@ -247,9 +247,9 @@ public struct CardGuard: Codable, Sendable, Hashable {
             perDayCents: daysLeft.flatMap { $0 != 0 ? abs(gap) / $0 : nil },
             billLines: [
                 CardRoomLine(label: "On the card now", cents: b.onCard),
-                CardRoomLine(label: "Card bills & subscriptions still to post", cents: max(0, b.room.parts.scheduledCents - b.onCard)),
-                CardRoomLine(label: "Your plans on it", cents: b.room.parts.plansCents),
-                CardRoomLine(label: b.closes.map { "Everyday spending at your usual pace, to " + String($0.iso.dropFirst(5)).replacingOccurrences(of: "-", with: "/") } ?? "Everyday spending at your usual pace",
+                CardRoomLine(label: "Bills & subscriptions still to post", cents: max(0, b.room.parts.scheduledCents - b.onCard)),
+                CardRoomLine(label: "Plans on this bill", cents: b.room.parts.plansCents),
+                CardRoomLine(label: b.closes.map { "Everyday spending until " + $0.short } ?? "Everyday spending",
                              cents: b.room.parts.everydayCents),
             ],
             maxLines: b.room.lines.map { CardRoomLine(label: $0.label, cents: $0.cents) },

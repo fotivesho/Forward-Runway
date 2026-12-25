@@ -4264,7 +4264,7 @@
        "cents": -14798
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -21404
       },
       {
@@ -4348,7 +4348,7 @@
         "cents": -14798
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -21404
        },
        {
@@ -4393,7 +4393,7 @@
         "cents": -51520
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19029
        },
        {
@@ -4438,7 +4438,7 @@
         "cents": -150852
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": 0
        },
        {
@@ -4474,15 +4474,15 @@
        "cents": 38000
       },
       {
-       "label": "Card bills & subscriptions still to post",
+       "label": "Bills & subscriptions still to post",
        "cents": 26500
       },
       {
-       "label": "Your plans on it",
+       "label": "Plans on this bill",
        "cents": 0
       },
       {
-       "label": "Everyday spending at your usual pace, to 12/20",
+       "label": "Everyday spending until Dec 20",
        "cents": 59957
       }
      ],
@@ -4508,7 +4508,7 @@
        "cents": -51520
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -19029
       },
       {
@@ -4556,15 +4556,15 @@
         "cents": 38000
        },
        {
-        "label": "Card bills & subscriptions still to post",
+        "label": "Bills & subscriptions still to post",
         "cents": 26500
        },
        {
-        "label": "Your plans on it",
+        "label": "Plans on this bill",
         "cents": 0
        },
        {
-        "label": "Everyday spending at your usual pace, to 12/20",
+        "label": "Everyday spending until Dec 20",
         "cents": 59957
        }
       ],
@@ -4590,7 +4590,7 @@
         "cents": -51520
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19029
        },
        {
@@ -8899,7 +8899,7 @@
        "cents": -33348
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -19773
       },
       {
@@ -8980,7 +8980,7 @@
         "cents": -33348
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19773
        },
        {
@@ -9025,7 +9025,7 @@
         "cents": -77646
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -1057
        },
        {
@@ -9070,7 +9070,7 @@
         "cents": -220825
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -1692
        },
        {
@@ -9106,15 +9106,15 @@
        "cents": 124000
       },
       {
-       "label": "Card bills & subscriptions still to post",
+       "label": "Bills & subscriptions still to post",
        "cents": 0
       },
       {
-       "label": "Your plans on it",
+       "label": "Plans on this bill",
        "cents": 0
       },
       {
-       "label": "Everyday spending at your usual pace, to 12/20",
+       "label": "Everyday spending until Dec 20",
        "cents": 4875
       }
      ],
@@ -9140,7 +9140,7 @@
        "cents": -33348
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -19773
       },
       {
@@ -9187,15 +9187,15 @@
         "cents": 124000
        },
        {
-        "label": "Card bills & subscriptions still to post",
+        "label": "Bills & subscriptions still to post",
         "cents": 0
        },
        {
-        "label": "Your plans on it",
+        "label": "Plans on this bill",
         "cents": 0
        },
        {
-        "label": "Everyday spending at your usual pace, to 12/20",
+        "label": "Everyday spending until Dec 20",
         "cents": 4875
        }
       ],
@@ -9221,7 +9221,7 @@
         "cents": -33348
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19773
        },
        {
@@ -13520,7 +13520,7 @@
        "cents": -22333
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": 0
       },
       {
@@ -13604,7 +13604,7 @@
         "cents": -22333
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": 0
        },
        {
@@ -13649,7 +13649,7 @@
         "cents": -61603
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -26527
        },
        {
@@ -13694,7 +13694,7 @@
         "cents": -190236
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -21460
        },
        {
@@ -13730,15 +13730,15 @@
        "cents": 38000
       },
       {
-       "label": "Card bills & subscriptions still to post",
+       "label": "Bills & subscriptions still to post",
        "cents": 41699
       },
       {
-       "label": "Your plans on it",
+       "label": "Plans on this bill",
        "cents": 0
       },
       {
-       "label": "Everyday spending at your usual pace, to 03/20",
+       "label": "Everyday spending until Mar 20",
        "cents": 89034
       }
      ],
@@ -13764,7 +13764,7 @@
        "cents": -61603
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -26527
       },
       {
@@ -13812,15 +13812,15 @@
         "cents": 38000
        },
        {
-        "label": "Card bills & subscriptions still to post",
+        "label": "Bills & subscriptions still to post",
         "cents": 41699
        },
        {
-        "label": "Your plans on it",
+        "label": "Plans on this bill",
         "cents": 0
        },
        {
-        "label": "Everyday spending at your usual pace, to 03/20",
+        "label": "Everyday spending until Mar 20",
         "cents": 89034
        }
       ],
@@ -13846,7 +13846,7 @@
         "cents": -61603
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -26527
        },
        {
@@ -18145,7 +18145,7 @@
        "cents": -14798
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -21404
       },
       {
@@ -18229,7 +18229,7 @@
         "cents": -14798
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -21404
        },
        {
@@ -18274,7 +18274,7 @@
         "cents": -51520
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19029
        },
        {
@@ -18319,7 +18319,7 @@
         "cents": -150852
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": 0
        },
        {
@@ -18355,15 +18355,15 @@
        "cents": 38000
       },
       {
-       "label": "Card bills & subscriptions still to post",
+       "label": "Bills & subscriptions still to post",
        "cents": 26500
       },
       {
-       "label": "Your plans on it",
+       "label": "Plans on this bill",
        "cents": 0
       },
       {
-       "label": "Everyday spending at your usual pace, to 12/20",
+       "label": "Everyday spending until Dec 20",
        "cents": 59957
       }
      ],
@@ -18389,7 +18389,7 @@
        "cents": -51520
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -19029
       },
       {
@@ -18437,15 +18437,15 @@
         "cents": 38000
        },
        {
-        "label": "Card bills & subscriptions still to post",
+        "label": "Bills & subscriptions still to post",
         "cents": 26500
        },
        {
-        "label": "Your plans on it",
+        "label": "Plans on this bill",
         "cents": 0
        },
        {
-        "label": "Everyday spending at your usual pace, to 12/20",
+        "label": "Everyday spending until Dec 20",
         "cents": 59957
        }
       ],
@@ -18471,7 +18471,7 @@
         "cents": -51520
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19029
        },
        {
@@ -22779,7 +22779,7 @@
        "cents": -14798
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -21404
       },
       {
@@ -22873,7 +22873,7 @@
         "cents": -14798
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -21404
        },
        {
@@ -22918,7 +22918,7 @@
         "cents": -51520
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19029
        },
        {
@@ -22963,7 +22963,7 @@
         "cents": -150852
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": 0
        },
        {
@@ -22999,15 +22999,15 @@
        "cents": 38000
       },
       {
-       "label": "Card bills & subscriptions still to post",
+       "label": "Bills & subscriptions still to post",
        "cents": 26500
       },
       {
-       "label": "Your plans on it",
+       "label": "Plans on this bill",
        "cents": 0
       },
       {
-       "label": "Everyday spending at your usual pace, to 12/20",
+       "label": "Everyday spending until Dec 20",
        "cents": 59957
       }
      ],
@@ -23033,7 +23033,7 @@
        "cents": -51520
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -19029
       },
       {
@@ -23081,15 +23081,15 @@
         "cents": 38000
        },
        {
-        "label": "Card bills & subscriptions still to post",
+        "label": "Bills & subscriptions still to post",
         "cents": 26500
        },
        {
-        "label": "Your plans on it",
+        "label": "Plans on this bill",
         "cents": 0
        },
        {
-        "label": "Everyday spending at your usual pace, to 12/20",
+        "label": "Everyday spending until Dec 20",
         "cents": 59957
        }
       ],
@@ -23115,7 +23115,7 @@
         "cents": -51520
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19029
        },
        {
@@ -27423,7 +27423,7 @@
        "cents": -17266
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": -19067
       },
       {
@@ -27517,7 +27517,7 @@
         "cents": -17266
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -19067
        },
        {
@@ -27562,7 +27562,7 @@
         "cents": -56865
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": 0
        },
        {
@@ -27607,7 +27607,7 @@
         "cents": -164434
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": -28106
        },
        {
@@ -27643,15 +27643,15 @@
        "cents": 38000
       },
       {
-       "label": "Card bills & subscriptions still to post",
+       "label": "Bills & subscriptions still to post",
        "cents": 40500
       },
       {
-       "label": "Your plans on it",
+       "label": "Plans on this bill",
        "cents": 0
       },
       {
-       "label": "Everyday spending at your usual pace, to 07/20",
+       "label": "Everyday spending until Jul 20",
        "cents": 69878
       }
      ],
@@ -27677,7 +27677,7 @@
        "cents": -56865
       },
       {
-       "label": "Kept for your lowest day ahead",
+       "label": "Held for lowest day ahead",
        "cents": 0
       },
       {
@@ -27725,15 +27725,15 @@
         "cents": 38000
        },
        {
-        "label": "Card bills & subscriptions still to post",
+        "label": "Bills & subscriptions still to post",
         "cents": 40500
        },
        {
-        "label": "Your plans on it",
+        "label": "Plans on this bill",
         "cents": 0
        },
        {
-        "label": "Everyday spending at your usual pace, to 07/20",
+        "label": "Everyday spending until Jul 20",
         "cents": 69878
        }
       ],
@@ -27759,7 +27759,7 @@
         "cents": -56865
        },
        {
-        "label": "Kept for your lowest day ahead",
+        "label": "Held for lowest day ahead",
         "cents": 0
        },
        {
