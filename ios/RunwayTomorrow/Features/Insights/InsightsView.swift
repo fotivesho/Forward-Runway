@@ -1222,9 +1222,13 @@ private struct BestMoveCard: View {
     private var key: String { "\(month):\(move.category)" }
     private var what: String {
         switch move.category {
-        case "Dining": "meals out"
-        case "Coffee": "coffee runs"
-        default: "\(move.category.lowercased()) buys"
+        case "Dining": return "meals out"
+        case "Coffee": return "coffee runs"
+        default:
+            // One of them: "gifts" → "gift purchases", "groceries" → "grocery purchases" (as on the website).
+            let c = move.category.lowercased()
+            let one = c.hasSuffix("ies") ? String(c.dropLast(3)) + "y" : (c.hasSuffix("s") && !c.hasSuffix("ss") ? String(c.dropLast()) : c)
+            return "\(one) purchases"
         }
     }
 
@@ -1236,10 +1240,10 @@ private struct BestMoveCard: View {
                 HStack(alignment: .top, spacing: 12) {
                     Glyph(style: CategoryStyle.of(move.category) ?? CategoryStyle.other, size: 44)
                     VStack(alignment: .leading, spacing: 4) {
-                        Text("Two fewer \(what) a month").font(.headline).foregroundStyle(Theme.display)
+                        Text("Skip two \(what) a month").font(.headline).foregroundStyle(Theme.display)
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(Format.dollars(move.perYearCents)).scaledFont(34, design: .serif).foregroundStyle(Theme.display)
-                            Text("a year, about \(Format.dollars(move.perMonthCents)) a month").font(.footnote).foregroundStyle(.secondary)
+                            Text("saved a year, about \(Format.dollars(move.perMonthCents)) a month").font(.footnote).foregroundStyle(.secondary)
                         }
                     }
                 }

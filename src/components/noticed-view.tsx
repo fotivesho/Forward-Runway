@@ -65,7 +65,7 @@ export function NoticedView({ items, base, smart = false, list = false }: { item
     <section aria-labelledby="noticed-title" className="space-y-3">
       <h2 id="noticed-title" className="flex items-center gap-1.5 text-[20px] font-bold tracking-tight text-ink">
         <Lightbulb size={16} className="text-brand" aria-hidden /> Noticed
-        <Info label="Noticed">What stands out in your money right now, biggest dollars first. Tap one for the charges behind it and what you can do. Tell us if it helped and you&apos;ll see more like it.</Info>
+        <Info label="Noticed">What stands out in your money right now, biggest amounts first. Tap one to see the charges and what you can do.</Info>
       </h2>
 
       {!list && <article className="panel overflow-hidden">

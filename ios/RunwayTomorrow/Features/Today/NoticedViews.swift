@@ -138,7 +138,7 @@ struct NoticedSheet: View {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("About", systemImage: "info.circle") { showingInfo = true }
                         .popover(isPresented: $showingInfo) {
-                            Text("What stands out in your money right now, ranked by the dollars at stake. Tap one for the months and charges behind it and what you can do. Say if it was useful: the kinds you find useful come first next time.")
+                            Text("What stands out in your money right now, biggest amounts first. Tap one to see the charges and what you can do.")
                                 .font(.footnote)
                                 .padding()
                                 .frame(width: 290)

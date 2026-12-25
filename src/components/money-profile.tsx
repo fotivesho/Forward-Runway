@@ -135,7 +135,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
     try { if (localStorage.getItem(key)) setHidden(true); } catch {}
   }, [key]);
   if (hidden) return null;
-  const what = move.category === "Dining" ? "meals out" : move.category === "Coffee" ? "coffee runs" : `${move.category.toLowerCase()} buys`;
+  const what = move.category === "Dining" ? "meals out" : move.category === "Coffee" ? "coffee runs" : `${move.category.toLowerCase().replace(/ies$/, "y").replace(/([^s])s$/, "$1")} purchases`;
   return (
     <section aria-labelledby="move-title" className="panel overflow-hidden p-0">
       <div className="p-5">
@@ -143,10 +143,10 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
         <div className="mt-2 flex items-start gap-3">
           <Glyph name={move.category} size="lg" />
           <div className="min-w-0 flex-1">
-            <h2 id="move-title" className="text-[17px] font-semibold leading-snug text-ink">Two fewer {what} a month</h2>
+            <h2 id="move-title" className="text-[17px] font-semibold leading-snug text-ink">Skip two {what} a month</h2>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
               <span className="text-[28px] font-bold leading-none tabular-nums text-ink"><Money cents={move.perYearCents} whole /></span>
-              <span className="text-[13px] text-muted">a year, about <Money cents={move.perMonthCents} whole /> a month</span>
+              <span className="text-[13px] text-muted">saved a year, about <Money cents={move.perMonthCents} whole /> a month</span>
             </p>
           </div>
         </div>
@@ -156,7 +156,7 @@ export function BestMove({ move, note, month, smart }: { move: NonNullable<Money
         </p>
         <div className="mt-3.5 flex flex-wrap items-center gap-2">
           {smart && (
-            <button type="button" onClick={() => ask(`How could I have two fewer ${what} a month without missing them?`)} className="btn btn-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm">
+            <button type="button" onClick={() => ask(`How could I skip two ${what} a month without missing them?`)} className="btn btn-primary inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-sm">
               <MessageCircle size={15} aria-hidden /> Ask how
             </button>
           )}
