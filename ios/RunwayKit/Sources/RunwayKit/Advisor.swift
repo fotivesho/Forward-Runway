@@ -353,7 +353,7 @@ extension Advisor {
         }
         let bufferCents = ForecastEngine.jsRound(Double(allowance.current.budgetCents * pct) / 100)
         if pct > 0 && bufferCents > 0 {
-            notes.append("\(Money.format(bufferCents)) is kept aside this pay period, just in case. Some of your calendars aren't connected or didn't sync, so there may be plans we can't see yet.")
+            notes.append("\(Money.format(bufferCents)) is set aside this pay period as a buffer. Some calendars didn't fully sync, so there may be plans we can't see yet.")
         }
         // Keep at least half of normal daily spending for non-event days.
         let essentialPerDay = baseline.reliable ? ForecastEngine.jsRound(Double(baseline.avgDailyCents) * 0.5) : 0

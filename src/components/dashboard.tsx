@@ -78,9 +78,9 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
               <h2 id="safe-title" className="text-sm font-bold text-muted">
                 Left today
                 <Info label="Left today">
-                  {plan.todayCap.spentCents > 0 && <span className="mb-1.5 block">Today started at <b><Money cents={st.cents + plan.todayCap.spentCents} whole={(st.cents + plan.todayCap.spentCents) % 100 === 0} /></b>; you&apos;ve spent <b><Money cents={plan.todayCap.spentCents} /></b> so far.</span>}
-                  How much you can spend today on everyday things (food, coffee, rides, shopping) and still have every bill, card payment, savings transfer and plan covered until payday.
-                  <span className="mt-1.5 block">We take what&apos;s left of this paycheck after all of those, and spread it over the days until you&apos;re paid again. Spend less today and tomorrow&apos;s number goes up; spend more and it goes down.</span>
+                  {plan.todayCap.spentCents > 0 && <span className="mb-1.5 block">Today started at <b><Money cents={st.cents + plan.todayCap.spentCents} whole={(st.cents + plan.todayCap.spentCents) % 100 === 0} /></b>. You&apos;ve spent <b><Money cents={plan.todayCap.spentCents} /></b> so far.</span>}
+                  This is how much you can still spend today on everyday things (food, coffee, rides, shopping) without missing any bills, card payments, savings or plans before your next paycheck.
+                  {st.budgetCents != null && <span className="mt-1.5 block">We look at two things and take the lower number:</span>}
                   {/* How spare cash is worked out, with the real numbers, so a big checking balance and a small spare figure add up. */}
                   {allowance.current.days > 0 && (
                     <span className="mt-2 block rounded-lg bg-surface-2/70 p-2 tabular">
@@ -91,7 +91,7 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                           {/* Why it's more than spare cash ÷ days: it's shared by how you usually spend each day. */}
                           <span className="-mt-0.5 block text-[12px] text-faint">Your <Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /> spare cash, shared over the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday: more on days you usually spend more.</span>
                           <span className="flex justify-between gap-2"><span>Your budgets allow today</span><Money cents={st.budgetCents} whole /></span>
-                          <span className="flex justify-between gap-2 font-semibold text-ink"><span>Today&apos;s limit (the lower)</span><Money cents={st.cents} whole /></span>
+                          <span className="flex justify-between gap-2 font-semibold text-ink"><span>Left today (the lower)</span><Money cents={st.cents} whole /></span>
                         </>
                       ) : (
                         <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash until payday</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
@@ -101,13 +101,15 @@ export function Dashboard({ snapshot, today, nowIso, demo = false, note = null, 
                         <span className="mt-1 flex justify-between gap-2"><span>Your money for the {allowance.current.days} {allowance.current.days === 1 ? "day" : "days"} to payday</span><Money cents={plan.poolCents} whole /></span>
                         {plan.days.reduce((t, d) => t + d.eventCents, 0) > 0 && <span className="flex justify-between gap-2"><span>Plans</span><span>−<Money cents={plan.days.reduce((t, d) => t + d.eventCents, 0)} whole /></span></span>}
                         <span className="flex justify-between gap-2 font-semibold text-ink"><span>Spare cash</span><Money cents={Math.max(0, plan.poolCents - plan.days.reduce((t, d) => t + d.eventCents, 0))} whole /></span>
-                        <span className="mt-1 block text-[12px] text-faint">Spare cash is shared over the days to payday, with more on days you usually spend more. Most of what&apos;s in checking now is for bills before later paydays, so it&apos;s smaller than your balance.</span>
+                        <span className="mt-1 block text-[12px] text-faint">We spread spare cash across the days until payday, putting more on the days you usually spend more. Most of what&apos;s in checking is for bills before later paydays, so spare cash is smaller than your balance.</span>
                       </details>
                     </span>
                   )}
-                  <span className="mt-1.5 block">If you have budgets, it also keeps you on them: what&apos;s left in this month&apos;s budgets is spread over the days left, and you see the lower of the two. Cash always comes first.</span>
-                  {plan.notes.filter((n) => n !== allowance.explanation[0]).length > 0 && (
-                    <span className="mt-1.5 block">{plan.notes.filter((n) => n !== allowance.explanation[0]).join(" ")}</span>
+                  <span className="mt-1.5 block">Spend less today and tomorrow&apos;s number goes up. Spend more and it goes down.</span>
+                  {st.budgetCents != null && <span className="mt-1.5 block">For budgets, we take what&apos;s left in them this month and spread it across the days left. You always see the lower of the two, so you stay on track for both.</span>}
+                  {/* The line at the top already says what's spent today. */}
+                  {plan.notes.filter((n) => n !== allowance.explanation[0] && !(plan.todayCap.spentCents > 0 && n.startsWith("You've already spent"))).length > 0 && (
+                    <span className="mt-1.5 block">{plan.notes.filter((n) => n !== allowance.explanation[0] && !(plan.todayCap.spentCents > 0 && n.startsWith("You've already spent"))).join(" ")}</span>
                   )}
                 </Info>
               </h2>

@@ -359,7 +359,7 @@ export function planDailySpending(
   const bufferCents = Math.round((allowance.current.budgetCents * pct) / 100);
   if (pct > 0 && bufferCents > 0) {
     notes.push(
-      `${formatCents(bufferCents)} is kept aside this pay period, just in case. Some of your calendars aren't connected or didn't sync, so there may be plans we can't see yet.`,
+      `${formatCents(bufferCents)} is set aside this pay period as a buffer. Some calendars didn't fully sync, so there may be plans we can't see yet.`,
     );
   }
   // Keep at least half of normal daily spending for non-event days.

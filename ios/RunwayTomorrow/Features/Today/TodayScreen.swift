@@ -408,20 +408,22 @@ struct TodayScreen: View {
         let a = plan.allowance
         let plans = plan.days.reduce(0) { $0 + $1.eventCents }
         let n = a.current.days
-        var t = "How much you can spend today on everyday things and still have every bill, card payment, savings move and plan covered until payday.\n\n"
+        var t = "This is how much you can still spend today on everyday things (food, coffee, rides, shopping) without missing any bills, card payments, savings or plans before your next paycheck.\n\n"
         // The two rules first, so the number on screen is visibly the lower one; how cash is worked out after (as on the website).
         if let spend, let budget = spend.budgetCents {
+            t += "We look at two things and take the lower number:\n"
             t += "Your cash allows today: \(Format.dollars(spend.cashCents))\n"
             t += "(your \(Format.dollars(max(0, plan.poolCents - plans))) spare cash, shared over the \(n) \(n == 1 ? "day" : "days") to payday: more on days you usually spend more)\n"
             t += "Your budgets allow today: \(Format.dollars(budget))\n"
-            t += "Today's limit (the lower): \(Format.dollars(spend.cents))\n\n"
+            t += "Left today (the lower): \(Format.dollars(spend.cents))\n\n"
         }
         t += "How your cash is worked out\n"
         t += "Your money for the \(n) \(n == 1 ? "day" : "days") to payday: \(Format.dollars(plan.poolCents))\n"
         if plans > 0 { t += "Plans: −\(Format.dollars(plans))\n" }
         t += "Spare cash: \(Format.dollars(max(0, plan.poolCents - plans)))\n\n"
-        t += "Spare cash is shared over the days to payday, with more on days you usually spend more. "
-        t += "Most of what's in checking now is for bills before later paydays, so it's smaller than your balance."
+        t += "We spread spare cash across the days until payday, putting more on the days you usually spend more. "
+        t += "Most of what's in checking is for bills before later paydays, so spare cash is smaller than your balance.\n\n"
+        t += "Spend less today and tomorrow's number goes up. Spend more and it goes down."
         return t
     }
 
