@@ -579,7 +579,7 @@ struct AutoHero: View {
                 // The full words where they fit on one line; the short ones on a narrow phone.
                 ViewThatFits(in: .horizontal) {
                     key(toCome: "Still to come", yoursLabel: "Left for you", still: still, yours: yours)
-                    key(toCome: "To come", yoursLabel: "Yours", still: still, yours: yours)
+                    key(toCome: "To come", yoursLabel: "After bills", still: still, yours: yours)
                 }
                 .font(.caption).foregroundStyle(AutoColor.soft)
             }

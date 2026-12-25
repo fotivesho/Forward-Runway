@@ -60,7 +60,7 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
         <p className="mt-2 flex justify-between gap-x-2 whitespace-nowrap text-[12px] text-muted">
           <span><Swatch c="var(--color-brand-fill)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
           <span><Swatch c="var(--color-brand-fill)" striped /> To come <Money cents={still} whole className="font-bold text-ink" /></span>
-          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand-fill) 30%, transparent)" /> Yours <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
+          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand-fill) 30%, transparent)" /> After bills <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
         </p>
       )}
       {(a.yoursCents < 0 || mode !== "now") && (

@@ -618,7 +618,7 @@ function DayLights({ rows, today, open, onPick }: { rows: ReturnType<typeof plan
   const tallest = Math.max(1, sorted[Math.floor((sorted.length - 1) * 0.9)] ?? 1);
   if (rows.length < 2) return null;
   return (
-    <div className="-mx-5 mt-3 overflow-x-auto px-5 pb-1" style={{ maskImage: "linear-gradient(to right, #000 calc(100% - 36px), transparent)", WebkitMaskImage: "linear-gradient(to right, #000 calc(100% - 36px), transparent)" }} role="group" aria-label="The days ahead">
+    <div className="-mx-5 mt-3 overflow-x-auto px-5 pb-1" style={{ maskImage: "linear-gradient(to right, #000 calc(100% - 24px), transparent)", WebkitMaskImage: "linear-gradient(to right, #000 calc(100% - 24px), transparent)" }} role="group" aria-label="The days ahead">
       <ol className="flex w-max items-end gap-1 border-b border-line/70">
         {rows.map((r, i) => {
           const isToday = r.date === today;
@@ -627,7 +627,7 @@ function DayLights({ rows, today, open, onPick }: { rows: ReturnType<typeof plan
           const tone = r.lean ? "var(--color-warn-fill)" : "var(--color-brand-fill)";
           const on = open === r.date;
           return (
-            <li key={r.date} className={`flex shrink-0 flex-col items-center ${isToday ? "w-[60px]" : "w-11"}`}>
+            <li key={r.date} className={`flex shrink-0 flex-col items-center ${isToday ? "w-[60px]" : "w-[46px]"}`}>
               <button type="button" onClick={() => onPick(r.date)} aria-pressed={on} aria-label={`${formatShort(r.date)}${r.limit ? `, ${dollars(r.limit.cents)}` : ""}${firm ? "" : ", first look"}${r.plans.length ? ", plan" : ""}`} className="flex w-full flex-col items-center">
                 <span aria-hidden className="flex h-[82px] w-full flex-col items-center justify-end gap-1">
                   {r.plans.length > 0 && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ink" />}
