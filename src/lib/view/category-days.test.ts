@@ -41,7 +41,7 @@ describe("your budgets, day by day", () => {
     const pill = budgetPill(b, "2026-12-01", "December")!;
     expect(pill.tone).toBe("red");
     expect(pill.label).toBe("December over · pull back");
-    expect(pill.details[0]).toBe("$995 past December's budgets, counting plans ahead");
+    expect(pill.details[0]).toBe("$995 over December's budgets, including upcoming plans");
     expect(emptyDayNote(b, "2026-12-26", "December")).toBeNull();
     // One category over, the month still fine: a yellow pill naming it.
     const mild = budgetDays([month([{ category: "Dining", budgetCents: 30_000, spentCents: 34_000, planned: [] }, { category: "Shopping", budgetCents: 40_000, spentCents: 5_000, planned: [] }] as unknown as BudgetMonth["everyday"]["categories"])], rhythms, "2026-12-24", "2026-12-31");

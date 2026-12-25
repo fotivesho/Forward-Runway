@@ -331,7 +331,7 @@ public enum CategoryDays {
         let cats = over.filter { $0.month == month && $0.cents >= 100 }.sorted { $0.cents != $1.cents ? $0.cents > $1.cents : $0.category < $1.category }
         if let all = monthOver.first(where: { $0.month == month }), all.cents >= 100 {
             return BudgetPill(tone: .red, label: "\(monthName) over · pull back", details:
-                ["\(usd(all.cents)) past \(monthName)'s budgets, counting plans ahead"]
+                ["\(usd(all.cents)) over \(monthName)'s budgets, including upcoming plans"]
                 + cats.prefix(3).map { "\($0.category) \(usd($0.cents)) over" }
                 + ["Needs like groceries and transport still have their days", "Extras wait for next month, or come from cash"])
         }

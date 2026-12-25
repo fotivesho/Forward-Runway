@@ -135,7 +135,7 @@ struct BudgetView: View {
                     VStack(spacing: 10) {
                         BudgetHero(month: m, top: MonthBar(offset: $offset, forward: $forward, start: shownStart, compact: true),
                                    groups: Autopilot.of(m, rules: rules.compactMap(EngineMapping.rule)).groups, verdict: m.mode == .now ? spend : nil,
-                                   bridge: m.mode == .now ? spare.map { "Plus \(Format.dollars($0.cents)) spare until payday (\(Format.shortDate($0.payday))). Today's limit uses the lower of the two." } : nil) { drill = .income }
+                                   bridge: m.mode == .now ? spare.map { "Plus \(Format.dollars($0.cents)) spare cash until payday (\(Format.shortDate($0.payday))). Today's limit uses the lower of the two." } : nil) { drill = .income }
                         // The same nudges as Plan: the card bill against what cash can pay, and the month's budgets.
                         if m.mode == .now, !nudges.isEmpty { HStack { BudgetPillRow(pills: nudges); Spacer(minLength: 0) } }
                     }
@@ -358,7 +358,7 @@ private struct BudgetHero: View {
                         .alert("Left to spend", isPresented: $showBridge) {
                             Button("OK", role: .cancel) {}
                         } message: {
-                            Text("What your budgets still have this month, after what's spent and what's planned.\n\n\(bridge ?? "")\n\nThe small tick on each bar is where an even pace would have you today.")
+                            Text("What your budgets still have left this month, after spending and plans.\n\n\(bridge ?? "")\n\nThe tick on each bar shows an even pace. If you're past it, you're spending faster than that pace.")
                         }
                     }
                 }
@@ -391,7 +391,7 @@ private struct BudgetHero: View {
                 if verdict.map({ $0.status != .none }) == true && free < 0 && !balanced {
                     // Two ideas, linked: how spending is going, and what's planned against pay.
                     let calm = verdict?.status == .onTrack && net >= 0
-                    Text("\(calm ? "Every bill and plan is covered. Budgets add up to more than your" : "Bills, budgets and plans add up to more than your") \(Text(Format.dollars(income)).underline()) pay\(calm ? ", so lower one by \(Format.dollars(-freeW)) to fit." : " by \(Format.dollars(-freeW)).")")
+                    Text("\(calm ? "Every bill and plan is covered. Budgets add up to more than your" : "Bills, budgets and plans are running \(Format.dollars(-freeW)) ahead of your") \(Text(Format.dollars(income)).underline()) pay\(calm ? ", so lower one by \(Format.dollars(-freeW)) to fit." : ".")")
                         .font(.caption)
                         .foregroundStyle(AutoColor.soft)
                         .multilineTextAlignment(.leading)

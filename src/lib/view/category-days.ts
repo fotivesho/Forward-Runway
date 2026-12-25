@@ -348,7 +348,7 @@ export function budgetPill(b: Pick<BudgetDays, "over" | "monthOver">, month: ISO
       tone: "red",
       label: `${monthName} over · pull back`,
       details: [
-        `${usd(all.cents)} past ${monthName}'s budgets, counting plans ahead`,
+        `${usd(all.cents)} over ${monthName}'s budgets, including upcoming plans`,
         ...cats.slice(0, 3).map((c) => `${c.category} ${usd(c.cents)} over`),
         "Needs like groceries and transport still have their days",
         "Extras wait for next month, or come from cash",

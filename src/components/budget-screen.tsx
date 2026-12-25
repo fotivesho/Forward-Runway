@@ -294,9 +294,9 @@ function PayBar({ chips, top, income, auto, budgets, spent, ahead = 0, overInRow
             <span aria-hidden className="size-2 rounded-full" style={{ background: head!.color }} />
             {head!.title}
             <span className="normal-case tracking-normal"><Info label="Left to spend">
-              What your budgets still have this month, after what&apos;s spent and what&apos;s planned.
+              What your budgets still have left this month, after spending and plans.
               {bridge && <span className="mt-1.5 block">{bridge}</span>}
-              <span className="mt-1.5 block">The small tick on each bar is where an even pace would have you today. Fill past it and you&apos;re spending ahead.</span>
+              <span className="mt-1.5 block">The tick on each bar shows an even pace. If you&apos;re past it, you&apos;re spending faster than that pace.</span>
             </Info></span>
           </p>
           <p className="mt-3 font-display leading-none tabular">
@@ -328,7 +328,7 @@ function PayBar({ chips, top, income, auto, budgets, spent, ahead = 0, overInRow
         {verdict && verdict.status !== "none" && free < 0 && !balanced ? (
           <span>
             {/* Two ideas, linked: how spending is going, and what's planned against pay. */}
-            {overPay ? "Every bill and plan is covered. Budgets add up to more than your" : "Bills, budgets and plans add up to more than your"}{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-line underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : <> by <Money cents={-freeW} whole />.</>}
+            {overPay ? "Every bill and plan is covered. Budgets add up to more than your" : <>Bills, budgets and plans are running <Money cents={-freeW} whole /> ahead of your</>}{incomeHref ? <> <Link href={incomeHref} className="press underline decoration-line underline-offset-2"><Money cents={income} whole /></Link></> : <> <Money cents={income} whole /></>} pay{overPay ? "" : "."}
             {/* It's a budgeting problem, not a cash one: say so, so it agrees with Today and Plan. */}
             {overPay && <>, so lower one by <Money cents={-freeW} whole /> to fit.</>}
           </span>
