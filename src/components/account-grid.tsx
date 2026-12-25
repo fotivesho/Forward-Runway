@@ -64,7 +64,7 @@ export function AddInModal({ label, title, icon, children, quiet = false }: { la
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={quiet ? "press tap inline-flex min-h-11 items-center px-1 text-[15px] font-semibold text-brand" : "press min-h-11 rounded-full bg-brand/15 px-4 text-sm font-semibold text-brand-strong"} onClick={() => setOpen(true)}>{label}</button>
+      <button type="button" className={quiet ? "press tap inline-flex min-h-11 items-center" : "press min-h-11 rounded-full bg-brand/15 px-4 text-sm font-semibold text-brand-strong"} onClick={() => setOpen(true)}>{quiet ? <span className="inline-flex h-9 items-center rounded-full bg-surface-2 px-3.5 text-[14px] font-semibold text-ink">{label}</span> : label}</button>
       <Modal open={open} onClose={() => setOpen(false)} icon={icon} title={title}>
         {children}
       </Modal>

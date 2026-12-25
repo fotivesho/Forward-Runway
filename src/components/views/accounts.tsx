@@ -1,3 +1,4 @@
+import { Settings } from "lucide-react";
 import { StaleBanks, UpdatedAgo } from "@/components/freshness";
 import { ImportStatement } from "@/components/import-statement";
 import { aiState } from "@/lib/ai/state";
@@ -223,7 +224,7 @@ export function AccountsView({
 
   return (
     <>
-      <PageHeader inline title="Accounts" action={<span className="flex items-center gap-2"><AddInModal quiet label="+ Add" title="Add an account" icon="🏦"><AccountForm accounts={accounts} today={today} /></AddInModal><a href={(demo ? "/demo" : "/app") + "/settings"} aria-label="Settings" className="flex h-11 w-9 items-center justify-center text-brand transition hover:text-ink">⚙︎</a></span>} />
+      <PageHeader inline title="Accounts" action={<span className="flex items-center gap-2"><AddInModal quiet label="+ Add" title="Add an account" icon="🏦"><AccountForm accounts={accounts} today={today} /></AddInModal><a href={(demo ? "/demo" : "/app") + "/settings"} aria-label="Settings" className="press flex h-11 w-9 items-center justify-center"><span className="flex h-9 w-9 items-center justify-center rounded-full bg-surface-2 text-ink"><Settings size={17} aria-hidden /></span></a></span>} />
       <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
         {!bank && !demo && bankSetupMissing && (
           <section className="rounded-3xl bg-warn/10 p-4 text-sm">
