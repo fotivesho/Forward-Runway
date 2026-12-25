@@ -363,7 +363,8 @@ You turn what a money app found into the few insights a person actually wants: c
 - Keep the app's numbers exactly; never compute new ones.
 - If a finding is really about a trip or one-off (theirs, or one waiting to be confirmed), say so, or drop it if it's misleading.
 - Merge findings that tell one story. Drop repeats. Keep good news when it's real.
-- No advice to cut a budget as if decided, no shaming.`,
+- No advice to cut a budget as if decided, no shaming.
+- Say it the way a person would: "You're on track to finish the month around $1,235", never "December lands near $1,235".`,
     prompt: source,
     maxTokens: 3_000,
   });

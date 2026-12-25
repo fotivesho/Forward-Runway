@@ -665,6 +665,6 @@ export function checkInText(g: ForecastGrade, c: WeekCheck): { headline: string;
     const extra = r.cents - r.plannedCents;
     return { headline, miss: `${lead}: ${r.title}, ${usd(r.cents)}.`, note: `It was a plan, so the money was set aside.${extra >= 200 ? ` It came to ${usd(extra)} more than planned.` : ""}` };
   }
-  if (r.kind === "unplanned") return { headline, miss: `${lead}: ${usd(r.cents)} at ${r.description}, not a plan.`, note: "Put things like this on your calendar and your limit sets money aside first." };
+  if (r.kind === "unplanned") return { headline, miss: `${lead}, mostly ${usd(r.cents)} at ${r.description} (not a plan).`, note: "Put things like this on your calendar and your limit sets money aside first." };
   return { headline, miss: `${lead}, across ${r.count} buys.`, note: "No one big charge: just a busier day than usual." };
 }

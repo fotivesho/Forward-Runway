@@ -206,7 +206,7 @@ public struct Noticed: Codable, Sendable, Hashable, Identifiable {
                         title: late ? "\(c) is heading for a big month" : "\(c) is ahead of usual",
                         stat: late ? "~\(usd(Double(projected)))" : "+\(usd(soFar - usualByNow))",
                         detail: late
-                            ? "\(usd(soFar)) already, more than you'd normally spend by the \(ordinal(d)) (about \(usd(usualByNow))). An ordinary rest of \(monthNames[m - 1]) puts it near \(usd(Double(projected))), against a usual \(usd(usual))."
+                            ? "\(usd(soFar)) already, more than you'd normally spend by the \(ordinal(d)) (about \(usd(usualByNow))). You're on track to finish the month around \(usd(Double(projected))), against a usual \(usd(usual))."
                             : "\(usd(soFar)) already across \(nowList.count) charges. By now you'd usually be near \(usd(usualByNow)).",
                         impactCents: late ? Double(projected - r(usual)) : soFar - usualByNow, category: c,
                         bars: barsFor(arr, late ? projected : nil), avgCents: r(usual), txnIds: nowList.map(\.id), cap: capAt(c, usual, arr)))

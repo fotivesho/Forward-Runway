@@ -189,7 +189,7 @@ export function noticed(s: Snapshot, today: ISODate, limit = 8): Noticed[] {
           title: late ? `${c} is heading for a big month` : `${c} is ahead of usual`,
           stat: late ? `~${usd(projected)}` : `+${usd(soFar - usualByNow)}`,
           detail: late
-            ? `${usd(soFar)} already, more than you'd normally spend by the ${ordinal(d)} (about ${usd(usualByNow)}). An ordinary rest of ${MONTH[m - 1]} puts it near ${usd(projected)}, against a usual ${usd(usual)}.`
+            ? `${usd(soFar)} already, more than you'd normally spend by the ${ordinal(d)} (about ${usd(usualByNow)}). You're on track to finish the month around ${usd(projected)}, against a usual ${usd(usual)}.`
             : `${usd(soFar)} already across ${nowList.length} charges. By now you'd usually be near ${usd(usualByNow)}.`,
           impactCents: late ? projected - Math.round(usual) : soFar - usualByNow,
           bars: barsFor(arr, late ? projected : undefined), avgCents: Math.round(usual), txnIds: nowList.map((t) => t.id), actions: [], cap: capAt(c, usual, arr),

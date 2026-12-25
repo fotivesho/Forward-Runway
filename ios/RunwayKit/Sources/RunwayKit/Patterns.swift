@@ -600,7 +600,7 @@ extension Patterns {
             return CheckInText(headline: headline, miss: "\(lead): \(r.title ?? ""), \(usd(r.cents ?? 0)).",
                                note: "It was a plan, so the money was set aside.\(extra >= 200 ? " It came to \(usd(extra)) more than planned." : "")")
         case "unplanned":
-            return CheckInText(headline: headline, miss: "\(lead): \(usd(r.cents ?? 0)) at \(r.description ?? ""), not a plan.",
+            return CheckInText(headline: headline, miss: "\(lead), mostly \(usd(r.cents ?? 0)) at \(r.description ?? "") (not a plan).",
                                note: "Put things like this on your calendar and your limit sets money aside first.")
         default:
             return CheckInText(headline: headline, miss: "\(lead), across \(r.count ?? 0) buys.", note: "No one big charge: just a busier day than usual.")
