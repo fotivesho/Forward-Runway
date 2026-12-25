@@ -68,7 +68,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
                   <span className="text-[13px] text-muted">{n >= 0 ? "more in than out" : "spent more than earned"}</span>
                 </p>
                   {/* Ties this to the "after bills" number above: so far, pay that hasn't landed yet isn't counted. */}
-                  {view !== "expected" && cur.expected && n < 0 && cur.expected.inCents > s.inCents && <p className="mt-0.5 text-[13px] text-muted">So far: <Money cents={cur.expected.inCents - s.inCents} whole /> of pay hasn&apos;t landed yet.</p>}
+                  {view !== "expected" && cur.expected && n < 0 && cur.expected.inCents > s.inCents && <p className="mt-0.5 text-[13px] text-muted"><Money cents={cur.expected.inCents - s.inCents} whole /> of pay hasn&apos;t hit yet.</p>}
                 </>
               );
             })()}

@@ -572,7 +572,7 @@ private struct CashFlowCard: View {
                         }
                         // Ties this to the "after bills" number above: so far, pay that hasn't landed yet isn't counted (as on the website).
                         if view != .expected, n < 0, let e = details[c].expected, e.inCents > sides[c].inCents {
-                            Text("So far: \(Format.dollars(e.inCents - sides[c].inCents)) of pay hasn't landed yet.")
+                            Text("\(Format.dollars(e.inCents - sides[c].inCents)) of pay hasn't hit yet.")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
