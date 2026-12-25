@@ -544,7 +544,7 @@ struct AutoHero: View {
     let a: Autopilot
     let mode: BudgetMonth.Mode
 
-    private static let pale = Theme.brand.opacity(0.18)
+    private static let pale = Theme.surface2
 
     var body: some View {
         let yours = max(0, a.yoursCents)
@@ -557,17 +557,11 @@ struct AutoHero: View {
             }
             .foregroundStyle(AutoColor.cream)
             GeometryReader { geo in
-                let w = geo.size.width - CGFloat(a.groups.count) * 2
+                // Three plain blocks in the key's order: paid, still to come, then what's left after bills.
+                let w = geo.size.width - 4
                 HStack(spacing: 2) {
-                    ForEach(a.groups) { g in
-                        let gw = max(6, w * Double(g.cents) / total)
-                        let paid = g.cents > 0 ? gw * Double(g.doneCents) / Double(g.cents) : 0
-                        HStack(spacing: 0) {
-                            Theme.brand.frame(width: paid)
-                            Hatch(color: Theme.brand)
-                        }
-                        .frame(width: gw)
-                    }
+                    if a.doneCents > 0 { Theme.brandFill.frame(width: w * Double(a.doneCents) / total) }
+                    if still > 0 { Hatch(color: Theme.brandFill).frame(width: max(6, w * Double(still) / total)) }
                     if yours > 0 { Self.pale }
                 }
             }
@@ -578,7 +572,7 @@ struct AutoHero: View {
             if mode == .now {
                 // The full words where they fit on one line; the short ones on a narrow phone.
                 ViewThatFits(in: .horizontal) {
-                    key(toCome: "Still to come", yoursLabel: "Left for you", still: still, yours: yours)
+                    key(toCome: "Still to come", yoursLabel: "After bills", still: still, yours: yours)
                     key(toCome: "To come", yoursLabel: "After bills", still: still, yours: yours)
                 }
                 .font(.caption).foregroundStyle(AutoColor.soft)
@@ -599,8 +593,8 @@ struct AutoHero: View {
     /// The bar's key, in the bar's order, each with its swatch.
     private func key(toCome: String, yoursLabel: String, still: Cents, yours: Cents) -> some View {
         HStack(spacing: 12) {
-            legend("Paid", a.doneCents) { Theme.brand }
-            legend(toCome, still) { Hatch(color: Theme.brand) }
+            legend("Paid", a.doneCents) { Theme.brandFill }
+            legend(toCome, still) { Hatch(color: Theme.brandFill) }
             if yours > 0 { legend(yoursLabel, a.yoursCents) { Self.pale } }
             Spacer(minLength: 0)
         }

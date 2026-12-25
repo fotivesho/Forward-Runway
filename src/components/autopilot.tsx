@@ -48,19 +48,16 @@ export function AutoHero({ a, monthName, mode, budgetsCents, budgetHref }: { a: 
         <Money cents={a.outCents} whole /> <span className="font-sans text-[15px] text-muted">{mode === "past" ? "went out automatically" : "goes out automatically"}</span>
       </p>
       <div role="img" aria-label={`${a.groups.map((g) => `${g.name} ${Math.round(g.cents / 100)} dollars`).join(", ")}, yours ${Math.round(yours / 100)} dollars. Solid is paid, striped is still to come.`} className="mt-3 flex h-5 gap-[2px] overflow-hidden rounded-full">
-        {a.groups.map((g) => (
-          <span key={g.key} className="flex min-w-[6px]" style={{ flex: g.cents / total }}>
-            <span style={{ width: `${g.cents ? (g.doneCents / g.cents) * 100 : 0}%`, background: "var(--color-brand-fill)" }} />
-            <span className="flex-1" style={{ background: stripes("var(--color-brand-fill)") }} />
-          </span>
-        ))}
-        {yours > 0 && <span style={{ flex: yours / total, background: "color-mix(in srgb, var(--color-brand-fill) 18%, transparent)" }} />}
+        {/* Three plain blocks in the key's order: paid, still to come, then what's left after bills. */}
+        {a.doneCents > 0 && <span style={{ flex: a.doneCents / total, background: "var(--color-brand-fill)" }} />}
+        {still > 0 && <span className="min-w-[6px]" style={{ flex: still / total, background: stripes("var(--color-brand-fill)") }} />}
+        {yours > 0 && <span className="bar-track" style={{ flex: yours / total }} />}
       </div>
       {mode === "now" && (
         <p className="mt-2 flex justify-between gap-x-2 whitespace-nowrap text-[12px] text-muted">
           <span><Swatch c="var(--color-brand-fill)" /> Paid <Money cents={a.doneCents} whole className="font-bold text-ink" /></span>
           <span><Swatch c="var(--color-brand-fill)" striped /> To come <Money cents={still} whole className="font-bold text-ink" /></span>
-          {yours > 0 && <span><Swatch c="color-mix(in srgb, var(--color-brand-fill) 30%, transparent)" /> After bills <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
+          {yours > 0 && <span><Swatch c="var(--color-bar-soft)" /> After bills <Money cents={a.yoursCents} whole className="font-bold text-ink" /></span>}
         </p>
       )}
       {(a.yoursCents < 0 || mode !== "now") && (
