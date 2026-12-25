@@ -78,7 +78,7 @@ export function Someday({ items: initial, paydays }: { items: SomedayItem[]; pay
 
   return (
     <section aria-label="Someday" className="mt-6">
-      <p className="list-label">Someday</p>
+      <p className="list-label !mx-0">Someday</p>
       <ul className="list-group list-flat">
         {sorted.map((it) => (
           <li key={it.id}>

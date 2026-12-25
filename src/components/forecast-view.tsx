@@ -391,6 +391,7 @@ function DayByDay({ f, snapshot, today, realOn, usualOn, horizon, setHorizon, lo
       <div className="mt-2 grid grid-cols-[minmax(0,1fr)_auto_auto] gap-x-3 px-1 text-[13px] font-medium text-faint">
         <span>Day</span><span className="w-16 text-right">Left</span><span className="w-20 text-right">In checking</span>
       </div>
+      {days.some((d) => { const l = rowOf.get(d.date)?.limit; return !!l && !l.firm; }) && <p className="mt-1 px-1 text-[12px] text-faint">Lighter amounts are a first look, firm once that pay lands.</p>}
       <ul className="mt-1 divide-y divide-line">
         {days.map((d) => {
           const r = rowOf.get(d.date)!;
@@ -563,6 +564,7 @@ function RoomCard({ s }: { s: RoomSuggestion }) {
   const router = useRouter();
   const [busy, start] = useTransition();
   const [done, setDone] = useState<string | null>(null);
+  const [asked, setAsked] = useState(false);
   const day = WEEKDAYS[s.weekday]!;
   const answer = (mult: number, msg: string) =>
     start(async () => {
@@ -573,14 +575,16 @@ function RoomCard({ s }: { s: RoomSuggestion }) {
     });
   if (done) return <p className="mt-3 rounded-2xl bg-surface-2/70 px-3.5 py-3 text-[13px] text-muted" aria-live="polite">{done}</p>;
   return (
-    <div className="mt-3 rounded-2xl bg-surface-2/70 p-3.5">
-      <p className="flex items-center gap-1.5 text-[15px] font-semibold text-ink"><Lightbulb size={14} className="text-brand" aria-hidden />Give {day} more room?
+    <div className="mt-3">
+      {/* A small pill, like every other nudge; the two answers appear when you tap it. */}
+      <p className="flex items-center gap-1.5">
+        <button type="button" onClick={() => setAsked((a) => !a)} aria-expanded={asked} className="press inline-flex h-8 items-center gap-1.5 rounded-full bg-surface-2 px-3 text-[13px] font-semibold text-ink"><Lightbulb size={13} className="text-brand" aria-hidden />Give {day} more room?</button>
         <Info label={`More room on ${day}`}>Your last 6 {day} came to about <Money cents={s.typical} whole />, but get <Money cents={s.limit} whole />. Taking a little from the other days keeps the same total and the same budgets.</Info>
       </p>
-      <div className="mt-3 flex flex-wrap gap-2">
+      {asked && <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" disabled={busy} onClick={() => answer(s.mult, `${day} get more room now. The other days give a little.`)} className="btn btn-primary btn-sm">More room</button>
         <button type="button" disabled={busy} onClick={() => answer(1, `Staying even. We won't ask about ${day} again.`)} className="btn btn-secondary btn-sm">Keep it even</button>
-      </div>
+      </div>}
     </div>
   );
 }
