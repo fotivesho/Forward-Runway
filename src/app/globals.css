@@ -19,7 +19,7 @@
   --color-warn-fill: #f5a623;
   --color-in: #0f743a;
   --color-out: #a24c28;
-  --color-flow-out: #6d7176; /* money out in "In vs out": neutral, so it isn't read as a category */
+  --color-flow-out: #a89c84; /* money out in "In vs out": neutral, so it isn't read as a category */
   --color-warn: #8a5300;
   --color-danger: #b3261e;
   --color-info: #2a6190;
@@ -94,7 +94,7 @@
     --color-warn-fill: #ffb547;
     --color-in: #63dc8e;
     --color-out: #f0a37a;
-    --color-flow-out: #a0a6a2;
+    --color-flow-out: #a8a08c;
     --color-warn: #ffb547;
     --color-danger: #ff9a90;
     --color-info: #93c4f5;
@@ -120,7 +120,7 @@
   --color-brand-ink: #06140b;
   --color-brand-fill: #63dc8e;
   --color-warn-fill: #ffb547;
-  --color-flow-out: #a0a6a2;
+  --color-flow-out: #a8a08c;
   --color-in: #63dc8e;
   --color-out: #f0a37a;
   --color-warn: #ffb547;
@@ -146,7 +146,7 @@
   --color-brand-ink: #06140b;
   --color-brand-fill: #63dc8e;
   --color-warn-fill: #ffb547;
-  --color-flow-out: #a0a6a2;
+  --color-flow-out: #a8a08c;
   --color-in: #63dc8e;
   --color-out: #f0a37a;
   --color-warn: #f2c96b;
@@ -679,9 +679,13 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
 .bg-warn\/10 { background-color: color-mix(in srgb, var(--color-warn-fill) 14%, transparent); }
 .bg-warn\/12, .bg-warn\/15 { background-color: color-mix(in srgb, var(--color-warn-fill) 18%, transparent); }
 /* Fixed-cost bars: present, never louder than the green. */
-:root { --color-bar-neutral: #50555a; }
-:root[data-theme="dark"] { --color-bar-neutral: rgb(255 255 255 / 0.38); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bar-neutral: rgb(255 255 255 / 0.38); } }
+:root { --color-bar-neutral: #84998e; --color-bar-soft: var(--color-line); }
+:root[data-theme="dark"] { --color-bar-neutral: rgb(246 241 228 / 0.34); --color-bar-soft: rgb(246 241 228 / 0.28); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bar-neutral: rgb(246 241 228 / 0.34); --color-bar-soft: rgb(246 241 228 / 0.28); } }
+.bg-bar-soft { background-color: var(--color-bar-soft); }
+/* Dark: a quiet button still needs an edge against its card. */
+:root[data-theme="dark"] .btn-secondary { background: rgb(246 241 228 / 0.12); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-secondary { background: rgb(246 241 228 / 0.12); } }
 /* Dark: Today's top card is the one true-black block, edged, so it still stands apart from the cards. */
 :root[data-theme="dark"] .hero-dark { background: #1f4531; box-shadow: none; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-dark { background: #1f4531; box-shadow: none; } }

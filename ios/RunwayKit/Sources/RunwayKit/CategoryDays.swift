@@ -336,7 +336,7 @@ public enum CategoryDays {
                 + ["Needs like groceries and transport still have their days", "Extras wait for next month, or come from cash"])
         }
         guard let first = cats.first else { return nil }
-        return BudgetPill(tone: .yellow, label: cats.count == 1 ? "\(first.category) over" : "\(first.category) +\(cats.count - 1) over",
+        return BudgetPill(tone: .yellow, label: cats.count == 1 ? "\(first.category) over" : "\(first.category) +\(cats.count - 1) more over",
                           details: cats.prefix(4).map { "\($0.category) \(usd($0.cents)) over" } + ["It comes out of your other extras", "Your plans are still covered"])
     }
 }

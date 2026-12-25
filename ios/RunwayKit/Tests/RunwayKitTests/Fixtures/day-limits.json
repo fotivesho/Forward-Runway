@@ -25912,7 +25912,7 @@
   },
   "pill": {
    "tone": "yellow",
-   "label": "Shopping +3 over",
+   "label": "Shopping +3 more over",
    "details": [
     "Shopping $130 over",
     "Personal care $45 over",
@@ -25926,7 +25926,7 @@
   "nudges": [
    {
     "tone": "yellow",
-    "label": "Shopping +3 over",
+    "label": "Shopping +3 more over",
     "details": [
      "Shopping $130 over",
      "Personal care $45 over",
@@ -51511,7 +51511,7 @@
   },
   "pill": {
    "tone": "yellow",
-   "label": "Shopping +3 over",
+   "label": "Shopping +3 more over",
    "details": [
     "Shopping $130 over",
     "Personal care $45 over",
@@ -51525,7 +51525,7 @@
   "nudges": [
    {
     "tone": "yellow",
-    "label": "Shopping +3 over",
+    "label": "Shopping +3 more over",
     "details": [
      "Shopping $130 over",
      "Personal care $45 over",

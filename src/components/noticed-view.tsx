@@ -224,7 +224,7 @@ function CheckInCard({ c }: { c: CheckIn }) {
         {c.days.map((d) => (
           <div key={d.date} className="flex flex-col items-center gap-1">
             <div className="flex h-14 w-full items-end justify-center gap-[2px]">
-              <span className="w-1.5 rounded-t-[3px] bg-line" style={{ height: h(d.expectedCents) }} />
+              <span className="w-1.5 rounded-t-[3px] bg-bar-soft" style={{ height: h(d.expectedCents) }} />
               <span className={`w-1.5 rounded-t-[3px] ${d.date === c.missDate ? "bg-warn" : "bg-brand"}`} style={{ height: h(d.actualCents) }} />
             </div>
             <span className={`text-[12px] ${d.date === c.missDate ? "font-bold text-ink" : "text-faint"}`}>{formatWeekday(d.date).slice(0, 1)}</span>
@@ -232,7 +232,7 @@ function CheckInCard({ c }: { c: CheckIn }) {
         ))}
       </div>
       <p className="mt-1 flex items-center gap-3 text-[12px] text-muted" aria-hidden>
-        <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm bg-line" />Expected</span>
+        <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm bg-bar-soft" />Expected</span>
         <span className="flex items-center gap-1"><span className="h-2 w-1.5 rounded-sm bg-brand" />Spent</span>
       </p>
       {c.text.miss && <p className="mt-3 text-[15px] leading-snug text-ink">{c.text.miss}</p>}
@@ -376,7 +376,7 @@ export function NoticedLine({ items, base }: { items: Noticed[]; base: string })
     <Link href={base + "/spend/trends"} className="panel press flex items-center gap-3 p-3">
       <Glyph name={lead.icon} size="sm" />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[15px] font-semibold leading-snug text-ink">{lead.title}</span>
+        <span className="line-clamp-2 text-[15px] font-semibold leading-snug text-ink">{lead.title}</span>
         <span className="block text-[12px] text-muted">Noticed{items.length > 1 ? ` · ${items.length - 1} more` : ""}</span>
       </span>
       <span className="shrink-0 text-[15px] font-semibold tabular text-ink">{shortStat(lead.stat)}</span>

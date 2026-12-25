@@ -358,7 +358,7 @@ export function budgetPill(b: Pick<BudgetDays, "over" | "monthOver">, month: ISO
   if (!cats.length) return null;
   return {
     tone: "yellow",
-    label: cats.length === 1 ? `${cats[0]!.category} over` : `${cats[0]!.category} +${cats.length - 1} over`,
+    label: cats.length === 1 ? `${cats[0]!.category} over` : `${cats[0]!.category} +${cats.length - 1} more over`,
     details: [...cats.slice(0, 4).map((c) => `${c.category} ${usd(c.cents)} over`), "It comes out of your other extras", "Your plans are still covered"],
   };
 }

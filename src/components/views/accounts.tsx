@@ -254,7 +254,7 @@ export function AccountsView({
               <span className="bg-grp-home" style={{ width: `${(loans / scale) * 100}%` }} />
             </div>
           </div>
-          <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1 text-xs sm:grid-cols-4">
+          <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px] sm:grid-cols-4">
             {[
               ["bg-brand", "Cash", cash],
               ["bg-grp-save", "Savings", saved],
@@ -292,7 +292,7 @@ export function AccountsView({
             <h2 id="goals-h" className="text-[20px] font-bold tracking-tight text-ink">Goals</h2>
             <AddInModal quiet label="+ Goal" title="Add a goal" icon="🎯"><GoalForm accounts={accounts} /></AddInModal>
           </div>
-          <p className="mb-2 text-xs text-muted"><Glyph name="🔒" size="xs" /> Protected goals are never suggested for spending</p>
+          <p className="mb-2 text-[13px] text-muted"><Glyph name="🔒" size="xs" /> Protected goals are never suggested for spending</p>
           {goalTiles.length > 0 ? <AccountGrid tiles={goalTiles} /> : <p className="text-sm text-muted">No goals yet.</p>}
         </section>
 

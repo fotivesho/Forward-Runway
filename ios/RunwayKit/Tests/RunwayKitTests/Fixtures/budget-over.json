@@ -669,7 +669,7 @@
    },
    "pill": {
     "tone": "yellow",
-    "label": "Entertainment +1 over",
+    "label": "Entertainment +1 more over",
     "details": [
      "Entertainment $39 over",
      "Shopping $21 over",
@@ -2424,7 +2424,7 @@
    },
    "pill": {
     "tone": "yellow",
-    "label": "Dining +2 over",
+    "label": "Dining +2 more over",
     "details": [
      "Dining $110 over",
      "Entertainment $39 over",

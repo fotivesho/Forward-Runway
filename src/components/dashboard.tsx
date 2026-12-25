@@ -397,6 +397,9 @@ function DailyCaps({ m, today, past = [], best = 0, onPickDay }: { m: ReturnType
           );
         })}
       </ol>
+      {visible.some((d) => d.eventIds.length > 0) && (
+        <p className="mt-2.5 flex items-center gap-1.5 text-[13px] text-faint"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-ink" />A plan that day</p>
+      )}
       {nearlyUsed && (
         <p className="mt-3 flex items-center gap-1.5">
           <StatusPill tone="warn">Budgets nearly used</StatusPill>

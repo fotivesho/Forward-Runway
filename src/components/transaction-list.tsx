@@ -267,11 +267,12 @@ export function TransactionList({
           const dayOut = list.filter((t) => t.direction === "out").reduce((s, t) => s + t.amountCents, 0);
           return (
             <section key={date} aria-label={formatLong(date)}>
-              <h3 className="flex justify-between px-0.5 pb-0.5 text-[13px] font-bold text-muted">
-                <span>{date === today ? "Today" : formatLong(date)}</span>
-                {dayOut > 0 && <Money cents={-dayOut} sign className="tabular" />}
+              <h3 className="flex justify-between px-1.5 pb-1.5 text-[13px] font-bold text-muted">
+                <span>{date === today ? "Today" : date.slice(0, 4) === today.slice(0, 4) ? formatLong(date).replace(/, \d{4}$/, "") : formatLong(date)}</span>
+                {/* A day's total only says something when there's more than one charge to add up. */}
+                {dayOut > 0 && list.filter((t) => t.direction === "out").length > 1 && <Money cents={-dayOut} sign className="tabular" />}
               </h3>
-              <ul className="divide-y divide-line/70 border-b border-line/70">
+              <ul className="list-group divide-y divide-line/70 px-3">
                 {list.map((t) => picking ? (
                   <li key={t.id}>
                     <button type="button" onClick={() => toggleChosen(t.id)} aria-pressed={chosen.has(t.id)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">

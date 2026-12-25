@@ -870,7 +870,7 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
         return (
           <div key={f.key} className="list-group overflow-hidden">
             <SectionHead name={f.name} pct={pctOf(total, income)} cents={total} open={!!open[f.key]} onToggle={() => toggle(f.key)}
-              bar={<TriBar spent={done} planned={Math.max(0, total - done)} budget={total} color="var(--color-muted)" />} />
+              bar={<TriBar spent={done} planned={Math.max(0, total - done)} budget={total} color="var(--color-bar-neutral)" />} />
             {open[f.key] && (
               <div className="border-t border-line/60 py-1">
                 {f.items.map((i) => (
@@ -890,13 +890,15 @@ export function BudgetList({ fixed, rows, pace, mode, monthKey, monthName, histo
         <div className="list-group overflow-hidden">
           <SectionHead name="Everyday" pct={everydayOver > 0 ? `$${Math.round(budget / 100).toLocaleString("en-US")} budget + $${Math.round(everydayOver / 100).toLocaleString("en-US")} over` : pctOf(budget, income)} cents={budget + everydayOver} open={!!open.everyday} onToggle={() => toggle("everyday")}
             bar={<TriBar spent={mode === "plan" ? 0 : spent} planned={planned} budget={budget} color="var(--color-brand-fill)" pace={mode === "now" ? pace : undefined} />}
-            action={open.everyday ? (
-              <button type="button" onClick={() => setEditing((e) => !e)} className={`press ml-1 shrink-0 rounded-full px-3 py-1.5 text-[13px] font-semibold ${editing ? "bg-brand text-brand-ink" : "bg-surface-2 text-ink"}`}>
-                {editing ? "Done" : "Edit"}
-              </button>
-            ) : undefined} />
+          />
           {open.everyday && (
             <div className="border-t border-line/60 py-1">
+              {/* Edit sits inside the list, so the section's amount lines up with the two above it. */}
+              <div className="flex justify-end px-4 pb-1 pt-2">
+                <button type="button" onClick={() => setEditing((e) => !e)} className={`press shrink-0 rounded-full px-3.5 py-1.5 text-[13px] font-semibold ${editing ? "bg-brand text-brand-ink" : "bg-surface-2 text-ink"}`}>
+                  {editing ? "Done" : "Edit budgets"}
+                </button>
+              </div>
               {rows.map((r) => {
                 const p = r.planned.reduce((t, x) => t + x.cents, 0);
                 if (r.category === ONE_OFFS) return <OneOffRow key={r.category} cents={r.spentCents} />;
