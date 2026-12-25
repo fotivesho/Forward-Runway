@@ -764,7 +764,7 @@ const Key = ({ swatch, children }: { swatch: React.ReactNode; children: React.Re
 function TriBar({ spent, planned, budget, color, pace }: { spent: number; planned: number; budget: number; color: string; pace?: number }) {
   const scale = Math.max(budget, spent + planned, 1);
   return (
-    <span className="relative mt-2 flex h-2 gap-[2px] rounded-full bg-surface-2" aria-hidden>
+    <span className="bar-track relative mt-2 flex h-2 gap-[2px] rounded-full" aria-hidden>
       {spent > 0 && <span className="rounded-full" style={{ width: `${(spent / scale) * 100}%`, minWidth: 4, backgroundColor: color }} />}
       {/* A sliver of stripes reads as a stray "%": show the planned part only once it's wide enough to see. */}
       {planned > 0 && (spent <= 0 || planned / scale >= 0.03) && <span className="planned-fill rounded-full" style={{ width: `${(planned / scale) * 100}%`, minWidth: 6, ["--c" as string]: color }} />}

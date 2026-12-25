@@ -20,7 +20,7 @@ enum Theme {
     /// Money out in "In vs out": neutral, so it isn't read as a category (web --color-flow-out).
     static let flowOut = Color(light: 0xA89C84, dark: 0xA8A08C)
     /// Fixed-cost bars: present, never louder than the green.
-    static let barNeutral = Color(light: 0x84998E, dark: 0x61645C)
+    static let barNeutral = Color(light: 0x84998E, dark: 0x7FA08C)
     static let warn = Color(light: 0x8A5300, dark: 0xFFB547)
     static let danger = Color(light: 0xB3261E, dark: 0xFF9A90)
     /// Savings and other money set aside (charts only; never a status).

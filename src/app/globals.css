@@ -680,9 +680,13 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
 .bg-warn\/12, .bg-warn\/15 { background-color: color-mix(in srgb, var(--color-warn-fill) 18%, transparent); }
 /* Fixed-cost bars: present, never louder than the green. */
 :root { --color-bar-neutral: #84998e; --color-bar-soft: var(--color-line); }
-:root[data-theme="dark"] { --color-bar-neutral: rgb(246 241 228 / 0.34); --color-bar-soft: rgb(246 241 228 / 0.28); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bar-neutral: rgb(246 241 228 / 0.34); --color-bar-soft: rgb(246 241 228 / 0.28); } }
+:root[data-theme="dark"] { --color-bar-neutral: #7fa08c; --color-bar-soft: rgb(246 241 228 / 0.28); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --color-bar-neutral: #7fa08c; --color-bar-soft: rgb(246 241 228 / 0.28); } }
 .bg-bar-soft { background-color: var(--color-bar-soft); }
+/* The empty part of a budget bar: seen in both modes. */
+.bar-track { background-color: var(--color-surface-2); }
+:root[data-theme="dark"] .bar-track { background-color: #2a352f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar-track { background-color: #2a352f; } }
 /* Dark: a quiet button still needs an edge against its card. */
 :root[data-theme="dark"] .btn-secondary { background: rgb(246 241 228 / 0.12); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn-secondary { background: rgb(246 241 228 / 0.12); } }

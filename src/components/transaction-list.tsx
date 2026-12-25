@@ -272,7 +272,7 @@ export function TransactionList({
                 {/* A day's total only says something when there's more than one charge to add up. */}
                 {dayOut > 0 && list.filter((t) => t.direction === "out").length > 1 && <Money cents={-dayOut} sign className="tabular" />}
               </h3>
-              <ul className="list-group divide-y divide-line/70 px-3">
+              <ul className="list-group divide-y divide-line/70 px-3" style={{ borderRadius: 20 }}>
                 {list.map((t) => picking ? (
                   <li key={t.id}>
                     <button type="button" onClick={() => toggleChosen(t.id)} aria-pressed={chosen.has(t.id)} className="press flex w-full items-center gap-3 px-4 py-3 text-left">
@@ -799,7 +799,7 @@ function Stat({ label, value, sub, small, tone }: { label: string; value: React.
 
 
 const chip = (active: boolean) =>
-  `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs transition active:scale-95 ${active ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2/80 text-muted"}`;
+  `inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 h-9 text-[13px] transition active:scale-95 ${active ? "bg-brand font-semibold text-brand-ink" : "bg-surface-2/80 text-muted"}`;
 
 /** A slim pill-shaped dropdown for filtering. Highlighted when something other than "all" is chosen. */
 function FilterSelect({ label, value, onChange, options }: { label: string; value: string; onChange: (v: string) => void; options: Array<{ value: string; label: string; icon?: string }> }) {
