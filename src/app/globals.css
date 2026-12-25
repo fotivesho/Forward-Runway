@@ -478,6 +478,9 @@ input[type="date"]::-webkit-date-and-time-value {
 }
 /* One divider everywhere: from the text to the card's inner edge. */
 .list-flat > * + *::before, .list-flat > ul > li + li::before { left: 64px; right: 16px; }
+/* Rows inside a padded card: the same divider, from the text to the card's inner edge. */
+.rows > * { position: relative; }
+.rows > * + *::before { content: ""; position: absolute; top: 0; left: var(--rows-left, 48px); right: 0; border-top: 1px solid color-mix(in srgb, var(--color-line) 55%, transparent); }
 .list-label { margin: 0 6px 8px; font-size: 13px; font-weight: 600; color: var(--color-faint); }
 /* A row you tap: a soft press. */
 .press { transition: background-color 120ms ease, transform 120ms ease; -webkit-tap-highlight-color: transparent; }
@@ -668,9 +671,9 @@ main > * > *:nth-child(3) .panel, main > * > *:nth-child(3).panel { animation-de
 }
 /* Dark: the floating menu needs an edge of its own. */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .dock { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.7); }
+  :root:not([data-theme="light"]) .dock { box-shadow: 0 0 0 1px rgb(246 241 228 / 0.18), 0 12px 32px -8px rgb(0 0 0 / 0.7); }
 }
-:root[data-theme="dark"] .dock { box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px -8px rgb(0 0 0 / 0.7); }
+:root[data-theme="dark"] .dock { box-shadow: 0 0 0 1px rgb(246 241 228 / 0.18), 0 12px 32px -8px rgb(0 0 0 / 0.7); }
 
 .bg-in { background-color: var(--color-brand-fill); }
 

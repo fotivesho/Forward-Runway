@@ -574,11 +574,11 @@ function ComingUpList({ m, today, plans = [], accounts = [], base }: { m: Return
   const rest = [...plans.filter((v) => v.event.date > end).map(planRow), ...later.map(billRow)].sort(byDate);
   return (
     <>
-      {week.length > 0 ? <ul className="-my-1 divide-y divide-line/60">{week.map((e) => e.node)}</ul> : <p className="text-sm text-muted">Nothing planned or due this week.</p>}
+      {week.length > 0 ? <ul className="rows -my-1" style={{ ["--rows-left" as string]: "40px" }}>{week.map((e) => e.node)}</ul> : <p className="text-sm text-muted">Nothing planned or due this week.</p>}
       {rest.length > 0 && (
         <details className="mt-2 text-sm">
           <summary className="flex min-h-9 cursor-pointer list-none items-center gap-1 text-[13px] font-semibold text-muted [&::-webkit-details-marker]:hidden">Later · {rest.length}<svg aria-hidden viewBox="0 0 12 12" className="h-3 w-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg></summary>
-          <ul className="divide-y divide-line/60">{rest.map((e) => e.node)}</ul>
+          <ul className="rows" style={{ ["--rows-left" as string]: "40px" }}>{rest.map((e) => e.node)}</ul>
         </details>
       )}
     </>

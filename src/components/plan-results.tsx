@@ -23,7 +23,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
           {net > 0 ? <>+<Money cents={net} whole /> over</> : <><Money cents={-net} whole /> under</>}
         </span>
       </div>
-      <ul className="mt-2 divide-y divide-line/60">
+      <ul className="rows mt-2">
         {matched.slice(0, limit).map((r) => {
           const d = r.diffCents!;
           const close = Math.abs(d) < Math.max(200, r.plannedCents * 0.03);
@@ -48,7 +48,7 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
       {waiting.length > 0 && (
         <div className="mt-2 border-t border-line/60 pt-2">
           <p className="text-[12px] font-semibold text-faint">Waiting for a charge</p>
-          <ul className="mt-1 divide-y divide-line/60">
+          <ul className="rows mt-1">
             {waiting.map((r) => (
               <li key={r.eventId} className="flex items-center gap-3 py-2">
                 <Glyph name={r.category} size="sm" />

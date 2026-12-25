@@ -232,9 +232,9 @@ export function PlanCalendar({
           </ul>
         )}
         {!selected && shown.length > 0 && (
-          <div className="mb-2 flex items-center justify-between px-1.5">
-            {note ? <p className="text-[13px] text-muted" aria-live="polite">{note}</p> : <span />}
-            <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setNote(null)))} className="tap text-[15px] font-semibold text-brand-strong">{picking ? "Done" : "Select"}</button>
+          <div className="mb-1 mt-1 flex items-center justify-between">
+            {note ? <p className="text-[13px] text-muted" aria-live="polite">{note}</p> : <span className="list-label !m-0">Upcoming</span>}
+            <button type="button" onClick={() => (picking ? endPick() : (setPicking(true), setNote(null)))} className="press inline-flex h-8 items-center rounded-full bg-surface-2 px-3 text-[13px] font-semibold text-ink">{picking ? "Done" : "Select"}</button>
           </div>
         )}
         {shown.length === 0 ? (

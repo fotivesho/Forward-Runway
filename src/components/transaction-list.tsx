@@ -207,7 +207,7 @@ export function TransactionList({
         <FilterSelect label="Day of the week" value={wd} onChange={setWd} options={[{ value: "", label: "Any day", icon: "plan" }, ...[1, 2, 3, 4, 5, 6, 0].map((d) => ({ value: String(d), label: ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][d]!, icon: "plan" }))]} />
       </div>}
       {(
-        <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label="Categories, with totals for the chosen account and time">
+        <div className="-mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1 pr-8" style={{ maskImage: "linear-gradient(to right, #000 calc(100% - 28px), transparent)", WebkitMaskImage: "linear-gradient(to right, #000 calc(100% - 28px), transparent)" }} role="group" aria-label="Categories, with totals for the chosen account and time">
           <button type="button" onClick={() => setCat(null)} aria-pressed={cat === null} className={chip(cat === null)}>All</button>
           {chips.map(([c, cents]) => (
             <button key={c} type="button" onClick={() => setCat(cat === c ? null : c)} aria-pressed={cat === c} className={chip(cat === c)}>
