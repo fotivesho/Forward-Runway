@@ -557,21 +557,24 @@ private struct CashFlowCard: View {
                     }
                 }
                 // At a glance: the period you're in, so far or as it's expected to end.
-                if let c = curIdx {
+                if curIdx != nil {
+                    // The picked period: tap another month and this follows.
+                    let c = idx
                     let n = sides[c].inCents - sides[c].outCents
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("\(data[c].label) · \(view == .expected && canExpect ? "expected by the end" : "so far")")
+                        Text(data[c].current ? (view == .expected && canExpect ? "\(data[c].label) estimate" : "\(data[c].label) · so far") : data[c].label)
                             .font(.caption.weight(.medium)).foregroundStyle(.secondary)
                         HStack(alignment: .firstTextBaseline, spacing: 8) {
                             Text(Format.signedDollars(n))
                                 .scaledFont(28, design: .serif)
                                 .monospacedDigit()
                                 .contentTransition(.numericText(value: Double(n)))
+                                .foregroundStyle(n >= 0 ? Theme.inflow : Theme.danger)
                             Text(n >= 0 ? "more in than out" : "spent more than earned")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                         // Ties this to the "after bills" number above: so far, pay that hasn't landed yet isn't counted (as on the website).
-                        if view != .expected, n < 0, let e = details[c].expected, e.inCents > sides[c].inCents {
+                        if data[c].current, view != .expected, n < 0, let e = details[c].expected, e.inCents > sides[c].inCents {
                             Text("\(Format.dollars(e.inCents - sides[c].inCents)) of pay hasn't hit yet.")
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
@@ -599,13 +602,13 @@ private struct CashFlowCard: View {
                 // What's behind the picked period: in and out, grouped.
                 VStack(alignment: .leading, spacing: 12) {
                     HStack(alignment: .firstTextBaseline) {
-                        Text("\(Text(data[idx].label).fontWeight(.semibold))\(Text(data[idx].current ? (view == .expected && details[idx].expected != nil ? " · expected" : " · so far") : "").foregroundStyle(.secondary))")
+                        Text("\(Text(data[idx].label).fontWeight(.semibold))\(Text(data[idx].current ? (view == .expected && details[idx].expected != nil ? " · estimate" : " · so far") : "").foregroundStyle(.secondary))")
                             .font(.subheadline)
                         Spacer()
                         Text(Format.signedDollars(net))
                             .font(.system(.title3).weight(.heavy))
                             .monospacedDigit()
-                            .foregroundStyle(net >= 0 ? Theme.inflow : Theme.outflow)
+                            .foregroundStyle(net >= 0 ? Theme.inflow : Theme.danger)
                             .contentTransition(.numericText(value: Double(net)))
                     }
                     groupList("Money in", total: side.inCents, tint: Theme.inflow, groups: side.ins)
@@ -684,7 +687,7 @@ private struct CashFlowCard: View {
                 Text("\(n >= 0 ? "+" : "−")\(compact(abs(n)))")
                     .scaledFont(11, weight: .semibold)
                     .monospacedDigit()
-                    .foregroundStyle(n >= 0 ? Theme.inflow : Theme.outflow)
+                    .foregroundStyle(n >= 0 ? Theme.inflow : Theme.danger)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                 GeometryReader { g in

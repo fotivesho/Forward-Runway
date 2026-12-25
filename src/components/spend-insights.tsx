@@ -53,22 +53,22 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
           </button>
         )}
       </div>
-      {/* At a glance: the period you're in, so far or as it's expected to end. */}
+      {/* At a glance: the picked period. The one you're in shows so far, or the estimate with plans and budgets. */}
       {cur && curIdx >= 0 && (
         <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-[13px] font-medium text-muted">{data[curIdx]!.label} · {view === "expected" && cur.expected ? "expected by the end" : "so far"}</p>
+            <p className="text-[13px] font-medium text-muted">{b.label}{b.current ? (view === "expected" && cur.expected ? " estimate" : " · so far") : ""}</p>
             {(() => {
-              const s = view === "expected" && cur.expected ? cur.expected : cur.soFar;
-              const n = s.inCents - s.outCents;
+              const s = side;
+              const n = net;
               return (
                 <>
                 <p className="flex items-baseline gap-2 leading-tight">
-                  <span className="text-[26px] font-bold tabular-nums text-ink"><Money cents={n} whole sign /></span>
+                  <span className={`text-[26px] font-bold tabular-nums ${n >= 0 ? "text-in" : "text-danger"}`}><Money cents={n} whole sign /></span>
                   <span className="text-[13px] text-muted">{n >= 0 ? "more in than out" : "spent more than earned"}</span>
                 </p>
                   {/* Ties this to the "after bills" number above: so far, pay that hasn't landed yet isn't counted. */}
-                  {view !== "expected" && cur.expected && n < 0 && cur.expected.inCents > s.inCents && <p className="mt-0.5 text-[13px] text-muted"><Money cents={cur.expected.inCents - s.inCents} whole /> of pay hasn&apos;t hit yet.</p>}
+                  {b.current && view !== "expected" && cur.expected && n < 0 && cur.expected.inCents > s.inCents && <p className="mt-0.5 text-[13px] text-muted"><Money cents={cur.expected.inCents - s.inCents} whole /> of pay hasn&apos;t hit yet.</p>}
                 </>
               );
             })()}
@@ -93,7 +93,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
                 aria-label={`${x.label}: ${hide ? "hidden" : `${formatCents(s.inCents)} in, ${formatCents(s.outCents)} out`}`}
                 className={`flex h-full flex-col items-center justify-end rounded-xl px-0.5 pb-1 pt-1 transition ${active ? "bg-surface-3" : "hover:bg-surface-2"}`}>
                 {/* On a phone only the chosen month is labelled, so neighbours never run together. */}
-                <span className={`mb-1 whitespace-nowrap text-[12px] font-semibold tabular sm:text-xs ${active ? "" : "max-sm:invisible"} ${n >= 0 ? "text-in" : "text-ink"}`}>{n >= 0 ? "+" : "−"}{compact(Math.abs(n), hide)}</span>
+                <span className={`mb-1 whitespace-nowrap text-[12px] font-semibold tabular sm:text-xs ${active ? "" : "max-sm:invisible"} ${n >= 0 ? "text-in" : "text-danger"}`}>{n >= 0 ? "+" : "−"}{compact(Math.abs(n), hide)}</span>
                 <span className="flex w-full flex-1 items-end justify-center gap-0.5">
                   <span className={`w-1/2 max-w-4 rounded-t bg-in ${ahead ? "bar-ahead" : ""}`} style={{ height: `${(s.inCents / max) * 100}%` }} />
                   <span className={`w-1/2 max-w-4 rounded-t bg-flow-out ${ahead ? "bar-ahead" : ""}`} style={{ height: `${(s.outCents / max) * 100}%` }} />
@@ -112,7 +112,7 @@ export function CashFlowCard({ data: d }: { data: FlowCardData }) {
       {/* What's behind the picked period: in and out, grouped. */}
       <div className="mt-4 rounded-2xl bg-surface-2/60 p-3.5">
         <p className="flex flex-wrap items-baseline justify-between gap-2">
-          <span className="font-semibold text-ink">{b.label}{b.current && <span className="font-normal text-muted"> · {view === "expected" && details[idx]!.expected ? "expected" : "so far"}</span>}</span>
+          <span className="font-semibold text-ink">{b.label}{b.current && <span className="font-normal text-muted"> · {view === "expected" && details[idx]!.expected ? "estimate" : "so far"}</span>}</span>
         </p>
         <FlowList title="Money in" total={side.inCents} tone="in" groups={side.ins} max={maxIn} />
         <FlowList title="Money out" total={side.outCents} tone="out" groups={outs} max={maxOut} />
