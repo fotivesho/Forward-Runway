@@ -28,15 +28,15 @@ export function PlanResults({ results, acc, limit = 5, accLimit = 3, options = {
           const d = r.diffCents!;
           const close = Math.abs(d) < Math.max(200, r.plannedCents * 0.03);
           return (
-            <li key={r.eventId} className="flex items-center gap-3 py-2">
-              <Glyph name={r.category} size="sm" />
+            <li key={r.eventId} className="flex items-center gap-3 py-2.5">
+              <Glyph name={r.category} size="md" />
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-semibold leading-snug text-ink">{r.title}</span>
-                <span className="block text-[12px] text-faint">{formatShort(r.date)} · {r.confirmed ? "✓ " : ""}{r.actual!.description}</span>
+                <span className="block text-[15px] font-semibold leading-snug text-ink">{r.title}</span>
+                <span className="block text-[13px] text-faint">{formatShort(r.date)} · {r.confirmed ? "✓ " : ""}{r.actual!.description}</span>
               </span>
               <span className="text-right">
-                <Money cents={r.actual!.cents} whole className="block text-sm font-bold tabular text-ink" />
-                <span className={`block text-[12px] font-semibold ${close ? "text-brand" : d > 0 ? "text-warn" : "text-brand"}`}>
+                <Money cents={r.actual!.cents} whole className="block text-[15px] font-bold tabular text-ink" />
+                <span className={`block text-[13px] font-semibold ${close ? "text-brand" : d > 0 ? "text-warn" : "text-brand"}`}>
                   {close ? "on plan ✓" : d > 0 ? <>+<Money cents={d} whole /> over</> : <><Money cents={-d} whole /> under ✓</>}
                 </span>
               </span>
