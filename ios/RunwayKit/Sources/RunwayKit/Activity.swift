@@ -246,14 +246,14 @@ public enum WhyMonth {
                 var seenTitles = Set<String>()
                 let titles = nowPlans.map { planned[$0.id]! }.filter { seenTitles.insert($0).inserted }
                 parts.append(WhyPart(kind: .plans, cents: planPart, text: planPart > 0
-                    ? "\(titles.count == 1 ? "Your plan" : "\(titles.count) plans"): \(titled(titles))"
-                    : !titles.isEmpty ? "Fewer plans than usual: just \(titled(titles))" : "No plans yet this month"))
+                    ? "from \(titles.count == 1 ? "your plan" : "\(titles.count) plans") (\(titled(titles)))"
+                    : !titles.isEmpty ? "from fewer plans (just \(titled(titles)))" : "from no plans yet this month"))
             }
             if abs(bigPart) >= 1_000 {
                 if bigPart > 0, let top = nowBig.first {
-                    parts.append(WhyPart(kind: .big, cents: bigPart, text: "\(nowBig.count == 1 ? "One big buy" : "\(nowBig.count) big buys"): \(top.description) (\(dollars(top.amountCents)))\(nowBig.count > 1 ? " and more" : "")"))
+                    parts.append(WhyPart(kind: .big, cents: bigPart, text: "from \(nowBig.count == 1 ? "1 big purchase" : "\(nowBig.count) big purchases") (\(top.description) \(dollars(top.amountCents))\(nowBig.count == 2 ? " and another" : nowBig.count > 2 ? " and others" : ""))"))
                 } else {
-                    parts.append(WhyPart(kind: .big, cents: bigPart, text: "Fewer big buys than usual"))
+                    parts.append(WhyPart(kind: .big, cents: bigPart, text: "from fewer big purchases"))
                 }
             }
             if abs(habitPart) >= 1_000 {
@@ -266,8 +266,8 @@ public enum WhyMonth {
                 let often = oftenPart.signum() == habitPart.signum() && abs(oftenPart) * 2 >= abs(habitPart)
                 let more = habitPart > 0
                 parts.append(often
-                    ? WhyPart(kind: more ? .often : .fewer, cents: habitPart, text: "Everyday \(what) \(more ? "more" : "less") often: \(timesNow) \(timesNow == 1 ? "time" : "times") so far, usually \(timesUsual) by now")
-                    : WhyPart(kind: more ? .bigger : .smaller, cents: habitPart, text: "Everyday \(what) \(more ? "bigger" : "smaller") each time: about \(dollars(eachNow)), usually \(dollars(eachUsual))"))
+                    ? WhyPart(kind: more ? .often : .fewer, cents: habitPart, text: "from \(more ? "more frequent" : "fewer everyday") \(what) (\(timesNow) \(timesNow == 1 ? "time" : "times") vs usual \(timesUsual))")
+                    : WhyPart(kind: more ? .bigger : .smaller, cents: habitPart, text: "from \(more ? "bigger" : "smaller") everyday \(what) (about \(dollars(eachNow)) each vs usual \(dollars(eachUsual)))"))
             }
             parts.sort { a, b in
                 let sa = a.cents.signum() == gap.signum(), sb = b.cents.signum() == gap.signum()

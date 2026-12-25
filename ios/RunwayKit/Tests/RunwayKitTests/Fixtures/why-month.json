@@ -3852,17 +3852,17 @@
      {
       "kind": "big",
       "cents": 31000,
-      "text": "One big buy: Anniversary dinner ($310)"
+      "text": "from 1 big purchase (Anniversary dinner $310)"
      },
      {
       "kind": "plans",
       "cents": 5982,
-      "text": "Your plan: Dinner with Jordan at Osteria Nove"
+      "text": "from your plan (Dinner with Jordan at Osteria Nove)"
      },
      {
       "kind": "fewer",
       "cents": -9142,
-      "text": "Everyday dining less often: 6 times so far, usually 8 by now"
+      "text": "from fewer everyday dining (6 times vs usual 8)"
      }
     ]
    },
@@ -3873,7 +3873,7 @@
      {
       "kind": "often",
       "cents": 8822,
-      "text": "Everyday shopping more often: 5 times so far, usually 3 by now"
+      "text": "from more frequent shopping (5 times vs usual 3)"
      }
     ]
    },
@@ -3884,7 +3884,7 @@
      {
       "kind": "often",
       "cents": 4156,
-      "text": "Everyday coffee more often: 9 times so far, usually 3 by now"
+      "text": "from more frequent coffee (9 times vs usual 3)"
      }
     ]
    }
@@ -7651,7 +7651,7 @@
      {
       "kind": "fewer",
       "cents": -24531,
-      "text": "Everyday groceries less often: 3 times so far, usually 5 by now"
+      "text": "from fewer everyday groceries (3 times vs usual 5)"
      }
     ]
    },
@@ -7662,7 +7662,7 @@
      {
       "kind": "often",
       "cents": 16842,
-      "text": "Everyday shopping more often: 9 times so far, usually 6 by now"
+      "text": "from more frequent shopping (9 times vs usual 6)"
      }
     ]
    },
@@ -7673,12 +7673,12 @@
      {
       "kind": "plans",
       "cents": 12075,
-      "text": "2 plans: Dinner with Jordan at Osteria Nove and Brunch with Sam"
+      "text": "from 2 plans (Dinner with Jordan at Osteria Nove and Brunch with Sam)"
      },
      {
       "kind": "big",
       "cents": -2770,
-      "text": "Fewer big buys than usual"
+      "text": "from fewer big purchases"
      }
     ]
    }
@@ -11433,7 +11433,7 @@
      {
       "kind": "fewer",
       "cents": -37366,
-      "text": "Everyday groceries less often: 3 times so far, usually 7 by now"
+      "text": "from fewer everyday groceries (3 times vs usual 7)"
      }
     ]
    },
@@ -11444,7 +11444,7 @@
      {
       "kind": "often",
       "cents": 12729,
-      "text": "Everyday shopping more often: 10 times so far, usually 7 by now"
+      "text": "from more frequent shopping (10 times vs usual 7)"
      }
     ]
    },
@@ -11455,7 +11455,7 @@
      {
       "kind": "plans",
       "cents": 4500,
-      "text": "Your plan: Haircut"
+      "text": "from your plan (Haircut)"
      }
     ]
    }

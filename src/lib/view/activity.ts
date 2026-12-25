@@ -222,14 +222,14 @@ export function whyMoved(txns: OneTimeTransaction[], today: ISODate, rules: Recu
     if (Math.abs(planPart) >= 1_000) {
       const titles = [...new Set(nowPlans.map((t) => planned.get(t.id)!))];
       parts.push({ kind: "plans", cents: planPart, text: planPart > 0
-        ? `${titles.length === 1 ? "Your plan" : `${titles.length} plans`}: ${titled(titles)}`
-        : titles.length ? `Fewer plans than usual: just ${titled(titles)}` : "No plans yet this month" });
+        ? `from ${titles.length === 1 ? "your plan" : `${titles.length} plans`} (${titled(titles)})`
+        : titles.length ? `from fewer plans (just ${titled(titles)})` : "from no plans yet this month" });
     }
     if (Math.abs(bigPart) >= 1_000) {
       const top = nowBig[0];
       parts.push({ kind: "big", cents: bigPart, text: bigPart > 0 && top
-        ? `${nowBig.length === 1 ? "One big buy" : `${nowBig.length} big buys`}: ${top.description} (${dollars(top.amountCents)})${nowBig.length > 1 ? " and more" : ""}`
-        : "Fewer big buys than usual" });
+        ? `from ${nowBig.length === 1 ? "1 big purchase" : `${nowBig.length} big purchases`} (${top.description} ${dollars(top.amountCents)}${nowBig.length === 2 ? " and another" : nowBig.length > 2 ? " and others" : ""})`
+        : "from fewer big purchases" });
     }
     if (Math.abs(habitPart) >= 1_000) {
       const timesNow = nowHabit.length;
@@ -242,8 +242,8 @@ export function whyMoved(txns: OneTimeTransaction[], today: ISODate, rules: Recu
       const often = Math.sign(oftenPart) === Math.sign(habitPart) && Math.abs(oftenPart) * 2 >= Math.abs(habitPart);
       const more = habitPart > 0;
       parts.push(often
-        ? { kind: more ? "often" : "fewer", cents: habitPart, text: `Everyday ${what} ${more ? "more" : "less"} often: ${timesNow} ${timesNow === 1 ? "time" : "times"} so far, usually ${timesUsual} by now` }
-        : { kind: more ? "bigger" : "smaller", cents: habitPart, text: `Everyday ${what} ${more ? "bigger" : "smaller"} each time: about ${dollars(eachNow)}, usually ${dollars(eachUsual)}` });
+        ? { kind: more ? "often" : "fewer", cents: habitPart, text: `from ${more ? "more frequent" : "fewer everyday"} ${what} (${timesNow} ${timesNow === 1 ? "time" : "times"} vs usual ${timesUsual})` }
+        : { kind: more ? "bigger" : "smaller", cents: habitPart, text: `from ${more ? "bigger" : "smaller"} everyday ${what} (about ${dollars(eachNow)} each vs usual ${dollars(eachUsual)})` });
     }
     // Biggest first, the ones pushing the same way as the gap before the ones pushing back.
     parts.sort((a, b) => Number(Math.sign(b.cents) === Math.sign(gap)) - Number(Math.sign(a.cents) === Math.sign(gap)) || Math.abs(b.cents) - Math.abs(a.cents) || cmp(a.kind, b.kind));
