@@ -1041,13 +1041,18 @@ struct HistoryCard: View {
         let anyCurrent = history.bars.contains { $0.current }
         let anyHot = history.bars.contains { isHot($0) }
         return VStack(alignment: .leading, spacing: 6) {
+        // The usual line's name sits above the chart, so it never covers a bar (as on the website).
+        if avg > 0 {
+            HStack(spacing: 6) {
+                Spacer()
+                Line().stroke(Color.secondary.opacity(0.6), style: StrokeStyle(lineWidth: 1, dash: [3, 3])).frame(width: 20, height: 1)
+                Text("\(usualCents != nil ? "usually" : "avg") \(Format.dollars(avg))").font(.caption2).foregroundStyle(.secondary).fixedSize()
+            }
+        }
         ZStack(alignment: .bottom) {
             if avg > 0 {
                 let y = height * CGFloat(avg) / max
-                HStack(spacing: 6) {
-                    Line().stroke(Color.secondary.opacity(0.6), style: StrokeStyle(lineWidth: 1, dash: [3, 3])).frame(height: 1)
-                    Text("\(usualCents != nil ? "usually" : "avg") \(Format.dollars(avg))").font(.caption2).foregroundStyle(.secondary).fixedSize()
-                }
+                Line().stroke(Color.secondary.opacity(0.6), style: StrokeStyle(lineWidth: 1, dash: [3, 3])).frame(height: 1)
                 .offset(y: -(y + 13))
                 .frame(maxHeight: .infinity, alignment: .bottom)
             }

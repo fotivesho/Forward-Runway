@@ -282,8 +282,10 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
 
 
       {children}
+      {/* The usual line's name sits above the chart, so it never covers a bar. */}
+      {avg > 0 && <p className="mt-2 flex items-center justify-end gap-1.5 text-[12px] font-medium tabular text-muted"><span aria-hidden className="w-5 border-t border-dotted border-muted/70" />{avgWord} {hide ? "" : shortMoney(avg)}</p>}
       <div className="relative pt-2">
-        {avg > 0 && <AvgLine bottom={`calc(1.5rem + ${(avg / max) * 8}rem)`} label={`${avgWord} ${hide ? "" : shortMoney(avg)}`} />}
+        {avg > 0 && <AvgLine bottom={`calc(1.5rem + ${(avg / max) * 8}rem)`} label={null} />}
         <ol className="grid items-end gap-1.5" style={{ gridTemplateColumns: `repeat(${shown.length}, minmax(0, 1fr))` }} aria-label={`${cat} by ${unit}. Tap a bar to list it.`}>
           {shown.map((m) => {
             const v = m.categories[cat] ?? 0;
