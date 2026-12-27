@@ -459,8 +459,8 @@ function CatAsk({ txn }: { txn: OneTimeTransaction }) {
         <div className="fade-up mb-3 rounded-2xl border border-brand/40 bg-brand/[0.06] p-3" role="group" aria-label="Recategorize">
           <p className="text-sm text-ink">Make it <b>{ask}</b>:</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" onClick={() => apply(ask, "one")} className="btn btn-secondary btn-sm">Just this one</button>
-            <button type="button" onClick={() => apply(ask, "all")} className="btn btn-primary btn-sm">All “{txn.description.length > 18 ? `${txn.description.slice(0, 17)}…` : txn.description}”{same > 1 ? ` (${same})` : ""}</button>
+            <button type="button" onClick={() => apply(ask, "one")} className="btn btn-primary btn-sm">Just this one</button>
+            <button type="button" onClick={() => apply(ask, "all")} className="btn btn-secondary btn-sm">All “{txn.description.length > 18 ? `${txn.description.slice(0, 17)}…` : txn.description}”{same > 1 ? ` (${same})` : ""}</button>
             <button type="button" onClick={cancel} className="btn btn-ghost btn-sm">Cancel</button>
           </div>
           <p className="mt-1.5 text-[12px] text-faint">“All” also sets new ones from your bank.</p>
@@ -1000,7 +1000,8 @@ function RowCategory({ txn, txns, categories, onClose, onChanged }: { txn: OneTi
   const [, start] = useTransition();
   const aliases = useAliases();
   const same = txns.filter((t) => t.direction === txn.direction && sameThing(t.description, txn.description, aliases)).length || 1;
-  const [always, setAlways] = useState(true);
+  // Off until you choose it: a category change is for this one charge unless you say all of them.
+  const [always, setAlways] = useState(false);
   const apply = (c: string) => {
     if (c === txn.category) return onClose();
     const scope = same > 1 && always ? "all" : "one";

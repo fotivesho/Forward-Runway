@@ -24,7 +24,8 @@ struct ActivityList: View {
     @State private var days = 10
     @State private var showFilters = false
     /// Changing a row's category also moves others with the same name (and new ones).
-    @AppStorage("activity.alwaysForName") private var alwaysForName = true
+    // Off until you choose it: a category change is for this one charge unless you say all of them (as on the website).
+    @State private var alwaysForName = false
     @Environment(\.modelContext) private var context
     @Query private var ruleRows: [RuleRecord]
     @Query(sort: \CategoryBudgetRecord.name) private var budgetRows: [CategoryBudgetRecord]
@@ -532,6 +533,7 @@ struct ActivityList: View {
                             t.category = c
                         }
                         try? context.save()
+                        alwaysForName = false
                     } label: {
                         if c == t.category { Label(c, systemImage: "checkmark") } else { Label(c, systemImage: (CategoryStyle.of(c) ?? CategoryStyle.other).symbol) }
                     }

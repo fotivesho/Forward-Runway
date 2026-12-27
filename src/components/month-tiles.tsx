@@ -178,8 +178,8 @@ function IncomeList({ items, onHide }: { items: FlowItem[]; onHide: (key: string
         <div className="fade-up rounded-2xl border border-brand/40 bg-brand/[0.06] p-3" role="group" aria-label="Recategorize">
           <p className="text-sm text-ink">Make “{ask.i.label}” <b>{ask.c}</b>:</p>
           <div className="mt-2 flex flex-wrap gap-2">
-            <button type="button" onClick={() => choose(ask.i, ask.c, "one")} className="btn btn-secondary btn-sm">Just this one</button>
-            <button type="button" onClick={() => choose(ask.i, ask.c, "all")} className="btn btn-primary btn-sm">All with this name</button>
+            <button type="button" onClick={() => choose(ask.i, ask.c, "one")} className="btn btn-primary btn-sm">Just this one</button>
+            <button type="button" onClick={() => choose(ask.i, ask.c, "all")} className="btn btn-secondary btn-sm">All with this name</button>
             <button type="button" onClick={() => setAsk(null)} className="btn btn-ghost btn-sm">Cancel</button>
           </div>
           <p className="mt-1.5 text-[12px] text-faint">&ldquo;All&rdquo; also sets new ones from your bank.</p>
