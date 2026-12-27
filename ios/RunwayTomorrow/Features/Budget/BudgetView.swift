@@ -1087,7 +1087,7 @@ struct HistoryCard: View {
         .frame(height: height + 22)
             if anyCurrent || anyHot {
                 HStack(spacing: 12) {
-                    if anyCurrent { key(Color.secondary.opacity(0.5), "Faded bar: this month so far (not finished)") }
+                    if anyCurrent { key(Color.secondary.opacity(0.5), "Faded = this month so far") }
                     if anyHot { key(Theme.warn, "Over \(usualCents != nil ? "usual" : "avg")") }
                 }
             }

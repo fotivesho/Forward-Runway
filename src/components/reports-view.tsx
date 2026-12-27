@@ -307,7 +307,7 @@ export function CategoryReport({ cat, data, items, by = "month", periodName = mo
         </ol>
         {(shown.some((m) => m.current) || shown.some((m) => avg > 0 && (m.categories[cat] ?? 0) > avg * 1.1)) && (
           <p className="mt-1 flex flex-wrap gap-x-3 text-[12px] text-muted">
-            {shown.some((m) => m.current) && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-muted opacity-50" />Faded bar: {by === "month" ? "this month" : "this period"} so far (not finished)</span>}
+            {shown.some((m) => m.current) && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-muted opacity-50" />Faded = {by === "month" ? "this month" : "this period"} so far</span>}
             {shown.some((m) => avg > 0 && (m.categories[cat] ?? 0) > avg * 1.1) && <span><span className="mr-1 inline-block h-2 w-2 rounded-full bg-warn" />Over {usualCents != null ? "usual" : "avg"}</span>}
           </p>
         )}
