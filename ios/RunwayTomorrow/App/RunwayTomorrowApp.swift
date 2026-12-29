@@ -2,6 +2,7 @@ import LocalAuthentication
 import SwiftData
 import SwiftUI
 import UIKit
+import UserNotifications
 import RunwayKit
 
 @main
@@ -78,23 +79,19 @@ struct RootView: View {
             Tab("Accounts", systemImage: "building.columns", value: "accounts") {
                 AccountsScreen()
             }
+            // Ask sits in the menu, as on the website: its own round button beside the tabs, never over the page.
+            Tab("Ask", systemImage: "sparkles", value: "ask", role: .search) {
+                Theme.background.ignoresSafeArea()
+            }
         }
         .tint(Theme.brand)
         .foregroundStyle(Theme.text)
-        // Ask: a small round glass button above the tab bar, on every tab.
-        .overlay(alignment: .bottomTrailing) {
-            Button { asking = true } label: {
-                Image(systemName: "sparkles")
-                    .font(.title3.weight(.semibold))
-                    .foregroundStyle(Theme.brand)
-                    .frame(width: 52, height: 52)
+        // Ask opens as a sheet over the tab you were on; it isn't a page of its own.
+        .onChange(of: tab) { old, new in
+            if new == "ask" {
+                tab = old == "ask" ? "today" : old
+                asking = true
             }
-            .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
-            .padding(.trailing, 18)
-            .padding(.bottom, 74)
-            .accessibilityLabel("Ask about your money")
-            .accessibilityHint("From \(AskSheet.screen(tab: tab, part: moneyPart))")
         }
         .fullScreenCover(isPresented: $settingUp) { FirstRun() }
         .sheet(isPresented: $asking) {
@@ -144,6 +141,41 @@ struct RootView: View {
                 guard !Task.isCancelled else { return }
                 await CloudSync.shared.changed(context)
             }
+        }
+    }
+}
+
+/// The morning number, as the website's morning notification ("Today's limit: $56"), scheduled on the
+/// phone for the next few mornings from the same limits Today shows. Refreshed each time Today is worked out.
+enum MorningNote {
+    static let key = "rt.morningNote"
+    private static let prefix = "rt.morning."
+
+    nonisolated struct Line: Sendable { let date: Day; let cents: Cents; let plan: String? }
+
+    /// Asks the iPhone for permission. True when notifications are allowed.
+    static func allow() async -> Bool {
+        (try? await UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound])) ?? false
+    }
+
+    /// Replaces the mornings already scheduled with these (none clears them).
+    static func schedule(_ lines: [Line]) async {
+        let center = UNUserNotificationCenter.current()
+        let old = await center.pendingNotificationRequests().map(\.identifier).filter { $0.hasPrefix(prefix) }
+        center.removePendingNotificationRequests(withIdentifiers: old)
+        // Only a few mornings ahead: a number from an older forecast would be out of date.
+        for line in lines.prefix(3) {
+            let content = UNMutableNotificationContent()
+            content.title = "Today's limit: \(Format.dollars(max(0, line.cents)))"
+            content.body = line.plan.map { "\($0) today" } ?? "Tap to see your day."
+            content.sound = .default
+            var at = DateComponents()
+            at.year = line.date.year
+            at.month = line.date.month
+            at.day = line.date.dayOfMonth
+            at.hour = 8
+            let trigger = UNCalendarNotificationTrigger(dateMatching: at, repeats: false)
+            try? await center.add(UNNotificationRequest(identifier: prefix + line.date.iso, content: content, trigger: trigger))
         }
     }
 }

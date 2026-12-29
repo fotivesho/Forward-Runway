@@ -4,7 +4,8 @@ import { APP_NAME, SUPPORT_EMAIL } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Terms of Service" };
 
-const EFFECTIVE = "November 26, 2026";
+const EFFECTIVE = "December 29, 2026";
+const OPERATOR = "RunwayTomorrow LLC";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -22,7 +23,7 @@ export default function Terms() {
       <h1 className="font-display mt-4 text-4xl leading-tight text-display">Terms of Service</h1>
       <p className="mt-1 text-xs text-faint">Effective {EFFECTIVE}</p>
       <p className="mt-4 text-muted">
-        These terms cover your use of {APP_NAME} at runwaytomorrow.com (the “service”). By creating an account or using the service, you agree to them.
+        These terms cover your use of {APP_NAME}, the website at runwaytomorrow.com and the iPhone app (together, the “service”), run by {OPERATOR}. By creating an account or using the service, you agree to them.
         If you don't agree, please don't use the service.
       </p>
 
@@ -35,6 +36,10 @@ export default function Terms() {
           <strong className="text-ink">It isn't financial, investment, tax or legal advice</strong>, and it doesn't move money. Forecasts are estimates
           based on your information and simple, stated assumptions. They can be wrong, for example if a balance is out of date, a bill changes or a
           bank reports data late. Check important decisions against your bank and card statements.
+        </p>
+        <p>
+          Smart help is optional and written by an AI model. Its answers and suggestions can be wrong or incomplete, so treat them as a starting
+          point, not as advice, and check anything important yourself.
         </p>
       </Section>
 

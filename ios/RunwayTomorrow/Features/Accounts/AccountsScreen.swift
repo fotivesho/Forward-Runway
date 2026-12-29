@@ -540,6 +540,7 @@ struct AppSettingsSheet: View {
     @State private var horizon = 30
     @State private var loaded = false
     @AppStorage(AppLock.key) private var lockOn = false
+    @AppStorage(MorningNote.key) private var morningOn = false
     @State private var confirmingDelete = false
     @State private var deleting = false
     @State private var problem: String?
@@ -571,6 +572,28 @@ struct AppSettingsSheet: View {
                     Text("Can I afford it?")
                 } footer: {
                     Text("Off: past your spare cash, a purchase can still be a yes when your cushion above your minimum covers it. On: it needs savings or a change.")
+                }
+                .listRowBackground(Theme.surface)
+
+                Section {
+                    Toggle("Morning number", isOn: Binding(
+                        get: { morningOn },
+                        set: { want in
+                            Task {
+                                if want {
+                                    morningOn = await MorningNote.allow()
+                                    if !morningOn { problem = "Notifications are off for Runway. Turn them on in the iPhone's Settings, then try again." }
+                                } else {
+                                    morningOn = false
+                                    await MorningNote.schedule([])
+                                }
+                            }
+                        }
+                    ))
+                } header: {
+                    Text("Notifications")
+                } footer: {
+                    Text("Today's limit at 8 each morning, for the next few days after you open the app.")
                 }
                 .listRowBackground(Theme.surface)
 

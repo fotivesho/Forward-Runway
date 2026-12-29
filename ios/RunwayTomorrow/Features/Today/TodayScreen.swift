@@ -270,6 +270,11 @@ struct TodayScreen: View {
             rooms = room
         }
         if let plan { logToday(plan) }
+        // The morning number for the next few mornings, when you've turned it on in Settings.
+        if UserDefaults.standard.bool(forKey: MorningNote.key) {
+            let titles = Dictionary(limits.events.filter { $0.duplicate == nil }.map { ($0.event.date, $0.event.title) }, uniquingKeysWith: { first, _ in first })
+            await MorningNote.schedule(days.filter { $0.cap.date > input.today }.map { MorningNote.Line(date: $0.cap.date, cents: $0.cap.capCents, plan: titles[$0.cap.date]) })
+        }
         await updateLowMove(input)
     }
 
