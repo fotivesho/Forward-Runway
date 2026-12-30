@@ -108,7 +108,15 @@ export default function Terms() {
         </p>
       </Section>
 
-      <Section title="10. Contact">
+      <Section title="10. Governing law">
+        <p>
+          These terms are governed by the laws of the State of New Jersey, without regard to its conflict-of-law rules. Any dispute about them or
+          the service will be handled in the state or federal courts located in New Jersey, unless the law where you live gives you the right to
+          bring it elsewhere.
+        </p>
+      </Section>
+
+      <Section title="11. Contact">
         <p>
           Questions about these terms or your data:{" "}
           {SUPPORT_EMAIL ? (
