@@ -91,3 +91,26 @@ budget,cash flow,spending,payday,bills,forecast,money,afford,paycheck,savings,pl
 Use the sample household (fictional data) for every screenshot.
 
 **Review notes for Apple:** The app opens with fictional sample data so the reviewer can use every screen without a bank. Bank connection uses Plaid in read-only mode. Give a demo sign-in if a screen needs an account.
+
+## App Privacy labels (App Store Connect → App Privacy)
+
+Answer these to match `ios/RunwayTomorrow/Resources/PrivacyInfo.xcprivacy` and the privacy policy. Check them against the app before submitting.
+
+**Privacy Policy URL:** https://runwaytomorrow.com/privacy
+
+**"Do you or your third-party partners collect data from this app?"** Yes.
+
+For every type below: **Linked to the user: Yes. Used for tracking: No. Purpose: App Functionality only.**
+
+| Section | Type to tick | What it is in the app |
+|---|---|---|
+| Contact Info | Email Address | Your sign-in email |
+| Identifiers | User ID | Your account id |
+| Financial Info | Other Financial Info | Balances, transactions, bills, budgets (entered, or from a connected bank) |
+| User Content | Other User Content | Plans you add, calendar event titles, questions you type into Ask |
+
+**Do not tick:** Location, Contacts, Health, Browsing History, Search History, Sensitive Info, Diagnostics, Usage Data, Purchases, Payment Info or Credit Info. The app has no ads and no analytics.
+
+**Tracking:** No. Nothing is shared with data brokers or used for advertising.
+
+Revisit this list when any of these change: analytics or crash reporting is added (Diagnostics / Usage Data), subscriptions are added (Purchases), or the app starts reading photos or the phone's own calendar.
