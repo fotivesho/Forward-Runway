@@ -79,20 +79,26 @@ struct RootView: View {
             Tab("Accounts", systemImage: "building.columns", value: "accounts") {
                 AccountsScreen()
             }
-            // Ask sits in the menu, as on the website: its own round button beside the tabs, never over the page.
-            Tab("Ask", systemImage: "sparkles", value: "ask", role: .search) {
-                Theme.background.ignoresSafeArea()
-            }
         }
         .tint(Theme.brand)
         .foregroundStyle(Theme.text)
-        // Ask opens as a sheet over the tab you were on; it isn't a page of its own.
-        .onChange(of: tab) { old, new in
-            if new == "ask" {
-                tab = old == "ask" ? "today" : old
-                asking = true
+        // Ask: a round glass button floating above the menu, there on every tab.
+        .overlay(alignment: .bottomTrailing) {
+            Button { asking = true } label: {
+                Image(systemName: "sparkles")
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(Theme.brand)
+                    .frame(width: 52, height: 52)
             }
+            .buttonStyle(.plain)
+            .glassEffect(.regular.interactive(), in: .circle)
+            .padding(.trailing, 18)
+            .padding(.bottom, 74)
+            .accessibilityLabel("Ask about your money")
+            .accessibilityHint("From \(AskSheet.screen(tab: tab, part: moneyPart))")
         }
+        // An older build kept "ask" as the open tab: go back to Today.
+        .onAppear { if tab == "ask" { tab = "today" } }
         .fullScreenCover(isPresented: $settingUp) { FirstRun() }
         .sheet(isPresented: $asking) {
             AskSheet(screen: AskSheet.screen(tab: tab, part: moneyPart))
