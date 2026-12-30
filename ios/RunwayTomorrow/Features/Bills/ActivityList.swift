@@ -26,6 +26,7 @@ struct ActivityList: View {
     /// Changing a row's category also moves others with the same name (and new ones).
     // Off until you choose it: a category change is for this one charge unless you say all of them (as on the website).
     @State private var alwaysForName = false
+    @AppStorage("rt.tab") private var openTab = "today"
     @Environment(\.modelContext) private var context
     @Query private var ruleRows: [RuleRecord]
     @Query(sort: \CategoryBudgetRecord.name) private var budgetRows: [CategoryBudgetRecord]
@@ -213,11 +214,17 @@ struct ActivityList: View {
             if filtered { summary }
             let g = groups
             if g.isEmpty {
-                Text(transactions.isEmpty ? "No transactions yet. Log one with +." : "Nothing matches.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 24)
+                if transactions.isEmpty {
+                    EmptyCard(symbol: "list.bullet.rectangle", title: "No spending here yet",
+                              detail: "Connect a bank and your transactions come in on their own, or log one yourself with +.",
+                              action: "Connect a bank") { openTab = "accounts" }
+                } else {
+                    Text("Nothing matches.")
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 24)
+                }
             }
             ForEach(g.prefix(days), id: \.0) { day, list in
                 daySection(day, list)

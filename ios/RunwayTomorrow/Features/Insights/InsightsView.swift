@@ -8,6 +8,7 @@ struct InsightsView: View {
     @Query(sort: \AccountRecord.sortOrder) private var accounts: [AccountRecord]
     @Query private var rules: [RuleRecord]
     @Query private var transactions: [TransactionRecord]
+    @AppStorage("rt.tab") private var openTab = "today"
     @Query private var statements: [StatementRecord]
     @Query private var goals: [GoalRecord]
     @Query private var overrides: [OverrideRecord]
@@ -67,7 +68,12 @@ struct InsightsView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 28) {
-            if let cards {
+            if transactions.isEmpty {
+                // Nothing spent yet: say what will show here, not a page of empty cards.
+                EmptyCard(symbol: "chart.bar.xaxis", title: "Nothing to read yet",
+                          detail: "Once there's some spending here, this page shows what stands out, how the month compares to usual, and where your money goes.",
+                          action: "Connect a bank") { openTab = "accounts" }
+            } else if let cards {
                 // The short page: this month vs usual, what we noticed, and categories. The rest waits under More insights.
                 // This week first: a few cards worth knowing, ending on "You're caught up" (as on the website).
                 // One headline first (this month), then a short week (as on the website).

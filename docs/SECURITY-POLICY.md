@@ -1,6 +1,6 @@
 # Information Security Policy (draft)
 
-**Owner:** Runway Tomorrow · **Applies to:** the Runway Tomorrow web app, its database and hosting ·
+**Owner:** RunwayTomorrow LLC · **Applies to:** the Runway Tomorrow website, iPhone app, database and hosting ·
 **Review:** at least once a year and after any security incident.
 
 This is a draft for the Plaid Compliance Center. Review and adjust anything that doesn't match how
@@ -57,5 +57,7 @@ login credentials: users sign in to their bank inside Plaid Link.
 
 ## 8. Vendors
 
-Supabase (database and auth), Vercel (hosting), Plaid (bank connections), Resend (email). Each is
+Supabase (database and auth), Vercel (hosting), Plaid (bank connections), Anthropic (optional smart
+help; receives summaries only when a user turns it on, never bank logins or account numbers), Resend
+(email, if it is the provider in use: confirm before submitting). Each is
 chosen for its security certifications (SOC 2) and reviewed when the service changes.

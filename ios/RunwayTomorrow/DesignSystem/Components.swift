@@ -294,3 +294,39 @@ struct BrandButtonStyle: ButtonStyle {
 extension ButtonStyle where Self == BrandButtonStyle {
     static var brand: BrandButtonStyle { BrandButtonStyle() }
 }
+
+/// A screen with nothing on it yet: what will show here, and the one thing to do about it.
+struct EmptyCard: View {
+    let symbol: String
+    let title: String
+    let detail: String
+    var action: String? = nil
+    var run: (() -> Void)? = nil
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: symbol)
+                .font(.system(size: 24, weight: .semibold))
+                .foregroundStyle(Theme.brand)
+                .frame(width: 56, height: 56)
+                .background(Theme.surface2, in: .circle)
+            Text(title)
+                .font(.title3.weight(.bold))
+                .tracking(-0.4)
+                .foregroundStyle(Theme.display)
+            Text(detail)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            if let action, let run {
+                Button(action, action: run)
+                    .buttonStyle(BrandButtonStyle())
+                    .padding(.top, 4)
+            }
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity)
+        .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))
+    }
+}
