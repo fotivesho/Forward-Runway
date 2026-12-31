@@ -1,6 +1,6 @@
 # Information Security Policy (draft)
 
-**Owner:** RunwayTomorrow LLC · **Applies to:** the Runway Tomorrow website, iPhone app, database and hosting ·
+**Owner:** Runway Tomorrow LLC · **Applies to:** the Runway Tomorrow website, iPhone app, database and hosting ·
 **Review:** at least once a year and after any security incident.
 
 This is a draft for the Plaid Compliance Center. Review and adjust anything that doesn't match how

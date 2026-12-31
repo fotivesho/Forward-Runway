@@ -34,7 +34,7 @@ The mockup predates a few changes. Use the current app when building it:
 
 ## Listing (draft, ready to paste into App Store Connect)
 
-Seller: RunwayTomorrow LLC. Check every claim against the app before submitting.
+Seller: Runway Tomorrow LLC. Check every claim against the app before submitting.
 
 **Name (30 max):** Runway Tomorrow
 **Subtitle (30 max):** Know what you can spend today

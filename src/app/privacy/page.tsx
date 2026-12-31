@@ -5,7 +5,7 @@ import { APP_NAME, SUPPORT_EMAIL } from "@/lib/brand";
 export const metadata: Metadata = { title: "Privacy Policy" };
 
 const EFFECTIVE = "December 29, 2026";
-const OPERATOR = "RunwayTomorrow LLC";
+const OPERATOR = "Runway Tomorrow LLC";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

@@ -10,7 +10,7 @@ Items marked **YOU** need your input.
 
 | Question | Answer |
 |---|---|
-| Legal name | RunwayTomorrow LLC |
+| Legal name | Runway Tomorrow LLC |
 | State | New Jersey |
 | Website | https://runwaytomorrow.com |
 | Product name | Runway Tomorrow |
@@ -48,7 +48,7 @@ Items marked **YOU** need your input.
 | Question | Answer |
 |---|---|
 | Do you have a written information security policy? | Yes. See `docs/SECURITY-POLICY.md`; export it as a PDF to upload. |
-| Who is responsible for security? | The owner of RunwayTomorrow LLC (**YOU**: your name and title) |
+| Who is responsible for security? | The owner of Runway Tomorrow LLC (**YOU**: your name and title) |
 | How is consumer data protected in transit? | TLS (HTTPS) on every connection; HSTS enabled. |
 | How is it protected at rest? | The database and its backups are encrypted by the hosting provider (Supabase, on AWS). Plaid access tokens are additionally encrypted by the application with AES-256-GCM, using a key held only in the server's environment. |
 | Where are Plaid access tokens stored? | In a separate database table that signed-in users cannot read at all; only the server can. They are never sent to the browser or the iPhone app, and never logged. |
