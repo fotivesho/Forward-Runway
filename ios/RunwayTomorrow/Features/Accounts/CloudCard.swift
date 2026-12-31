@@ -448,3 +448,118 @@ struct SignInSheet: View {
         }
     }
 }
+
+/// Two-step sign-in, set up on the phone: add the key to an authenticator app, then prove it with a code.
+struct TwoStepSheet: View {
+    let on: Bool
+    @Environment(\.dismiss) private var dismiss
+    @State private var setup: CloudAPI.TwoStepSetup?
+    @State private var code = ""
+    @State private var working = false
+    @State private var error: String?
+    @State private var done = false
+    @State private var copied = false
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section {
+                    VStack(alignment: .leading, spacing: 8) {
+                        IconBadge(symbol: "lock.shield", tint: Theme.brand, size: 52)
+                        Text("Two-step sign-in")
+                            .scaledFont(32, weight: .bold, design: .serif)
+                            .foregroundStyle(Theme.display)
+                        Text(on || done
+                             ? "It's on. You'll be asked for a 6-digit code each time you sign in. To turn it off, use Settings on the website."
+                             : "A 6-digit code from an authenticator app (Passwords on iPhone, Google Authenticator, 1Password) each time you sign in.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .listRowBackground(Color.clear)
+
+                if !(on || done) {
+                    if let setup {
+                        Section {
+                            if let link = URL(string: setup.uri) {
+                                Link(destination: link) { Label("Add to my authenticator app", systemImage: "plus.app") }
+                            }
+                            Button {
+                                UIPasteboard.general.string = setup.secret
+                                copied = true
+                            } label: {
+                                Label(copied ? "Key copied" : "Or copy the key to paste in", systemImage: copied ? "checkmark" : "doc.on.doc")
+                            }
+                        } header: {
+                            Text("1. Add Runway Tomorrow to the app")
+                        }
+                        .tint(Theme.brand)
+                        .listRowBackground(Theme.surface)
+
+                        Section {
+                            TextField("6-digit code", text: $code)
+                                .textContentType(.oneTimeCode)
+                                .keyboardType(.numberPad)
+                                .font(.title3.monospacedDigit())
+                                .onChange(of: code) { _, new in
+                                    let digits = String(new.filter(\.isNumber).prefix(6))
+                                    if digits != new { code = digits }
+                                }
+                        } header: {
+                            Text("2. Type the code it shows")
+                        } footer: {
+                            if let error {
+                                Label(error, systemImage: "exclamationmark.circle.fill").font(.footnote).foregroundStyle(Theme.danger)
+                            }
+                        }
+                        .listRowBackground(Theme.surface)
+                    }
+
+                    Section {
+                        Button(action: next) {
+                            HStack(spacing: 8) {
+                                if working { ProgressView().tint(Theme.onBrand) }
+                                Text(setup == nil ? "Set up" : "Turn on")
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(.brand)
+                        .disabled(working || (setup != nil && code.count != 6))
+                    } footer: {
+                        if setup == nil, let error {
+                            Label(error, systemImage: "exclamationmark.circle.fill").font(.footnote).foregroundStyle(Theme.danger)
+                        }
+                    }
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets())
+                }
+            }
+            .scrollContentBackground(.hidden)
+            .background(Theme.background.ignoresSafeArea())
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button(on || done ? "Done" : "Close") { dismiss() } }
+            }
+        }
+    }
+
+    private func next() {
+        working = true
+        error = nil
+        Task {
+            do {
+                if let setup {
+                    try await CloudSync.shared.finishTwoStep(setup, code: code)
+                    withAnimation(.snappy) { done = true }
+                } else {
+                    let started = try await CloudSync.shared.startTwoStep()
+                    withAnimation(.snappy) { setup = started }
+                }
+            } catch {
+                code = ""
+                self.error = (error as? LocalizedError)?.errorDescription ?? "That didn't work just now. Try again."
+            }
+            working = false
+        }
+    }
+}

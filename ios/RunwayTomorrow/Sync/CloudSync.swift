@@ -353,6 +353,26 @@ final class CloudSync {
         return found
     }
 
+    // MARK: Two-step sign-in (the same setting as the website's)
+
+    func twoStepOn() async -> Bool? {
+        guard let (config, session) = try? await live() else { return nil }
+        return try? await CloudAPI.twoStepOn(config, session)
+    }
+
+    func startTwoStep() async throws -> CloudAPI.TwoStepSetup {
+        let (config, session) = try await live()
+        return try await CloudAPI.startTwoStep(config, session)
+    }
+
+    /// Proves the authenticator with its first code; this sign-in then counts as fully checked.
+    func finishTwoStep(_ setup: CloudAPI.TwoStepSetup, code: String) async throws {
+        let (config, session) = try await live()
+        let checked = try await CloudAPI.verify(config, session, factor: setup.id, code: code)
+        CloudKeychain.save(checked)
+        self.session = checked
+    }
+
     /// The current sign-in, refreshed when it's about to run out.
     private func live() async throws -> (CloudConfig, CloudSession) {
         guard var session else { throw CloudError.signedOut }

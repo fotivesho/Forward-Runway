@@ -97,8 +97,55 @@ nonisolated enum CloudAPI {
 
     private struct Challenge: Decodable { let id: String }
 
+    /// Setting two-step sign-in up: the new authenticator's id, the key to type in, and the link that adds it to an authenticator app.
+    struct TwoStepSetup: Sendable, Equatable {
+        let id: String
+        let secret: String
+        let uri: String
+    }
+
+    private struct UserReply: Decodable { let factors: [TokenResponse.Factor]? }
+    private struct EnrollReply: Decodable {
+        struct Totp: Decodable { let secret: String; let uri: String }
+        let id: String
+        let totp: Totp
+    }
+
+    private static func auth(_ c: CloudConfig, _ s: CloudSession, _ method: String, _ path: String, body: [String: String]? = nil) async throws -> (Data, Int) {
+        var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/auth/v1/\(path)")!)
+        req.httpMethod = method
+        req.setValue(c.anonKey, forHTTPHeaderField: "apikey")
+        req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+        if let body {
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try JSONEncoder().encode(body)
+        }
+        let (data, response) = try await fetch(req)
+        return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
+    }
+
+    /// Whether two-step sign-in is on for this account.
+    static func twoStepOn(_ c: CloudConfig, _ s: CloudSession) async throws -> Bool {
+        let (data, status) = try await auth(c, s, "GET", "user")
+        guard status == 200, let u = try? JSONDecoder().decode(UserReply.self, from: data) else { throw CloudError.server("Couldn't check just now. Try again in a moment.") }
+        return (u.factors ?? []).contains { $0.status == "verified" }
+    }
+
+    /// Starts setting it up (clearing any set-up that was started and never finished).
+    static func startTwoStep(_ c: CloudConfig, _ s: CloudSession) async throws -> TwoStepSetup {
+        let (userData, _) = try await auth(c, s, "GET", "user")
+        let old = (try? JSONDecoder().decode(UserReply.self, from: userData))?.factors ?? []
+        for f in old where f.status != "verified" { _ = try? await auth(c, s, "DELETE", "factors/\(f.id)") }
+        let name = "iPhone \(Int(Date().timeIntervalSince1970))"
+        let (data, status) = try await auth(c, s, "POST", "factors", body: ["factor_type": "totp", "friendly_name": name])
+        guard (200..<300).contains(status), let e = try? JSONDecoder().decode(EnrollReply.self, from: data) else {
+            throw CloudError.server("Couldn't start just now (\(status)). Try again in a moment.")
+        }
+        return TwoStepSetup(id: e.id, secret: e.totp.secret, uri: e.totp.uri)
+    }
+
     /// The second step: ask for a challenge on the authenticator, answer it with the code, and get the full session back.
-    private static func verify(_ c: CloudConfig, _ s: CloudSession, factor: String, code: String) async throws -> CloudSession {
+    static func verify(_ c: CloudConfig, _ s: CloudSession, factor: String, code: String) async throws -> CloudSession {
         func post(_ path: String, _ body: [String: String]) async throws -> (Data, Int) {
             var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/auth/v1/factors/\(factor)/\(path)")!)
             req.httpMethod = "POST"

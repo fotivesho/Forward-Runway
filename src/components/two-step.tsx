@@ -129,7 +129,7 @@ export function TwoStepCard({ hasBank }: { hasBank: boolean }) {
   }
 
   return (
-    <div id="two-step" className="flex flex-col gap-3">
+    <div className="flex flex-col gap-3">
       <p className="text-sm text-muted">
         A 6-digit code from an authenticator app (the Passwords app on iPhone, Google Authenticator, 1Password) each time you sign in.
         {" "}You need it on before you connect a bank.

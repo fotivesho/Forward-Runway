@@ -544,6 +544,8 @@ struct AppSettingsSheet: View {
     @State private var confirmingDelete = false
     @State private var deleting = false
     @State private var problem: String?
+    @State private var twoStepOpen = false
+    @State private var twoStepOn: Bool?
 
     var body: some View {
         NavigationStack {
@@ -596,6 +598,27 @@ struct AppSettingsSheet: View {
                     Text("Today's limit at 8 each morning, for the next few days after you open the app.")
                 }
                 .listRowBackground(Theme.surface)
+
+                if cloud.signedIn {
+                    Section {
+                        Button { twoStepOpen = true } label: {
+                            HStack {
+                                Text("Two-step sign-in").foregroundStyle(Theme.text)
+                                Spacer()
+                                Text(twoStepOn == true ? "On" : twoStepOn == false ? "Set up" : "")
+                                    .foregroundStyle(twoStepOn == true ? Theme.brand : .secondary)
+                                Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.tertiary)
+                            }
+                        }
+                    } header: {
+                        Text("Sign-in")
+                    } footer: {
+                        Text("A 6-digit code from an authenticator app each time you sign in. You need it on before you connect a bank.")
+                    }
+                    .listRowBackground(Theme.surface)
+                    .task(id: twoStepOpen) { if !twoStepOpen { twoStepOn = await cloud.twoStepOn() } }
+                    .sheet(isPresented: $twoStepOpen) { TwoStepSheet(on: twoStepOn == true) }
+                }
 
                 if AppLock.available {
                     Section {

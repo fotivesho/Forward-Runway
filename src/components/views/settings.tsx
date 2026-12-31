@@ -43,6 +43,14 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
           <MorningToggle demo={demo} />
           <NotifyChoices demo={demo} evening={(snapshot.corrections.find((c) => c.kind === "preference" && c.matchKey === "notify_evening")?.value as { on?: boolean } | undefined)?.on !== false} recap={(snapshot.corrections.find((c) => c.kind === "preference" && c.matchKey === "notify_recap")?.value as { on?: boolean } | undefined)?.on !== false} />
         </Fold>
+        {!demo && (
+          <Fold id="two-step" title={<>Sign-in &amp; security</>} sub="Two-step sign-in, your password">
+            <h3 className="text-sm font-bold text-ink">Two-step sign-in</h3>
+            <TwoStepCard hasBank={snapshot.accounts.some((a) => !!a.bankConnectionId)} />
+            <h3 className="mt-4 text-sm font-bold text-ink">Change password</h3>
+            <PasswordForm />
+          </Fold>
+        )}
         {!demo && aiState(snapshot).configured && (
           <Fold id="smart-help" title={<>Smart help</>} sub="Plain-words help, optional" about={<>Optional AI that explains your money in plain words. It reads the same numbers you see; your forecast, limits and insights are worked out by the app itself either way.</>}>
             <SmartHelpSwitch configured on={aiState(snapshot).on} />
@@ -134,18 +142,6 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
             <div>
               <Disclosure summary={<span className="text-sm font-bold text-ink">Import a backup <Info label="Import">Brings back data from a file you exported earlier. The file is checked first; if anything is wrong with it, nothing changes.</Info></span>}>
                 <ImportForm />
-              </Disclosure>
-            </div>
-            {!demo && (
-              <div>
-                <Disclosure summary={<span className="text-sm font-bold text-ink">Two-step sign-in</span>}>
-                  <TwoStepCard hasBank={snapshot.accounts.some((a) => !!a.bankConnectionId)} />
-                </Disclosure>
-              </div>
-            )}
-            <div>
-              <Disclosure summary={<span className="text-sm font-bold text-ink">Change password</span>}>
-                <PasswordForm />
               </Disclosure>
             </div>
             <div className="rounded-xl border border-danger/40 p-3">
