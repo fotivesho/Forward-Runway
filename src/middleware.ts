@@ -34,6 +34,19 @@ export async function middleware(request: NextRequest) {
     login.searchParams.set("next", request.nextUrl.pathname);
     return NextResponse.redirect(login);
   }
+  // Two-step sign-in: an account with an authenticator set up needs its code before the app opens.
+  const path = request.nextUrl.pathname;
+  if (user && (isApp || path === "/login" || path === "/login/verify")) {
+    const { data: level } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    const waiting = level?.nextLevel === "aal2" && level.currentLevel !== "aal2";
+    if (waiting && path !== "/login/verify") {
+      const verify = new URL("/login/verify", request.url);
+      if (isApp) verify.searchParams.set("next", path);
+      return NextResponse.redirect(verify);
+    }
+    if (!waiting && path === "/login/verify") return NextResponse.redirect(new URL("/app", request.url));
+  }
+  if (path === "/login/verify" && !user) return NextResponse.redirect(new URL("/login", request.url));
   if (request.nextUrl.pathname === "/login" && user) {
     return NextResponse.redirect(new URL("/app", request.url));
   }
@@ -41,5 +54,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/app/:path*", "/login", "/auth/:path*", "/reset-password"],
+  matcher: ["/app/:path*", "/login", "/login/verify", "/auth/:path*", "/reset-password"],
 };

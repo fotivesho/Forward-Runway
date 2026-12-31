@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { todayInZone } from "@/lib/dates";
 import { getUser } from "@/lib/supabase/server";
+import { twoStep, TWO_STEP_NEEDED } from "@/lib/auth/two-step";
 import { plaidMode } from "@/lib/plaid/config";
 import { connectBank, disconnectBank, linkToken, refreshBankHistory, syncBank } from "@/lib/plaid/sync";
 
@@ -22,7 +23,8 @@ export async function startBankLink(connectionId?: string): Promise<BankResult> 
   if (plaidMode() === "off") return { ok: false, message: "Bank connections aren't available yet." };
   if (connectionId && !uuid.test(connectionId)) return { ok: false, message: "Unknown connection." };
   try {
-    const { user } = await signedIn();
+    const { supabase, user } = await signedIn();
+    if (!(await twoStep(supabase)).verified) return { ok: false, message: TWO_STEP_NEEDED };
     return { ok: true, message: "", token: await linkToken(user.id, connectionId) };
   } catch (e) {
     return { ok: false, message: e instanceof Error ? e.message : "Couldn't start the bank connection." };
@@ -36,6 +38,7 @@ export async function finishBankLink(publicToken: string, institutionName: strin
   const name = typeof institutionName === "string" ? institutionName.replace(/[^\p{L}\p{N} &'.,()-]/gu, "").slice(0, 100) || null : null;
   try {
     const { supabase, user, today } = await signedIn();
+    if (!(await twoStep(supabase)).verified) return { ok: false, message: TWO_STEP_NEEDED };
     const r = await connectBank(supabase, user.id, publicToken, name, today);
     revalidatePath("/app", "layout");
     return r.ok ? { ok: true, message: `Connected. ${r.message}` } : { ok: false, message: r.message };

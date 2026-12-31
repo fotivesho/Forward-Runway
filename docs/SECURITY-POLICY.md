@@ -12,6 +12,8 @@ login credentials: users sign in to their bank inside Plaid Link.
 ## 2. Access control
 
 - Every financial table enforces Postgres row-level security: a user can only read or change their own rows.
+- Users must turn on two-step sign-in (an authenticator app code) before connecting a bank; it is then
+  required at every sign-in and cannot be turned off while a bank is connected.
 - Bank access tokens live in a separate table with no access for signed-in users at all; only the
   server can read it. Tokens are also encrypted (AES-256-GCM) with a key held only in the server's
   environment.

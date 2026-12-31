@@ -15,6 +15,7 @@ import type { ViewProps } from "./types";
 import { formatCents } from "@/lib/money";
 import { clearDecisions, deleteCorrection, setHideAmounts } from "@/app/app/actions";
 import { Info } from "@/components/info";
+import { TwoStepCard } from "@/components/two-step";
 import { APP_NAME } from "@/lib/brand";
 import { AiVoicePicker, SmartHelpSwitch } from "@/components/smart-help";
 import { aiVoicePref } from "@/lib/ai/voice";
@@ -135,6 +136,13 @@ export function SettingsView({ snapshot, user, demo = false }: ViewProps) {
                 <ImportForm />
               </Disclosure>
             </div>
+            {!demo && (
+              <div>
+                <Disclosure summary={<span className="text-sm font-bold text-ink">Two-step sign-in</span>}>
+                  <TwoStepCard hasBank={snapshot.accounts.some((a) => !!a.bankConnectionId)} />
+                </Disclosure>
+              </div>
+            )}
             <div>
               <Disclosure summary={<span className="text-sm font-bold text-ink">Change password</span>}>
                 <PasswordForm />

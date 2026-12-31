@@ -61,9 +61,9 @@ final class CloudSync {
 
     /// Signs in and brings your account onto the phone. If your account is empty and the phone has your own
     /// numbers (not the sample), they're sent up instead, so nothing you typed is lost.
-    func signIn(email: String, password: String, site: String, context: ModelContext) async throws {
+    func signIn(email: String, password: String, code: String? = nil, site: String, context: ModelContext) async throws {
         let config = try await CloudAPI.config(site: site)
-        let session = try await CloudAPI.signIn(config, email: email, password: password)
+        let session = try await CloudAPI.signIn(config, email: email, password: password, code: code)
         UserDefaults.standard.set(site, forKey: Self.siteKey)
         UserDefaults.standard.set(try? JSONEncoder().encode(config), forKey: Self.configKey)
         CloudKeychain.save(session)

@@ -20,6 +20,10 @@ export async function POST(req: Request) {
   if (m instanceof NextResponse) return m;
   const body = (await req.json().catch(() => ({}))) as { action?: string; connectionId?: string; publicToken?: string; institution?: string };
   const connectionId = typeof body.connectionId === "string" && uuid.test(body.connectionId) ? body.connectionId : undefined;
+  // A new connection needs two-step sign-in, as on the website.
+  if ((body.action === "start" || body.action === "finish") && !m.twoStepVerified) {
+    return NextResponse.json({ ok: false, message: "Turn on two-step sign-in first: on the website, Settings, then Two-step sign-in. Then sign in here again." }, { status: 403 });
+  }
   try {
     if (body.action === "start") {
       const token = await linkToken(m.userId, connectionId, plaidEnv("PLAID_IOS_REDIRECT_URI") || undefined);

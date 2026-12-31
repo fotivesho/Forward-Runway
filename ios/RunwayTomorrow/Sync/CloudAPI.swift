@@ -33,6 +33,9 @@ nonisolated enum CloudError: LocalizedError, Equatable {
     case wrongPassword
     case notConfirmed
     case signedOut
+    /// Two-step sign-in is on for this account: the 6-digit code is needed next.
+    case needsCode
+    case wrongCode
     case server(String)
 
     var errorDescription: String? {
@@ -41,6 +44,8 @@ nonisolated enum CloudError: LocalizedError, Equatable {
         case .wrongPassword: "That email and password don't match. Try again, or reset your password on the website."
         case .notConfirmed: "Confirm your email first: open the link we sent you, then sign in here."
         case .signedOut: "You've been signed out. Sign in again to keep syncing."
+        case .needsCode: "Enter the 6-digit code from your authenticator app."
+        case .wrongCode: "That code didn't match. Codes change every 30 seconds, so try the newest one."
         case .server(let m): m
         }
     }
@@ -65,15 +70,56 @@ nonisolated enum CloudAPI {
     // MARK: Auth (Supabase Auth's REST endpoints)
 
     private struct TokenResponse: Decodable {
-        struct User: Decodable { let id: String; let email: String? }
+        struct Factor: Decodable { let id: String; let factor_type: String?; let status: String? }
+        struct User: Decodable { let id: String; let email: String?; let factors: [Factor]? }
         let access_token: String
         let refresh_token: String
         let expires_in: Double?
         let user: User
     }
 
-    static func signIn(_ c: CloudConfig, email: String, password: String) async throws -> CloudSession {
-        try await token(c, grant: "password", body: ["email": email.trimmingCharacters(in: .whitespaces).lowercased(), "password": password])
+    /// Email and password, then the authenticator code when the account has two-step sign-in on
+    /// (the same second step as the website). Without a code, such an account answers `needsCode`.
+    static func signIn(_ c: CloudConfig, email: String, password: String, code: String? = nil) async throws -> CloudSession {
+        let (first, factor) = try await tokenAndFactor(c, grant: "password", body: ["email": email.trimmingCharacters(in: .whitespaces).lowercased(), "password": password])
+        guard let factor else { return first }
+        guard let code, code.count == 6 else {
+            await signOut(c, first)
+            throw CloudError.needsCode
+        }
+        do {
+            return try await verify(c, first, factor: factor, code: code)
+        } catch {
+            await signOut(c, first)
+            throw error
+        }
+    }
+
+    private struct Challenge: Decodable { let id: String }
+
+    /// The second step: ask for a challenge on the authenticator, answer it with the code, and get the full session back.
+    private static func verify(_ c: CloudConfig, _ s: CloudSession, factor: String, code: String) async throws -> CloudSession {
+        func post(_ path: String, _ body: [String: String]) async throws -> (Data, Int) {
+            var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/auth/v1/factors/\(factor)/\(path)")!)
+            req.httpMethod = "POST"
+            req.setValue(c.anonKey, forHTTPHeaderField: "apikey")
+            req.setValue("Bearer \(s.accessToken)", forHTTPHeaderField: "Authorization")
+            req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            req.httpBody = try JSONEncoder().encode(body)
+            let (data, response) = try await fetch(req)
+            return (data, (response as? HTTPURLResponse)?.statusCode ?? 0)
+        }
+        let (asked, askedStatus) = try await post("challenge", [:])
+        guard askedStatus == 200, let challenge = try? JSONDecoder().decode(Challenge.self, from: asked) else {
+            throw CloudError.server("Couldn't check your code just now (\(askedStatus)). Try again in a moment.")
+        }
+        let (data, status) = try await post("verify", ["challenge_id": challenge.id, "code": code])
+        guard status == 200, let t = try? JSONDecoder().decode(TokenResponse.self, from: data) else {
+            if status == 400 || status == 401 || status == 422 { throw CloudError.wrongCode }
+            throw CloudError.server("Couldn't check your code just now (\(status)). Try again in a moment.")
+        }
+        return CloudSession(accessToken: t.access_token, refreshToken: t.refresh_token,
+                            expiresAt: Date().addingTimeInterval(t.expires_in ?? 3600), userId: t.user.id.lowercased(), email: t.user.email ?? s.email)
     }
 
     static func refresh(_ c: CloudConfig, _ s: CloudSession) async throws -> CloudSession {
@@ -81,6 +127,11 @@ nonisolated enum CloudAPI {
     }
 
     private static func token(_ c: CloudConfig, grant: String, body: [String: String]) async throws -> CloudSession {
+        try await tokenAndFactor(c, grant: grant, body: body).0
+    }
+
+    /// The session, and the id of the account's authenticator when two-step sign-in is on.
+    private static func tokenAndFactor(_ c: CloudConfig, grant: String, body: [String: String]) async throws -> (CloudSession, String?) {
         var req = URLRequest(url: URL(string: "\(c.supabaseUrl)/auth/v1/token?grant_type=\(grant)")!)
         req.httpMethod = "POST"
         req.setValue(c.anonKey, forHTTPHeaderField: "apikey")
@@ -95,8 +146,9 @@ nonisolated enum CloudAPI {
             if status == 400 || text.contains("invalid") { throw CloudError.wrongPassword }
             throw CloudError.server("Sign-in didn't work just now (\(status)). Try again in a moment.")
         }
-        return CloudSession(accessToken: t.access_token, refreshToken: t.refresh_token,
-                            expiresAt: Date().addingTimeInterval(t.expires_in ?? 3600), userId: t.user.id.lowercased(), email: t.user.email ?? body["email"] ?? "")
+        let factor = t.user.factors?.first { $0.status == "verified" && ($0.factor_type ?? "totp") == "totp" }?.id
+        return (CloudSession(accessToken: t.access_token, refreshToken: t.refresh_token,
+                             expiresAt: Date().addingTimeInterval(t.expires_in ?? 3600), userId: t.user.id.lowercased(), email: t.user.email ?? body["email"] ?? ""), factor)
     }
 
     static func signOut(_ c: CloudConfig, _ s: CloudSession) async {

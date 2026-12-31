@@ -310,14 +310,17 @@ struct SignInSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var email = ""
     @State private var password = ""
+    /// Two-step sign-in: asked for only when the account has it on.
+    @State private var code = ""
+    @State private var needsCode = false
     @State private var site = CloudSync.shared.site
     @State private var working = false
     @State private var error: String?
     @FocusState private var focus: Field?
 
-    private enum Field { case email, password }
+    private enum Field { case email, password, code }
 
-    private var canSubmit: Bool { email.contains("@") && password.count >= 6 && !working }
+    private var canSubmit: Bool { email.contains("@") && password.count >= 6 && !working && (!needsCode || code.count == 6) }
     private var siteURL: URL { URL(string: site) ?? URL(string: CloudAPI.defaultSite)! }
 
     var body: some View {
@@ -351,6 +354,17 @@ struct SignInSheet: View {
                         .focused($focus, equals: .password)
                         .submitLabel(.go)
                         .onSubmit { if canSubmit { submit() } }
+                    if needsCode {
+                        TextField("6-digit code", text: $code)
+                            .textContentType(.oneTimeCode)
+                            .keyboardType(.numberPad)
+                            .font(.title3.monospacedDigit())
+                            .focused($focus, equals: .code)
+                            .onChange(of: code) { _, new in
+                                let digits = String(new.filter(\.isNumber).prefix(6))
+                                if digits != new { code = digits }
+                            }
+                    }
                 } footer: {
                     if let error {
                         Label(error, systemImage: "exclamationmark.circle.fill")
@@ -415,8 +429,18 @@ struct SignInSheet: View {
         focus = nil
         Task {
             do {
-                try await CloudSync.shared.signIn(email: email, password: password, site: site, context: context)
+                try await CloudSync.shared.signIn(email: email, password: password, code: needsCode ? code : nil, site: site, context: context)
                 dismiss()
+            } catch CloudError.needsCode {
+                // Two-step sign-in is on: show the code box and wait for it.
+                withAnimation(.snappy) { needsCode = true }
+                working = false
+                focus = .code
+            } catch CloudError.wrongCode {
+                code = ""
+                self.error = CloudError.wrongCode.errorDescription
+                working = false
+                focus = .code
             } catch {
                 self.error = (error as? LocalizedError)?.errorDescription ?? "Sign-in didn't work just now. Try again."
             }
