@@ -1,10 +1,7 @@
-# Information Security Policy (draft)
+# Information Security Policy
 
 **Owner:** Runway Tomorrow LLC · **Applies to:** the Runway Tomorrow website, iPhone app, database and hosting ·
 **Review:** at least once a year and after any security incident.
-
-This is a draft for the Plaid Compliance Center. Review and adjust anything that doesn't match how
-you actually operate before submitting it; a policy that overstates controls is worse than none.
 
 ## 1. Data we hold
 
@@ -22,6 +19,9 @@ login credentials: users sign in to their bank inside Plaid Link.
   limited to the owner, with **multi-factor authentication required on every one of these accounts**.
 - Production secrets live only in the hosting provider's encrypted environment settings, never in
   source code or chat.
+- Access review: every quarter the owner checks who can sign in to each of these accounts, removes
+  anyone or any key that is no longer needed, and notes the date of the review.
+- Anyone who is given access later has it removed on the day they stop working with the company.
 
 ## 3. Encryption
 
@@ -33,7 +33,12 @@ login credentials: users sign in to their bank inside Plaid Link.
 
 - Code changes go through version control (GitHub). Automated checks run before each deploy:
   type checking, unit tests, row-level security tests and an end-to-end smoke test.
-- Dependencies are updated regularly and reviewed for known vulnerabilities.
+- Vulnerability scanning: GitHub checks the project's dependencies for known vulnerabilities every
+  week and raises an alert and an update for each one found.
+- Patching: critical and high severity vulnerabilities are fixed within 7 days of the alert, medium
+  within 30 days, low within 90 days.
+- End-of-life software: the runtime (Node.js), framework and database versions are checked at each
+  quarterly review; anything within six months of end of support is upgraded before that date.
 - Public pages use only made-up demo data; real data is never shown on public pages.
 
 ## 5. Data retention and deletion
