@@ -48,16 +48,27 @@ const PAGE = 1000;
 type Page = PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>;
 export async function paged(page: (from: number, to: number) => Page, cap = 50_000): Promise<{ data: Record<string, unknown>[]; error: { message: string } | null }> {
   const out: Record<string, unknown>[] = [];
-  while (out.length < cap) {
-    const want = Math.min(PAGE, cap - out.length);
-    const { data, error } = await page(out.length, out.length + want - 1);
-    if (error) return { data: out, error };
-    const rows = (data ?? []) as Record<string, unknown>[];
-    out.push(...rows);
-    // Stop on an empty page (not a short one: a database set to hand out fewer rows would end early).
-    if (rows.length === 0) break;
+  // The first page says how many rows the database really hands out at a time.
+  const first = await page(0, Math.min(PAGE, cap) - 1);
+  if (first.error) return { data: out, error: first.error };
+  out.push(...((first.data ?? []) as Record<string, unknown>[]));
+  const size = out.length;
+  // The rest a few pages at once (not one after another: two years of history was five round trips
+  // before a page could show). Stop at an empty page, not a short one, as before.
+  const AT_ONCE = 4;
+  while (size > 0 && out.length < cap) {
+    const starts = Array.from({ length: AT_ONCE }, (_, i) => out.length + i * size).filter((from) => from < cap);
+    const pages = await Promise.all(starts.map((from) => page(from, Math.min(from + size, cap) - 1)));
+    let ended = false;
+    for (const { data, error } of pages) {
+      if (error) return { data: out, error };
+      const rows = (data ?? []) as Record<string, unknown>[];
+      if (rows.length === 0) { ended = true; break; }
+      out.push(...rows);
+    }
+    if (ended) break;
   }
-  return { data: out, error: null };
+  return { data: out.slice(0, cap), error: null };
 }
 
 /**

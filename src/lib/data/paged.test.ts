@@ -19,3 +19,22 @@ describe("reading every row", () => {
     expect((await paged(page)).data).toHaveLength(1_200);
   });
 });
+
+describe("paged, a few pages at once", () => {
+  it("reads two years of history in two round trips, in order", async () => {
+    const { paged } = await import("./load");
+    const all = Array.from({ length: 3_500 }, (_, i) => ({ id: i }));
+    let waves = 0;
+    let open = 0;
+    const page = async (from: number, to: number) => {
+      if (open === 0) waves += 1;
+      open += 1;
+      await new Promise((r) => setTimeout(r, 5));
+      open -= 1;
+      return { data: all.slice(from, to + 1), error: null };
+    };
+    const got = await paged(page);
+    expect(got.data.map((r) => r.id)).toEqual(all.map((r) => r.id));
+    expect(waves).toBe(2);
+  });
+});
