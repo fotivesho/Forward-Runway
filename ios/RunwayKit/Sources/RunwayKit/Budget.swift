@@ -433,6 +433,31 @@ public enum Budget {
         let learn = real < lock ? real : lock
         let past = [1, 2, 3].map { learn.startOfMonth.adding(months: -$0) }
 
+        // A real charge for a repeating bill (the gym, a streaming service) is a fixed cost. It isn't
+        // everyday spending in its category as well: counted once, with your bills.
+        let fixedRules = input.rules.filter { $0.isActive && ($0.kind == .bill || $0.kind == .subscription) && $0.destination == nil }
+        let fixedRuleIds = Set(fixedRules.map(\.id))
+        let fixedCharges = Set(input.transactions.filter { t in t.direction == .outflow && fixedRules.contains { looksLike($0, t) } }.map(\.id))
+        // Categories your bills pay (not planned everyday purchases like a weekly grocery run).
+        var everydayIn: [String: Int] = [:]
+        for t in input.transactions {
+            guard t.direction == .outflow, t.flexible != false, t.date >= month.adding(months: -3), let c = t.category, !c.isEmpty, !fixedCharges.contains(t.id) else { continue }
+            everydayIn[c, default: 0] += 1
+        }
+        let paidByBills = Set(input.rules
+            .filter { $0.isActive && paidKinds.contains($0.kind) && $0.destination == nil }
+            .map { $0.kind == .loanPayment ? "Debt" : ($0.category ?? $0.name) }
+            .filter { billCategories.contains($0) || (everydayIn[$0] ?? 0) < 4 })
+        // In a category that's still everyday (a gym bill beside other health purchases), the bill and its
+        // charges are left out of that category's spending and budget.
+        let billCat: (String) -> Bool = { paidByBills.contains($0) || billCategories.contains($0) }
+        var e = input
+        e.transactions = input.transactions.filter { t in
+            let trimmed = (t.category ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+            return !fixedCharges.contains(t.id) || billCat(trimmed.isEmpty ? "Uncategorized" : trimmed)
+        }
+        e.rules = input.rules.filter { !fixedRuleIds.contains($0.id) || billCat($0.category ?? $0.name) }
+
         // Calendar plans this month: plans with a category live in that category.
         var planBy = Ordered()
         for p in plans where p.date >= month && p.date <= month.endOfMonth && p.cents > 0 {
@@ -451,8 +476,8 @@ public enum Budget {
 
         // Usual month per category: the average over the last full months that had any spending.
         // Trips and one-offs you confirmed don't make a month "usual".
-        var habitual = input
-        habitual.transactions = input.transactions.filter { ($0.oneOff ?? "").isEmpty }
+        var habitual = e
+        habitual.transactions = e.transactions.filter { ($0.oneOff ?? "").isEmpty }
         habitual.today = learn
         var history = monthlyByCategory(habitual, months: past).filter { !$0.byCategory.isEmpty }
         let historyDays = firstSpend.map { $0.days(until: learn) } ?? 0
@@ -464,7 +489,7 @@ public enum Budget {
             let scale = min(4, Double(len) / Double(max(1, covered)))
             for k in h.byCategory.keys { history[i].byCategory[k] = ForecastEngine.jsRound(Double(h.byCategory[k]!) * scale) }
         }
-        let current = monthlyByCategory(input, months: [month])[0].byCategory
+        let current = monthlyByCategory(e, months: [month])[0].byCategory
         var usual = Ordered()
         let oldestFirst = Array(history.reversed())
         var seen: [String] = []
@@ -476,7 +501,7 @@ public enum Budget {
         }
         // Repeating bills are what's actually coming: they set the category's month.
         var ruleBy = Ordered()
-        for r in input.rules {
+        for r in e.rules {
             if !r.isActive || !ruleByKinds.contains(r.kind) || r.destination != nil { continue }
             let cat = r.kind == .loanPayment ? "Debt" : (r.category ?? r.name)
             // What really falls in this month when that's more (five weekly shops, not 4.33): never "over" before a cent is spent.
@@ -484,20 +509,9 @@ public enum Budget {
             ruleBy[cat] = (ruleBy[cat] ?? 0) + max(Patterns.monthlyEquivalent(r) ?? 0, inMonth)
         }
         for c in ruleBy.keys { usual[c] = max(ruleBy[c]!, usual[c] ?? 0) }
-        // Categories your bills pay (not planned everyday purchases like a weekly grocery run).
-        var everydayIn: [String: Int] = [:]
-        for t in input.transactions {
-            guard t.direction == .outflow, t.flexible != false, t.date >= month.adding(months: -3), let c = t.category, !c.isEmpty else { continue }
-            everydayIn[c, default: 0] += 1
-        }
-        let paidByBills = Set(input.rules
-            .filter { $0.isActive && paidKinds.contains($0.kind) && $0.destination == nil }
-            .map { $0.kind == .loanPayment ? "Debt" : ($0.category ?? $0.name) }
-            .filter { billCategories.contains($0) || (everydayIn[$0] ?? 0) < 4 })
-
         // Everyday categories: what your patterns say this month costs. Rare big costs: a monthly set-aside.
         var basisOf: [String: String] = [:]
-        let learned = historyDays >= 45 ? Patterns.spendModel(input, today: learn) : nil
+        let learned = historyDays >= 45 ? Patterns.spendModel(e, today: learn) : nil
         if let model = learned {
             let p = Patterns.predict(model, start: month, end: month.endOfMonth)
             for c in p.byCategory {
@@ -532,7 +546,7 @@ public enum Budget {
         }
         let rareCats = Set(learned?.rare ?? [])
         if let model = learned {
-            for t in input.transactions {
+            for t in e.transactions {
                 if t.status != .posted || t.direction != .outflow || t.date < month || t.date > today || !(t.calendarEventId ?? "").isEmpty || Patterns.notSpendingTxn(t) { continue }
                 let c = t.category ?? "Other"
                 // The row it's spent in (spending.ts names a purchase with no category "Uncategorized").

@@ -22,6 +22,7 @@ import { toEngineInput, type CategoryGroup, type Snapshot } from "../data/snapsh
 import { monthlyEquivalent } from "./dashboard";
 import { payPeriodBuckets } from "./spend";
 import { predict, spendModel } from "./patterns";
+import { looksLike } from "../data/match";
 
 export const GROUPS: Array<{ id: CategoryGroup; label: string; hint: string }> = [
   { id: "needs", label: "Needs", hint: "Rent, bills, groceries, getting around" },
@@ -177,6 +178,31 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
     }
   }
 
+  // A real charge for a repeating bill (the gym, a streaming service) is a fixed cost. It isn't
+  // everyday spending in its category as well: counted once, with your bills.
+  const fixedRules = s.rules.filter((r) => r.active !== false && (r.kind === "bill" || r.kind === "subscription") && !r.toAccountId);
+  const fixedCharges = new Set(s.transactions.filter((t) => t.direction === "out" && fixedRules.some((r) => looksLike(r, t))).map((t) => t.id));
+  // Categories your bills pay (not planned everyday purchases like a weekly grocery run).
+  const everydayIn = new Map<string, number>();
+  for (const t of s.transactions) {
+    if (t.direction !== "out" || t.flexible === false || t.date < addMonths(month, -3) || !t.category || fixedCharges.has(t.id)) continue;
+    everydayIn.set(t.category, (everydayIn.get(t.category) ?? 0) + 1);
+  }
+  const paidByBills = new Set(
+    s.rules
+      .filter((r) => r.active !== false && ["bill", "subscription", "loan_payment"].includes(r.kind) && !r.toAccountId)
+      .map((r) => (r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name)))
+      .filter((c) => BILL_CATEGORIES.has(c) || (everydayIn.get(c) ?? 0) < 4),
+  );
+  // In a category that's still everyday (a gym bill beside other health purchases), the bill and its
+  // charges are left out of that category's spending and budget.
+  const billCat = (c: string) => paidByBills.has(c) || BILL_CATEGORIES.has(c);
+  const e: Snapshot = {
+    ...s,
+    transactions: s.transactions.filter((t) => !fixedCharges.has(t.id) || billCat(t.category?.trim() || "Uncategorized")),
+    rules: s.rules.filter((r) => !fixedRules.includes(r) || billCat(r.category ?? r.name)),
+  };
+
   // 2. Savings off the top.
   let savingsCents = s.rules.filter((r) => r.active !== false && r.kind === "savings_transfer").reduce((t, r) => t + monthlyEquivalent(r), 0);
   if (!savingsCents) savingsCents = s.goals.reduce((t, g) => t + (g.monthlyContributionCents ?? 0), 0);
@@ -202,7 +228,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
 
   // 4. Usual month per category: average over the last full months that had any spending.
   // Trips and one-offs you confirmed don't make a month "usual".
-  const habitual = s.transactions.some((t) => t.oneOff) ? { ...s, transactions: s.transactions.filter((t) => !t.oneOff) } : s;
+  const habitual = e.transactions.some((t) => t.oneOff) ? { ...e, transactions: e.transactions.filter((t) => !t.oneOff) } : e;
   const history = monthlyByCategory(habitual, learn, past).filter((h) => h.byCategory.size > 0);
   // History that starts partway through a month: that month is scaled up to a full month.
   const historyDays = firstSpend ? diffDays(firstSpend, learn) : 0;
@@ -213,7 +239,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
     const scale = Math.min(4, len / Math.max(1, covered));
     for (const [c, v] of h.byCategory) h.byCategory.set(c, Math.round(v * scale));
   }
-  const [current] = monthlyByCategory(s, today, [month]);
+  const [current] = monthlyByCategory(e, today, [month]);
   const usual = new Map<string, Cents>();
   // Averaged only over the months since the category first showed up: months before your
   // history (or before you started paying it here) aren't zeros, they're unknown.
@@ -225,7 +251,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
   }
   // Repeating bills are what's actually coming: they set the category's month.
   const ruleBy = new Map<string, Cents>();
-  for (const r of s.rules) {
+  for (const r of e.rules) {
     if (r.active === false || !["bill", "subscription", "expense", "loan_payment"].includes(r.kind) || r.toAccountId) continue;
     const cat = r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name);
     // What really falls in this month when that's more (five weekly shops, not 4.33): never "over" before a cent is spent.
@@ -233,21 +259,8 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
     ruleBy.set(cat, (ruleBy.get(cat) ?? 0) + Math.max(monthlyEquivalent(r), inMonth));
   }
   for (const [c, v] of ruleBy) usual.set(c, Math.max(v, usual.get(c) ?? 0));
-  // Categories your bills pay (not planned everyday purchases like a weekly grocery run).
-  const everydayIn = new Map<string, number>();
-  for (const t of s.transactions) {
-    if (t.direction !== "out" || t.flexible === false || t.date < addMonths(month, -3) || !t.category) continue;
-    everydayIn.set(t.category, (everydayIn.get(t.category) ?? 0) + 1);
-  }
-  const paidByBills = new Set(
-    s.rules
-      .filter((r) => r.active !== false && ["bill", "subscription", "loan_payment"].includes(r.kind) && !r.toAccountId)
-      .map((r) => (r.kind === "loan_payment" ? "Debt" : (r.category ?? r.name)))
-      .filter((c) => BILL_CATEGORIES.has(c) || (everydayIn.get(c) ?? 0) < 4),
-  );
-
   // Everyday categories: what your patterns say this month costs. Rare big costs: a monthly set-aside.
-  const model = historyDays >= 45 ? spendModel(s, learn) : null;
+  const model = historyDays >= 45 ? spendModel(e, learn) : null;
   const basisOf = new Map<string, CategoryBudget["basis"]>();
   if (model) {
     const p = predict(model, month, endOfMonth(month));
@@ -285,7 +298,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
   }
   if (model) {
     const rare = new Set(model.rare);
-    for (const t of s.transactions) {
+    for (const t of e.transactions) {
       if (t.status !== "posted" || t.direction !== "out" || t.date < month || t.date > today || t.calendarEventId || notSpendingTxn(t)) continue;
       const c = t.category ?? "Other";
       // The row it's spent in (spending.ts names a purchase with no category "Uncategorized").

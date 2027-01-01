@@ -278,3 +278,37 @@ describe("plans and their charges", () => {
     }
   });
 });
+
+describe("a repeating bill in an everyday category", () => {
+  const today = "2026-12-31";
+  const months = ["2026-09", "2026-10", "2026-11", "2026-12"];
+  const gym = months.flatMap((m, k) => ["03", "17"].map((d, j) => ({
+    id: `gym-${k}-${j}`, accountId: "card", date: `${m}-${d}`, description: "City Fitness", amountCents: 10_609,
+    direction: "out" as const, status: "posted" as const, category: "Health & Wellness",
+  })));
+  const base = {
+    ...demo,
+    accounts: [...demo.accounts, { ...demo.accounts[0]!, id: "card", name: "Card", balanceSource: "bank" as const }],
+    transactions: gym,
+    rules: [{ id: "r-gym", accountId: "card", name: "City Fitness", amountCents: 10_609, kind: "bill" as const, schedule: { frequency: "biweekly" as const, startDate: "2026-09-03" }, category: "Health & Wellness", active: true }],
+    calendarEvents: [], overrides: [], categorySettings: [],
+  } as unknown as typeof demo;
+
+  it("counts the gym once, with bills", () => {
+    const bm = budgetMonth(base, today, "2026-12-01");
+    expect(bm.bills.lines.find((l) => l.label === "City Fitness")?.cents).toBe(21_218);
+    expect(bm.everyday.categories.find((c) => c.category === "Health & Wellness")).toBeUndefined();
+    expect(bm.plannedCents).toBe(bm.bills.cents + bm.save.cents + bm.everyday.cents);
+  });
+
+  it("keeps other purchases in the category as everyday, without the gym", () => {
+    const other = months.flatMap((m, k) => ["05", "12", "19"].map((d, j) => ({
+      id: `rx-${k}-${j}`, accountId: "card", date: `${m}-${d}`, description: `Pharmacy ${j}`, amountCents: 2_000,
+      direction: "out" as const, status: "posted" as const, category: "Health & Wellness",
+    })));
+    const mixed = { ...base, transactions: [...gym, ...other] } as typeof demo;
+    const row = budgetMonth(mixed, today, "2026-12-01").everyday.categories.find((c) => c.category === "Health & Wellness")!;
+    expect(row.spentCents).toBe(6_000);
+    expect(row.budgetCents).toBeLessThan(10_000);
+  });
+});

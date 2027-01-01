@@ -593,7 +593,9 @@ describe("iOS golden fixtures", () => {
       ],
     };
     const noPrefs: Prefs = { groups: {}, named: [], excluded: [], monthly: [] };
-    const withPrefs: Array<{ today: string; month: string; own: Record<string, number>; plans?: boolean; prefs: Prefs; more?: boolean }> = [
+    const withPrefs: Array<{ today: string; month: string; own: Record<string, number>; plans?: boolean; prefs: Prefs; more?: boolean; gym?: boolean }> = [
+      // A repeating bill inside an everyday category (a gym beside dining out): counted once, with bills.
+      { today: "2026-12-20", month: "2026-12-01", own: {}, prefs: noPrefs, gym: true },
       // One-offs the hard way: a budget set by hand with a purchase you marked a one-off, a gift in a category
       // with no budget, and a big purchase that was refunded.
       { today: "2026-12-16", month: "2026-12-01", own: { Dining: 80_000 }, prefs: noPrefs, more: true },
@@ -602,8 +604,16 @@ describe("iOS golden fixtures", () => {
       { today: "2026-12-05", month: "2027-01-01", own: { Groceries: 50_000 }, prefs },
       { today: "2026-12-20", month: "2026-11-01", own: {}, prefs },
     ];
-    const prefCases = withPrefs.map(({ today, month, own, prefs: p, plans: withPlans, more }) => {
-      const plainDemo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+    const prefCases = withPrefs.map(({ today, month, own, prefs: p, plans: withPlans, more, gym }) => {
+      const firstDemo = demoSnapshot(today, `${today}T15:00:00.000Z`);
+      const gymLike = firstDemo.transactions.find((t) => t.direction === "out" && t.status === "posted" && t.category === "Dining" && !t.calendarEventId)!;
+      const plainDemo: Snapshot = !gym ? firstDemo : {
+        ...firstDemo,
+        rules: [...firstDemo.rules, { id: "gym-bill", name: "City Fitness", kind: "bill" as const, amountCents: 10_609, accountId: gymLike.accountId, category: "Dining", schedule: { frequency: "biweekly" as const, startDate: "2026-09-03" } }],
+        transactions: [...firstDemo.transactions, ...["2026-09-03", "2026-09-17", "2026-10-01", "2026-10-15", "2026-10-29", "2026-11-12", "2026-11-26", "2026-12-10"].map((date, i) => (
+          { ...gymLike, id: `gym-${i}`, date, amountCents: 10_609, description: "City Fitness" }
+        ))],
+      };
       const card = plainDemo.accounts.find((a) => a.kind === "credit_card")!;
       const like = plainDemo.transactions.find((t) => t.direction === "out" && t.status === "posted" && t.category === "Dining" && !t.calendarEventId)!;
       const demo: Snapshot = !more ? plainDemo : { ...plainDemo, transactions: [...plainDemo.transactions,
@@ -626,6 +636,12 @@ describe("iOS golden fixtures", () => {
       // The phone keeps the groups of every category you set one for (the website stores "wants" when you didn't choose).
       const groups = Object.fromEntries(names.map((n) => [n, p.groups[n] ?? "wants"]));
       const expected = budgetMonth(snap, today, month, plans);
+      if (gym) {
+        const without = budgetMonth({ ...snap, rules: snap.rules.filter((r) => r.id !== "gym-bill"), transactions: snap.transactions.filter((t) => !t.id.startsWith("gym-")) }, today, month, plans);
+        const dining = (b: typeof expected) => b.everyday.categories.find((c) => c.category === "Dining")!;
+        expect(expected.bills.lines.some((l) => l.label === "City Fitness")).toBe(true);
+        expect(dining(expected).spentCents).toBe(dining(without).spentCents);
+      }
       if (more) {
         expect(expected.everyday.categories.find((c) => c.category === "Dining")?.oneOffCents).toBe(40_000);
         expect(expected.everyday.categories.find((c) => c.category === "Gifts")?.oneOffCents).toBe(40_000);
