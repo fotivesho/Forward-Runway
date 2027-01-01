@@ -181,7 +181,7 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
   // A real charge for a repeating bill (the gym, a streaming service) is a fixed cost. It isn't
   // everyday spending in its category as well: counted once, with your bills.
   const fixedRules = s.rules.filter((r) => r.active !== false && (r.kind === "bill" || r.kind === "subscription") && !r.toAccountId);
-  const fixedCharges = new Set(s.transactions.filter((t) => t.direction === "out" && fixedRules.some((r) => looksLike(r, t))).map((t) => t.id));
+  const fixedCharges = fixedChargeIds(s.transactions, fixedRules);
   // Categories your bills pay (not planned everyday purchases like a weekly grocery run).
   const everydayIn = new Map<string, number>();
   for (const t of s.transactions) {
@@ -398,6 +398,20 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
     notes,
     life,
   };
+}
+
+/**
+ * The charges that pay a repeating bill. One page asks this many times over the same data (each
+ * budget it builds), so the answer is kept for as long as that data is.
+ */
+const fixedMemo = new WeakMap<Snapshot["transactions"], Map<string, Set<string>>>();
+function fixedChargeIds(transactions: Snapshot["transactions"], fixedRules: Snapshot["rules"]): Set<string> {
+  const key = fixedRules.map((r) => `${r.id}|${r.name}|${r.amountCents}|${r.accountId}|${r.category ?? ""}`).join("\n");
+  let by = fixedMemo.get(transactions);
+  if (!by) fixedMemo.set(transactions, (by = new Map()));
+  let ids = by.get(key);
+  if (!ids) by.set(key, (ids = new Set(transactions.filter((t) => t.direction === "out" && fixedRules.some((r) => looksLike(r, t))).map((t) => t.id))));
+  return ids;
 }
 
 /**

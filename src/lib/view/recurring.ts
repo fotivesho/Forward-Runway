@@ -30,6 +30,16 @@ export interface RecurringSuggestion {
 
 /** "AMAZON PRIME*2K4 Seattle WA 03/12" and "Amazon Prime 2K8" → "amazon prime". */
 export function cleanName(s: string): string {
+  // The same few thousand names are cleaned over and over on every screen: remember the answers.
+  const known = cleaned.get(s);
+  if (known !== undefined) return known;
+  const out = cleanNameNow(s);
+  if (cleaned.size > 20_000) cleaned.clear();
+  cleaned.set(s, out);
+  return out;
+}
+const cleaned = new Map<string, string>();
+function cleanNameNow(s: string): string {
   return s
     .toLowerCase()
     .replace(/[*#].*$/, " ")
