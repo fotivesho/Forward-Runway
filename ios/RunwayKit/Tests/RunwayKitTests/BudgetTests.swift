@@ -68,3 +68,24 @@ struct LooksLikeTests {
         #expect(Budget.looksLike(paramount, sub("PARAMOUNT+ 888-555", 999)))
     }
 }
+
+/// Two years of bank history must stay quick: every Budget screen runs this on the phone.
+struct BudgetSpeedTests {
+    @Test("A month's budget over two years of history is quick")
+    func quick() throws {
+        let c = try #require(try Fixtures.load([BudgetTests.Case].self, "budget-month").first { $0.expected.bills.lines.contains { $0.label == "City Fitness" } })
+        var big = c.input
+        big.transactions = (0..<12).flatMap { k in
+            c.input.transactions.map { t in
+                var x = t
+                x.id = "\(t.id)-\(k)"
+                if t.date <= c.today { x.date = t.date.adding(days: -60 * k) }
+                return x
+            }
+        }
+        let clock = ContinuousClock()
+        let took = clock.measure { for _ in 0..<3 { _ = Budget.month(big, month: c.month, own: c.ownBudgets, plans: c.plans ?? [], prefs: c.prefs ?? Budget.Prefs()) } }
+        print("BUDGET SPEED: \(big.transactions.count) transactions, 3 runs in \(took)")
+        #expect(took < .seconds(5))
+    }
+}

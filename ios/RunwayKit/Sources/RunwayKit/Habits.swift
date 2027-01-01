@@ -64,8 +64,8 @@ enum JS {
     static func fixed(_ x: Double, _ digits: Int) -> String { String(format: "%.\(digits)f", x) }
 
     static func test(_ pattern: String, _ s: String) -> Bool {
-        guard let re = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else { return false }
-        return re.firstMatch(in: s, range: NSRange(s.startIndex..., in: s)) != nil
+        // Compiled once and kept ("(?i)": any case), not on every call.
+        RX.test("(?i)" + pattern, s)
     }
 }
 

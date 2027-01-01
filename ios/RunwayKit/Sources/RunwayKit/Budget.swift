@@ -152,12 +152,28 @@ public enum Budget {
     private static let stopWords: Set<String> = ["inc", "llc", "com", "www", "the", "pos", "ach", "debit", "credit", "purchase", "payment", "online"]
 
     private static func replace(_ s: String, _ pattern: String) -> String {
-        guard let re = try? NSRegularExpression(pattern: pattern) else { return s }
-        return re.stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: " ")
+        RX.re(pattern).stringByReplacingMatches(in: s, range: NSRange(s.startIndex..., in: s), withTemplate: " ")
     }
+
+    // The same few thousand names are cleaned over and over on every screen: remember the answers.
+    nonisolated(unsafe) private static var cleaned: [String: String] = [:]
+    private static let cleanedLock = NSLock()
 
     /// "AMAZON PRIME*2K4 Seattle WA 03/12" and "Amazon Prime 2K8" → "amazon prime".
     static func cleanName(_ s: String) -> String {
+        cleanedLock.lock()
+        let known = cleaned[s]
+        cleanedLock.unlock()
+        if let known { return known }
+        let out = cleanNameNow(s)
+        cleanedLock.lock()
+        if cleaned.count > 20_000 { cleaned.removeAll() }
+        cleaned[s] = out
+        cleanedLock.unlock()
+        return out
+    }
+
+    private static func cleanNameNow(_ s: String) -> String {
         var x = s.lowercased()
         x = replace(x, "[*#].*$")
         x = replace(x, "\\b\\d[\\d/.-]*\\b")
