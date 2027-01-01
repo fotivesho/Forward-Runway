@@ -3,7 +3,7 @@ import { demoSnapshot } from "../data/demo";
 import { planLinks } from "../data/match";
 import type { Snapshot } from "../data/snapshot";
 import { activityMonth } from "./activity";
-import { buildBudget, groupOf, oneOffsOf, spendingReport } from "./budget";
+import { buildBudget, everydayOnly, groupOf, oneOffsOf, spendingReport } from "./budget";
 import { budgetMonth } from "./budget-month";
 import { buildDashboard } from "./dashboard";
 import { spendModel } from "./patterns";
@@ -316,6 +316,10 @@ describe("a repeating bill in an everyday category", () => {
     const mixed = { ...base, transactions: [...gym, ...other] } as typeof demo;
     const row = budgetMonth(mixed, today, "2026-12-01").everyday.categories.find((c) => c.category === "Health & Wellness")!;
     expect(row.spentCents).toBe(6_000);
+    expect(row.fixed).toEqual({ label: "City Fitness", cents: 21_218 });
+    // The pop-up's history is everyday only: the gym isn't in it.
+    const dec = spendingReport(everydayOnly(mixed), today, 2).at(-1)!;
+    expect(dec.categories["Health & Wellness"]).toBe(6_000);
     expect(row.budgetCents).toBeLessThan(10_000);
   });
 });

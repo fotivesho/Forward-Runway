@@ -45,6 +45,16 @@ export interface MonthCategory {
   oneOffTodayCents?: Cents;
   /** Plans still ahead inside it (calendar plans, planned one-offs, repeating everyday buys). */
   planned: Array<{ key: string; label: string; cents: Cents; date: ISODate }>;
+  /** Repeating bills in this category this month: they're in Fixed costs, not in this budget. */
+  fixed?: { label: string; cents: Cents };
+}
+
+/** The repeating bills of a category among a month's fixed costs, named for its pop-up. */
+export function fixedIn(lines: MonthLine[], category: string): { label: string; cents: Cents } | undefined {
+  const mine = lines.filter((l) => !!l.ruleId && l.category === category && l.cents > 0);
+  if (!mine.length) return undefined;
+  const label = mine.length === 1 ? mine[0]!.label : mine.length === 2 ? `${mine[0]!.label} and ${mine[1]!.label}` : `${mine.length} repeating bills`;
+  return { label, cents: mine.reduce((t, l) => t + l.cents, 0) };
 }
 
 /** The name of the row that holds a month's one-offs. */
@@ -158,6 +168,10 @@ export function budgetMonth(
   const bills = { cents: sum(billFlow), done: doneOf(billFlow), lines: linesOf(BILL_KINDS, billFlow) };
   const save = { cents: sum(saveFlow), done: doneOf(saveFlow), lines: linesOf(SAVE_KINDS, saveFlow) };
   const plannedCents = bills.cents + save.cents + everydayCents;
+  for (const r of categories) {
+    const f = fixedIn(bills.lines, r.category);
+    if (f) r.fixed = f;
+  }
   return {
     start,
     end,

@@ -37,8 +37,8 @@ import { fixedCosts } from "@/lib/view/insights";
 import type { FlowItem } from "@/lib/view/spend";
 import { BudgetView } from "@/components/budget-view";
 import { flowCards } from "@/lib/view/flow-cards";
-import { buildBudget, categoryItems, oneOffsOf, spendingReport } from "@/lib/view/budget";
-import { budgetMonth, type MonthLine } from "@/lib/view/budget-month";
+import { buildBudget, categoryItems, everydayOnly, oneOffsOf, spendingReport } from "@/lib/view/budget";
+import { budgetMonth, fixedIn, type MonthLine } from "@/lib/view/budget-month";
 import { buildDashboard, monthlyEquivalent } from "@/lib/view/dashboard";
 import { deleteTransfer } from "@/app/app/actions";
 import { looksLike } from "@/lib/data/match";
@@ -125,6 +125,10 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
   // Per-category history for the one category pop-up used everywhere.
   const report = spendingReport(snapshot, today, 6);
   const catItems = categoryItems(snapshot, today, report[0]!.month);
+  // The Budget tab's pop-up: everyday spending only (repeating bills are in Fixed costs).
+  const everyday = everydayOnly(snapshot);
+  const everydayReport = everyday === snapshot ? report : spendingReport(everyday, today, 6);
+  const everydayItems = everyday === snapshot ? catItems : categoryItems(everyday, today, everydayReport[0]!.month);
   // Smart help (when it's on): the budget in words for this month, and categories your bank got wrong.
   const ai = aiState(snapshot, demo).on;
   const budgetSmart = ai && section === "overview" && isNow ? await (async () => {
@@ -184,6 +188,12 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           const known = new Set(cats.map((c) => c.category));
           const plannedIn = (cat: string) => ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ id: i.key.startsWith("p-") ? i.key.slice(2) : undefined, ruleId: i.key.startsWith("r-") ? i.key.slice(2, -11) : undefined, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
           const rows: EverydayRow[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents - c.oneOffCents, oneOffCents: c.oneOffCents, planned: plannedIn(c.category), group: c.group, ownGroup: c.ownGroup, note: budgetSmart?.smart?.notes[c.category] }));
+          // A purchase that isn't the bill, in a category a repeating bill pays, is everyday (budget-month.ts).
+          for (const c of budgetPlan.categories) {
+            if (!c.bill || c.group === "savings") continue;
+            const rest = flow.out.filter((i) => i.kind === "spending" && i.when === "done" && (i.category?.trim() || "Uncategorized") === c.category).reduce((t, i) => t + i.cents, 0);
+            if (rest > 0) rows.push({ category: c.category, budgetCents: 0, spentCents: rest, planned: [] });
+          }
           if (!known.has("Other") && plannedIn("Other").length) {
             const pl = plannedIn("Other");
             rows.push({ category: "Other", budgetCents: pl.reduce((t, x) => t + x.cents, 0), spentCents: 0, planned: pl });
@@ -254,6 +264,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
           );
           // Bills and savings line by line (the same math the iPhone app ports).
           const bm = budgetMonth(snapshot, today, selStart, plans);
+          for (const r of shown) r.fixed = fixedIn(bm.bills.lines, r.category);
           const linesFor = (lines: MonthLine[]) => lines.map((l) => ({ key: l.key, label: l.label, cents: l.cents, date: l.date, done: l.done, icon: l.category ?? "bill" }));
           const dotsOf = (list: FlowItem[]) => list.map((i) => ({ date: i.date, cents: i.cents, label: i.label.replace(/ \(planned\)$/, ""), done: i.when === "done" }));
           const stage = { start: selStart, end: selEnd, today, monthName, past: mode === "past" };
@@ -289,7 +300,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
                   ...(billsTotal > 0 || billTiles.length ? [{ key: "bills" as const, name: "Fixed costs", href: href("bills", key), cents: billsTotal, done: billsDone, items: linesFor(bm.bills.lines) }] : []),
                   ...((saveTiles.length > 0 || saveFlow.length > 0) ? [{ key: "save" as const, name: "Savings & debt", href: href("save", key), cents: saveTotal, done: saveDone, items: linesFor(bm.save.lines) }] : []),
                 ]}
-                rows={shown} pace={mode === "now" ? dayFrac : undefined} mode={mode} monthKey={edit.month} monthName={monthName} history={report} items={catItems} plans={planViews} income={incomeTotal} />)}
+                rows={shown} pace={mode === "now" ? dayFrac : undefined} mode={mode} monthKey={edit.month} monthName={monthName} history={everydayReport} items={everydayItems} plans={planViews} income={incomeTotal} />)}
               <DuplicateRulesCard dupes={dupes} accounts={accounts} />
               <FoundRow suggestions={suggestions} accounts={accounts} today={today} />
               </div>
@@ -334,7 +345,7 @@ export async function SpendView({ snapshot, today, nowIso, demo = false, section
 
             {part === "everyday" && (<>
               <DrillStage {...stage} section="everyday" eyebrow={mode === "past" ? "Unspent" : "Free to spend"} big="free" caption={<>{mode !== "plan" && <><Money cents={spentTotal} whole className="font-semibold text-ink" /> spent · </>}<Money cents={plannedEveryday} whole className="font-semibold text-ink" /> planned · of <Money cents={everydayTotal - overInRows} whole className="font-semibold text-ink" /> budgeted</>} done={mode === "plan" ? 0 : spentTotal} total={everydayTotal} free={Math.max(0, everydayTotal - spentTotal - plannedEveryday - overInRows)} over={overInRows} doneWord="spent" stillWord="planned" dots={dotsOf(ahead)} />
-              {sheetCtx(<EverydayRows start={cat} pace={mode === "now" ? dayFrac : undefined} rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={report} items={catItems} plans={planViews} />)}
+              {sheetCtx(<EverydayRows start={cat} pace={mode === "now" ? dayFrac : undefined} rows={shown} monthKey={edit.month} monthName={monthName} mode={mode} history={everydayReport} items={everydayItems} plans={planViews} />)}
               {plannedTiles.length > 0 && (
                 <ListGroup label="Repeating everyday buys">
                   <RecurringTiles layout="rows" tiles={plannedTiles} accounts={accounts} today={today} edit={edit} />

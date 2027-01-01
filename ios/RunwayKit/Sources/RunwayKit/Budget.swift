@@ -49,6 +49,12 @@ public struct BudgetMonth: Codable, Sendable, Hashable {
         /// The month's one-offs, as a row of their own: budget and spent are both what they cost.
         public var oneOffRow: Bool?
         public var planned: [Planned]
+        /// Repeating bills in this category this month: they're in Fixed costs, not in this budget.
+        public var fixed: Fixed? = nil
+        public struct Fixed: Codable, Sendable, Hashable {
+            public var label: String
+            public var cents: Cents
+        }
         public var id: String { category }
         public var plannedCents: Cents { planned.reduce(0) { $0 + $1.cents } }
         /// What's truly free: the budget minus what's spent and what's already planned (negative: over).
@@ -592,6 +598,26 @@ public enum Budget {
 
     // MARK: - The month (src/lib/view/budget-month.ts)
 
+    /// The repeating bills of a category among a month's fixed costs, named for its pop-up.
+    public static func fixedIn(_ lines: [BudgetMonth.Line], _ category: String) -> BudgetMonth.Category.Fixed? {
+        let mine = lines.filter { $0.ruleId != nil && $0.category == category && $0.cents > 0 }
+        if mine.isEmpty { return nil }
+        let label = mine.count == 1 ? mine[0].label : mine.count == 2 ? "\(mine[0].label) and \(mine[1].label)" : "\(mine.count) repeating bills"
+        return .init(label: label, cents: mine.reduce(0) { $0 + $1.cents })
+    }
+
+    /// Your money without the charges (and repeating items) that are fixed costs: what an everyday budget
+    /// is measured against, and what its pop-up shows. The full picture of a category is Activity's.
+    public static func everydayOnly(_ input: EngineInput) -> EngineInput {
+        let fixedRules = input.rules.filter { $0.isActive && ($0.kind == .bill || $0.kind == .subscription) && $0.destination == nil }
+        if fixedRules.isEmpty { return input }
+        let ids = Set(fixedRules.map(\.id))
+        var out = input
+        out.transactions = input.transactions.filter { t in !(t.direction == .outflow && fixedRules.contains { looksLike($0, t) }) }
+        out.rules = input.rules.filter { !ids.contains($0.id) }
+        return out
+    }
+
     public static let planBill: Set<String> = ["Housing", "Utilities", "Insurance", "Subscriptions", "Fees"]
     public static let planSave: Set<String> = ["Savings", "Debt"]
     static let billKinds: [RuleKind] = [.bill, .subscription]
@@ -691,11 +717,13 @@ public enum Budget {
         let bills = BudgetMonth.Part(cents: sum(billFlow), done: doneOf(billFlow), lines: lines(billKinds, billFlow))
         let save = BudgetMonth.Part(cents: sum(saveFlow), done: doneOf(saveFlow), lines: lines(saveKinds, saveFlow))
         let planned = bills.cents + save.cents + everydayCents
+        var named = categories
+        for i in named.indices { named[i].fixed = fixedIn(bills.lines, named[i].category) }
         return BudgetMonth(
             start: start, end: end, mode: mode,
             pace: mode == .now ? Double(today.dayOfMonth) / Double(end.dayOfMonth) : mode == .past ? 1 : 0,
             income: income, bills: bills, save: save,
-            everyday: .init(cents: everydayCents, spent: spent, planned: categories.reduce(0) { $0 + $1.plannedCents }, categories: categories),
+            everyday: .init(cents: everydayCents, spent: spent, planned: categories.reduce(0) { $0 + $1.plannedCents }, categories: named),
             plannedCents: planned,
             goneCents: mode == .plan ? 0 : bills.done + save.done + spent,
             freeCents: income.cents - planned

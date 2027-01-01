@@ -106,8 +106,11 @@ struct BudgetView: View {
         .sheet(isPresented: $addingPay) { RuleEditor(rule: nil, prefill: .blank(.income, accounts: accounts, today: today)) }
         .sheet(item: $opened) { c in
             if let m = computed {
-                CategorySheet(category: c, month: m, history: CategoryHistory.of(CategoryHistory.report(input), category: c.category, frac: m.pace),
-                              transactions: transactions, tone: tone(c, m),
+                // Everyday spending only: repeating bills are in Fixed costs (the full picture is Activity's).
+                let everyday = Budget.everydayOnly(input)
+                let kept = Set(everyday.transactions.map(\.id))
+                CategorySheet(category: c, month: m, history: CategoryHistory.of(CategoryHistory.report(everyday), category: c.category, frac: m.pace),
+                              transactions: transactions.filter { kept.contains($0.id) }, tone: tone(c, m),
                               usualCents: ActivityMonth.of(input.transactions, today: today, rules: input.rules).usual.first { $0.category == c.category && $0.usualCents > 0 }?.usualCents) { cents in setBudget(c.category, cents) }
                     .presentationDetents([.medium, .large])
             }
@@ -869,6 +872,11 @@ private struct CategorySheet: View {
                             stat(category.freeCents < -50 ? "Over" : "Free", abs(category.freeCents), tone)
                         }
                         .padding(.top, 6)
+                        if let fixed = category.fixed {
+                            Text("\(fixed.label) (\(Format.dollars(fixed.cents)) in \(month.start.date().formatted(.dateTime.month(.wide)))) is in Fixed costs, not part of this budget.")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                     .padding(18)
                     .background(Theme.surface, in: .rect(cornerRadius: 28, style: .continuous))

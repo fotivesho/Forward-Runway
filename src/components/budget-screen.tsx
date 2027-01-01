@@ -47,6 +47,8 @@ export type EverydayRow = {
   ownGroup?: boolean;
   /** Smart help's few words on why this budget is what it is. */
   note?: string;
+  /** Repeating bills in this category: in Fixed costs, not in this budget. */
+  fixed?: { label: string; cents: number };
 };
 
 const ARROW = "flex h-9 w-9 items-center justify-center rounded-full bg-surface-2/80 text-muted transition active:scale-95";
@@ -677,6 +679,11 @@ function SheetBudget({ r, monthKey, monthName, mode }: { r: EverydayRow; monthKe
         {" · "}
         {over > 0 ? <span className={`font-semibold ${tone === "warn" ? "text-warn" : "text-warn"}`}><Money cents={over} whole /> over{tone === "warn" ? " once plans happen" : ""}</span> : <><Money cents={-over} whole className="font-semibold text-ink" /> left</>}
       </p>
+      {r.fixed && (
+        <p className="mt-2 text-[13px] text-faint">
+          {r.fixed.label} (<Money cents={r.fixed.cents} whole /> in {monthName}) is in Fixed costs, not part of this budget.
+        </p>
+      )}
       {over > 0 && planned > 0 && mode !== "past" && (
         <button type="button" onClick={fit} className="press mt-3 w-full rounded-full bg-brand/15 py-2.5 text-sm font-semibold text-brand">
           Set {monthName} to <Money cents={used} whole /> to fit what&apos;s planned

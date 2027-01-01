@@ -49537,7 +49537,11 @@
       "spentCents": 57385,
       "oneOffCents": 0,
       "oneOffTodayCents": 0,
-      "planned": []
+      "planned": [],
+      "fixed": {
+       "label": "City Fitness",
+       "cents": 31827
+      }
      },
      {
       "category": "Groceries",

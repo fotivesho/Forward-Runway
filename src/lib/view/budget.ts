@@ -401,6 +401,20 @@ export function buildBudget(s: Snapshot, today: ISODate, plans: Array<{ id?: str
 }
 
 /**
+ * Your money without the charges (and repeating items) that are fixed costs: what an everyday budget
+ * is measured against, and what its pop-up shows. The full picture of a category is Activity's.
+ */
+export function everydayOnly(s: Snapshot): Snapshot {
+  const fixedRules = s.rules.filter((r) => r.active !== false && (r.kind === "bill" || r.kind === "subscription") && !r.toAccountId);
+  if (!fixedRules.length) return s;
+  return {
+    ...s,
+    transactions: s.transactions.filter((t) => !(t.direction === "out" && fixedRules.some((r) => looksLike(r, t)))),
+    rules: s.rules.filter((r) => !fixedRules.includes(r)),
+  };
+}
+
+/**
  * Spending by group and category, oldest first: the last `count` months, or the last `count` pay
  * periods (payday to the day before the next). Starts at your first period with any spending.
  */
