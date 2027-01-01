@@ -131,6 +131,13 @@ export function budgetMonth(
   const plannedIn = (cat: string) =>
     ahead.filter((i) => (i.category && known.has(i.category) ? i.category : "Other") === cat).map((i) => ({ key: i.key, label: i.label.replace(/ \(planned\)$/, ""), cents: i.cents, date: i.date }));
   const rows: MonthCategory[] = cats.map((c) => ({ category: c.category, budgetCents: c.budgetCents, spentCents: c.spentCents - c.oneOffCents, oneOffCents: c.oneOffCents, oneOffTodayCents: c.oneOffTodayCents, planned: plannedIn(c.category) }));
+  // A category a repeating bill pays can still hold a purchase that isn't the bill (a guest pass at
+  // the gym). That part is everyday: fixed costs and everyday together are everything you spent.
+  for (const c of plan.categories) {
+    if (!c.bill || c.group === "savings") continue;
+    const rest = flow.out.filter((i) => i.kind === "spending" && i.when === "done" && (i.category?.trim() || "Uncategorized") === c.category).reduce((t, i) => t + i.cents, 0);
+    if (rest > 0) rows.push({ category: c.category, budgetCents: 0, spentCents: rest, oneOffCents: 0, planned: [] });
+  }
   if (!known.has("Other") && plannedIn("Other").length) {
     const pl = plannedIn("Other");
     rows.push({ category: "Other", budgetCents: pl.reduce((t, x) => t + x.cents, 0), spentCents: 0, oneOffCents: 0, planned: pl });

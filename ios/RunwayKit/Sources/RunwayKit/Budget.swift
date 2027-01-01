@@ -662,6 +662,16 @@ public enum Budget {
                 .map { BudgetMonth.Planned(key: $0.key, label: stripPlanned($0.label), cents: $0.cents, date: $0.date) }
         }
         var rows = cats.map { BudgetMonth.Category(category: $0.category, budgetCents: $0.budgetCents, spentCents: $0.spentCents - $0.oneOffCents, oneOffCents: $0.oneOffCents, oneOffTodayCents: $0.oneOffTodayCents, oneOffRow: nil, planned: plannedIn($0.category)) }
+        // A category a repeating bill pays can still hold a purchase that isn't the bill (a guest pass at
+        // the gym). That part is everyday: fixed costs and everyday together are everything you spent.
+        for c in cats0 {
+            if !c.bill || c.group == "savings" { continue }
+            let rest = flow.outs.filter { i in
+                let trimmed = (i.category ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
+                return i.kind == .spending && i.when == .done && (trimmed.isEmpty ? "Uncategorized" : trimmed) == c.category
+            }.reduce(0) { $0 + $1.cents }
+            if rest > 0 { rows.append(BudgetMonth.Category(category: c.category, budgetCents: 0, spentCents: rest, oneOffCents: 0, oneOffTodayCents: nil, oneOffRow: nil, planned: [])) }
+        }
         if !known.contains("Other") {
             let pl = plannedIn("Other")
             if !pl.isEmpty { rows.append(BudgetMonth.Category(category: "Other", budgetCents: pl.reduce(0) { $0 + $1.cents }, spentCents: 0, oneOffCents: 0, oneOffTodayCents: nil, oneOffRow: nil, planned: pl)) }

@@ -301,6 +301,13 @@ describe("a repeating bill in an everyday category", () => {
     expect(bm.plannedCents).toBe(bm.bills.cents + bm.save.cents + bm.everyday.cents);
   });
 
+  it("a purchase at the gym that isn't the membership is everyday: the two add up to everything spent", () => {
+    const pass = { ...gym[0]!, id: "pass", date: "2026-12-20", description: "City Fitness", amountCents: 4_000 };
+    const bm = budgetMonth({ ...base, transactions: [...gym, pass] } as typeof demo, today, "2026-12-01");
+    expect(bm.everyday.categories.find((c) => c.category === "Health & Wellness")?.spentCents).toBe(4_000);
+    expect(bm.bills.done + bm.everyday.spent).toBe(21_218 + 4_000);
+  });
+
   it("keeps other purchases in the category as everyday, without the gym", () => {
     const other = months.flatMap((m, k) => ["05", "12", "19"].map((d, j) => ({
       id: `rx-${k}-${j}`, accountId: "card", date: `${m}-${d}`, description: `Pharmacy ${j}`, amountCents: 2_000,
